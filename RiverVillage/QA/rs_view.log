@@ -1,0 +1,14 @@
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+21:24:16 | INFO: Data are loaded, start creating Blender stuff
+21:24:16 | INFO: Blender create Mesh node CycleRickshaw
+21:24:17 | INFO: glTF import finished in 0.23s
+21:24:17 | INFO: Data are loaded, start creating Blender stuff
+21:24:17 | INFO: Blender create Mesh node BlackBicycle
+21:24:17 | INFO: glTF import finished in 0.05s
+21:24:17 | INFO: Data are loaded, start creating Blender stuff
+21:24:17 | INFO: Blender create Mesh node TubeWell
+21:24:17 | INFO: glTF import finished in 0.05s
+00:24.609  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\RoadsideParts.png'
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

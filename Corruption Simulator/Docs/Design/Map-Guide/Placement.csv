@@ -1,0 +1,41 @@
+ID,Object,Center X east (m),Center Z south (m),Width X (m),Depth Z (m),Faces
+H1,Safe house,8,4,6,4,S
+H2,Safe house,88,60,6,4,N
+H3,Safe house,88,4,6,4,S
+H4,Safe house,8,60,6,4,N
+H5,Safe house,30,4,6,4,S
+H6,Safe house,66,60,6,4,N
+H7,Safe house,66,4,6,4,S
+H8,Safe house,30,60,6,4,N
+T,Tea tender,64,18,8,4,N
+Y,Demo yard,88,18,8,6,N
+I,Inspection,30,18,6,4,N
+D,Depot,30,46,8,6,S
+P,Hotline,65,46,4,4,S
+S,Scrap,87,46,8,6,S
+G,Bamboo,20,58,6,6,N
+W,Rope deck,16,32,4,20,N/S
+E,Tidal logs,78,32,4,20,N/S
+B,Main span,48,32,8,20,N/S
+N,North ramp,48,19,8,6,N
+R,South ramp,48,45,8,6,S
+Gate A,Spawn,5,12,4,4,E
+Gate B,Spawn,91,12,4,4,W
+Gate C,Spawn,5,52,4,4,E
+Gate D,Spawn,91,52,4,4,W
+C1,Council hall,12,-14,12,8,S
+C2,Records,34,-14,8,6,S
+C3,Press room,62,-14,8,6,S
+C4,Hearing hall,84,-14,10,6,S
+M1,Relief market,12,75,12,6,N
+M2,Labour hall,34,75,8,6,N
+M3,Treasury,62,75,10,6,N
+M4,Audit and VIP,84,75,10,6,N
+V1,Team vault,20,-2,4,4,N
+V2,Team vault,76,66,4,4,S
+V3,Team vault,76,-2,4,4,N
+V4,Team vault,20,66,4,4,S
+H9,Optional home,39,4,6,4,S
+H10,Optional home,57,60,6,4,N
+H11,Optional home,57,4,6,4,S
+H12,Optional home,39,60,6,4,N

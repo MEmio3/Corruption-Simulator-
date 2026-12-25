@@ -1,0 +1,14 @@
+00:01.875  io.obj           | ERROR OBJ import: cannot read from MTL file: 'E:\0_CorruptionSimulator\RiverVillage\QA\RS\Rikshwah.mtl'
+00:02.703  io.obj           | ERROR OBJ import: cannot read from MTL file: 'E:\0_CorruptionSimulator\RiverVillage\QA\RS\Pack_transport.mtl'
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+Info: Saved as "rick.blend"
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+Info: Saved as "bike.blend"
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+FBX version: 7400
+Info: Saved as "well.blend"
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+OBJ import of 'Rikshwah.obj' took 379.36 ms
+OBJ import of 'Pack_transport.obj' took 186.61 ms
+
+Blender quit

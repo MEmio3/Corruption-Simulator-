@@ -1,0 +1,34 @@
+CORRUPTION SIMULATOR | H1 MANGO SAFE HOUSE | GODOT 4
+
+Build one game-ready modular 3D house for a fictional Bangladeshi river village. Make the reusable parts first, then assemble H1 from instances of those parts. The next buildings will reuse the same parts. Stop after H1. Leave the Godot project, authentication, gameplay and other buildings untouched.
+
+REFERENCES
+09-House-plan.png governs dimensions, layout and assembly.
+08-House.png governs shape, proportions, colour and detail.
+01-Style.png governs the world lighting and level of detail. Ignore the characters, bridge and other buildings in that image.
+If the artwork differs from a measurement, use the measurement.
+
+ART DIRECTION
+Use a playful, chunky low-poly style with a readable silhouette, small bevels and matte surfaces. Give H1 mango-yellow lime plaster, a fired-brick base, dark exposed timber joints, green shutter leaves, a deep teal plank door and a weathered teal corrugated tin roof. Use broad roof folds that catch the light. Place a large brass sliding bolt and padlock at hand height. Keep wear subtle and near exposed edges. Show warm afternoon light and cool contact shadows in previews only. Keep lighting out of the textures.
+
+BUILD RULES
+Use metres. In the exported Godot asset, +Y is up, +Z faces the street, X runs across the facade. Place the assembled root at ground level below the centre of the enclosed shell. X runs from -3 to +3 and Z from -2 to +2. The porch extends to Z +3.5. Use a 2 m structural grid and 0.1 m detail grid. Give panels bottom-left snap points as seen from their exterior, floor tiles corner origins, and moving parts real hinge or slide pivots.
+
+Create one master mesh per unique part. Reuse linked instances with rotation and translation. Avoid negative scale, duplicate geometry, merged buildings and fixed colour variants. Use shared materials with replaceable wall, roof, trim, timber and hardware slots. A wall should be swappable between plaster, brick and cement without resizing it. Put trim at exposed edges only so adjoining pieces meet cleanly.
+
+ASSEMBLE IN ORDER
+1. Base. Make Floor_2x2 and instance it six times in a 3 by 2 rectangle. Add exposed brick perimeter trim. Set finished floor height to 0.2 m. Use three PorchFloor_2x1_5 modules along the front and one broad centred step.
+2. Shell. Make three interchangeable 2 m wide by 3 m high wall modules with matching thickness and snap points. Wall_Plain goes three across the back and two on each side. The front is Wall_Window, Wall_Door, Wall_Window. Cut actual openings. The door opening is 1.4 by 2.3 m. Each window opening is 1 by 1.15 m. The wall tops are at Y 3.2 m.
+3. Frame. Use four corner posts and two front joint posts. Make one reusable window frame and one pair of hinged shutters, then instance the set twice. Fit a separate door frame, door leaf, bolt and padlock. Keep the door closed in the default pose. Add a named empty marker called StashPoint on the porch facing the latch. No scripts.
+4. Roof. Place two 4 m wide triangular gable ends with 1 m rise. The ridge runs parallel to the front wall at Y 4.2 m. Make one 2 m wide sloping tin module and place three along each slope, rotating for the opposite side. Use separate eave and end trims for a 0.3 m overhang. Use three 2 m ridge-cap sections. Make the roof group removable as one unit.
+5. Porch. Place two square posts at the outside corners, two short diagonal braces, a front beam assembled from three 2 m sections and three 2 m wide awning panels. Leave at least 2.35 m clear under the lowest beam above the porch floor. Keep a 2 m wide path centred on the door.
+6. Identity. Add a removable blank number plate above the door and one clay pot near the outside corner. Keep numbers and lettering out of the textures. Keep all personal props detachable.
+
+DELIVER
+- An editable source scene with a module library and a separate H1 assembly.
+- Modules/ containing one GLB per unique reusable part, with descriptive names.
+- H1_MangoHouse.glb with named groups Base, Walls, Frame, Openings, Roof, Porch and Props. Preserve child meshes and moving pivots. Use simple separate collision proxies for the plinth, walls, posts, closed door and step ramp.
+- Front, side, three-quarter and exploded previews. In the exploded view label each unique module and its instance count. Include a short list of dimensions, pivots and material slots.
+
+CHECK BEFORE DELIVERY
+Verify the assembled size in metres, roof alignment and shading. Check for gaps, flickering surfaces and missing textures. Test the porch with a 1.8 m scale figure, then exclude the figure from exports. Confirm the brass lock reads from 12 m. Swap one plain wall for a window bay and change the plaster to brick without altering any neighbouring part. Restore the mango finish for delivery. Report anything you could not verify.

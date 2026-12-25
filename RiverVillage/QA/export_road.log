@@ -1,0 +1,125 @@
+<string>:12: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+INFO Draco is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+16:12:28 | INFO: Starting glTF 2.0 export
+16:12:28 | INFO: Extracting primitive: Lane_Packed
+16:12:28 | INFO: Primitives created: 1
+16:12:28 | INFO: Finished glTF 2.0 export in 0.2112410068511963 s
+
+16:12:28 | INFO: Starting glTF 2.0 export
+16:12:28 | INFO: Extracting primitive: Lane_Monsoon
+16:12:28 | INFO: Primitives created: 1
+16:12:28 | INFO: Finished glTF 2.0 export in 0.18805241584777832 s
+
+16:12:28 | INFO: Starting glTF 2.0 export
+16:12:28 | INFO: Extracting primitive: Lane_Plain
+16:12:28 | INFO: Primitives created: 1
+16:12:28 | INFO: Finished glTF 2.0 export in 0.18400883674621582 s
+
+16:12:28 | INFO: Starting glTF 2.0 export
+16:12:28 | INFO: Extracting primitive: Lane_Fade
+16:12:28 | INFO: Primitives created: 1
+16:12:28 | INFO: Finished glTF 2.0 export in 0.18230557441711426 s
+
+16:12:28 | INFO: Starting glTF 2.0 export
+16:12:28 | INFO: Extracting primitive: Bend30
+16:12:29 | INFO: Primitives created: 1
+16:12:29 | INFO: Finished glTF 2.0 export in 0.13175320625305176 s
+
+16:12:29 | INFO: Starting glTF 2.0 export
+16:12:29 | INFO: Extracting primitive: RutPool
+16:12:29 | INFO: Primitives created: 1
+16:12:29 | INFO: Finished glTF 2.0 export in 0.14862656593322754 s
+
+16:12:29 | INFO: Starting glTF 2.0 export
+16:12:29 | INFO: Extracting primitive: Yard_4m
+16:12:29 | INFO: Primitives created: 1
+16:12:29 | INFO: Finished glTF 2.0 export in 0.17078733444213867 s
+
+16:12:29 | INFO: Starting glTF 2.0 export
+16:12:29 | INFO: Extracting primitive: Shoulder
+16:12:29 | INFO: Primitives created: 1
+16:12:29 | INFO: Finished glTF 2.0 export in 0.0979924201965332 s
+
+16:12:29 | INFO: Starting glTF 2.0 export
+16:12:29 | INFO: Extracting primitive: Drain_Earth
+16:12:29 | INFO: Primitives created: 1
+16:12:29 | INFO: Finished glTF 2.0 export in 0.1727445125579834 s
+
+16:12:29 | INFO: Starting glTF 2.0 export
+16:12:29 | INFO: Extracting primitive: Drain30_Inner
+16:12:29 | INFO: Primitives created: 1
+16:12:29 | INFO: Finished glTF 2.0 export in 0.10976195335388184 s
+
+16:12:29 | INFO: Starting glTF 2.0 export
+16:12:29 | INFO: Extracting primitive: Water30_Inner
+16:12:29 | INFO: Primitives created: 1
+16:12:29 | INFO: Finished glTF 2.0 export in 0.10181260108947754 s
+
+16:12:29 | INFO: Starting glTF 2.0 export
+16:12:29 | INFO: Extracting primitive: Drain30_Outer
+16:12:30 | INFO: Primitives created: 1
+16:12:30 | INFO: Finished glTF 2.0 export in 0.12195301055908203 s
+
+16:12:30 | INFO: Starting glTF 2.0 export
+16:12:30 | INFO: Extracting primitive: Water30_Outer
+16:12:30 | INFO: Primitives created: 1
+16:12:30 | INFO: Finished glTF 2.0 export in 0.09966635704040527 s
+
+16:12:30 | INFO: Starting glTF 2.0 export
+16:12:30 | INFO: Extracting primitive: Drain_Water
+16:12:30 | INFO: Primitives created: 1
+16:12:30 | INFO: Finished glTF 2.0 export in 0.09897804260253906 s
+
+16:12:30 | INFO: Starting glTF 2.0 export
+16:12:30 | INFO: Extracting primitive: Drain_BrickLip
+16:12:30 | INFO: Primitives created: 4
+16:12:30 | INFO: Finished glTF 2.0 export in 0.025595426559448242 s
+
+16:12:30 | INFO: Starting glTF 2.0 export
+16:12:30 | INFO: Extracting primitive: Walkover_Sal
+16:12:30 | INFO: Primitives created: 3
+16:12:30 | INFO: Finished glTF 2.0 export in 0.019255399703979492 s
+
+16:12:30 | INFO: Starting glTF 2.0 export
+16:12:30 | INFO: Extracting primitive: Walkover_Slab
+16:12:30 | INFO: Primitives created: 1
+16:12:30 | INFO: Finished glTF 2.0 export in 0.01020050048828125 s
+
+16:12:30 | INFO: Starting glTF 2.0 export
+16:12:30 | INFO: Extracting primitive: Drain_Grate
+16:12:30 | INFO: Primitives created: 1
+16:12:30 | INFO: Finished glTF 2.0 export in 0.009792327880859375 s
+
+16:12:30 | INFO: Starting glTF 2.0 export
+16:12:30 | INFO: Extracting primitive: Mud_Rim
+16:12:30 | INFO: Primitives created: 1
+16:12:30 | INFO: Finished glTF 2.0 export in 0.1098020076751709 s
+
+16:12:30 | INFO: Starting glTF 2.0 export
+16:12:30 | INFO: Extracting primitive: Mud_Fill
+16:12:30 | INFO: Primitives created: 1
+16:12:30 | INFO: Finished glTF 2.0 export in 0.10730910301208496 s
+
+16:12:30 | INFO: Starting glTF 2.0 export
+16:12:30 | INFO: Extracting primitive: Shingle_1
+16:12:30 | INFO: Primitives created: 4
+16:12:30 | INFO: Finished glTF 2.0 export in 0.0252077579498291 s
+
+16:12:30 | INFO: Starting glTF 2.0 export
+16:12:30 | INFO: Extracting primitive: Shingle_2
+16:12:30 | INFO: Primitives created: 4
+16:12:30 | INFO: Finished glTF 2.0 export in 0.024303913116455078 s
+
+16:12:30 | INFO: Starting glTF 2.0 export
+16:12:30 | INFO: Extracting primitive: Windfall
+16:12:30 | INFO: Primitives created: 3
+16:12:30 | INFO: Finished glTF 2.0 export in 0.017492055892944336 s
+00:04.813  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_11044_153fd96d902bd3e0b4992ed275500fb1.png.png"
+
+Info: Packed 21 file(s)
+Info: Saved as "RoadKit.blend"
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

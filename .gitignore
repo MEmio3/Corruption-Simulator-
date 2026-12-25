@@ -1,0 +1,45 @@
+# === Security & Local Runtime Secrets (NEVER commit) ===
+.env
+.env.*
+**/.accounts/
+**/.runtime/
+**/password
+**/app_password
+
+# === Godot Engine & OS / Python Caches ===
+**/.godot/
+**/__pycache__/
+*.pyc
+*.lnk
+*.tmp
+.DS_Store
+Thumbs.db
+
+# === Blender Backups & Heavy Source / Duplicate Binaries (kept local on E:) ===
+*.blend
+*.blend1
+*.zip
+*.7z
+*.rar
+*.avi
+
+# === Local Archives & Raw Third-Party Asset Packs (optimized assets live in RiverVillage/GodotKit/) ===
+Corruption Simulator/Archive/
+Tree and vegitations/
+RoadSideAAssets/
+payphone/
+vespa-scooty/
+
+# === Heavy Redundant GLB Exports (GodotKit/ holds the shared-texture glTF/bin game assets) ===
+RiverVillage/Buildings/
+RiverVillage/Parts/
+H1_MangoHouse/H1_MangoHouse.glb
+H1_MangoHouse/Modules/
+
+# === Intermediate Scratch / Unpacked Working Folders ===
+RiverVillage/QA/payphone_src/
+RiverVillage/QA/vespa_src/
+RiverVillage/QA/tex_layers/
+RiverVillage/QA/RS/
+RiverVillage/QA/blender_*/
+*.exr

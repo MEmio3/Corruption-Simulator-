@@ -1,0 +1,1086 @@
+kit.py:13: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+INFO Draco is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+15:38:27 | INFO: Starting glTF 2.0 export
+15:38:27 | INFO: Extracting primitive: Bench
+15:38:27 | INFO: Primitives created: 3
+15:38:27 | INFO: Extracting primitive: Bucket
+15:38:27 | INFO: Primitives created: 2
+15:38:27 | INFO: Extracting primitive: CanopyPost
+15:38:27 | INFO: Primitives created: 2
+15:38:27 | INFO: Extracting primitive: ClayJar
+15:38:27 | INFO: Primitives created: 2
+15:38:27 | INFO: Extracting primitive: Cot
+15:38:27 | INFO: Primitives created: 4
+15:38:27 | INFO: Extracting primitive: Desk
+15:38:27 | INFO: Primitives created: 2
+15:38:27 | INFO: Extracting primitive: Door_HingeLeft
+15:38:27 | INFO: Primitives created: 4
+15:38:27 | INFO: Extracting primitive: Floor_2m
+15:38:27 | INFO: Primitives created: 2
+15:38:27 | INFO: Extracting primitive: Gable4
+15:38:27 | INFO: Primitives created: 2
+15:38:27 | INFO: Extracting primitive: Grass
+15:38:27 | INFO: Primitives created: 3
+15:38:27 | INFO: Extracting primitive: StaticBounds
+15:38:27 | INFO: Primitives created: 1
+15:38:27 | INFO: Extracting primitive: Lamp
+15:38:27 | INFO: Primitives created: 4
+15:38:27 | INFO: Extracting primitive: Laundry
+15:38:27 | INFO: Primitives created: 7
+15:38:27 | INFO: Extracting primitive: Panel_Rose
+15:38:27 | INFO: Primitives created: 2
+15:38:27 | INFO: Extracting primitive: Pillar
+15:38:27 | INFO: Primitives created: 3
+15:38:27 | INFO: Extracting primitive: Portal_Rose
+15:38:27 | INFO: Primitives created: 2
+15:38:27 | INFO: Extracting primitive: Ridge
+15:38:28 | INFO: Primitives created: 1
+15:38:28 | INFO: Extracting primitive: Sandals
+15:38:28 | INFO: Primitives created: 2
+15:38:28 | INFO: Extracting primitive: Service_Rose
+15:38:28 | INFO: Primitives created: 4
+15:38:28 | INFO: Extracting primitive: Shutter
+15:38:28 | INFO: Primitives created: 3
+15:38:28 | INFO: Extracting primitive: Slope4
+15:38:28 | INFO: Primitives created: 3
+15:38:28 | INFO: Extracting primitive: Step
+15:38:28 | INFO: Primitives created: 1
+15:38:28 | INFO: Extracting primitive: Stool
+15:38:28 | INFO: Primitives created: 3
+15:38:28 | INFO: Extracting primitive: Taro
+15:38:28 | INFO: Primitives created: 3
+15:38:28 | INFO: Extracting primitive: Tie
+15:38:28 | INFO: Primitives created: 1
+15:38:28 | INFO: Extracting primitive: Trunk
+15:38:28 | INFO: Primitives created: 3
+15:38:28 | INFO: Extracting primitive: Veranda
+15:38:28 | INFO: Primitives created: 2
+15:38:28 | INFO: Extracting primitive: WindowGrille
+15:38:28 | INFO: Primitives created: 1
+15:38:28 | INFO: Finished glTF 2.0 export in 0.5687050819396973 s
+E:\0_CorruptionSimulator\RiverVillage\Source\build.py:25: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes=True
+00:14.547  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\H2_Rose.png'
+
+15:38:39 | INFO: Starting glTF 2.0 export
+15:38:39 | INFO: Extracting primitive: Bell
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: Bench
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: BidBox_Indigo
+15:38:39 | INFO: Primitives created: 5
+15:38:39 | INFO: Extracting primitive: BidBox_Rust
+15:38:39 | INFO: Primitives created: 5
+15:38:39 | INFO: Extracting primitive: Brace
+15:38:39 | INFO: Primitives created: 1
+15:38:39 | INFO: Extracting primitive: CanopyPost
+15:38:39 | INFO: Primitives created: 2
+15:38:39 | INFO: Extracting primitive: ChaCup
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: Chalkboard
+15:38:39 | INFO: Primitives created: 4
+15:38:39 | INFO: Extracting primitive: ClayJar
+15:38:39 | INFO: Primitives created: 2
+15:38:39 | INFO: Extracting primitive: Counter
+15:38:39 | INFO: Primitives created: 4
+15:38:39 | INFO: Extracting primitive: Desk
+15:38:39 | INFO: Primitives created: 2
+15:38:39 | INFO: Extracting primitive: Door_HingeLeft
+15:38:39 | INFO: Primitives created: 4
+15:38:39 | INFO: Extracting primitive: Floor_2m
+15:38:39 | INFO: Primitives created: 2
+15:38:39 | INFO: Extracting primitive: Gable4
+15:38:39 | INFO: Primitives created: 2
+15:38:39 | INFO: Extracting primitive: Invoice
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: Kettle
+15:38:39 | INFO: Primitives created: 4
+15:38:39 | INFO: Extracting primitive: Panel_Honey
+15:38:39 | INFO: Primitives created: 2
+15:38:39 | INFO: Extracting primitive: Pillar
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: Portal_Honey
+15:38:39 | INFO: Primitives created: 2
+15:38:39 | INFO: Extracting primitive: Ridge
+15:38:39 | INFO: Primitives created: 1
+15:38:39 | INFO: Extracting primitive: Scallop
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: Slope4
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: SpoonPot
+15:38:39 | INFO: Primitives created: 1
+15:38:39 | INFO: Extracting primitive: Step
+15:38:39 | INFO: Primitives created: 1
+15:38:39 | INFO: Extracting primitive: Stool
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: Stove
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: StaticBounds.001
+15:38:39 | INFO: Primitives created: 1
+15:38:39 | INFO: Extracting primitive: Table
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: Taro
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: TeaTin
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: ThickBid
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: ThinBid
+15:38:39 | INFO: Primitives created: 3
+15:38:39 | INFO: Extracting primitive: Tie
+15:38:39 | INFO: Primitives created: 1
+15:38:40 | INFO: Finished glTF 2.0 export in 0.4572601318359375 s
+00:26.703  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\T_Tea.png'
+
+15:38:51 | INFO: Starting glTF 2.0 export
+15:38:51 | INFO: Extracting primitive: BambooBundle
+15:38:51 | INFO: Primitives created: 4
+15:38:51 | INFO: Extracting primitive: Bench
+15:38:51 | INFO: Primitives created: 3
+15:38:51 | INFO: Extracting primitive: Brace
+15:38:51 | INFO: Primitives created: 1
+15:38:51 | INFO: Extracting primitive: Chalkboard
+15:38:51 | INFO: Primitives created: 4
+15:38:51 | INFO: Extracting primitive: ClayJar
+15:38:51 | INFO: Primitives created: 2
+15:38:51 | INFO: Extracting primitive: Desk
+15:38:51 | INFO: Primitives created: 2
+15:38:51 | INFO: Extracting primitive: Door_HingeLeft
+15:38:51 | INFO: Primitives created: 4
+15:38:51 | INFO: Extracting primitive: Floor_2m
+15:38:51 | INFO: Primitives created: 2
+15:38:51 | INFO: Extracting primitive: Gable4
+15:38:51 | INFO: Primitives created: 2
+15:38:51 | INFO: Extracting primitive: Hammer
+15:38:51 | INFO: Primitives created: 3
+15:38:51 | INFO: Extracting primitive: StaticBounds.002
+15:38:51 | INFO: Primitives created: 1
+15:38:51 | INFO: Extracting primitive: Invoice
+15:38:51 | INFO: Primitives created: 3
+15:38:51 | INFO: Extracting primitive: Panel_Lagoon
+15:38:51 | INFO: Primitives created: 2
+15:38:51 | INFO: Extracting primitive: Pillar
+15:38:51 | INFO: Primitives created: 3
+15:38:51 | INFO: Extracting primitive: Portal_Lagoon
+15:38:51 | INFO: Primitives created: 2
+15:38:51 | INFO: Extracting primitive: Ridge
+15:38:51 | INFO: Primitives created: 1
+15:38:51 | INFO: Extracting primitive: RodBundle
+15:38:51 | INFO: Primitives created: 2
+15:38:51 | INFO: Extracting primitive: Slope4
+15:38:51 | INFO: Primitives created: 3
+15:38:51 | INFO: Extracting primitive: Stamp
+15:38:51 | INFO: Primitives created: 2
+15:38:51 | INFO: Extracting primitive: StampPad
+15:38:51 | INFO: Primitives created: 3
+15:38:51 | INFO: Extracting primitive: Step
+15:38:51 | INFO: Primitives created: 1
+15:38:51 | INFO: Extracting primitive: TapeMeasure
+15:38:51 | INFO: Primitives created: 3
+15:38:51 | INFO: Extracting primitive: Taro
+15:38:51 | INFO: Primitives created: 3
+15:38:51 | INFO: Extracting primitive: Tie
+15:38:51 | INFO: Primitives created: 1
+15:38:52 | INFO: Finished glTF 2.0 export in 0.30759668350219727 s
+00:39.500  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\I_Inspection.png'
+
+15:39:04 | INFO: Starting glTF 2.0 export
+15:39:04 | INFO: Extracting primitive: Brace
+15:39:04 | INFO: Primitives created: 1
+15:39:04 | INFO: Extracting primitive: CanopyPost
+15:39:04 | INFO: Primitives created: 2
+15:39:04 | INFO: Extracting primitive: Chalkboard
+15:39:04 | INFO: Primitives created: 4
+15:39:04 | INFO: Extracting primitive: ClayJar
+15:39:04 | INFO: Primitives created: 2
+15:39:04 | INFO: Extracting primitive: Counter
+15:39:04 | INFO: Primitives created: 4
+15:39:04 | INFO: Extracting primitive: Crate
+15:39:04 | INFO: Primitives created: 3
+15:39:04 | INFO: Extracting primitive: Door_HingeLeft
+15:39:04 | INFO: Primitives created: 4
+15:39:04 | INFO: Extracting primitive: Floor_2m
+15:39:04 | INFO: Primitives created: 2
+15:39:04 | INFO: Extracting primitive: FruitTray
+15:39:04 | INFO: Primitives created: 4
+15:39:04 | INFO: Extracting primitive: Gable6
+15:39:04 | INFO: Primitives created: 2
+15:39:04 | INFO: Extracting primitive: Invoice
+15:39:04 | INFO: Primitives created: 3
+15:39:04 | INFO: Extracting primitive: StaticBounds.003
+15:39:04 | INFO: Primitives created: 1
+15:39:04 | INFO: Extracting primitive: Panel_Rose
+15:39:04 | INFO: Primitives created: 2
+15:39:04 | INFO: Extracting primitive: Pillar
+15:39:04 | INFO: Primitives created: 3
+15:39:04 | INFO: Extracting primitive: Portal_Rose
+15:39:04 | INFO: Primitives created: 2
+15:39:04 | INFO: Extracting primitive: Ridge
+15:39:04 | INFO: Primitives created: 1
+15:39:04 | INFO: Extracting primitive: Scallop
+15:39:04 | INFO: Primitives created: 3
+15:39:04 | INFO: Extracting primitive: Slope6
+15:39:04 | INFO: Primitives created: 3
+15:39:04 | INFO: Extracting primitive: Step
+15:39:04 | INFO: Primitives created: 1
+15:39:04 | INFO: Extracting primitive: Stool
+15:39:04 | INFO: Primitives created: 3
+15:39:04 | INFO: Extracting primitive: Table
+15:39:04 | INFO: Primitives created: 3
+15:39:04 | INFO: Extracting primitive: Taro
+15:39:04 | INFO: Primitives created: 3
+15:39:04 | INFO: Extracting primitive: Tie
+15:39:04 | INFO: Primitives created: 1
+15:39:04 | INFO: Finished glTF 2.0 export in 0.30344462394714355 s
+00:51.672  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\M1_Market.png'
+
+15:39:16 | INFO: Starting glTF 2.0 export
+15:39:16 | INFO: Extracting primitive: Bell
+15:39:16 | INFO: Primitives created: 3
+15:39:16 | INFO: Extracting primitive: Bench
+15:39:16 | INFO: Primitives created: 3
+15:39:16 | INFO: Extracting primitive: Brace
+15:39:16 | INFO: Primitives created: 1
+15:39:16 | INFO: Extracting primitive: StaticBounds.004
+15:39:16 | INFO: Primitives created: 1
+15:39:16 | INFO: Extracting primitive: Chalkboard
+15:39:16 | INFO: Primitives created: 4
+15:39:16 | INFO: Extracting primitive: CivicCrest
+15:39:16 | INFO: Primitives created: 4
+15:39:16 | INFO: Extracting primitive: ClayJar
+15:39:16 | INFO: Primitives created: 2
+15:39:16 | INFO: Extracting primitive: Desk
+15:39:16 | INFO: Primitives created: 2
+15:39:16 | INFO: Extracting primitive: Door_HingeLeft
+15:39:16 | INFO: Primitives created: 4
+15:39:16 | INFO: Extracting primitive: Floor_2m
+15:39:16 | INFO: Primitives created: 2
+15:39:16 | INFO: Extracting primitive: Gable8
+15:39:16 | INFO: Primitives created: 2
+15:39:16 | INFO: Extracting primitive: Invoice
+15:39:16 | INFO: Primitives created: 3
+15:39:16 | INFO: Extracting primitive: Lamp
+15:39:16 | INFO: Primitives created: 4
+15:39:16 | INFO: Extracting primitive: Panel_Chalk
+15:39:16 | INFO: Primitives created: 2
+15:39:16 | INFO: Extracting primitive: Pillar
+15:39:16 | INFO: Primitives created: 3
+15:39:16 | INFO: Extracting primitive: Portal_Chalk
+15:39:16 | INFO: Primitives created: 2
+15:39:16 | INFO: Extracting primitive: Ridge
+15:39:16 | INFO: Primitives created: 1
+15:39:16 | INFO: Extracting primitive: Service_Chalk
+15:39:16 | INFO: Primitives created: 4
+15:39:16 | INFO: Extracting primitive: Slope8
+15:39:16 | INFO: Primitives created: 3
+15:39:16 | INFO: Extracting primitive: Stamp
+15:39:16 | INFO: Primitives created: 2
+15:39:16 | INFO: Extracting primitive: Step
+15:39:16 | INFO: Primitives created: 1
+15:39:16 | INFO: Extracting primitive: Stool
+15:39:16 | INFO: Primitives created: 3
+15:39:16 | INFO: Extracting primitive: Taro
+15:39:16 | INFO: Primitives created: 3
+15:39:16 | INFO: Extracting primitive: Tie
+15:39:16 | INFO: Primitives created: 1
+15:39:17 | INFO: Finished glTF 2.0 export in 0.3245260715484619 s
+01:03.437  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\C1.png'
+
+15:39:28 | INFO: Starting glTF 2.0 export
+15:39:28 | INFO: Extracting primitive: Archives
+15:39:28 | INFO: Primitives created: 7
+15:39:28 | INFO: Extracting primitive: Bell
+15:39:28 | INFO: Primitives created: 3
+15:39:28 | INFO: Extracting primitive: Bench
+15:39:28 | INFO: Primitives created: 3
+15:39:28 | INFO: Extracting primitive: StaticBounds.005
+15:39:28 | INFO: Primitives created: 1
+15:39:28 | INFO: Extracting primitive: Chalkboard
+15:39:28 | INFO: Primitives created: 4
+15:39:28 | INFO: Extracting primitive: ClayJar
+15:39:28 | INFO: Primitives created: 2
+15:39:28 | INFO: Extracting primitive: Desk
+15:39:28 | INFO: Primitives created: 2
+15:39:28 | INFO: Extracting primitive: Door_HingeLeft
+15:39:28 | INFO: Primitives created: 4
+15:39:28 | INFO: Extracting primitive: Floor_2m
+15:39:28 | INFO: Primitives created: 2
+15:39:28 | INFO: Extracting primitive: Gable6
+15:39:28 | INFO: Primitives created: 2
+15:39:28 | INFO: Extracting primitive: Invoice
+15:39:28 | INFO: Primitives created: 3
+15:39:28 | INFO: Extracting primitive: JobRail
+15:39:28 | INFO: Primitives created: 4
+15:39:28 | INFO: Extracting primitive: Panel_Sage
+15:39:28 | INFO: Primitives created: 2
+15:39:28 | INFO: Extracting primitive: Pillar
+15:39:28 | INFO: Primitives created: 3
+15:39:28 | INFO: Extracting primitive: Portal_Sage
+15:39:28 | INFO: Primitives created: 2
+15:39:28 | INFO: Extracting primitive: Ridge
+15:39:28 | INFO: Primitives created: 1
+15:39:28 | INFO: Extracting primitive: Service_Sage
+15:39:28 | INFO: Primitives created: 4
+15:39:28 | INFO: Extracting primitive: Slope6
+15:39:28 | INFO: Primitives created: 3
+15:39:28 | INFO: Extracting primitive: Stamp
+15:39:28 | INFO: Primitives created: 2
+15:39:28 | INFO: Extracting primitive: Step
+15:39:28 | INFO: Primitives created: 1
+15:39:28 | INFO: Extracting primitive: Stool
+15:39:28 | INFO: Primitives created: 3
+15:39:28 | INFO: Extracting primitive: Taro
+15:39:28 | INFO: Primitives created: 3
+15:39:28 | INFO: Extracting primitive: ThickBid
+15:39:28 | INFO: Primitives created: 3
+15:39:28 | INFO: Extracting primitive: Tie
+15:39:28 | INFO: Primitives created: 1
+15:39:28 | INFO: Finished glTF 2.0 export in 0.2953917980194092 s
+01:15.937  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\C2.png'
+
+15:39:41 | INFO: Starting glTF 2.0 export
+15:39:41 | INFO: Extracting primitive: Antenna
+15:39:41 | INFO: Primitives created: 2
+15:39:41 | INFO: Extracting primitive: Bell
+15:39:41 | INFO: Primitives created: 3
+15:39:41 | INFO: Extracting primitive: Bench
+15:39:41 | INFO: Primitives created: 3
+15:39:41 | INFO: Extracting primitive: StaticBounds.006
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: Chalkboard
+15:39:41 | INFO: Primitives created: 4
+15:39:41 | INFO: Extracting primitive: CivicCrest
+15:39:41 | INFO: Primitives created: 4
+15:39:41 | INFO: Extracting primitive: ClayJar
+15:39:41 | INFO: Primitives created: 2
+15:39:41 | INFO: Extracting primitive: Desk
+15:39:41 | INFO: Primitives created: 2
+15:39:41 | INFO: Extracting primitive: Door_HingeLeft
+15:39:41 | INFO: Primitives created: 4
+15:39:41 | INFO: Extracting primitive: Floor_2m
+15:39:41 | INFO: Primitives created: 2
+15:39:41 | INFO: Extracting primitive: Gable6
+15:39:41 | INFO: Primitives created: 2
+15:39:41 | INFO: Extracting primitive: Invoice
+15:39:41 | INFO: Primitives created: 3
+15:39:41 | INFO: Extracting primitive: Panel_Sage
+15:39:41 | INFO: Primitives created: 2
+15:39:41 | INFO: Extracting primitive: Pillar
+15:39:41 | INFO: Primitives created: 3
+15:39:41 | INFO: Extracting primitive: Podium
+15:39:41 | INFO: Primitives created: 7
+15:39:41 | INFO: Extracting primitive: Portal_Sage
+15:39:41 | INFO: Primitives created: 2
+15:39:41 | INFO: Extracting primitive: Ridge
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: Service_Sage
+15:39:41 | INFO: Primitives created: 4
+15:39:41 | INFO: Extracting primitive: Slope6
+15:39:41 | INFO: Primitives created: 3
+15:39:41 | INFO: Extracting primitive: Stamp
+15:39:41 | INFO: Primitives created: 2
+15:39:41 | INFO: Extracting primitive: Step
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Extracting primitive: Stool
+15:39:41 | INFO: Primitives created: 3
+15:39:41 | INFO: Extracting primitive: Taro
+15:39:41 | INFO: Primitives created: 3
+15:39:41 | INFO: Extracting primitive: ThickBid
+15:39:41 | INFO: Primitives created: 3
+15:39:41 | INFO: Extracting primitive: Tie
+15:39:41 | INFO: Primitives created: 1
+15:39:41 | INFO: Finished glTF 2.0 export in 0.28673529624938965 s
+01:28.203  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\C3.png'
+
+15:39:53 | INFO: Starting glTF 2.0 export
+15:39:53 | INFO: Extracting primitive: Bell
+15:39:53 | INFO: Primitives created: 3
+15:39:53 | INFO: Extracting primitive: Bench
+15:39:53 | INFO: Primitives created: 3
+15:39:53 | INFO: Extracting primitive: Chalkboard
+15:39:53 | INFO: Primitives created: 4
+15:39:53 | INFO: Extracting primitive: ClayJar
+15:39:53 | INFO: Primitives created: 2
+15:39:53 | INFO: Extracting primitive: Desk
+15:39:53 | INFO: Primitives created: 2
+15:39:53 | INFO: Extracting primitive: Door_HingeLeft
+15:39:53 | INFO: Primitives created: 4
+15:39:53 | INFO: Extracting primitive: Floor_2m
+15:39:53 | INFO: Primitives created: 2
+15:39:53 | INFO: Extracting primitive: Gable6
+15:39:53 | INFO: Primitives created: 2
+15:39:53 | INFO: Extracting primitive: Invoice
+15:39:53 | INFO: Primitives created: 3
+15:39:53 | INFO: Extracting primitive: JobRail
+15:39:53 | INFO: Primitives created: 4
+15:39:53 | INFO: Extracting primitive: StaticBounds.007
+15:39:53 | INFO: Primitives created: 1
+15:39:53 | INFO: Extracting primitive: Panel_Rose
+15:39:53 | INFO: Primitives created: 2
+15:39:53 | INFO: Extracting primitive: Pillar
+15:39:53 | INFO: Primitives created: 3
+15:39:53 | INFO: Extracting primitive: Portal_Rose
+15:39:53 | INFO: Primitives created: 2
+15:39:53 | INFO: Extracting primitive: Ridge
+15:39:53 | INFO: Primitives created: 1
+15:39:53 | INFO: Extracting primitive: Service_Rose
+15:39:53 | INFO: Primitives created: 4
+15:39:53 | INFO: Extracting primitive: Slope6
+15:39:53 | INFO: Primitives created: 3
+15:39:53 | INFO: Extracting primitive: Stamp
+15:39:53 | INFO: Primitives created: 2
+15:39:53 | INFO: Extracting primitive: Step
+15:39:53 | INFO: Primitives created: 1
+15:39:53 | INFO: Extracting primitive: Stool
+15:39:53 | INFO: Primitives created: 3
+15:39:53 | INFO: Extracting primitive: Taro
+15:39:53 | INFO: Primitives created: 3
+15:39:53 | INFO: Extracting primitive: ThickBid
+15:39:53 | INFO: Primitives created: 3
+15:39:53 | INFO: Extracting primitive: Tie
+15:39:53 | INFO: Primitives created: 1
+15:39:53 | INFO: Extracting primitive: TimeClock
+15:39:53 | INFO: Primitives created: 6
+15:39:53 | INFO: Finished glTF 2.0 export in 0.32114171981811523 s
+01:40.484  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\M2.png'
+
+15:40:05 | INFO: Starting glTF 2.0 export
+15:40:05 | INFO: Extracting primitive: Archives
+15:40:05 | INFO: Primitives created: 7
+15:40:05 | INFO: Extracting primitive: Bench
+15:40:05 | INFO: Primitives created: 3
+15:40:05 | INFO: Extracting primitive: Chalkboard
+15:40:05 | INFO: Primitives created: 4
+15:40:05 | INFO: Extracting primitive: CivicCrest
+15:40:05 | INFO: Primitives created: 4
+15:40:05 | INFO: Extracting primitive: Desk
+15:40:05 | INFO: Primitives created: 2
+15:40:05 | INFO: Extracting primitive: Door_HingeLeft
+15:40:05 | INFO: Primitives created: 4
+15:40:05 | INFO: Extracting primitive: Floor_2m
+15:40:05 | INFO: Primitives created: 2
+15:40:05 | INFO: Extracting primitive: Gable6
+15:40:05 | INFO: Primitives created: 2
+15:40:05 | INFO: Extracting primitive: Invoice
+15:40:05 | INFO: Primitives created: 3
+15:40:05 | INFO: Extracting primitive: Ledger
+15:40:05 | INFO: Primitives created: 5
+15:40:05 | INFO: Extracting primitive: StaticBounds.008
+15:40:05 | INFO: Primitives created: 1
+15:40:05 | INFO: Extracting primitive: Panel_Lagoon
+15:40:05 | INFO: Primitives created: 2
+15:40:05 | INFO: Extracting primitive: Pillar
+15:40:05 | INFO: Primitives created: 3
+15:40:05 | INFO: Extracting primitive: Portal_Lagoon
+15:40:05 | INFO: Primitives created: 2
+15:40:05 | INFO: Extracting primitive: ReceiptPrinter
+15:40:05 | INFO: Primitives created: 5
+15:40:05 | INFO: Extracting primitive: Ridge
+15:40:05 | INFO: Primitives created: 1
+15:40:05 | INFO: Extracting primitive: Service_Lagoon
+15:40:05 | INFO: Primitives created: 4
+15:40:05 | INFO: Extracting primitive: Slope6
+15:40:05 | INFO: Primitives created: 3
+15:40:05 | INFO: Extracting primitive: Step
+15:40:05 | INFO: Primitives created: 1
+15:40:05 | INFO: Extracting primitive: Stool
+15:40:05 | INFO: Primitives created: 3
+15:40:05 | INFO: Extracting primitive: Tie
+15:40:05 | INFO: Primitives created: 1
+15:40:05 | INFO: Finished glTF 2.0 export in 0.2805898189544678 s
+01:52.953  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\M3_Bank.png'
+
+15:40:18 | INFO: Starting glTF 2.0 export
+15:40:18 | INFO: Extracting primitive: Bench
+15:40:18 | INFO: Primitives created: 3
+15:40:18 | INFO: Extracting primitive: Bucket
+15:40:18 | INFO: Primitives created: 2
+15:40:18 | INFO: Extracting primitive: CanopyPost
+15:40:18 | INFO: Primitives created: 2
+15:40:18 | INFO: Extracting primitive: ClayJar
+15:40:18 | INFO: Primitives created: 2
+15:40:18 | INFO: Extracting primitive: Cot
+15:40:18 | INFO: Primitives created: 4
+15:40:18 | INFO: Extracting primitive: Desk
+15:40:18 | INFO: Primitives created: 2
+15:40:18 | INFO: Extracting primitive: Door_HingeLeft
+15:40:18 | INFO: Primitives created: 4
+15:40:18 | INFO: Extracting primitive: Floor_2m
+15:40:18 | INFO: Primitives created: 2
+15:40:18 | INFO: Extracting primitive: Gable4
+15:40:18 | INFO: Primitives created: 2
+15:40:18 | INFO: Extracting primitive: Grass
+15:40:18 | INFO: Primitives created: 3
+15:40:18 | INFO: Extracting primitive: StaticBounds.009
+15:40:18 | INFO: Primitives created: 1
+15:40:18 | INFO: Extracting primitive: Lamp
+15:40:18 | INFO: Primitives created: 4
+15:40:18 | INFO: Extracting primitive: Laundry
+15:40:18 | INFO: Primitives created: 7
+15:40:18 | INFO: Extracting primitive: Panel_Lagoon
+15:40:18 | INFO: Primitives created: 2
+15:40:18 | INFO: Extracting primitive: Pillar
+15:40:18 | INFO: Primitives created: 3
+15:40:18 | INFO: Extracting primitive: Portal_Lagoon
+15:40:18 | INFO: Primitives created: 2
+15:40:18 | INFO: Extracting primitive: Ridge
+15:40:18 | INFO: Primitives created: 1
+15:40:18 | INFO: Extracting primitive: Sandals
+15:40:18 | INFO: Primitives created: 2
+15:40:18 | INFO: Extracting primitive: Service_Lagoon
+15:40:18 | INFO: Primitives created: 4
+15:40:18 | INFO: Extracting primitive: Shutter
+15:40:18 | INFO: Primitives created: 3
+15:40:18 | INFO: Extracting primitive: Slope4
+15:40:18 | INFO: Primitives created: 3
+15:40:18 | INFO: Extracting primitive: Step
+15:40:18 | INFO: Primitives created: 1
+15:40:18 | INFO: Extracting primitive: Stool
+15:40:18 | INFO: Primitives created: 3
+15:40:18 | INFO: Extracting primitive: Taro
+15:40:18 | INFO: Primitives created: 3
+15:40:18 | INFO: Extracting primitive: Tie
+15:40:18 | INFO: Primitives created: 1
+15:40:18 | INFO: Extracting primitive: Trunk
+15:40:18 | INFO: Primitives created: 3
+15:40:18 | INFO: Extracting primitive: Veranda
+15:40:18 | INFO: Primitives created: 2
+15:40:18 | INFO: Extracting primitive: WindowGrille
+15:40:18 | INFO: Primitives created: 1
+15:40:18 | INFO: Finished glTF 2.0 export in 0.37825775146484375 s
+02:08.437  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\H3_Lagoon.png'
+
+15:40:33 | INFO: Starting glTF 2.0 export
+15:40:33 | INFO: Extracting primitive: Bench
+15:40:33 | INFO: Primitives created: 3
+15:40:33 | INFO: Extracting primitive: Bucket
+15:40:33 | INFO: Primitives created: 2
+15:40:33 | INFO: Extracting primitive: CanopyPost
+15:40:33 | INFO: Primitives created: 2
+15:40:33 | INFO: Extracting primitive: ClayJar
+15:40:33 | INFO: Primitives created: 2
+15:40:33 | INFO: Extracting primitive: Cot
+15:40:33 | INFO: Primitives created: 4
+15:40:33 | INFO: Extracting primitive: Desk
+15:40:33 | INFO: Primitives created: 2
+15:40:33 | INFO: Extracting primitive: Door_HingeLeft
+15:40:33 | INFO: Primitives created: 4
+15:40:33 | INFO: Extracting primitive: Floor_2m
+15:40:33 | INFO: Primitives created: 2
+15:40:33 | INFO: Extracting primitive: Gable4
+15:40:33 | INFO: Primitives created: 2
+15:40:33 | INFO: Extracting primitive: Grass
+15:40:33 | INFO: Primitives created: 3
+15:40:33 | INFO: Extracting primitive: StaticBounds.010
+15:40:33 | INFO: Primitives created: 1
+15:40:33 | INFO: Extracting primitive: Lamp
+15:40:33 | INFO: Primitives created: 4
+15:40:33 | INFO: Extracting primitive: Laundry
+15:40:33 | INFO: Primitives created: 7
+15:40:33 | INFO: Extracting primitive: Panel_Sage
+15:40:33 | INFO: Primitives created: 2
+15:40:33 | INFO: Extracting primitive: Pillar
+15:40:33 | INFO: Primitives created: 3
+15:40:33 | INFO: Extracting primitive: Portal_Sage
+15:40:33 | INFO: Primitives created: 2
+15:40:33 | INFO: Extracting primitive: Ridge
+15:40:33 | INFO: Primitives created: 1
+15:40:33 | INFO: Extracting primitive: Sandals
+15:40:33 | INFO: Primitives created: 2
+15:40:33 | INFO: Extracting primitive: Service_Sage
+15:40:33 | INFO: Primitives created: 4
+15:40:33 | INFO: Extracting primitive: Shutter
+15:40:33 | INFO: Primitives created: 3
+15:40:33 | INFO: Extracting primitive: Slope4
+15:40:33 | INFO: Primitives created: 3
+15:40:33 | INFO: Extracting primitive: Step
+15:40:33 | INFO: Primitives created: 1
+15:40:33 | INFO: Extracting primitive: Stool
+15:40:33 | INFO: Primitives created: 3
+15:40:33 | INFO: Extracting primitive: Taro
+15:40:34 | INFO: Primitives created: 3
+15:40:34 | INFO: Extracting primitive: Tie
+15:40:34 | INFO: Primitives created: 1
+15:40:34 | INFO: Extracting primitive: Trunk
+15:40:34 | INFO: Primitives created: 3
+15:40:34 | INFO: Extracting primitive: Veranda
+15:40:34 | INFO: Primitives created: 2
+15:40:34 | INFO: Extracting primitive: WindowGrille
+15:40:34 | INFO: Primitives created: 1
+15:40:34 | INFO: Finished glTF 2.0 export in 0.7183437347412109 s
+02:32.484  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\H4_Sage.png'
+
+15:40:57 | INFO: Starting glTF 2.0 export
+15:40:57 | INFO: Extracting primitive: Bench
+15:40:57 | INFO: Primitives created: 3
+15:40:57 | INFO: Extracting primitive: Bucket
+15:40:57 | INFO: Primitives created: 2
+15:40:57 | INFO: Extracting primitive: CanopyPost
+15:40:57 | INFO: Primitives created: 2
+15:40:57 | INFO: Extracting primitive: ClayJar
+15:40:57 | INFO: Primitives created: 2
+15:40:57 | INFO: Extracting primitive: Cot
+15:40:57 | INFO: Primitives created: 4
+15:40:57 | INFO: Extracting primitive: Desk
+15:40:57 | INFO: Primitives created: 2
+15:40:57 | INFO: Extracting primitive: Door_HingeLeft
+15:40:57 | INFO: Primitives created: 4
+15:40:57 | INFO: Extracting primitive: Floor_2m
+15:40:57 | INFO: Primitives created: 2
+15:40:57 | INFO: Extracting primitive: Gable4
+15:40:57 | INFO: Primitives created: 2
+15:40:57 | INFO: Extracting primitive: Grass
+15:40:57 | INFO: Primitives created: 3
+15:40:57 | INFO: Extracting primitive: StaticBounds.011
+15:40:57 | INFO: Primitives created: 1
+15:40:57 | INFO: Extracting primitive: Lamp
+15:40:57 | INFO: Primitives created: 4
+15:40:57 | INFO: Extracting primitive: Laundry
+15:40:57 | INFO: Primitives created: 7
+15:40:57 | INFO: Extracting primitive: Panel_Honey
+15:40:57 | INFO: Primitives created: 2
+15:40:57 | INFO: Extracting primitive: Pillar
+15:40:57 | INFO: Primitives created: 3
+15:40:57 | INFO: Extracting primitive: Portal_Honey
+15:40:57 | INFO: Primitives created: 2
+15:40:57 | INFO: Extracting primitive: Ridge
+15:40:57 | INFO: Primitives created: 1
+15:40:57 | INFO: Extracting primitive: Sandals
+15:40:57 | INFO: Primitives created: 2
+15:40:57 | INFO: Extracting primitive: Service_Honey
+15:40:57 | INFO: Primitives created: 4
+15:40:57 | INFO: Extracting primitive: Shutter
+15:40:57 | INFO: Primitives created: 3
+15:40:57 | INFO: Extracting primitive: Slope4
+15:40:57 | INFO: Primitives created: 3
+15:40:57 | INFO: Extracting primitive: Step
+15:40:57 | INFO: Primitives created: 1
+15:40:57 | INFO: Extracting primitive: Stool
+15:40:57 | INFO: Primitives created: 3
+15:40:57 | INFO: Extracting primitive: Taro
+15:40:57 | INFO: Primitives created: 3
+15:40:57 | INFO: Extracting primitive: Tie
+15:40:57 | INFO: Primitives created: 1
+15:40:57 | INFO: Extracting primitive: Trunk
+15:40:57 | INFO: Primitives created: 3
+15:40:57 | INFO: Extracting primitive: Veranda
+15:40:57 | INFO: Primitives created: 2
+15:40:57 | INFO: Extracting primitive: WindowGrille
+15:40:57 | INFO: Primitives created: 1
+15:40:58 | INFO: Finished glTF 2.0 export in 0.6322529315948486 s
+02:56.828  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\H5_Honey.png'
+
+15:41:21 | INFO: Starting glTF 2.0 export
+15:41:21 | INFO: Extracting primitive: Panel_Honey
+15:41:21 | INFO: Primitives created: 2
+15:41:21 | INFO: Finished glTF 2.0 export in 0.07042646408081055 s
+
+15:41:22 | INFO: Starting glTF 2.0 export
+15:41:22 | INFO: Extracting primitive: Service_Honey
+15:41:22 | INFO: Primitives created: 4
+15:41:22 | INFO: Finished glTF 2.0 export in 0.09846663475036621 s
+
+15:41:22 | INFO: Starting glTF 2.0 export
+15:41:22 | INFO: Extracting primitive: Portal_Honey
+15:41:22 | INFO: Primitives created: 2
+15:41:22 | INFO: Finished glTF 2.0 export in 0.06221818923950195 s
+
+15:41:22 | INFO: Starting glTF 2.0 export
+15:41:22 | INFO: Extracting primitive: Panel_Lagoon
+15:41:22 | INFO: Primitives created: 2
+15:41:22 | INFO: Finished glTF 2.0 export in 0.07704353332519531 s
+
+15:41:22 | INFO: Starting glTF 2.0 export
+15:41:22 | INFO: Extracting primitive: Service_Lagoon
+15:41:22 | INFO: Primitives created: 4
+15:41:22 | INFO: Finished glTF 2.0 export in 0.11742901802062988 s
+
+15:41:22 | INFO: Starting glTF 2.0 export
+15:41:22 | INFO: Extracting primitive: Portal_Lagoon
+15:41:22 | INFO: Primitives created: 2
+15:41:22 | INFO: Finished glTF 2.0 export in 0.059736013412475586 s
+
+15:41:22 | INFO: Starting glTF 2.0 export
+15:41:22 | INFO: Extracting primitive: Panel_Rose
+15:41:22 | INFO: Primitives created: 2
+15:41:22 | INFO: Finished glTF 2.0 export in 0.08271050453186035 s
+
+15:41:22 | INFO: Starting glTF 2.0 export
+15:41:22 | INFO: Extracting primitive: Service_Rose
+15:41:22 | INFO: Primitives created: 4
+15:41:22 | INFO: Finished glTF 2.0 export in 0.11895155906677246 s
+
+15:41:22 | INFO: Starting glTF 2.0 export
+15:41:22 | INFO: Extracting primitive: Portal_Rose
+15:41:23 | INFO: Primitives created: 2
+15:41:23 | INFO: Finished glTF 2.0 export in 0.06673741340637207 s
+
+15:41:23 | INFO: Starting glTF 2.0 export
+15:41:23 | INFO: Extracting primitive: Panel_Sage
+15:41:23 | INFO: Primitives created: 2
+15:41:23 | INFO: Finished glTF 2.0 export in 0.08266901969909668 s
+
+15:41:23 | INFO: Starting glTF 2.0 export
+15:41:23 | INFO: Extracting primitive: Service_Sage
+15:41:23 | INFO: Primitives created: 4
+15:41:23 | INFO: Finished glTF 2.0 export in 0.11110329627990723 s
+
+15:41:23 | INFO: Starting glTF 2.0 export
+15:41:23 | INFO: Extracting primitive: Portal_Sage
+15:41:23 | INFO: Primitives created: 2
+15:41:23 | INFO: Finished glTF 2.0 export in 0.06989693641662598 s
+
+15:41:23 | INFO: Starting glTF 2.0 export
+15:41:23 | INFO: Extracting primitive: Panel_Chalk
+15:41:23 | INFO: Primitives created: 2
+15:41:23 | INFO: Finished glTF 2.0 export in 0.08359193801879883 s
+
+15:41:23 | INFO: Starting glTF 2.0 export
+15:41:23 | INFO: Extracting primitive: Service_Chalk
+15:41:23 | INFO: Primitives created: 4
+15:41:23 | INFO: Finished glTF 2.0 export in 0.1311204433441162 s
+
+15:41:23 | INFO: Starting glTF 2.0 export
+15:41:23 | INFO: Extracting primitive: Portal_Chalk
+15:41:23 | INFO: Primitives created: 2
+15:41:23 | INFO: Finished glTF 2.0 export in 0.10787129402160645 s
+
+15:41:23 | INFO: Starting glTF 2.0 export
+15:41:23 | INFO: Extracting primitive: Door_HingeLeft
+15:41:24 | INFO: Primitives created: 4
+15:41:24 | INFO: Finished glTF 2.0 export in 0.12971735000610352 s
+
+15:41:24 | INFO: Starting glTF 2.0 export
+15:41:24 | INFO: Extracting primitive: Floor_2m
+15:41:24 | INFO: Primitives created: 2
+15:41:24 | INFO: Finished glTF 2.0 export in 0.06590676307678223 s
+
+15:41:24 | INFO: Starting glTF 2.0 export
+15:41:24 | INFO: Extracting primitive: Step
+15:41:24 | INFO: Primitives created: 1
+15:41:24 | INFO: Finished glTF 2.0 export in 0.041780948638916016 s
+
+15:41:24 | INFO: Starting glTF 2.0 export
+15:41:24 | INFO: Extracting primitive: Pillar
+15:41:24 | INFO: Primitives created: 3
+15:41:24 | INFO: Finished glTF 2.0 export in 0.06215167045593262 s
+
+15:41:24 | INFO: Starting glTF 2.0 export
+15:41:24 | INFO: Extracting primitive: Tie
+15:41:24 | INFO: Primitives created: 1
+15:41:24 | INFO: Finished glTF 2.0 export in 0.033896684646606445 s
+
+15:41:24 | INFO: Starting glTF 2.0 export
+15:41:24 | INFO: Extracting primitive: Brace
+15:41:24 | INFO: Primitives created: 1
+15:41:24 | INFO: Finished glTF 2.0 export in 0.0397181510925293 s
+
+15:41:24 | INFO: Starting glTF 2.0 export
+15:41:24 | INFO: Extracting primitive: Gable4
+15:41:24 | INFO: Primitives created: 2
+15:41:24 | INFO: Finished glTF 2.0 export in 0.05301713943481445 s
+
+15:41:24 | INFO: Starting glTF 2.0 export
+15:41:24 | INFO: Extracting primitive: Slope4
+15:41:24 | INFO: Primitives created: 3
+15:41:24 | INFO: Finished glTF 2.0 export in 0.10880923271179199 s
+
+15:41:24 | INFO: Starting glTF 2.0 export
+15:41:24 | INFO: Extracting primitive: Gable6
+15:41:24 | INFO: Primitives created: 2
+15:41:25 | INFO: Finished glTF 2.0 export in 0.20675945281982422 s
+
+15:41:25 | INFO: Starting glTF 2.0 export
+15:41:25 | INFO: Extracting primitive: Slope6
+15:41:25 | INFO: Primitives created: 3
+15:41:25 | INFO: Finished glTF 2.0 export in 0.0753622055053711 s
+
+15:41:25 | INFO: Starting glTF 2.0 export
+15:41:25 | INFO: Extracting primitive: Gable8
+15:41:25 | INFO: Primitives created: 2
+15:41:25 | INFO: Finished glTF 2.0 export in 0.061713457107543945 s
+
+15:41:25 | INFO: Starting glTF 2.0 export
+15:41:25 | INFO: Extracting primitive: Slope8
+15:41:25 | INFO: Primitives created: 3
+15:41:25 | INFO: Finished glTF 2.0 export in 0.07494664192199707 s
+
+15:41:25 | INFO: Starting glTF 2.0 export
+15:41:25 | INFO: Extracting primitive: Ridge
+15:41:25 | INFO: Primitives created: 1
+15:41:25 | INFO: Finished glTF 2.0 export in 0.04340624809265137 s
+
+15:41:25 | INFO: Starting glTF 2.0 export
+15:41:25 | INFO: Extracting primitive: Scallop
+15:41:25 | INFO: Primitives created: 3
+15:41:25 | INFO: Finished glTF 2.0 export in 0.07611274719238281 s
+
+15:41:25 | INFO: Starting glTF 2.0 export
+15:41:25 | INFO: Extracting primitive: CanopyPost
+15:41:25 | INFO: Primitives created: 2
+15:41:25 | INFO: Finished glTF 2.0 export in 0.03659844398498535 s
+
+15:41:25 | INFO: Starting glTF 2.0 export
+15:41:25 | INFO: Extracting primitive: Counter
+15:41:25 | INFO: Primitives created: 4
+15:41:25 | INFO: Finished glTF 2.0 export in 0.08083248138427734 s
+
+15:41:25 | INFO: Starting glTF 2.0 export
+15:41:25 | INFO: Extracting primitive: Desk
+15:41:25 | INFO: Primitives created: 2
+15:41:25 | INFO: Finished glTF 2.0 export in 0.03926515579223633 s
+
+15:41:25 | INFO: Starting glTF 2.0 export
+15:41:25 | INFO: Extracting primitive: Bench
+15:41:25 | INFO: Primitives created: 3
+15:41:25 | INFO: Finished glTF 2.0 export in 0.052231550216674805 s
+
+15:41:26 | INFO: Starting glTF 2.0 export
+15:41:26 | INFO: Extracting primitive: Stool
+15:41:26 | INFO: Primitives created: 3
+15:41:26 | INFO: Finished glTF 2.0 export in 0.0479130744934082 s
+
+15:41:26 | INFO: Starting glTF 2.0 export
+15:41:26 | INFO: Extracting primitive: Table
+15:41:26 | INFO: Primitives created: 3
+15:41:26 | INFO: Finished glTF 2.0 export in 0.04138064384460449 s
+
+15:41:26 | INFO: Starting glTF 2.0 export
+15:41:26 | INFO: Extracting primitive: Kettle
+15:41:26 | INFO: Primitives created: 4
+15:41:26 | INFO: Finished glTF 2.0 export in 0.061707496643066406 s
+
+15:41:26 | INFO: Starting glTF 2.0 export
+15:41:26 | INFO: Extracting primitive: Stove
+15:41:26 | INFO: Primitives created: 3
+15:41:26 | INFO: Finished glTF 2.0 export in 0.04643845558166504 s
+
+15:41:26 | INFO: Starting glTF 2.0 export
+15:41:26 | INFO: Extracting primitive: ChaCup
+15:41:26 | INFO: Primitives created: 3
+15:41:26 | INFO: Finished glTF 2.0 export in 0.024500131607055664 s
+
+15:41:26 | INFO: Starting glTF 2.0 export
+15:41:26 | INFO: Extracting primitive: TeaTin
+15:41:26 | INFO: Primitives created: 3
+15:41:26 | INFO: Finished glTF 2.0 export in 0.03659677505493164 s
+
+15:41:26 | INFO: Starting glTF 2.0 export
+15:41:26 | INFO: Extracting primitive: SpoonPot
+15:41:26 | INFO: Primitives created: 1
+15:41:26 | INFO: Finished glTF 2.0 export in 0.023619890213012695 s
+
+15:41:26 | INFO: Starting glTF 2.0 export
+15:41:26 | INFO: Extracting primitive: Chalkboard
+15:41:26 | INFO: Primitives created: 4
+15:41:26 | INFO: Finished glTF 2.0 export in 0.05352950096130371 s
+
+15:41:26 | INFO: Starting glTF 2.0 export
+15:41:26 | INFO: Extracting primitive: Invoice
+15:41:26 | INFO: Primitives created: 3
+15:41:26 | INFO: Finished glTF 2.0 export in 0.03881406784057617 s
+
+15:41:26 | INFO: Starting glTF 2.0 export
+15:41:26 | INFO: Extracting primitive: ThinBid
+15:41:26 | INFO: Primitives created: 3
+15:41:26 | INFO: Finished glTF 2.0 export in 0.07435965538024902 s
+
+15:41:26 | INFO: Starting glTF 2.0 export
+15:41:26 | INFO: Extracting primitive: ThickBid
+15:41:26 | INFO: Primitives created: 3
+15:41:26 | INFO: Finished glTF 2.0 export in 0.04942059516906738 s
+
+15:41:26 | INFO: Starting glTF 2.0 export
+15:41:26 | INFO: Extracting primitive: BidBox_Indigo
+15:41:26 | INFO: Primitives created: 5
+15:41:26 | INFO: Finished glTF 2.0 export in 0.07111716270446777 s
+
+15:41:26 | INFO: Starting glTF 2.0 export
+15:41:26 | INFO: Extracting primitive: BidBox_Rust
+15:41:26 | INFO: Primitives created: 5
+15:41:27 | INFO: Finished glTF 2.0 export in 0.06064796447753906 s
+
+15:41:27 | INFO: Starting glTF 2.0 export
+15:41:27 | INFO: Extracting primitive: StampPad
+15:41:27 | INFO: Primitives created: 3
+15:41:27 | INFO: Finished glTF 2.0 export in 0.05817437171936035 s
+
+15:41:27 | INFO: Starting glTF 2.0 export
+15:41:27 | INFO: Extracting primitive: Stamp
+15:41:27 | INFO: Primitives created: 2
+15:41:27 | INFO: Finished glTF 2.0 export in 0.0507047176361084 s
+
+15:41:27 | INFO: Starting glTF 2.0 export
+15:41:27 | INFO: Extracting primitive: Bell
+15:41:27 | INFO: Primitives created: 3
+15:41:27 | INFO: Finished glTF 2.0 export in 0.04807758331298828 s
+
+15:41:27 | INFO: Starting glTF 2.0 export
+15:41:27 | INFO: Extracting primitive: Hammer
+15:41:27 | INFO: Primitives created: 3
+15:41:27 | INFO: Finished glTF 2.0 export in 0.05027461051940918 s
+
+15:41:27 | INFO: Starting glTF 2.0 export
+15:41:27 | INFO: Extracting primitive: TapeMeasure
+15:41:27 | INFO: Primitives created: 3
+15:41:27 | INFO: Finished glTF 2.0 export in 0.03284573554992676 s
+
+15:41:27 | INFO: Starting glTF 2.0 export
+15:41:27 | INFO: Extracting primitive: BambooBundle
+15:41:27 | INFO: Primitives created: 4
+15:41:27 | INFO: Finished glTF 2.0 export in 0.10538125038146973 s
+
+15:41:27 | INFO: Starting glTF 2.0 export
+15:41:27 | INFO: Extracting primitive: RodBundle
+15:41:27 | INFO: Primitives created: 2
+15:41:27 | INFO: Finished glTF 2.0 export in 0.03586173057556152 s
+
+15:41:27 | INFO: Starting glTF 2.0 export
+15:41:27 | INFO: Extracting primitive: Crate
+15:41:27 | INFO: Primitives created: 3
+15:41:27 | INFO: Finished glTF 2.0 export in 0.07581901550292969 s
+
+15:41:27 | INFO: Starting glTF 2.0 export
+15:41:27 | INFO: Extracting primitive: FruitTray
+15:41:27 | INFO: Primitives created: 4
+15:41:27 | INFO: Finished glTF 2.0 export in 0.03688549995422363 s
+
+15:41:27 | INFO: Starting glTF 2.0 export
+15:41:27 | INFO: Extracting primitive: BambooFence
+15:41:27 | INFO: Primitives created: 4
+15:41:27 | INFO: Finished glTF 2.0 export in 0.08311891555786133 s
+
+15:41:27 | INFO: Starting glTF 2.0 export
+15:41:27 | INFO: Extracting primitive: ClayJar
+15:41:27 | INFO: Primitives created: 2
+15:41:28 | INFO: Finished glTF 2.0 export in 0.03225135803222656 s
+
+15:41:28 | INFO: Starting glTF 2.0 export
+15:41:28 | INFO: Extracting primitive: Taro
+15:41:28 | INFO: Primitives created: 3
+15:41:28 | INFO: Finished glTF 2.0 export in 0.03325772285461426 s
+
+15:41:28 | INFO: Starting glTF 2.0 export
+15:41:28 | INFO: Extracting primitive: Archives
+15:41:28 | INFO: Primitives created: 7
+15:41:28 | INFO: Finished glTF 2.0 export in 0.11182069778442383 s
+
+15:41:28 | INFO: Starting glTF 2.0 export
+15:41:28 | INFO: Extracting primitive: TimeClock
+15:41:28 | INFO: Primitives created: 6
+15:41:28 | INFO: Finished glTF 2.0 export in 0.06996035575866699 s
+
+15:41:28 | INFO: Starting glTF 2.0 export
+15:41:28 | INFO: Extracting primitive: JobRail
+15:41:28 | INFO: Primitives created: 4
+15:41:28 | INFO: Finished glTF 2.0 export in 0.06426382064819336 s
+
+15:41:28 | INFO: Starting glTF 2.0 export
+15:41:28 | INFO: Extracting primitive: Podium
+15:41:28 | INFO: Primitives created: 7
+15:41:28 | INFO: Finished glTF 2.0 export in 0.0982961654663086 s
+
+15:41:28 | INFO: Starting glTF 2.0 export
+15:41:28 | INFO: Extracting primitive: Antenna
+15:41:28 | INFO: Primitives created: 2
+15:41:28 | INFO: Finished glTF 2.0 export in 0.035840511322021484 s
+
+15:41:28 | INFO: Starting glTF 2.0 export
+15:41:28 | INFO: Extracting primitive: Lamp
+15:41:28 | INFO: Primitives created: 4
+15:41:28 | INFO: Finished glTF 2.0 export in 0.0591733455657959 s
+
+15:41:28 | INFO: Starting glTF 2.0 export
+15:41:28 | INFO: Extracting primitive: Partition
+15:41:28 | INFO: Primitives created: 2
+15:41:28 | INFO: Finished glTF 2.0 export in 0.03863644599914551 s
+
+15:41:28 | INFO: Starting glTF 2.0 export
+15:41:28 | INFO: Extracting primitive: Laundry
+15:41:28 | INFO: Primitives created: 7
+15:41:28 | INFO: Finished glTF 2.0 export in 0.09584784507751465 s
+
+15:41:28 | INFO: Starting glTF 2.0 export
+15:41:28 | INFO: Extracting primitive: Bucket
+15:41:28 | INFO: Primitives created: 2
+15:41:28 | INFO: Finished glTF 2.0 export in 0.03054046630859375 s
+
+15:41:28 | INFO: Starting glTF 2.0 export
+15:41:29 | INFO: Extracting primitive: Sandals
+15:41:29 | INFO: Primitives created: 2
+15:41:29 | INFO: Finished glTF 2.0 export in 0.04111361503601074 s
+
+15:41:29 | INFO: Starting glTF 2.0 export
+15:41:29 | INFO: Extracting primitive: Grass
+15:41:29 | INFO: Primitives created: 3
+15:41:29 | INFO: Finished glTF 2.0 export in 0.035657405853271484 s
+
+15:41:29 | INFO: Starting glTF 2.0 export
+15:41:29 | INFO: Extracting primitive: PowerPole
+15:41:29 | INFO: Primitives created: 7
+15:41:29 | INFO: Finished glTF 2.0 export in 0.12703728675842285 s
+
+15:41:29 | INFO: Starting glTF 2.0 export
+15:41:29 | INFO: Extracting primitive: Cable8m
+15:41:29 | INFO: Primitives created: 1
+15:41:29 | INFO: Finished glTF 2.0 export in 0.017379045486450195 s
+
+15:41:29 | INFO: Starting glTF 2.0 export
+15:41:29 | INFO: Extracting primitive: Rack
+15:41:29 | INFO: Primitives created: 3
+15:41:29 | INFO: Finished glTF 2.0 export in 0.04811716079711914 s
+
+15:41:29 | INFO: Starting glTF 2.0 export
+15:41:29 | INFO: Extracting primitive: CementSack
+15:41:29 | INFO: Primitives created: 3
+15:41:29 | INFO: Finished glTF 2.0 export in 0.04865217208862305 s
+
+15:41:29 | INFO: Starting glTF 2.0 export
+15:41:29 | INFO: Extracting primitive: BrickStack
+15:41:29 | INFO: Primitives created: 1
+15:41:29 | INFO: Finished glTF 2.0 export in 0.013426780700683594 s
+
+15:41:29 | INFO: Starting glTF 2.0 export
+15:41:29 | INFO: Extracting primitive: ReceiptPrinter
+15:41:29 | INFO: Primitives created: 5
+15:41:29 | INFO: Finished glTF 2.0 export in 0.060066938400268555 s
+
+15:41:29 | INFO: Starting glTF 2.0 export
+15:41:29 | INFO: Extracting primitive: Ledger
+15:41:29 | INFO: Primitives created: 5
+15:41:29 | INFO: Finished glTF 2.0 export in 0.07088708877563477 s
+
+15:41:29 | INFO: Starting glTF 2.0 export
+15:41:29 | INFO: Extracting primitive: Shutter
+15:41:29 | INFO: Primitives created: 3
+15:41:29 | INFO: Finished glTF 2.0 export in 0.06949067115783691 s
+
+15:41:29 | INFO: Starting glTF 2.0 export
+15:41:29 | INFO: Extracting primitive: WindowGrille
+15:41:29 | INFO: Primitives created: 1
+15:41:29 | INFO: Finished glTF 2.0 export in 0.024244070053100586 s
+
+15:41:29 | INFO: Starting glTF 2.0 export
+15:41:29 | INFO: Extracting primitive: Cot
+15:41:29 | INFO: Primitives created: 4
+15:41:30 | INFO: Finished glTF 2.0 export in 0.1510181427001953 s
+
+15:41:30 | INFO: Starting glTF 2.0 export
+15:41:30 | INFO: Extracting primitive: Trunk
+15:41:30 | INFO: Primitives created: 3
+15:41:30 | INFO: Finished glTF 2.0 export in 0.05002260208129883 s
+
+15:41:30 | INFO: Starting glTF 2.0 export
+15:41:30 | INFO: Extracting primitive: CivicCrest
+15:41:30 | INFO: Primitives created: 4
+15:41:30 | INFO: Finished glTF 2.0 export in 0.06276988983154297 s
+
+15:41:30 | INFO: Starting glTF 2.0 export
+15:41:30 | INFO: Extracting primitive: Veranda
+15:41:30 | INFO: Primitives created: 2
+15:41:30 | INFO: Finished glTF 2.0 export in 0.04933977127075195 s
+
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

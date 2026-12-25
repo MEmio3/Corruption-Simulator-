@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+C1.gltf shapes 1 doors 1 clips ["Open_Rear_001"]
+C2.gltf shapes 1 doors 2 clips ["Open_Front", "Open_Rear_002"]
+C3.gltf shapes 1 doors 2 clips ["Open_Front_002", "Open_Rear_004"]
+H2_Rose.gltf shapes 1 doors 1 clips ["Open_Front_004"]
+H3_Lagoon.gltf shapes 1 doors 1 clips ["Open_Front_005"]
+H4_Sage.gltf shapes 1 doors 1 clips ["Open_Front_006"]
+H5_Honey.gltf shapes 1 doors 1 clips ["Open_Front_007"]
+I_Inspection.gltf shapes 1 doors 1 clips ["Open_Rear_005"]
+M1_Market.gltf shapes 1 doors 2 clips ["Open_Rear_006", "Open_Rear_007"]
+M2.gltf shapes 1 doors 2 clips ["Open_Front_001", "Open_Rear_003"]
+M3_Bank.gltf shapes 1 doors 2 clips ["Open_Front_003", "Open_Rear_008"]
+T_Tea.gltf shapes 1 doors 1 clips ["Open_Rear"]
+Passed 12

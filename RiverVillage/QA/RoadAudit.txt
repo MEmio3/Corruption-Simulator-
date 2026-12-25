@@ -1,0 +1,25 @@
+Full detail trees 956848
+Bend30 4096
+Drain30_Inner 432
+Drain30_Outer 432
+Drain_BrickLip 1496
+Drain_Earth 432
+Drain_Grate 528
+Drain_Water 2
+Lane_Fade 4096
+Lane_Monsoon 4096
+Lane_Packed 4096
+Lane_Plain 4096
+Mud_Fill 96
+Mud_Rim 224
+RutPool 96
+Shingle_1 448
+Shingle_2 448
+Shoulder 2
+Walkover_Sal 1276
+Walkover_Slab 176
+Water30_Inner 48
+Water30_Outer 48
+Windfall 36
+Yard_4m 2
+PASS | UV area, normals, tangents, straight and curved joins

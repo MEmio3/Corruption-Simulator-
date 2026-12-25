@@ -1,0 +1,6 @@
+.godot/
+Archive/
+Backend/.accounts/
+__pycache__/
+*.pyc
+*.lnk

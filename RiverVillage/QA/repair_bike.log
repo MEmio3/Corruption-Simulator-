@@ -1,0 +1,18 @@
+00:02.000  blend            | Read blend: "E:\0_CorruptionSimulator\RiverVillage\RoadsideKit.blend"
+Repaired 39
+INFO Draco is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+21:26:40 | INFO: Starting glTF 2.0 export
+21:26:40 | INFO: Extracting primitive: BlackBicycle
+21:26:40 | INFO: Primitives created: 4
+21:26:40 | INFO: Finished glTF 2.0 export in 0.057181358337402344 s
+00:02.563  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_14896_bc925cbc270105ce9801efa29a0b6008.png.png"
+00:02.578  blend            | Read blend: "E:\0_CorruptionSimulator\RiverVillage\TeaLaneRoadside.blend"
+00:03.453  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_14896_756ca70154468c4faa72b4909443d6f0.png.png"
+
+Info: Saved as "RoadsideKit.blend"
+Repaired 39
+Info: Saved as "TeaLaneRoadside.blend"
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

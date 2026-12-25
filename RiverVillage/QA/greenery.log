@@ -1,0 +1,105 @@
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+15:59:35 | INFO: Data are loaded, start creating Blender stuff
+15:59:35 | INFO: Blender create Mesh node SM_Tree_Betel
+15:59:36 | INFO: glTF import finished in 0.11s
+E:\0_CorruptionSimulator\RiverVillage\Source\greenery.py:14: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes=True
+INFO Draco is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+15:59:36 | INFO: Starting glTF 2.0 export
+15:59:36 | INFO: Extracting primitive: SM_Tree_Betel
+15:59:36 | INFO: Primitives created: 6
+15:59:36 | INFO: Finished glTF 2.0 export in 0.26055240631103516 s
+
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+15:59:36 | INFO: Data are loaded, start creating Blender stuff
+15:59:36 | INFO: Blender create Mesh node SM_Tree_Coconut
+15:59:36 | INFO: glTF import finished in 0.25s
+15:59:37 | INFO: Starting glTF 2.0 export
+15:59:37 | INFO: Extracting primitive: SM_Tree_Coconut
+15:59:37 | INFO: Primitives created: 6
+15:59:37 | INFO: Finished glTF 2.0 export in 0.4034266471862793 s
+
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+15:59:37 | INFO: Data are loaded, start creating Blender stuff
+15:59:37 | INFO: Blender create Mesh node SM_Tree_Krishnachura_A
+15:59:37 | INFO: glTF import finished in 0.16s
+15:59:37 | INFO: Starting glTF 2.0 export
+15:59:37 | INFO: Extracting primitive: SM_Tree_Krishnachura_A
+15:59:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:59:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:59:38 | INFO: Primitives created: 3
+15:59:38 | INFO: Finished glTF 2.0 export in 0.5161957740783691 s
+
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+15:59:38 | INFO: Data are loaded, start creating Blender stuff
+15:59:38 | INFO: Blender create Mesh node SM_Tree_Krishnachura_B
+15:59:38 | INFO: glTF import finished in 0.13s
+15:59:38 | INFO: Starting glTF 2.0 export
+15:59:38 | INFO: Extracting primitive: SM_Tree_Krishnachura_B
+15:59:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:59:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:59:38 | INFO: Primitives created: 3
+15:59:38 | INFO: Finished glTF 2.0 export in 0.43880581855773926 s
+
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+15:59:39 | INFO: Data are loaded, start creating Blender stuff
+15:59:39 | INFO: Blender create Mesh node SM_Tree_Krishnachura_C
+15:59:39 | INFO: glTF import finished in 0.15s
+15:59:39 | INFO: Starting glTF 2.0 export
+15:59:39 | INFO: Extracting primitive: SM_Tree_Krishnachura_C
+15:59:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:59:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:59:39 | INFO: Primitives created: 3
+15:59:39 | INFO: Finished glTF 2.0 export in 0.46022939682006836 s
+
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+15:59:39 | INFO: Data are loaded, start creating Blender stuff
+15:59:39 | INFO: Blender create Mesh node SM_Tree_Mango_A
+15:59:40 | INFO: glTF import finished in 0.42s
+15:59:40 | INFO: Starting glTF 2.0 export
+15:59:40 | INFO: Extracting primitive: SM_Tree_Mango_A
+15:59:40 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:59:40 | INFO: Primitives created: 3
+15:59:40 | INFO: Finished glTF 2.0 export in 0.4613466262817383 s
+
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+15:59:40 | INFO: Data are loaded, start creating Blender stuff
+15:59:40 | INFO: Blender create Mesh node SM_Tree_Mango_B
+15:59:41 | INFO: glTF import finished in 0.36s
+15:59:41 | INFO: Starting glTF 2.0 export
+15:59:41 | INFO: Extracting primitive: SM_Tree_Mango_B
+15:59:41 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:59:41 | INFO: Primitives created: 3
+15:59:41 | INFO: Finished glTF 2.0 export in 0.48346757888793945 s
+
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+15:59:41 | INFO: Data are loaded, start creating Blender stuff
+15:59:41 | INFO: Blender create Mesh node Plane.003
+15:59:41 | INFO: Blender create Mesh node Plane.004
+15:59:41 | INFO: Blender create Mesh node Plane.008
+15:59:41 | INFO: Blender create Mesh node Plane.014
+15:59:41 | INFO: Blender create Mesh node Plane.029
+15:59:41 | INFO: Blender create Mesh node Plane.046
+15:59:41 | INFO: glTF import finished in 0.02s
+15:59:41 | INFO: Starting glTF 2.0 export
+15:59:41 | INFO: Extracting primitive: Plane.014
+15:59:41 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:59:41 | INFO: Primitives created: 1
+15:59:41 | INFO: Finished glTF 2.0 export in 0.1356065273284912 s
+
+15:59:42 | INFO: Starting glTF 2.0 export
+15:59:42 | INFO: Extracting primitive: Plane.029
+15:59:42 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:59:42 | INFO: Primitives created: 1
+15:59:42 | INFO: Finished glTF 2.0 export in 0.027658700942993164 s
+
+15:59:42 | INFO: Starting glTF 2.0 export
+15:59:42 | INFO: Extracting primitive: Plane.046
+15:59:42 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:59:42 | INFO: Primitives created: 1
+15:59:42 | INFO: Finished glTF 2.0 export in 0.022974014282226562 s
+
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

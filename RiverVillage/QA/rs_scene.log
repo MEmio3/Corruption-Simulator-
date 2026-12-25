@@ -1,0 +1,60 @@
+00:02.125  blend            | Read blend: "E:\0_CorruptionSimulator\RiverVillage\TeaLaneRoads.blend"
+21:24:43 | INFO: Data are loaded, start creating Blender stuff
+21:24:43 | INFO: Blender create Mesh node NoticeLeg
+21:24:43 | INFO: glTF import finished in 0.09s
+21:24:43 | INFO: Data are loaded, start creating Blender stuff
+21:24:43 | INFO: Blender create Mesh node NoticeLeg
+21:24:43 | INFO: glTF import finished in 0.10s
+21:24:43 | INFO: Data are loaded, start creating Blender stuff
+21:24:43 | INFO: Blender create Mesh node NoticeFrame
+21:24:43 | INFO: glTF import finished in 0.10s
+21:24:43 | INFO: Data are loaded, start creating Blender stuff
+21:24:43 | INFO: Blender create Mesh node RainCap
+21:24:43 | INFO: glTF import finished in 0.11s
+21:24:43 | INFO: Data are loaded, start creating Blender stuff
+21:24:43 | INFO: Blender create Mesh node Poster_Regatta
+21:24:44 | INFO: glTF import finished in 0.19s
+21:24:44 | INFO: Data are loaded, start creating Blender stuff
+21:24:44 | INFO: Blender create Mesh node PosterPins
+21:24:44 | INFO: glTF import finished in 0.08s
+21:24:44 | INFO: Data are loaded, start creating Blender stuff
+21:24:44 | INFO: Blender create Mesh node Poster_Bridge
+21:24:44 | INFO: glTF import finished in 0.07s
+21:24:44 | INFO: Data are loaded, start creating Blender stuff
+21:24:44 | INFO: Blender create Mesh node PosterTape
+21:24:44 | INFO: glTF import finished in 0.08s
+21:24:44 | INFO: Data are loaded, start creating Blender stuff
+21:24:44 | INFO: Blender create Mesh node Poster_Cup
+21:24:44 | INFO: glTF import finished in 0.09s
+21:24:44 | INFO: Data are loaded, start creating Blender stuff
+21:24:44 | INFO: Blender create Mesh node PosterPins
+21:24:44 | INFO: glTF import finished in 0.10s
+21:24:44 | INFO: Data are loaded, start creating Blender stuff
+21:24:44 | INFO: Blender create Mesh node HangingBattens
+21:24:44 | INFO: glTF import finished in 0.09s
+21:24:44 | INFO: Data are loaded, start creating Blender stuff
+21:24:44 | INFO: Blender create Mesh node Poster_Chai
+21:24:44 | INFO: glTF import finished in 0.09s
+21:24:44 | INFO: Data are loaded, start creating Blender stuff
+21:24:44 | INFO: Blender create Mesh node CycleRickshaw
+21:24:45 | INFO: glTF import finished in 0.22s
+21:24:45 | INFO: Data are loaded, start creating Blender stuff
+21:24:45 | INFO: Blender create Mesh node BlackBicycle
+21:24:45 | INFO: glTF import finished in 0.13s
+21:24:45 | INFO: Data are loaded, start creating Blender stuff
+21:24:45 | INFO: Blender create Mesh node BicycleStand
+21:24:45 | INFO: glTF import finished in 0.09s
+21:24:45 | INFO: Data are loaded, start creating Blender stuff
+21:24:45 | INFO: Blender create Mesh node PumpPlatform
+21:24:45 | INFO: glTF import finished in 0.10s
+21:24:45 | INFO: Data are loaded, start creating Blender stuff
+21:24:45 | INFO: Blender create Mesh node TubeWell
+21:24:45 | INFO: glTF import finished in 0.11s
+00:06.343  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_23356_756ca70154468c4faa72b4909443d6f0.png.png"
+01:00.875  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\Roadside.png'
+01:55.828  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\PumpCorner.png'
+Info: No new files have been packed
+Info: Saved as "TeaLaneRoadside.blend"
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

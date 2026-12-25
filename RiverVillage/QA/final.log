@@ -1,0 +1,1127 @@
+kit.py:13: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+INFO Draco is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+15:40:22 | INFO: Starting glTF 2.0 export
+15:40:22 | INFO: Extracting primitive: Bell
+15:40:22 | INFO: Primitives created: 3
+15:40:22 | INFO: Extracting primitive: Bench
+15:40:23 | INFO: Primitives created: 3
+15:40:23 | INFO: Extracting primitive: BidBox_Indigo
+15:40:23 | INFO: Primitives created: 5
+15:40:23 | INFO: Extracting primitive: BidBox_Rust
+15:40:23 | INFO: Primitives created: 5
+15:40:23 | INFO: Extracting primitive: Brace
+15:40:23 | INFO: Primitives created: 1
+15:40:23 | INFO: Extracting primitive: CanopyPost
+15:40:23 | INFO: Primitives created: 2
+15:40:23 | INFO: Extracting primitive: ChaCup
+15:40:23 | INFO: Primitives created: 3
+15:40:23 | INFO: Extracting primitive: Chalkboard
+15:40:23 | INFO: Primitives created: 4
+15:40:23 | INFO: Extracting primitive: ClayJar
+15:40:23 | INFO: Primitives created: 2
+15:40:23 | INFO: Extracting primitive: Counter
+15:40:23 | INFO: Primitives created: 4
+15:40:23 | INFO: Extracting primitive: Desk
+15:40:23 | INFO: Primitives created: 2
+15:40:23 | INFO: Extracting primitive: Door_HingeLeft
+15:40:23 | INFO: Primitives created: 4
+15:40:23 | INFO: Extracting primitive: Floor_2m
+15:40:23 | INFO: Primitives created: 2
+15:40:23 | INFO: Extracting primitive: Gable4
+15:40:23 | INFO: Primitives created: 2
+15:40:23 | INFO: Extracting primitive: Invoice
+15:40:23 | INFO: Primitives created: 3
+15:40:23 | INFO: Extracting primitive: Kettle
+15:40:23 | INFO: Primitives created: 4
+15:40:23 | INFO: Extracting primitive: Panel_Honey
+15:40:23 | INFO: Primitives created: 2
+15:40:23 | INFO: Extracting primitive: Pillar
+15:40:23 | INFO: Primitives created: 3
+15:40:23 | INFO: Extracting primitive: Portal_Honey
+15:40:23 | INFO: Primitives created: 2
+15:40:23 | INFO: Extracting primitive: Ridge
+15:40:23 | INFO: Primitives created: 1
+15:40:23 | INFO: Extracting primitive: Scallop
+15:40:23 | INFO: Primitives created: 3
+15:40:23 | INFO: Extracting primitive: Slope4
+15:40:23 | INFO: Primitives created: 3
+15:40:23 | INFO: Extracting primitive: SpoonPot
+15:40:23 | INFO: Primitives created: 1
+15:40:23 | INFO: Extracting primitive: Step
+15:40:23 | INFO: Primitives created: 1
+15:40:23 | INFO: Extracting primitive: Stool
+15:40:23 | INFO: Primitives created: 3
+15:40:23 | INFO: Extracting primitive: Stove
+15:40:23 | INFO: Primitives created: 3
+15:40:23 | INFO: Extracting primitive: StaticBounds
+15:40:23 | INFO: Primitives created: 1
+15:40:23 | INFO: Extracting primitive: Table
+15:40:23 | INFO: Primitives created: 3
+15:40:23 | INFO: Extracting primitive: Taro
+15:40:23 | INFO: Primitives created: 3
+15:40:23 | INFO: Extracting primitive: TeaTin
+15:40:23 | INFO: Primitives created: 3
+15:40:23 | INFO: Extracting primitive: ThickBid
+15:40:23 | INFO: Primitives created: 3
+15:40:23 | INFO: Extracting primitive: ThinBid
+15:40:23 | INFO: Primitives created: 3
+15:40:23 | INFO: Extracting primitive: Tie
+15:40:23 | INFO: Primitives created: 1
+15:40:23 | INFO: Finished glTF 2.0 export in 1.1900148391723633 s
+00:06.156  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_22148_b428b1bb4f5e311563a27fc7f551cad4.png.png"
+
+Info: Saved copy as "T_Tea.blend"
+15:40:24 | INFO: Starting glTF 2.0 export
+15:40:24 | INFO: Extracting primitive: Bell
+15:40:24 | INFO: Primitives created: 3
+15:40:24 | INFO: Extracting primitive: Bench
+15:40:24 | INFO: Primitives created: 3
+15:40:24 | INFO: Extracting primitive: Brace
+15:40:24 | INFO: Primitives created: 1
+15:40:24 | INFO: Extracting primitive: StaticBounds.001
+15:40:24 | INFO: Primitives created: 1
+15:40:24 | INFO: Extracting primitive: Chalkboard
+15:40:24 | INFO: Primitives created: 4
+15:40:24 | INFO: Extracting primitive: CivicCrest
+15:40:24 | INFO: Primitives created: 4
+15:40:24 | INFO: Extracting primitive: ClayJar
+15:40:24 | INFO: Primitives created: 2
+15:40:24 | INFO: Extracting primitive: Desk
+15:40:24 | INFO: Primitives created: 2
+15:40:24 | INFO: Extracting primitive: Door_HingeLeft
+15:40:24 | INFO: Primitives created: 4
+15:40:24 | INFO: Extracting primitive: Floor_2m
+15:40:24 | INFO: Primitives created: 2
+15:40:24 | INFO: Extracting primitive: Gable8
+15:40:24 | INFO: Primitives created: 2
+15:40:24 | INFO: Extracting primitive: Invoice
+15:40:24 | INFO: Primitives created: 3
+15:40:24 | INFO: Extracting primitive: Lamp
+15:40:24 | INFO: Primitives created: 4
+15:40:24 | INFO: Extracting primitive: Panel_Chalk
+15:40:24 | INFO: Primitives created: 2
+15:40:24 | INFO: Extracting primitive: Pillar
+15:40:24 | INFO: Primitives created: 3
+15:40:24 | INFO: Extracting primitive: Portal_Chalk
+15:40:24 | INFO: Primitives created: 2
+15:40:24 | INFO: Extracting primitive: Ridge
+15:40:24 | INFO: Primitives created: 1
+15:40:24 | INFO: Extracting primitive: Service_Chalk
+15:40:24 | INFO: Primitives created: 4
+15:40:24 | INFO: Extracting primitive: Slope8
+15:40:24 | INFO: Primitives created: 3
+15:40:24 | INFO: Extracting primitive: Stamp
+15:40:24 | INFO: Primitives created: 2
+15:40:24 | INFO: Extracting primitive: Step
+15:40:24 | INFO: Primitives created: 1
+15:40:24 | INFO: Extracting primitive: Stool
+15:40:24 | INFO: Primitives created: 3
+15:40:24 | INFO: Extracting primitive: Taro
+15:40:24 | INFO: Primitives created: 3
+15:40:24 | INFO: Extracting primitive: Tie
+15:40:24 | INFO: Primitives created: 1
+15:40:24 | INFO: Finished glTF 2.0 export in 0.7469635009765625 s
+00:07.141  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_22148_1d37b526eb7da462b1d248bd1ba0ff4a.png.png"
+
+Info: Saved copy as "C1.blend"
+15:40:25 | INFO: Starting glTF 2.0 export
+15:40:25 | INFO: Extracting primitive: Archives
+15:40:25 | INFO: Primitives created: 7
+15:40:25 | INFO: Extracting primitive: Bell
+15:40:25 | INFO: Primitives created: 3
+15:40:25 | INFO: Extracting primitive: Bench
+15:40:25 | INFO: Primitives created: 3
+15:40:25 | INFO: Extracting primitive: StaticBounds.002
+15:40:25 | INFO: Primitives created: 1
+15:40:25 | INFO: Extracting primitive: Chalkboard
+15:40:25 | INFO: Primitives created: 4
+15:40:25 | INFO: Extracting primitive: ClayJar
+15:40:25 | INFO: Primitives created: 2
+15:40:25 | INFO: Extracting primitive: Desk
+15:40:25 | INFO: Primitives created: 2
+15:40:25 | INFO: Extracting primitive: Door_HingeLeft
+15:40:25 | INFO: Primitives created: 4
+15:40:25 | INFO: Extracting primitive: Floor_2m
+15:40:25 | INFO: Primitives created: 2
+15:40:25 | INFO: Extracting primitive: Gable6
+15:40:25 | INFO: Primitives created: 2
+15:40:25 | INFO: Extracting primitive: Invoice
+15:40:25 | INFO: Primitives created: 3
+15:40:25 | INFO: Extracting primitive: JobRail
+15:40:25 | INFO: Primitives created: 4
+15:40:25 | INFO: Extracting primitive: Panel_Sage
+15:40:25 | INFO: Primitives created: 2
+15:40:25 | INFO: Extracting primitive: Pillar
+15:40:25 | INFO: Primitives created: 3
+15:40:25 | INFO: Extracting primitive: Portal_Sage
+15:40:25 | INFO: Primitives created: 2
+15:40:25 | INFO: Extracting primitive: Ridge
+15:40:25 | INFO: Primitives created: 1
+15:40:25 | INFO: Extracting primitive: Service_Sage
+15:40:25 | INFO: Primitives created: 4
+15:40:25 | INFO: Extracting primitive: Slope6
+15:40:25 | INFO: Primitives created: 3
+15:40:25 | INFO: Extracting primitive: Stamp
+15:40:25 | INFO: Primitives created: 2
+15:40:25 | INFO: Extracting primitive: Step
+15:40:25 | INFO: Primitives created: 1
+15:40:25 | INFO: Extracting primitive: Stool
+15:40:25 | INFO: Primitives created: 3
+15:40:25 | INFO: Extracting primitive: Taro
+15:40:25 | INFO: Primitives created: 3
+15:40:25 | INFO: Extracting primitive: ThickBid
+15:40:25 | INFO: Primitives created: 3
+15:40:25 | INFO: Extracting primitive: Tie
+15:40:25 | INFO: Primitives created: 1
+15:40:25 | INFO: Finished glTF 2.0 export in 0.6512172222137451 s
+00:08.062  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_22148_c3343b782b1642c60b39be25d7edc2b5.png.png"
+
+Info: Saved copy as "C2.blend"
+15:40:26 | INFO: Starting glTF 2.0 export
+15:40:26 | INFO: Extracting primitive: Bell
+15:40:26 | INFO: Primitives created: 3
+15:40:26 | INFO: Extracting primitive: Bench
+15:40:26 | INFO: Primitives created: 3
+15:40:26 | INFO: Extracting primitive: Chalkboard
+15:40:26 | INFO: Primitives created: 4
+15:40:26 | INFO: Extracting primitive: ClayJar
+15:40:26 | INFO: Primitives created: 2
+15:40:26 | INFO: Extracting primitive: Desk
+15:40:26 | INFO: Primitives created: 2
+15:40:26 | INFO: Extracting primitive: Door_HingeLeft
+15:40:26 | INFO: Primitives created: 4
+15:40:26 | INFO: Extracting primitive: Floor_2m
+15:40:26 | INFO: Primitives created: 2
+15:40:26 | INFO: Extracting primitive: Gable6
+15:40:26 | INFO: Primitives created: 2
+15:40:26 | INFO: Extracting primitive: Invoice
+15:40:26 | INFO: Primitives created: 3
+15:40:26 | INFO: Extracting primitive: JobRail
+15:40:26 | INFO: Primitives created: 4
+15:40:26 | INFO: Extracting primitive: StaticBounds.003
+15:40:26 | INFO: Primitives created: 1
+15:40:26 | INFO: Extracting primitive: Panel_Rose
+15:40:26 | INFO: Primitives created: 2
+15:40:26 | INFO: Extracting primitive: Pillar
+15:40:26 | INFO: Primitives created: 3
+15:40:26 | INFO: Extracting primitive: Portal_Rose
+15:40:26 | INFO: Primitives created: 2
+15:40:26 | INFO: Extracting primitive: Ridge
+15:40:26 | INFO: Primitives created: 1
+15:40:26 | INFO: Extracting primitive: Service_Rose
+15:40:26 | INFO: Primitives created: 4
+15:40:26 | INFO: Extracting primitive: Slope6
+15:40:26 | INFO: Primitives created: 3
+15:40:26 | INFO: Extracting primitive: Stamp
+15:40:26 | INFO: Primitives created: 2
+15:40:26 | INFO: Extracting primitive: Step
+15:40:26 | INFO: Primitives created: 1
+15:40:26 | INFO: Extracting primitive: Stool
+15:40:26 | INFO: Primitives created: 3
+15:40:26 | INFO: Extracting primitive: Taro
+15:40:26 | INFO: Primitives created: 3
+15:40:26 | INFO: Extracting primitive: ThickBid
+15:40:26 | INFO: Primitives created: 3
+15:40:26 | INFO: Extracting primitive: Tie
+15:40:26 | INFO: Primitives created: 1
+15:40:26 | INFO: Extracting primitive: TimeClock
+15:40:26 | INFO: Primitives created: 6
+15:40:26 | INFO: Finished glTF 2.0 export in 0.6357057094573975 s
+00:08.906  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_22148_a52fd4398c3e1509fbacd16cd19e6c4c.png.png"
+
+Info: Saved copy as "M2.blend"
+15:40:26 | INFO: Starting glTF 2.0 export
+15:40:26 | INFO: Extracting primitive: Antenna
+15:40:26 | INFO: Primitives created: 2
+15:40:26 | INFO: Extracting primitive: Bell
+15:40:26 | INFO: Primitives created: 3
+15:40:26 | INFO: Extracting primitive: Bench
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: StaticBounds.004
+15:40:27 | INFO: Primitives created: 1
+15:40:27 | INFO: Extracting primitive: Chalkboard
+15:40:27 | INFO: Primitives created: 4
+15:40:27 | INFO: Extracting primitive: CivicCrest
+15:40:27 | INFO: Primitives created: 4
+15:40:27 | INFO: Extracting primitive: ClayJar
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Desk
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Door_HingeLeft
+15:40:27 | INFO: Primitives created: 4
+15:40:27 | INFO: Extracting primitive: Floor_2m
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Gable6
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Invoice
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: Panel_Sage
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Pillar
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: Podium
+15:40:27 | INFO: Primitives created: 7
+15:40:27 | INFO: Extracting primitive: Portal_Sage
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Ridge
+15:40:27 | INFO: Primitives created: 1
+15:40:27 | INFO: Extracting primitive: Service_Sage
+15:40:27 | INFO: Primitives created: 4
+15:40:27 | INFO: Extracting primitive: Slope6
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: Stamp
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Step
+15:40:27 | INFO: Primitives created: 1
+15:40:27 | INFO: Extracting primitive: Stool
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: Taro
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: ThickBid
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: Tie
+15:40:27 | INFO: Primitives created: 1
+15:40:27 | INFO: Finished glTF 2.0 export in 0.5714190006256104 s
+00:09.656  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_22148_229644fa94c3decdd2bcce1fbeda1b75.png.png"
+
+Info: Saved copy as "C3.blend"
+15:40:27 | INFO: Starting glTF 2.0 export
+15:40:27 | INFO: Extracting primitive: BambooBundle
+15:40:27 | INFO: Primitives created: 4
+15:40:27 | INFO: Extracting primitive: Bench
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: Brace
+15:40:27 | INFO: Primitives created: 1
+15:40:27 | INFO: Extracting primitive: Chalkboard
+15:40:27 | INFO: Primitives created: 4
+15:40:27 | INFO: Extracting primitive: ClayJar
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Desk
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Door_HingeLeft
+15:40:27 | INFO: Primitives created: 4
+15:40:27 | INFO: Extracting primitive: Floor_2m
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Gable4
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Hammer
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: StaticBounds.005
+15:40:27 | INFO: Primitives created: 1
+15:40:27 | INFO: Extracting primitive: Invoice
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: Panel_Lagoon
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Pillar
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: Portal_Lagoon
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Ridge
+15:40:27 | INFO: Primitives created: 1
+15:40:27 | INFO: Extracting primitive: RodBundle
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: Slope4
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: Stamp
+15:40:27 | INFO: Primitives created: 2
+15:40:27 | INFO: Extracting primitive: StampPad
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: Step
+15:40:27 | INFO: Primitives created: 1
+15:40:27 | INFO: Extracting primitive: TapeMeasure
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: Taro
+15:40:27 | INFO: Primitives created: 3
+15:40:27 | INFO: Extracting primitive: Tie
+15:40:27 | INFO: Primitives created: 1
+15:40:28 | INFO: Finished glTF 2.0 export in 0.457611083984375 s
+00:10.297  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_22148_ec4b1031db93d16e4fd9ed8c2636b988.png.png"
+
+Info: Saved copy as "I_Inspection.blend"
+15:40:28 | INFO: Starting glTF 2.0 export
+15:40:28 | INFO: Extracting primitive: Brace
+15:40:28 | INFO: Primitives created: 1
+15:40:28 | INFO: Extracting primitive: CanopyPost
+15:40:28 | INFO: Primitives created: 2
+15:40:28 | INFO: Extracting primitive: Chalkboard
+15:40:28 | INFO: Primitives created: 4
+15:40:28 | INFO: Extracting primitive: ClayJar
+15:40:28 | INFO: Primitives created: 2
+15:40:28 | INFO: Extracting primitive: Counter
+15:40:28 | INFO: Primitives created: 4
+15:40:28 | INFO: Extracting primitive: Crate
+15:40:28 | INFO: Primitives created: 3
+15:40:28 | INFO: Extracting primitive: Door_HingeLeft
+15:40:28 | INFO: Primitives created: 4
+15:40:28 | INFO: Extracting primitive: Floor_2m
+15:40:28 | INFO: Primitives created: 2
+15:40:28 | INFO: Extracting primitive: FruitTray
+15:40:28 | INFO: Primitives created: 4
+15:40:28 | INFO: Extracting primitive: Gable6
+15:40:28 | INFO: Primitives created: 2
+15:40:28 | INFO: Extracting primitive: Invoice
+15:40:28 | INFO: Primitives created: 3
+15:40:28 | INFO: Extracting primitive: StaticBounds.006
+15:40:28 | INFO: Primitives created: 1
+15:40:28 | INFO: Extracting primitive: Panel_Rose
+15:40:28 | INFO: Primitives created: 2
+15:40:28 | INFO: Extracting primitive: Pillar
+15:40:28 | INFO: Primitives created: 3
+15:40:28 | INFO: Extracting primitive: Portal_Rose
+15:40:28 | INFO: Primitives created: 2
+15:40:28 | INFO: Extracting primitive: Ridge
+15:40:28 | INFO: Primitives created: 1
+15:40:28 | INFO: Extracting primitive: Scallop
+15:40:28 | INFO: Primitives created: 3
+15:40:28 | INFO: Extracting primitive: Slope6
+15:40:28 | INFO: Primitives created: 3
+15:40:28 | INFO: Extracting primitive: Step
+15:40:28 | INFO: Primitives created: 1
+15:40:28 | INFO: Extracting primitive: Stool
+15:40:28 | INFO: Primitives created: 3
+15:40:28 | INFO: Extracting primitive: Table
+15:40:28 | INFO: Primitives created: 3
+15:40:28 | INFO: Extracting primitive: Taro
+15:40:28 | INFO: Primitives created: 3
+15:40:28 | INFO: Extracting primitive: Tie
+15:40:28 | INFO: Primitives created: 1
+15:40:28 | INFO: Finished glTF 2.0 export in 0.5457773208618164 s
+00:11.062  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_22148_de4a3bf4e688e034f620b023bebb0e73.png.png"
+
+Info: Saved copy as "M1_Market.blend"
+15:40:29 | INFO: Starting glTF 2.0 export
+15:40:29 | INFO: Extracting primitive: Archives
+15:40:29 | INFO: Primitives created: 7
+15:40:29 | INFO: Extracting primitive: Bench
+15:40:29 | INFO: Primitives created: 3
+15:40:29 | INFO: Extracting primitive: Chalkboard
+15:40:29 | INFO: Primitives created: 4
+15:40:29 | INFO: Extracting primitive: CivicCrest
+15:40:29 | INFO: Primitives created: 4
+15:40:29 | INFO: Extracting primitive: Desk
+15:40:29 | INFO: Primitives created: 2
+15:40:29 | INFO: Extracting primitive: Door_HingeLeft
+15:40:29 | INFO: Primitives created: 4
+15:40:29 | INFO: Extracting primitive: Floor_2m
+15:40:29 | INFO: Primitives created: 2
+15:40:29 | INFO: Extracting primitive: Gable6
+15:40:29 | INFO: Primitives created: 2
+15:40:29 | INFO: Extracting primitive: Invoice
+15:40:29 | INFO: Primitives created: 3
+15:40:29 | INFO: Extracting primitive: Ledger
+15:40:29 | INFO: Primitives created: 5
+15:40:29 | INFO: Extracting primitive: StaticBounds.007
+15:40:29 | INFO: Primitives created: 1
+15:40:29 | INFO: Extracting primitive: Panel_Lagoon
+15:40:29 | INFO: Primitives created: 2
+15:40:29 | INFO: Extracting primitive: Pillar
+15:40:29 | INFO: Primitives created: 3
+15:40:29 | INFO: Extracting primitive: Portal_Lagoon
+15:40:29 | INFO: Primitives created: 2
+15:40:29 | INFO: Extracting primitive: ReceiptPrinter
+15:40:29 | INFO: Primitives created: 5
+15:40:29 | INFO: Extracting primitive: Ridge
+15:40:29 | INFO: Primitives created: 1
+15:40:29 | INFO: Extracting primitive: Service_Lagoon
+15:40:29 | INFO: Primitives created: 4
+15:40:29 | INFO: Extracting primitive: Slope6
+15:40:29 | INFO: Primitives created: 3
+15:40:29 | INFO: Extracting primitive: Step
+15:40:29 | INFO: Primitives created: 1
+15:40:29 | INFO: Extracting primitive: Stool
+15:40:29 | INFO: Primitives created: 3
+15:40:29 | INFO: Extracting primitive: Tie
+15:40:29 | INFO: Primitives created: 1
+15:40:29 | INFO: Finished glTF 2.0 export in 0.7161960601806641 s
+00:12.000  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_22148_93b3f33b614d03455969aaaea1cefaf5.png.png"
+
+Info: Saved copy as "M3_Bank.blend"
+15:40:30 | INFO: Starting glTF 2.0 export
+15:40:30 | INFO: Extracting primitive: Bench
+15:40:30 | INFO: Primitives created: 3
+15:40:30 | INFO: Extracting primitive: Bucket
+15:40:30 | INFO: Primitives created: 2
+15:40:30 | INFO: Extracting primitive: CanopyPost
+15:40:30 | INFO: Primitives created: 2
+15:40:30 | INFO: Extracting primitive: ClayJar
+15:40:30 | INFO: Primitives created: 2
+15:40:30 | INFO: Extracting primitive: Cot
+15:40:30 | INFO: Primitives created: 4
+15:40:30 | INFO: Extracting primitive: Desk
+15:40:30 | INFO: Primitives created: 2
+15:40:30 | INFO: Extracting primitive: Door_HingeLeft
+15:40:30 | INFO: Primitives created: 4
+15:40:30 | INFO: Extracting primitive: Floor_2m
+15:40:30 | INFO: Primitives created: 2
+15:40:30 | INFO: Extracting primitive: Gable4
+15:40:30 | INFO: Primitives created: 2
+15:40:30 | INFO: Extracting primitive: Grass
+15:40:30 | INFO: Primitives created: 3
+15:40:30 | INFO: Extracting primitive: StaticBounds.008
+15:40:30 | INFO: Primitives created: 1
+15:40:30 | INFO: Extracting primitive: Lamp
+15:40:30 | INFO: Primitives created: 4
+15:40:30 | INFO: Extracting primitive: Laundry
+15:40:30 | INFO: Primitives created: 7
+15:40:30 | INFO: Extracting primitive: Panel_Rose
+15:40:30 | INFO: Primitives created: 2
+15:40:30 | INFO: Extracting primitive: Pillar
+15:40:30 | INFO: Primitives created: 3
+15:40:30 | INFO: Extracting primitive: Portal_Rose
+15:40:30 | INFO: Primitives created: 2
+15:40:30 | INFO: Extracting primitive: Ridge
+15:40:30 | INFO: Primitives created: 1
+15:40:30 | INFO: Extracting primitive: Sandals
+15:40:30 | INFO: Primitives created: 2
+15:40:30 | INFO: Extracting primitive: Shutter
+15:40:30 | INFO: Primitives created: 3
+15:40:30 | INFO: Extracting primitive: Slope4
+15:40:30 | INFO: Primitives created: 3
+15:40:30 | INFO: Extracting primitive: Step
+15:40:30 | INFO: Primitives created: 1
+15:40:30 | INFO: Extracting primitive: Stool
+15:40:30 | INFO: Primitives created: 3
+15:40:30 | INFO: Extracting primitive: Taro
+15:40:30 | INFO: Primitives created: 3
+15:40:30 | INFO: Extracting primitive: Tie
+15:40:30 | INFO: Primitives created: 1
+15:40:30 | INFO: Extracting primitive: Trunk
+15:40:30 | INFO: Primitives created: 3
+15:40:30 | INFO: Extracting primitive: Veranda
+15:40:30 | INFO: Primitives created: 2
+15:40:30 | INFO: Extracting primitive: Window_Rose
+15:40:30 | INFO: Primitives created: 4
+15:40:30 | INFO: Extracting primitive: WindowGrille
+15:40:30 | INFO: Primitives created: 1
+15:40:30 | INFO: Finished glTF 2.0 export in 0.762195348739624 s
+00:13.016  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_22148_4fb0ce46e27f431efac4da38c25888e4.png.png"
+E:\0_CorruptionSimulator\RiverVillage\Source\build.py:28: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes=True
+00:36.656  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\H2_Rose.png'
+
+Info: Saved copy as "H2_Rose.blend"
+15:40:54 | INFO: Starting glTF 2.0 export
+15:40:54 | INFO: Extracting primitive: Bench
+15:40:54 | INFO: Primitives created: 3
+15:40:54 | INFO: Extracting primitive: Bucket
+15:40:54 | INFO: Primitives created: 2
+15:40:54 | INFO: Extracting primitive: CanopyPost
+15:40:54 | INFO: Primitives created: 2
+15:40:54 | INFO: Extracting primitive: ClayJar
+15:40:54 | INFO: Primitives created: 2
+15:40:54 | INFO: Extracting primitive: Cot
+15:40:54 | INFO: Primitives created: 4
+15:40:54 | INFO: Extracting primitive: Desk
+15:40:54 | INFO: Primitives created: 2
+15:40:54 | INFO: Extracting primitive: Door_HingeLeft
+15:40:54 | INFO: Primitives created: 4
+15:40:54 | INFO: Extracting primitive: Floor_2m
+15:40:54 | INFO: Primitives created: 2
+15:40:54 | INFO: Extracting primitive: Gable4
+15:40:54 | INFO: Primitives created: 2
+15:40:54 | INFO: Extracting primitive: Grass
+15:40:54 | INFO: Primitives created: 3
+15:40:54 | INFO: Extracting primitive: StaticBounds.009
+15:40:54 | INFO: Primitives created: 1
+15:40:54 | INFO: Extracting primitive: Lamp
+15:40:54 | INFO: Primitives created: 4
+15:40:54 | INFO: Extracting primitive: Laundry
+15:40:54 | INFO: Primitives created: 7
+15:40:54 | INFO: Extracting primitive: Panel_Lagoon
+15:40:54 | INFO: Primitives created: 2
+15:40:54 | INFO: Extracting primitive: Pillar
+15:40:54 | INFO: Primitives created: 3
+15:40:54 | INFO: Extracting primitive: Portal_Lagoon
+15:40:54 | INFO: Primitives created: 2
+15:40:54 | INFO: Extracting primitive: Ridge
+15:40:54 | INFO: Primitives created: 1
+15:40:54 | INFO: Extracting primitive: Sandals
+15:40:54 | INFO: Primitives created: 2
+15:40:54 | INFO: Extracting primitive: Shutter
+15:40:54 | INFO: Primitives created: 3
+15:40:54 | INFO: Extracting primitive: Slope4
+15:40:54 | INFO: Primitives created: 3
+15:40:55 | INFO: Extracting primitive: Step
+15:40:55 | INFO: Primitives created: 1
+15:40:55 | INFO: Extracting primitive: Stool
+15:40:55 | INFO: Primitives created: 3
+15:40:55 | INFO: Extracting primitive: Taro
+15:40:55 | INFO: Primitives created: 3
+15:40:55 | INFO: Extracting primitive: Tie
+15:40:55 | INFO: Primitives created: 1
+15:40:55 | INFO: Extracting primitive: Trunk
+15:40:55 | INFO: Primitives created: 3
+15:40:55 | INFO: Extracting primitive: Veranda
+15:40:55 | INFO: Primitives created: 2
+15:40:55 | INFO: Extracting primitive: Window_Lagoon
+15:40:55 | INFO: Primitives created: 4
+15:40:55 | INFO: Extracting primitive: WindowGrille
+15:40:55 | INFO: Primitives created: 1
+15:40:55 | INFO: Finished glTF 2.0 export in 0.5978660583496094 s
+00:37.500  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_22148_2d52399a99ca3705b7a42cff59bf00c1.png.png"
+01:00.547  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\H3_Lagoon.png'
+
+Info: Saved copy as "H3_Lagoon.blend"
+15:41:18 | INFO: Starting glTF 2.0 export
+15:41:18 | INFO: Extracting primitive: Bench
+15:41:18 | INFO: Primitives created: 3
+15:41:18 | INFO: Extracting primitive: Bucket
+15:41:18 | INFO: Primitives created: 2
+15:41:18 | INFO: Extracting primitive: CanopyPost
+15:41:18 | INFO: Primitives created: 2
+15:41:18 | INFO: Extracting primitive: ClayJar
+15:41:18 | INFO: Primitives created: 2
+15:41:18 | INFO: Extracting primitive: Cot
+15:41:18 | INFO: Primitives created: 4
+15:41:18 | INFO: Extracting primitive: Desk
+15:41:18 | INFO: Primitives created: 2
+15:41:18 | INFO: Extracting primitive: Door_HingeLeft
+15:41:18 | INFO: Primitives created: 4
+15:41:18 | INFO: Extracting primitive: Floor_2m
+15:41:18 | INFO: Primitives created: 2
+15:41:18 | INFO: Extracting primitive: Gable4
+15:41:18 | INFO: Primitives created: 2
+15:41:18 | INFO: Extracting primitive: Grass
+15:41:18 | INFO: Primitives created: 3
+15:41:18 | INFO: Extracting primitive: StaticBounds.010
+15:41:18 | INFO: Primitives created: 1
+15:41:18 | INFO: Extracting primitive: Lamp
+15:41:18 | INFO: Primitives created: 4
+15:41:18 | INFO: Extracting primitive: Laundry
+15:41:18 | INFO: Primitives created: 7
+15:41:18 | INFO: Extracting primitive: Panel_Sage
+15:41:18 | INFO: Primitives created: 2
+15:41:18 | INFO: Extracting primitive: Pillar
+15:41:18 | INFO: Primitives created: 3
+15:41:18 | INFO: Extracting primitive: Portal_Sage
+15:41:18 | INFO: Primitives created: 2
+15:41:18 | INFO: Extracting primitive: Ridge
+15:41:18 | INFO: Primitives created: 1
+15:41:18 | INFO: Extracting primitive: Sandals
+15:41:18 | INFO: Primitives created: 2
+15:41:18 | INFO: Extracting primitive: Shutter
+15:41:18 | INFO: Primitives created: 3
+15:41:18 | INFO: Extracting primitive: Slope4
+15:41:18 | INFO: Primitives created: 3
+15:41:18 | INFO: Extracting primitive: Step
+15:41:18 | INFO: Primitives created: 1
+15:41:18 | INFO: Extracting primitive: Stool
+15:41:18 | INFO: Primitives created: 3
+15:41:18 | INFO: Extracting primitive: Taro
+15:41:18 | INFO: Primitives created: 3
+15:41:18 | INFO: Extracting primitive: Tie
+15:41:18 | INFO: Primitives created: 1
+15:41:18 | INFO: Extracting primitive: Trunk
+15:41:18 | INFO: Primitives created: 3
+15:41:18 | INFO: Extracting primitive: Veranda
+15:41:18 | INFO: Primitives created: 2
+15:41:18 | INFO: Extracting primitive: Window_Sage
+15:41:18 | INFO: Primitives created: 4
+15:41:18 | INFO: Extracting primitive: WindowGrille
+15:41:18 | INFO: Primitives created: 1
+15:41:19 | INFO: Finished glTF 2.0 export in 0.5465290546417236 s
+01:01.266  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_22148_ed5ddff03a5b3fa03c8ce178c1e3c197.png.png"
+01:16.516  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\H4_Sage.png'
+
+Info: Saved copy as "H4_Sage.blend"
+15:41:34 | INFO: Starting glTF 2.0 export
+15:41:34 | INFO: Extracting primitive: Bench
+15:41:34 | INFO: Primitives created: 3
+15:41:34 | INFO: Extracting primitive: Bucket
+15:41:34 | INFO: Primitives created: 2
+15:41:34 | INFO: Extracting primitive: CanopyPost
+15:41:34 | INFO: Primitives created: 2
+15:41:34 | INFO: Extracting primitive: ClayJar
+15:41:34 | INFO: Primitives created: 2
+15:41:34 | INFO: Extracting primitive: Cot
+15:41:34 | INFO: Primitives created: 4
+15:41:34 | INFO: Extracting primitive: Desk
+15:41:34 | INFO: Primitives created: 2
+15:41:34 | INFO: Extracting primitive: Door_HingeLeft
+15:41:34 | INFO: Primitives created: 4
+15:41:34 | INFO: Extracting primitive: Floor_2m
+15:41:34 | INFO: Primitives created: 2
+15:41:34 | INFO: Extracting primitive: Gable4
+15:41:34 | INFO: Primitives created: 2
+15:41:34 | INFO: Extracting primitive: Grass
+15:41:34 | INFO: Primitives created: 3
+15:41:34 | INFO: Extracting primitive: StaticBounds.011
+15:41:34 | INFO: Primitives created: 1
+15:41:34 | INFO: Extracting primitive: Lamp
+15:41:34 | INFO: Primitives created: 4
+15:41:34 | INFO: Extracting primitive: Laundry
+15:41:34 | INFO: Primitives created: 7
+15:41:34 | INFO: Extracting primitive: Panel_Honey
+15:41:34 | INFO: Primitives created: 2
+15:41:34 | INFO: Extracting primitive: Pillar
+15:41:34 | INFO: Primitives created: 3
+15:41:34 | INFO: Extracting primitive: Portal_Honey
+15:41:34 | INFO: Primitives created: 2
+15:41:34 | INFO: Extracting primitive: Ridge
+15:41:34 | INFO: Primitives created: 1
+15:41:34 | INFO: Extracting primitive: Sandals
+15:41:34 | INFO: Primitives created: 2
+15:41:34 | INFO: Extracting primitive: Shutter
+15:41:34 | INFO: Primitives created: 3
+15:41:34 | INFO: Extracting primitive: Slope4
+15:41:34 | INFO: Primitives created: 3
+15:41:34 | INFO: Extracting primitive: Step
+15:41:34 | INFO: Primitives created: 1
+15:41:34 | INFO: Extracting primitive: Stool
+15:41:34 | INFO: Primitives created: 3
+15:41:34 | INFO: Extracting primitive: Taro
+15:41:34 | INFO: Primitives created: 3
+15:41:34 | INFO: Extracting primitive: Tie
+15:41:34 | INFO: Primitives created: 1
+15:41:34 | INFO: Extracting primitive: Trunk
+15:41:34 | INFO: Primitives created: 3
+15:41:34 | INFO: Extracting primitive: Veranda
+15:41:35 | INFO: Primitives created: 2
+15:41:35 | INFO: Extracting primitive: Window_Honey
+15:41:35 | INFO: Primitives created: 4
+15:41:35 | INFO: Extracting primitive: WindowGrille
+15:41:35 | INFO: Primitives created: 1
+15:41:35 | INFO: Finished glTF 2.0 export in 0.7423741817474365 s
+01:17.422  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_22148_17e3526335d4a5ed83b122d72c2a2f3f.png.png"
+01:30.500  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\H5_Honey.png'
+
+Info: Saved copy as "H5_Honey.blend"
+15:41:48 | INFO: Starting glTF 2.0 export
+15:41:48 | INFO: Extracting primitive: Panel_Honey
+15:41:48 | INFO: Primitives created: 2
+15:41:48 | INFO: Finished glTF 2.0 export in 0.03664731979370117 s
+
+15:41:48 | INFO: Starting glTF 2.0 export
+15:41:48 | INFO: Extracting primitive: Service_Honey
+15:41:48 | INFO: Primitives created: 4
+15:41:48 | INFO: Finished glTF 2.0 export in 0.06152677536010742 s
+
+15:41:48 | INFO: Starting glTF 2.0 export
+15:41:48 | INFO: Extracting primitive: Window_Honey
+15:41:48 | INFO: Primitives created: 4
+15:41:48 | INFO: Finished glTF 2.0 export in 0.05938076972961426 s
+
+15:41:48 | INFO: Starting glTF 2.0 export
+15:41:48 | INFO: Extracting primitive: Portal_Honey
+15:41:48 | INFO: Primitives created: 2
+15:41:48 | INFO: Finished glTF 2.0 export in 0.034707069396972656 s
+
+15:41:48 | INFO: Starting glTF 2.0 export
+15:41:48 | INFO: Extracting primitive: Panel_Lagoon
+15:41:48 | INFO: Primitives created: 2
+15:41:48 | INFO: Finished glTF 2.0 export in 0.0333709716796875 s
+
+15:41:48 | INFO: Starting glTF 2.0 export
+15:41:48 | INFO: Extracting primitive: Service_Lagoon
+15:41:48 | INFO: Primitives created: 4
+15:41:48 | INFO: Finished glTF 2.0 export in 0.05675220489501953 s
+
+15:41:48 | INFO: Starting glTF 2.0 export
+15:41:48 | INFO: Extracting primitive: Window_Lagoon
+15:41:48 | INFO: Primitives created: 4
+15:41:48 | INFO: Finished glTF 2.0 export in 0.05266904830932617 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Portal_Lagoon
+15:41:49 | INFO: Primitives created: 2
+15:41:49 | INFO: Finished glTF 2.0 export in 0.038387298583984375 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Panel_Rose
+15:41:49 | INFO: Primitives created: 2
+15:41:49 | INFO: Finished glTF 2.0 export in 0.033529043197631836 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Service_Rose
+15:41:49 | INFO: Primitives created: 4
+15:41:49 | INFO: Finished glTF 2.0 export in 0.054486751556396484 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Window_Rose
+15:41:49 | INFO: Primitives created: 4
+15:41:49 | INFO: Finished glTF 2.0 export in 0.04904818534851074 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Portal_Rose
+15:41:49 | INFO: Primitives created: 2
+15:41:49 | INFO: Finished glTF 2.0 export in 0.032482147216796875 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Panel_Sage
+15:41:49 | INFO: Primitives created: 2
+15:41:49 | INFO: Finished glTF 2.0 export in 0.03170275688171387 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Service_Sage
+15:41:49 | INFO: Primitives created: 4
+15:41:49 | INFO: Finished glTF 2.0 export in 0.05430459976196289 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Window_Sage
+15:41:49 | INFO: Primitives created: 4
+15:41:49 | INFO: Finished glTF 2.0 export in 0.04534792900085449 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Portal_Sage
+15:41:49 | INFO: Primitives created: 2
+15:41:49 | INFO: Finished glTF 2.0 export in 0.03179049491882324 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Panel_Chalk
+15:41:49 | INFO: Primitives created: 2
+15:41:49 | INFO: Finished glTF 2.0 export in 0.025417089462280273 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Service_Chalk
+15:41:49 | INFO: Primitives created: 4
+15:41:49 | INFO: Finished glTF 2.0 export in 0.04944157600402832 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Window_Chalk
+15:41:49 | INFO: Primitives created: 4
+15:41:49 | INFO: Finished glTF 2.0 export in 0.05286049842834473 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Portal_Chalk
+15:41:49 | INFO: Primitives created: 2
+15:41:49 | INFO: Finished glTF 2.0 export in 0.03446006774902344 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Door_HingeLeft
+15:41:49 | INFO: Primitives created: 4
+15:41:49 | INFO: Finished glTF 2.0 export in 0.04943490028381348 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Floor_2m
+15:41:49 | INFO: Primitives created: 2
+15:41:49 | INFO: Finished glTF 2.0 export in 0.028266429901123047 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Step
+15:41:49 | INFO: Primitives created: 1
+15:41:49 | INFO: Finished glTF 2.0 export in 0.01818370819091797 s
+
+15:41:49 | INFO: Starting glTF 2.0 export
+15:41:49 | INFO: Extracting primitive: Pillar
+15:41:50 | INFO: Primitives created: 3
+15:41:50 | INFO: Finished glTF 2.0 export in 0.04033255577087402 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Tie
+15:41:50 | INFO: Primitives created: 1
+15:41:50 | INFO: Finished glTF 2.0 export in 0.01994919776916504 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Brace
+15:41:50 | INFO: Primitives created: 1
+15:41:50 | INFO: Finished glTF 2.0 export in 0.017142772674560547 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Gable4
+15:41:50 | INFO: Primitives created: 2
+15:41:50 | INFO: Finished glTF 2.0 export in 0.028431177139282227 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Slope4
+15:41:50 | INFO: Primitives created: 3
+15:41:50 | INFO: Finished glTF 2.0 export in 0.04241061210632324 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Gable6
+15:41:50 | INFO: Primitives created: 2
+15:41:50 | INFO: Finished glTF 2.0 export in 0.024860858917236328 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Slope6
+15:41:50 | INFO: Primitives created: 3
+15:41:50 | INFO: Finished glTF 2.0 export in 0.037619829177856445 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Gable8
+15:41:50 | INFO: Primitives created: 2
+15:41:50 | INFO: Finished glTF 2.0 export in 0.023227691650390625 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Slope8
+15:41:50 | INFO: Primitives created: 3
+15:41:50 | INFO: Finished glTF 2.0 export in 0.035247802734375 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Ridge
+15:41:50 | INFO: Primitives created: 1
+15:41:50 | INFO: Finished glTF 2.0 export in 0.015849828720092773 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Scallop
+15:41:50 | INFO: Primitives created: 3
+15:41:50 | INFO: Finished glTF 2.0 export in 0.04097747802734375 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: CanopyPost
+15:41:50 | INFO: Primitives created: 2
+15:41:50 | INFO: Finished glTF 2.0 export in 0.03221726417541504 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Counter
+15:41:50 | INFO: Primitives created: 4
+15:41:50 | INFO: Finished glTF 2.0 export in 0.04823613166809082 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Desk
+15:41:50 | INFO: Primitives created: 2
+15:41:50 | INFO: Finished glTF 2.0 export in 0.031983375549316406 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Bench
+15:41:50 | INFO: Primitives created: 3
+15:41:50 | INFO: Finished glTF 2.0 export in 0.03646397590637207 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Stool
+15:41:50 | INFO: Primitives created: 3
+15:41:50 | INFO: Finished glTF 2.0 export in 0.0370478630065918 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Table
+15:41:50 | INFO: Primitives created: 3
+15:41:50 | INFO: Finished glTF 2.0 export in 0.04210638999938965 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:50 | INFO: Extracting primitive: Kettle
+15:41:50 | INFO: Primitives created: 4
+15:41:50 | INFO: Finished glTF 2.0 export in 0.04897165298461914 s
+
+15:41:50 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: Stove
+15:41:51 | INFO: Primitives created: 3
+15:41:51 | INFO: Finished glTF 2.0 export in 0.037018537521362305 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: ChaCup
+15:41:51 | INFO: Primitives created: 3
+15:41:51 | INFO: Finished glTF 2.0 export in 0.023145437240600586 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: TeaTin
+15:41:51 | INFO: Primitives created: 3
+15:41:51 | INFO: Finished glTF 2.0 export in 0.029378414154052734 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: SpoonPot
+15:41:51 | INFO: Primitives created: 1
+15:41:51 | INFO: Finished glTF 2.0 export in 0.019211530685424805 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: Chalkboard
+15:41:51 | INFO: Primitives created: 4
+15:41:51 | INFO: Finished glTF 2.0 export in 0.03810310363769531 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: Invoice
+15:41:51 | INFO: Primitives created: 3
+15:41:51 | INFO: Finished glTF 2.0 export in 0.032051801681518555 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: ThinBid
+15:41:51 | INFO: Primitives created: 3
+15:41:51 | INFO: Finished glTF 2.0 export in 0.030837059020996094 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: ThickBid
+15:41:51 | INFO: Primitives created: 3
+15:41:51 | INFO: Finished glTF 2.0 export in 0.028322935104370117 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: BidBox_Indigo
+15:41:51 | INFO: Primitives created: 5
+15:41:51 | INFO: Finished glTF 2.0 export in 0.04390454292297363 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: BidBox_Rust
+15:41:51 | INFO: Primitives created: 5
+15:41:51 | INFO: Finished glTF 2.0 export in 0.03952836990356445 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: StampPad
+15:41:51 | INFO: Primitives created: 3
+15:41:51 | INFO: Finished glTF 2.0 export in 0.0353548526763916 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: Stamp
+15:41:51 | INFO: Primitives created: 2
+15:41:51 | INFO: Finished glTF 2.0 export in 0.02920842170715332 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: Bell
+15:41:51 | INFO: Primitives created: 3
+15:41:51 | INFO: Finished glTF 2.0 export in 0.08813309669494629 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: Hammer
+15:41:51 | INFO: Primitives created: 3
+15:41:51 | INFO: Finished glTF 2.0 export in 0.0388188362121582 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: TapeMeasure
+15:41:51 | INFO: Primitives created: 3
+15:41:51 | INFO: Finished glTF 2.0 export in 0.026949167251586914 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: BambooBundle
+15:41:51 | INFO: Primitives created: 4
+15:41:51 | INFO: Finished glTF 2.0 export in 0.05494356155395508 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: RodBundle
+15:41:51 | INFO: Primitives created: 2
+15:41:51 | INFO: Finished glTF 2.0 export in 0.02424764633178711 s
+
+15:41:51 | INFO: Starting glTF 2.0 export
+15:41:51 | INFO: Extracting primitive: Crate
+15:41:51 | INFO: Primitives created: 3
+15:41:52 | INFO: Finished glTF 2.0 export in 0.04495668411254883 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: FruitTray
+15:41:52 | INFO: Primitives created: 4
+15:41:52 | INFO: Finished glTF 2.0 export in 0.028385639190673828 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: BambooFence
+15:41:52 | INFO: Primitives created: 4
+15:41:52 | INFO: Finished glTF 2.0 export in 0.054166316986083984 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: ClayJar
+15:41:52 | INFO: Primitives created: 2
+15:41:52 | INFO: Finished glTF 2.0 export in 0.024613380432128906 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: Taro
+15:41:52 | INFO: Primitives created: 3
+15:41:52 | INFO: Finished glTF 2.0 export in 0.03960752487182617 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: Archives
+15:41:52 | INFO: Primitives created: 7
+15:41:52 | INFO: Finished glTF 2.0 export in 0.0845479965209961 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: TimeClock
+15:41:52 | INFO: Primitives created: 6
+15:41:52 | INFO: Finished glTF 2.0 export in 0.05625271797180176 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: JobRail
+15:41:52 | INFO: Primitives created: 4
+15:41:52 | INFO: Finished glTF 2.0 export in 0.049414634704589844 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: Podium
+15:41:52 | INFO: Primitives created: 7
+15:41:52 | INFO: Finished glTF 2.0 export in 0.158524751663208 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: Antenna
+15:41:52 | INFO: Primitives created: 2
+15:41:52 | INFO: Finished glTF 2.0 export in 0.02252340316772461 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: Lamp
+15:41:52 | INFO: Primitives created: 4
+15:41:52 | INFO: Finished glTF 2.0 export in 0.0551905632019043 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: Partition
+15:41:52 | INFO: Primitives created: 2
+15:41:52 | INFO: Finished glTF 2.0 export in 0.028082609176635742 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: Laundry
+15:41:52 | INFO: Primitives created: 7
+15:41:52 | INFO: Finished glTF 2.0 export in 0.06405830383300781 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: Bucket
+15:41:52 | INFO: Primitives created: 2
+15:41:52 | INFO: Finished glTF 2.0 export in 0.022385120391845703 s
+
+15:41:52 | INFO: Starting glTF 2.0 export
+15:41:52 | INFO: Extracting primitive: Sandals
+15:41:53 | INFO: Primitives created: 2
+15:41:53 | INFO: Finished glTF 2.0 export in 0.02096414566040039 s
+
+15:41:53 | INFO: Starting glTF 2.0 export
+15:41:53 | INFO: Extracting primitive: Grass
+15:41:53 | INFO: Primitives created: 3
+15:41:53 | INFO: Finished glTF 2.0 export in 0.05086684226989746 s
+
+15:41:53 | INFO: Starting glTF 2.0 export
+15:41:53 | INFO: Extracting primitive: PowerPole
+15:41:53 | INFO: Primitives created: 7
+15:41:53 | INFO: Finished glTF 2.0 export in 0.09470152854919434 s
+
+15:41:53 | INFO: Starting glTF 2.0 export
+15:41:53 | INFO: Extracting primitive: Cable8m
+15:41:53 | INFO: Primitives created: 1
+15:41:53 | INFO: Finished glTF 2.0 export in 0.01282358169555664 s
+
+15:41:53 | INFO: Starting glTF 2.0 export
+15:41:53 | INFO: Extracting primitive: Rack
+15:41:53 | INFO: Primitives created: 3
+15:41:53 | INFO: Finished glTF 2.0 export in 0.0968477725982666 s
+
+15:41:53 | INFO: Starting glTF 2.0 export
+15:41:53 | INFO: Extracting primitive: CementSack
+15:41:53 | INFO: Primitives created: 3
+15:41:53 | INFO: Finished glTF 2.0 export in 0.05649733543395996 s
+
+15:41:53 | INFO: Starting glTF 2.0 export
+15:41:53 | INFO: Extracting primitive: BrickStack
+15:41:53 | INFO: Primitives created: 1
+15:41:53 | INFO: Finished glTF 2.0 export in 0.014483451843261719 s
+
+15:41:53 | INFO: Starting glTF 2.0 export
+15:41:53 | INFO: Extracting primitive: ReceiptPrinter
+15:41:53 | INFO: Primitives created: 5
+15:41:53 | INFO: Finished glTF 2.0 export in 0.05289316177368164 s
+
+15:41:53 | INFO: Starting glTF 2.0 export
+15:41:53 | INFO: Extracting primitive: Ledger
+15:41:53 | INFO: Primitives created: 5
+15:41:53 | INFO: Finished glTF 2.0 export in 0.06268930435180664 s
+
+15:41:53 | INFO: Starting glTF 2.0 export
+15:41:53 | INFO: Extracting primitive: Shutter
+15:41:53 | INFO: Primitives created: 3
+15:41:53 | INFO: Finished glTF 2.0 export in 0.04363226890563965 s
+
+15:41:53 | INFO: Starting glTF 2.0 export
+15:41:53 | INFO: Extracting primitive: WindowGrille
+15:41:53 | INFO: Primitives created: 1
+15:41:53 | INFO: Finished glTF 2.0 export in 0.017807483673095703 s
+
+15:41:53 | INFO: Starting glTF 2.0 export
+15:41:53 | INFO: Extracting primitive: Cot
+15:41:53 | INFO: Primitives created: 4
+15:41:53 | INFO: Finished glTF 2.0 export in 0.047827959060668945 s
+
+15:41:53 | INFO: Starting glTF 2.0 export
+15:41:53 | INFO: Extracting primitive: Trunk
+15:41:53 | INFO: Primitives created: 3
+15:41:53 | INFO: Finished glTF 2.0 export in 0.04547905921936035 s
+
+15:41:54 | INFO: Starting glTF 2.0 export
+15:41:54 | INFO: Extracting primitive: CivicCrest
+15:41:54 | INFO: Primitives created: 4
+15:41:54 | INFO: Finished glTF 2.0 export in 0.0561676025390625 s
+
+15:41:54 | INFO: Starting glTF 2.0 export
+15:41:54 | INFO: Extracting primitive: Veranda
+15:41:54 | INFO: Primitives created: 2
+15:41:54 | INFO: Finished glTF 2.0 export in 0.039792537689208984 s
+
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

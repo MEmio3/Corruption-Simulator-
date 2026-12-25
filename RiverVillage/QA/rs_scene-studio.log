@@ -1,0 +1,59 @@
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node NoticeLeg
+21:23:49 | INFO: glTF import finished in 0.01s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node NoticeLeg
+21:23:49 | INFO: glTF import finished in 0.01s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node NoticeFrame
+21:23:49 | INFO: glTF import finished in 0.03s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node RainCap
+21:23:49 | INFO: glTF import finished in 0.03s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node Poster_Regatta
+21:23:49 | INFO: glTF import finished in 0.13s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node PosterPins
+21:23:49 | INFO: glTF import finished in 0.01s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node Poster_Bridge
+21:23:49 | INFO: glTF import finished in 0.01s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node PosterTape
+21:23:49 | INFO: glTF import finished in 0.03s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node Poster_Cup
+21:23:49 | INFO: glTF import finished in 0.01s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node PosterPins
+21:23:49 | INFO: glTF import finished in 0.01s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node HangingBattens
+21:23:49 | INFO: glTF import finished in 0.01s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node Poster_Chai
+21:23:49 | INFO: glTF import finished in 0.01s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node CycleRickshaw
+21:23:49 | INFO: glTF import finished in 0.13s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node BlackBicycle
+21:23:49 | INFO: glTF import finished in 0.05s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node BicycleStand
+21:23:49 | INFO: glTF import finished in 0.01s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node PumpPlatform
+21:23:49 | INFO: glTF import finished in 0.02s
+21:23:49 | INFO: Data are loaded, start creating Blender stuff
+21:23:49 | INFO: Blender create Mesh node TubeWell
+21:23:49 | INFO: glTF import finished in 0.05s
+00:03.141  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_1516_bc925cbc270105ce9801efa29a0b6008.png.png"
+00:27.438  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\Notices.png'
+Info: No new files have been packed
+Info: Saved as "RoadsideKit.blend"
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

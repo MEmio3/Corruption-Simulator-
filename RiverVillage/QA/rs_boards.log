@@ -1,0 +1,68 @@
+E:\0_CorruptionSimulator\RiverVillage\Source\rs_boards.py:15: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes=True
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+INFO Draco is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+16:36:30 | INFO: Starting glTF 2.0 export
+16:36:30 | INFO: Extracting primitive: NoticeFrame
+16:36:30 | INFO: Primitives created: 4
+16:36:30 | INFO: Finished glTF 2.0 export in 0.03664255142211914 s
+
+16:36:30 | INFO: Starting glTF 2.0 export
+16:36:30 | INFO: Extracting primitive: NoticeLeg
+16:36:30 | INFO: Primitives created: 3
+16:36:30 | INFO: Finished glTF 2.0 export in 0.021302223205566406 s
+
+16:36:30 | INFO: Starting glTF 2.0 export
+16:36:30 | INFO: Extracting primitive: RainCap
+16:36:30 | INFO: Primitives created: 3
+16:36:30 | INFO: Finished glTF 2.0 export in 0.020543336868286133 s
+
+16:36:30 | INFO: Starting glTF 2.0 export
+16:36:30 | INFO: Extracting primitive: PosterPins
+16:36:30 | INFO: Primitives created: 1
+16:36:30 | INFO: Finished glTF 2.0 export in 0.011026620864868164 s
+
+16:36:30 | INFO: Starting glTF 2.0 export
+16:36:30 | INFO: Extracting primitive: PosterTape
+16:36:30 | INFO: Primitives created: 1
+16:36:30 | INFO: Finished glTF 2.0 export in 0.010998010635375977 s
+
+16:36:30 | INFO: Starting glTF 2.0 export
+16:36:30 | INFO: Extracting primitive: HangingBattens
+16:36:30 | INFO: Primitives created: 2
+16:36:30 | INFO: Finished glTF 2.0 export in 0.021662473678588867 s
+
+16:36:30 | INFO: Starting glTF 2.0 export
+16:36:30 | INFO: Extracting primitive: Poster_Regatta
+16:36:30 | INFO: Primitives created: 1
+16:36:30 | INFO: Finished glTF 2.0 export in 0.03249382972717285 s
+
+16:36:30 | INFO: Starting glTF 2.0 export
+16:36:30 | INFO: Extracting primitive: Poster_Chai
+16:36:30 | INFO: Primitives created: 1
+16:36:30 | INFO: Finished glTF 2.0 export in 0.01873159408569336 s
+
+16:36:30 | INFO: Starting glTF 2.0 export
+16:36:30 | INFO: Extracting primitive: Poster_Cup
+16:36:30 | INFO: Primitives created: 1
+16:36:30 | INFO: Finished glTF 2.0 export in 0.01964712142944336 s
+
+16:36:30 | INFO: Starting glTF 2.0 export
+16:36:30 | INFO: Extracting primitive: Poster_Bridge
+16:36:31 | INFO: Primitives created: 1
+16:36:31 | INFO: Finished glTF 2.0 export in 0.02401590347290039 s
+
+16:36:31 | INFO: Starting glTF 2.0 export
+16:36:31 | INFO: Extracting primitive: PumpPlatform
+16:36:31 | INFO: Primitives created: 4
+16:36:31 | INFO: Finished glTF 2.0 export in 0.03018927574157715 s
+
+16:36:31 | INFO: Starting glTF 2.0 export
+16:36:31 | INFO: Extracting primitive: BicycleStand
+16:36:31 | INFO: Primitives created: 1
+16:36:31 | INFO: Finished glTF 2.0 export in 0.013091325759887695 s
+
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

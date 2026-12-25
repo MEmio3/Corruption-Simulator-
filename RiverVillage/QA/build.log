@@ -1,0 +1,744 @@
+kit.py:13: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+INFO Draco is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+15:35:32 | INFO: Starting glTF 2.0 export
+15:35:32 | INFO: Extracting primitive: Bell
+15:35:32 | WARNING: Bell: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: Bench
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: BidBox_Indigo
+15:35:32 | INFO: Primitives created: 5
+15:35:32 | INFO: Extracting primitive: BidBox_Rust
+15:35:32 | INFO: Primitives created: 5
+15:35:32 | INFO: Extracting primitive: Brace
+15:35:32 | INFO: Primitives created: 1
+15:35:32 | INFO: Extracting primitive: CanopyPost
+15:35:32 | WARNING: CanopyPost: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 2
+15:35:32 | INFO: Extracting primitive: ChaCup
+15:35:32 | WARNING: ChaCup: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: Chalkboard
+15:35:32 | WARNING: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 4
+15:35:32 | INFO: Extracting primitive: ClayJar
+15:35:32 | WARNING: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 2
+15:35:32 | INFO: Extracting primitive: Counter
+15:35:32 | INFO: Primitives created: 4
+15:35:32 | INFO: Extracting primitive: Desk
+15:35:32 | INFO: Primitives created: 2
+15:35:32 | INFO: Extracting primitive: Door_HingeLeft
+15:35:32 | WARNING: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 4
+15:35:32 | INFO: Extracting primitive: Floor_2m
+15:35:32 | INFO: Primitives created: 2
+15:35:32 | INFO: Extracting primitive: Gable4
+15:35:32 | INFO: Primitives created: 2
+15:35:32 | INFO: Extracting primitive: Invoice
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: Kettle
+15:35:32 | WARNING: Kettle: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 4
+15:35:32 | INFO: Extracting primitive: Panel_Honey
+15:35:32 | INFO: Primitives created: 2
+15:35:32 | INFO: Extracting primitive: Pillar
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: Portal_Honey
+15:35:32 | INFO: Primitives created: 2
+15:35:32 | INFO: Extracting primitive: Ridge
+15:35:32 | WARNING: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 1
+15:35:32 | INFO: Extracting primitive: Scallop
+15:35:32 | WARNING: Scallop: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: Slope4
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: SpoonPot
+15:35:32 | WARNING: SpoonPot: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 1
+15:35:32 | INFO: Extracting primitive: Step
+15:35:32 | INFO: Primitives created: 1
+15:35:32 | INFO: Extracting primitive: Stool
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: Stove
+15:35:32 | WARNING: Stove: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: Table
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: Taro
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: TeaTin
+15:35:32 | WARNING: TeaTin: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: ThickBid
+15:35:32 | WARNING: ThickBid: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: ThinBid
+15:35:32 | WARNING: ThinBid: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:32 | INFO: Primitives created: 3
+15:35:32 | INFO: Extracting primitive: Tie
+15:35:32 | INFO: Primitives created: 1
+15:35:32 | INFO: Finished glTF 2.0 export in 0.7409539222717285 s
+E:\0_CorruptionSimulator\RiverVillage\Source\build.py:11: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes=True
+00:17.172  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\T_Tea.png'
+
+Warning: Bell: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: CanopyPost: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: ChaCup: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Kettle: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Scallop: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: SpoonPot: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Stove: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: TeaTin: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: ThickBid: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: ThinBid: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:46 | INFO: Starting glTF 2.0 export
+15:35:46 | INFO: Extracting primitive: BambooBundle
+15:35:46 | WARNING: BambooBundle: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:46 | INFO: Primitives created: 4
+15:35:46 | INFO: Extracting primitive: Bench
+15:35:46 | INFO: Primitives created: 3
+15:35:46 | INFO: Extracting primitive: Brace
+15:35:46 | INFO: Primitives created: 1
+15:35:46 | INFO: Extracting primitive: Chalkboard
+15:35:46 | WARNING: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:46 | INFO: Primitives created: 4
+15:35:46 | INFO: Extracting primitive: ClayJar
+15:35:46 | WARNING: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:46 | INFO: Primitives created: 2
+15:35:46 | INFO: Extracting primitive: Desk
+15:35:46 | INFO: Primitives created: 2
+15:35:46 | INFO: Extracting primitive: Door_HingeLeft
+15:35:46 | WARNING: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:46 | INFO: Primitives created: 4
+15:35:46 | INFO: Extracting primitive: Floor_2m
+15:35:46 | INFO: Primitives created: 2
+15:35:46 | INFO: Extracting primitive: Gable4
+15:35:46 | INFO: Primitives created: 2
+15:35:46 | INFO: Extracting primitive: Hammer
+15:35:46 | INFO: Primitives created: 3
+15:35:46 | INFO: Extracting primitive: Invoice
+15:35:46 | INFO: Primitives created: 3
+15:35:46 | INFO: Extracting primitive: Panel_Lagoon
+15:35:46 | INFO: Primitives created: 2
+15:35:46 | INFO: Extracting primitive: Pillar
+15:35:46 | INFO: Primitives created: 3
+15:35:46 | INFO: Extracting primitive: Portal_Lagoon
+15:35:46 | INFO: Primitives created: 2
+15:35:46 | INFO: Extracting primitive: Ridge
+15:35:46 | WARNING: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:46 | INFO: Primitives created: 1
+15:35:46 | INFO: Extracting primitive: RodBundle
+15:35:46 | WARNING: RodBundle: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:46 | INFO: Primitives created: 2
+15:35:46 | INFO: Extracting primitive: Slope4
+15:35:46 | INFO: Primitives created: 3
+15:35:46 | INFO: Extracting primitive: Stamp
+15:35:46 | WARNING: Stamp: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:46 | INFO: Primitives created: 2
+15:35:46 | INFO: Extracting primitive: StampPad
+15:35:46 | INFO: Primitives created: 3
+15:35:46 | INFO: Extracting primitive: Step
+15:35:46 | INFO: Primitives created: 1
+15:35:46 | INFO: Extracting primitive: TapeMeasure
+15:35:46 | WARNING: TapeMeasure: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:46 | INFO: Primitives created: 3
+15:35:46 | INFO: Extracting primitive: Taro
+15:35:46 | INFO: Primitives created: 3
+15:35:46 | INFO: Extracting primitive: Tie
+15:35:46 | INFO: Primitives created: 1
+15:35:46 | INFO: Finished glTF 2.0 export in 0.30973148345947266 s
+00:29.891  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\I_Inspection.png'
+
+Warning: BambooBundle: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: RodBundle: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Stamp: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: TapeMeasure: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:58 | INFO: Starting glTF 2.0 export
+15:35:58 | INFO: Extracting primitive: Brace
+15:35:58 | INFO: Primitives created: 1
+15:35:58 | INFO: Extracting primitive: CanopyPost
+15:35:58 | WARNING: CanopyPost: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:58 | INFO: Primitives created: 2
+15:35:58 | INFO: Extracting primitive: Chalkboard
+15:35:58 | WARNING: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:58 | INFO: Primitives created: 4
+15:35:58 | INFO: Extracting primitive: ClayJar
+15:35:58 | WARNING: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:58 | INFO: Primitives created: 2
+15:35:58 | INFO: Extracting primitive: Counter
+15:35:58 | INFO: Primitives created: 4
+15:35:58 | INFO: Extracting primitive: Crate
+15:35:58 | WARNING: Crate: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:58 | INFO: Primitives created: 3
+15:35:58 | INFO: Extracting primitive: Door_HingeLeft
+15:35:58 | WARNING: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:58 | INFO: Primitives created: 4
+15:35:58 | INFO: Extracting primitive: Floor_2m
+15:35:58 | INFO: Primitives created: 2
+15:35:58 | INFO: Extracting primitive: FruitTray
+15:35:58 | WARNING: FruitTray: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:59 | INFO: Primitives created: 4
+15:35:59 | INFO: Extracting primitive: Gable6
+15:35:59 | INFO: Primitives created: 2
+15:35:59 | INFO: Extracting primitive: Invoice
+15:35:59 | INFO: Primitives created: 3
+15:35:59 | INFO: Extracting primitive: Panel_Rose
+15:35:59 | INFO: Primitives created: 2
+15:35:59 | INFO: Extracting primitive: Pillar
+15:35:59 | INFO: Primitives created: 3
+15:35:59 | INFO: Extracting primitive: Portal_Rose
+15:35:59 | INFO: Primitives created: 2
+15:35:59 | INFO: Extracting primitive: Ridge
+15:35:59 | WARNING: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:59 | INFO: Primitives created: 1
+15:35:59 | INFO: Extracting primitive: Scallop
+15:35:59 | WARNING: Scallop: Could not calculate tangents. Please try to triangulate the mesh first.
+15:35:59 | INFO: Primitives created: 3
+15:35:59 | INFO: Extracting primitive: Slope6
+15:35:59 | INFO: Primitives created: 3
+15:35:59 | INFO: Extracting primitive: Step
+15:35:59 | INFO: Primitives created: 1
+15:35:59 | INFO: Extracting primitive: Stool
+15:35:59 | INFO: Primitives created: 3
+15:35:59 | INFO: Extracting primitive: Table
+15:35:59 | INFO: Primitives created: 3
+15:35:59 | INFO: Extracting primitive: Taro
+15:35:59 | INFO: Primitives created: 3
+15:35:59 | INFO: Extracting primitive: Tie
+15:35:59 | INFO: Primitives created: 1
+15:35:59 | INFO: Finished glTF 2.0 export in 0.29210591316223145 s
+00:42.813  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\M1_Market.png'
+
+Warning: CanopyPost: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Crate: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: FruitTray: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Scallop: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:11 | INFO: Starting glTF 2.0 export
+15:36:11 | INFO: Extracting primitive: Bell
+15:36:11 | WARNING: Bell: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:11 | INFO: Primitives created: 3
+15:36:11 | INFO: Extracting primitive: Bench
+15:36:11 | INFO: Primitives created: 3
+15:36:11 | INFO: Extracting primitive: Brace
+15:36:11 | INFO: Primitives created: 1
+15:36:11 | INFO: Extracting primitive: Chalkboard
+15:36:11 | WARNING: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:11 | INFO: Primitives created: 4
+15:36:11 | INFO: Extracting primitive: ClayJar
+15:36:11 | WARNING: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:11 | INFO: Primitives created: 2
+15:36:11 | INFO: Extracting primitive: Desk
+15:36:11 | INFO: Primitives created: 2
+15:36:11 | INFO: Extracting primitive: Door_HingeLeft
+15:36:11 | WARNING: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:11 | INFO: Primitives created: 4
+15:36:11 | INFO: Extracting primitive: Floor_2m
+15:36:11 | INFO: Primitives created: 2
+15:36:11 | INFO: Extracting primitive: Gable8
+15:36:11 | INFO: Primitives created: 2
+15:36:11 | INFO: Extracting primitive: Invoice
+15:36:11 | INFO: Primitives created: 3
+15:36:11 | INFO: Extracting primitive: Panel_Chalk
+15:36:11 | INFO: Primitives created: 2
+15:36:11 | INFO: Extracting primitive: Pillar
+15:36:11 | INFO: Primitives created: 3
+15:36:11 | INFO: Extracting primitive: Portal_Chalk
+15:36:11 | INFO: Primitives created: 2
+15:36:11 | INFO: Extracting primitive: Ridge
+15:36:11 | WARNING: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:11 | INFO: Primitives created: 1
+15:36:11 | INFO: Extracting primitive: Service_Chalk
+15:36:11 | INFO: Primitives created: 4
+15:36:11 | INFO: Extracting primitive: Slope8
+15:36:11 | INFO: Primitives created: 3
+15:36:11 | INFO: Extracting primitive: Stamp
+15:36:11 | WARNING: Stamp: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:11 | INFO: Primitives created: 2
+15:36:11 | INFO: Extracting primitive: Step
+15:36:11 | INFO: Primitives created: 1
+15:36:11 | INFO: Extracting primitive: Stool
+15:36:11 | INFO: Primitives created: 3
+15:36:11 | INFO: Extracting primitive: Taro
+15:36:11 | INFO: Primitives created: 3
+15:36:11 | INFO: Extracting primitive: Tie
+15:36:11 | INFO: Primitives created: 1
+15:36:12 | INFO: Finished glTF 2.0 export in 0.2438967227935791 s
+00:54.422  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\C1.png'
+
+Warning: Bell: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Stamp: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:23 | INFO: Starting glTF 2.0 export
+15:36:23 | INFO: Extracting primitive: Bell
+15:36:23 | WARNING: Bell: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:23 | INFO: Primitives created: 3
+15:36:23 | INFO: Extracting primitive: Bench
+15:36:23 | INFO: Primitives created: 3
+15:36:23 | INFO: Extracting primitive: Chalkboard
+15:36:23 | WARNING: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:23 | INFO: Primitives created: 4
+15:36:23 | INFO: Extracting primitive: ClayJar
+15:36:23 | WARNING: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:23 | INFO: Primitives created: 2
+15:36:23 | INFO: Extracting primitive: Desk
+15:36:23 | INFO: Primitives created: 2
+15:36:23 | INFO: Extracting primitive: Door_HingeLeft
+15:36:23 | WARNING: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:23 | INFO: Primitives created: 4
+15:36:23 | INFO: Extracting primitive: Floor_2m
+15:36:23 | INFO: Primitives created: 2
+15:36:23 | INFO: Extracting primitive: Gable6
+15:36:23 | INFO: Primitives created: 2
+15:36:23 | INFO: Extracting primitive: Invoice
+15:36:23 | INFO: Primitives created: 3
+15:36:23 | INFO: Extracting primitive: Panel_Sage
+15:36:23 | INFO: Primitives created: 2
+15:36:23 | INFO: Extracting primitive: Pillar
+15:36:23 | INFO: Primitives created: 3
+15:36:23 | INFO: Extracting primitive: Portal_Sage
+15:36:23 | INFO: Primitives created: 2
+15:36:23 | INFO: Extracting primitive: Ridge
+15:36:23 | WARNING: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:23 | INFO: Primitives created: 1
+15:36:23 | INFO: Extracting primitive: Service_Sage
+15:36:23 | INFO: Primitives created: 4
+15:36:23 | INFO: Extracting primitive: Slope6
+15:36:23 | INFO: Primitives created: 3
+15:36:23 | INFO: Extracting primitive: Stamp
+15:36:23 | WARNING: Stamp: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:23 | INFO: Primitives created: 2
+15:36:23 | INFO: Extracting primitive: Step
+15:36:23 | INFO: Primitives created: 1
+15:36:23 | INFO: Extracting primitive: Stool
+15:36:23 | INFO: Primitives created: 3
+15:36:23 | INFO: Extracting primitive: Taro
+15:36:23 | INFO: Primitives created: 3
+15:36:23 | INFO: Extracting primitive: ThickBid
+15:36:23 | WARNING: ThickBid: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:23 | INFO: Primitives created: 3
+15:36:23 | INFO: Extracting primitive: Tie
+15:36:23 | INFO: Primitives created: 1
+15:36:23 | INFO: Finished glTF 2.0 export in 0.24619078636169434 s
+01:06.125  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\C2.png'
+
+Warning: Bell: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Stamp: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: ThickBid: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:35 | INFO: Starting glTF 2.0 export
+15:36:35 | INFO: Extracting primitive: Bell
+15:36:35 | WARNING: Bell: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:35 | INFO: Primitives created: 3
+15:36:35 | INFO: Extracting primitive: Bench
+15:36:35 | INFO: Primitives created: 3
+15:36:35 | INFO: Extracting primitive: Chalkboard
+15:36:35 | WARNING: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:35 | INFO: Primitives created: 4
+15:36:35 | INFO: Extracting primitive: ClayJar
+15:36:35 | WARNING: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:35 | INFO: Primitives created: 2
+15:36:35 | INFO: Extracting primitive: Desk
+15:36:35 | INFO: Primitives created: 2
+15:36:35 | INFO: Extracting primitive: Door_HingeLeft
+15:36:35 | WARNING: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:35 | INFO: Primitives created: 4
+15:36:35 | INFO: Extracting primitive: Floor_2m
+15:36:35 | INFO: Primitives created: 2
+15:36:35 | INFO: Extracting primitive: Gable6
+15:36:35 | INFO: Primitives created: 2
+15:36:35 | INFO: Extracting primitive: Invoice
+15:36:35 | INFO: Primitives created: 3
+15:36:35 | INFO: Extracting primitive: Panel_Rose
+15:36:35 | INFO: Primitives created: 2
+15:36:35 | INFO: Extracting primitive: Pillar
+15:36:35 | INFO: Primitives created: 3
+15:36:35 | INFO: Extracting primitive: Portal_Rose
+15:36:35 | INFO: Primitives created: 2
+15:36:35 | INFO: Extracting primitive: Ridge
+15:36:35 | WARNING: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:35 | INFO: Primitives created: 1
+15:36:35 | INFO: Extracting primitive: Service_Rose
+15:36:35 | INFO: Primitives created: 4
+15:36:35 | INFO: Extracting primitive: Slope6
+15:36:35 | INFO: Primitives created: 3
+15:36:35 | INFO: Extracting primitive: Stamp
+15:36:35 | WARNING: Stamp: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:35 | INFO: Primitives created: 2
+15:36:35 | INFO: Extracting primitive: Step
+15:36:35 | INFO: Primitives created: 1
+15:36:35 | INFO: Extracting primitive: Stool
+15:36:35 | INFO: Primitives created: 3
+15:36:35 | INFO: Extracting primitive: Taro
+15:36:35 | INFO: Primitives created: 3
+15:36:35 | INFO: Extracting primitive: ThickBid
+15:36:35 | WARNING: ThickBid: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:35 | INFO: Primitives created: 3
+15:36:35 | INFO: Extracting primitive: Tie
+15:36:35 | INFO: Primitives created: 1
+15:36:35 | INFO: Finished glTF 2.0 export in 0.3411238193511963 s
+01:18.344  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\M2.png'
+
+Warning: Bell: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Stamp: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: ThickBid: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Panel_Honey
+15:36:47 | INFO: Primitives created: 2
+15:36:47 | INFO: Finished glTF 2.0 export in 0.02559185028076172 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Service_Honey
+15:36:47 | INFO: Primitives created: 4
+15:36:47 | INFO: Finished glTF 2.0 export in 0.04201698303222656 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Portal_Honey
+15:36:47 | INFO: Primitives created: 2
+15:36:47 | INFO: Finished glTF 2.0 export in 0.025799989700317383 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Panel_Lagoon
+15:36:47 | INFO: Primitives created: 2
+15:36:47 | INFO: Finished glTF 2.0 export in 0.024158716201782227 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Service_Lagoon
+15:36:47 | INFO: Primitives created: 4
+15:36:47 | INFO: Finished glTF 2.0 export in 0.0412139892578125 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Portal_Lagoon
+15:36:47 | INFO: Primitives created: 2
+15:36:47 | INFO: Finished glTF 2.0 export in 0.027677059173583984 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Panel_Rose
+15:36:47 | INFO: Primitives created: 2
+15:36:47 | INFO: Finished glTF 2.0 export in 0.025315284729003906 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Service_Rose
+15:36:47 | INFO: Primitives created: 4
+15:36:47 | INFO: Finished glTF 2.0 export in 0.042682647705078125 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Portal_Rose
+15:36:47 | INFO: Primitives created: 2
+15:36:47 | INFO: Finished glTF 2.0 export in 0.0281829833984375 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Panel_Sage
+15:36:47 | INFO: Primitives created: 2
+15:36:47 | INFO: Finished glTF 2.0 export in 0.0242767333984375 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Service_Sage
+15:36:47 | INFO: Primitives created: 4
+15:36:47 | INFO: Finished glTF 2.0 export in 0.04326438903808594 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Portal_Sage
+15:36:47 | INFO: Primitives created: 2
+15:36:47 | INFO: Finished glTF 2.0 export in 0.023457765579223633 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Panel_Chalk
+15:36:47 | INFO: Primitives created: 2
+15:36:47 | INFO: Finished glTF 2.0 export in 0.052434682846069336 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Service_Chalk
+15:36:47 | INFO: Primitives created: 4
+15:36:47 | INFO: Finished glTF 2.0 export in 0.041971445083618164 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Portal_Chalk
+15:36:47 | INFO: Primitives created: 2
+15:36:47 | INFO: Finished glTF 2.0 export in 0.02404952049255371 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Door_HingeLeft
+15:36:47 | WARNING: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:47 | INFO: Primitives created: 4
+15:36:47 | INFO: Finished glTF 2.0 export in 0.05307126045227051 s
+
+Warning: Door_HingeLeft: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Floor_2m
+15:36:47 | INFO: Primitives created: 2
+15:36:47 | INFO: Finished glTF 2.0 export in 0.02537679672241211 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Step
+15:36:47 | INFO: Primitives created: 1
+15:36:47 | INFO: Finished glTF 2.0 export in 0.014076709747314453 s
+
+15:36:47 | INFO: Starting glTF 2.0 export
+15:36:47 | INFO: Extracting primitive: Pillar
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.02594590187072754 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Tie
+15:36:48 | INFO: Primitives created: 1
+15:36:48 | INFO: Finished glTF 2.0 export in 0.01676201820373535 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Brace
+15:36:48 | INFO: Primitives created: 1
+15:36:48 | INFO: Finished glTF 2.0 export in 0.016344070434570312 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Gable4
+15:36:48 | INFO: Primitives created: 2
+15:36:48 | INFO: Finished glTF 2.0 export in 0.019919395446777344 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Slope4
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.03325200080871582 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Gable6
+15:36:48 | INFO: Primitives created: 2
+15:36:48 | INFO: Finished glTF 2.0 export in 0.023812294006347656 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Slope6
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.03488588333129883 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Gable8
+15:36:48 | INFO: Primitives created: 2
+15:36:48 | INFO: Finished glTF 2.0 export in 0.020649433135986328 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Slope8
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.0295412540435791 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Ridge
+15:36:48 | WARNING: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 1
+15:36:48 | INFO: Finished glTF 2.0 export in 0.014968633651733398 s
+
+Warning: Ridge: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Scallop
+15:36:48 | WARNING: Scallop: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.025421619415283203 s
+
+Warning: Scallop: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: CanopyPost
+15:36:48 | WARNING: CanopyPost: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 2
+15:36:48 | INFO: Finished glTF 2.0 export in 0.02236175537109375 s
+
+Warning: CanopyPost: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Counter
+15:36:48 | INFO: Primitives created: 4
+15:36:48 | INFO: Finished glTF 2.0 export in 0.034501075744628906 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Desk
+15:36:48 | INFO: Primitives created: 2
+15:36:48 | INFO: Finished glTF 2.0 export in 0.022922992706298828 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Bench
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.02830958366394043 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Stool
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.028302431106567383 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Table
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.026785850524902344 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Kettle
+15:36:48 | WARNING: Kettle: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 4
+15:36:48 | INFO: Finished glTF 2.0 export in 0.03480386734008789 s
+
+Warning: Kettle: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Stove
+15:36:48 | WARNING: Stove: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.02552318572998047 s
+
+Warning: Stove: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: ChaCup
+15:36:48 | WARNING: ChaCup: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.015478372573852539 s
+
+Warning: ChaCup: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: TeaTin
+15:36:48 | WARNING: TeaTin: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.018646240234375 s
+
+Warning: TeaTin: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: SpoonPot
+15:36:48 | WARNING: SpoonPot: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 1
+15:36:48 | INFO: Finished glTF 2.0 export in 0.012576580047607422 s
+
+Warning: SpoonPot: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Chalkboard
+15:36:48 | WARNING: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 4
+15:36:48 | INFO: Finished glTF 2.0 export in 0.03028130531311035 s
+
+Warning: Chalkboard: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Invoice
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.022206783294677734 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: ThinBid
+15:36:48 | WARNING: ThinBid: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.022626638412475586 s
+
+Warning: ThinBid: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: ThickBid
+15:36:48 | WARNING: ThickBid: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.025261640548706055 s
+
+Warning: ThickBid: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: BidBox_Indigo
+15:36:48 | INFO: Primitives created: 5
+15:36:48 | INFO: Finished glTF 2.0 export in 0.04007411003112793 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: BidBox_Rust
+15:36:48 | INFO: Primitives created: 5
+15:36:48 | INFO: Finished glTF 2.0 export in 0.03613018989562988 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: StampPad
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.026086091995239258 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Stamp
+15:36:48 | WARNING: Stamp: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 2
+15:36:48 | INFO: Finished glTF 2.0 export in 0.02138066291809082 s
+
+Warning: Stamp: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Bell
+15:36:48 | WARNING: Bell: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.029063940048217773 s
+
+Warning: Bell: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: Hammer
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.029204845428466797 s
+
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: TapeMeasure
+15:36:48 | WARNING: TapeMeasure: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 3
+15:36:48 | INFO: Finished glTF 2.0 export in 0.020235776901245117 s
+
+Warning: TapeMeasure: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Starting glTF 2.0 export
+15:36:48 | INFO: Extracting primitive: BambooBundle
+15:36:48 | WARNING: BambooBundle: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:48 | INFO: Primitives created: 4
+15:36:49 | INFO: Finished glTF 2.0 export in 0.039017677307128906 s
+
+Warning: BambooBundle: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:49 | INFO: Starting glTF 2.0 export
+15:36:49 | INFO: Extracting primitive: RodBundle
+15:36:49 | WARNING: RodBundle: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:49 | INFO: Primitives created: 2
+15:36:49 | INFO: Finished glTF 2.0 export in 0.020103931427001953 s
+
+Warning: RodBundle: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:49 | INFO: Starting glTF 2.0 export
+15:36:49 | INFO: Extracting primitive: Crate
+15:36:49 | WARNING: Crate: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:49 | INFO: Primitives created: 3
+15:36:49 | INFO: Finished glTF 2.0 export in 0.031900882720947266 s
+
+Warning: Crate: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:49 | INFO: Starting glTF 2.0 export
+15:36:49 | INFO: Extracting primitive: FruitTray
+15:36:49 | WARNING: FruitTray: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:49 | INFO: Primitives created: 4
+15:36:49 | INFO: Finished glTF 2.0 export in 0.01887989044189453 s
+
+Warning: FruitTray: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:49 | INFO: Starting glTF 2.0 export
+15:36:49 | INFO: Extracting primitive: BambooFence
+15:36:49 | WARNING: BambooFence: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:49 | INFO: Primitives created: 4
+15:36:49 | INFO: Finished glTF 2.0 export in 0.03892922401428223 s
+
+Warning: BambooFence: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:49 | INFO: Starting glTF 2.0 export
+15:36:49 | INFO: Extracting primitive: ClayJar
+15:36:49 | WARNING: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:49 | INFO: Primitives created: 2
+15:36:49 | INFO: Finished glTF 2.0 export in 0.020296096801757812 s
+
+Warning: ClayJar: Could not calculate tangents. Please try to triangulate the mesh first.
+15:36:49 | INFO: Starting glTF 2.0 export
+15:36:49 | INFO: Extracting primitive: Taro
+15:36:49 | INFO: Primitives created: 3
+15:36:49 | INFO: Finished glTF 2.0 export in 0.0208132266998291 s
+
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

@@ -1,0 +1,33 @@
+00:02.578  blend            | Read blend: "E:\0_CorruptionSimulator\RiverVillage\QA\RS\rick.blend"
+E:\0_CorruptionSimulator\RiverVillage\Source\rs_optimize.py:10: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes=True
+SOURCE rick 205920 286
+OUTPUT CycleRickshaw 205920 19107 (2.54, 1.189, 2.072)
+INFO Draco is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at E:\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+21:23:40 | INFO: Starting glTF 2.0 export
+21:23:40 | INFO: Extracting primitive: CycleRickshaw
+21:23:41 | INFO: Primitives created: 2
+21:23:41 | INFO: Finished glTF 2.0 export in 0.36560750007629395 s
+00:16.266  blend            | Read blend: "E:\0_CorruptionSimulator\RiverVillage\QA\RS\bike.blend"
+E:\0_CorruptionSimulator\RiverVillage\Source\rs_optimize.py:10: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes=True
+
+SOURCE bike 36502 22
+OUTPUT BlackBicycle 36502 7340 (1.79, 0.696, 1.064)
+21:23:42 | INFO: Starting glTF 2.0 export
+21:23:42 | INFO: Extracting primitive: BlackBicycle
+21:23:42 | INFO: Primitives created: 4
+21:23:42 | INFO: Finished glTF 2.0 export in 0.07941389083862305 s
+00:17.641  blend            | Read blend: "E:\0_CorruptionSimulator\RiverVillage\QA\RS\well.blend"
+
+SOURCE well 147567 1
+OUTPUT TubeWell 147567 7394 (1.037, 0.248, 1.24)
+21:23:45 | INFO: Starting glTF 2.0 export
+21:23:45 | INFO: Extracting primitive: TubeWell
+21:23:45 | INFO: Primitives created: 2
+21:23:45 | INFO: Finished glTF 2.0 export in 0.207747220993042 s
+
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

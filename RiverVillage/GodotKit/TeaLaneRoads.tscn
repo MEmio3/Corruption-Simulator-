@@ -1,0 +1,3084 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="Buildings/H2_Rose.gltf" id="1"]
+[ext_resource type="PackedScene" path="Buildings/T_Tea.gltf" id="2"]
+[ext_resource type="PackedScene" path="Vegetation/Krishnachura_A.gltf" id="3"]
+[ext_resource type="PackedScene" path="Vegetation/Mango_A.gltf" id="4"]
+[ext_resource type="PackedScene" path="Vegetation/Mango_B.gltf" id="5"]
+[ext_resource type="PackedScene" path="Vegetation/Coconut.gltf" id="6"]
+[ext_resource type="PackedScene" path="Vegetation/Betel.gltf" id="7"]
+[ext_resource type="PackedScene" path="Parts/BambooFence.gltf" id="8"]
+[ext_resource type="PackedScene" path="Parts/PowerPole.gltf" id="9"]
+[ext_resource type="PackedScene" path="Parts/Cable8m.gltf" id="10"]
+[ext_resource type="PackedScene" path="Vegetation/Verge1.gltf" id="11"]
+[ext_resource type="PackedScene" path="Vegetation/Verge2.gltf" id="12"]
+[ext_resource type="PackedScene" path="Vegetation/Verge3.gltf" id="13"]
+ 
+[ext_resource type="PackedScene" path="Roads/Lane_Packed.gltf" id="road0"]
+[ext_resource type="PackedScene" path="Roads/Lane_Monsoon.gltf" id="road1"]
+[ext_resource type="PackedScene" path="Roads/Lane_Plain.gltf" id="road2"]
+[ext_resource type="PackedScene" path="Roads/Lane_Fade.gltf" id="road3"]
+[ext_resource type="PackedScene" path="Roads/Bend30.gltf" id="road4"]
+[ext_resource type="PackedScene" path="Roads/RutPool.gltf" id="road5"]
+[ext_resource type="PackedScene" path="Roads/Yard_4m.gltf" id="road6"]
+[ext_resource type="PackedScene" path="Roads/Shoulder.gltf" id="road7"]
+[ext_resource type="PackedScene" path="Roads/Drain_Earth.gltf" id="road8"]
+[ext_resource type="PackedScene" path="Roads/Drain30_Inner.gltf" id="road9"]
+[ext_resource type="PackedScene" path="Roads/Water30_Inner.gltf" id="road10"]
+[ext_resource type="PackedScene" path="Roads/Drain30_Outer.gltf" id="road11"]
+[ext_resource type="PackedScene" path="Roads/Water30_Outer.gltf" id="road12"]
+[ext_resource type="PackedScene" path="Roads/Drain_Water.gltf" id="road13"]
+[ext_resource type="PackedScene" path="Roads/Drain_BrickLip.gltf" id="road14"]
+[ext_resource type="PackedScene" path="Roads/Walkover_Sal.gltf" id="road15"]
+[ext_resource type="PackedScene" path="Roads/Walkover_Slab.gltf" id="road16"]
+[ext_resource type="PackedScene" path="Roads/Drain_Grate.gltf" id="road17"]
+[ext_resource type="PackedScene" path="Roads/Mud_Rim.gltf" id="road18"]
+[ext_resource type="PackedScene" path="Roads/Mud_Fill.gltf" id="road19"]
+[ext_resource type="PackedScene" path="Roads/Shingle_1.gltf" id="road20"]
+[ext_resource type="PackedScene" path="Roads/Shingle_2.gltf" id="road21"]
+[ext_resource type="PackedScene" path="Roads/Windfall.gltf" id="road22"]
+[sub_resource type="BoxShape3D" id="Roadbed"]
+size = Vector3(68,0.18,4)
+[sub_resource type="BoxShape3D" id="Frontage"]
+size = Vector3(68,0.18,32)
+[sub_resource type="BoxShape3D" id="Verge"]
+size = Vector3(68,0.18,32.9)
+[sub_resource type="BoxShape3D" id="DrainBed"]
+size = Vector3(68,0.18,0.9)
+[sub_resource type="BoxShape3D" id="Bridge0"]
+size = Vector3(1.615,0.18,1.14)
+[sub_resource type="BoxShape3D" id="Bridge1"]
+size = Vector3(4,0.18,1.14)
+[sub_resource type="BoxShape3D" id="Bridge2"]
+size = Vector3(1.615,0.18,1.14)
+[sub_resource type="BoxShape3D" id="Bridge3"]
+size = Vector3(0.8,0.18,1.14)
+
+[node name="TeaLaneRoads" type="Node3D"]
+[node name="Afternoon" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.66,-1.03,0)
+light_color = Color(1,0.86,0.69,1)
+light_energy = 1.65
+shadow_enabled = true
+
+
+[node name="H2_Rose_0" parent="." instance=ExtResource("1")]
+position = Vector3(-4, 0, -1)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="T_Tea_1" parent="." instance=ExtResource("2")]
+position = Vector3(7, 0, -1)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Krishnachura_A_2" parent="." instance=ExtResource("3")]
+position = Vector3(1.25, 0, -0.7)
+rotation = Vector3(0, 0.3, 0)
+scale = Vector3(0.96, 0.96, 0.96)
+
+[node name="Mango_A_3" parent="." instance=ExtResource("4")]
+position = Vector3(-9.65, 0, -0.5)
+rotation = Vector3(0, 1.1, 0)
+scale = Vector3(0.78, 0.78, 0.78)
+
+[node name="Mango_B_4" parent="." instance=ExtResource("5")]
+position = Vector3(13.8, 0, -2)
+rotation = Vector3(0, 2.1, 0)
+scale = Vector3(0.88, 0.88, 0.88)
+
+[node name="Coconut_5" parent="." instance=ExtResource("6")]
+position = Vector3(-5, 0, -5.5)
+rotation = Vector3(0, 1.3, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Coconut_6" parent="." instance=ExtResource("6")]
+position = Vector3(9.8, 0, -6)
+rotation = Vector3(0, 0.5, 0)
+scale = Vector3(0.68, 0.68, 0.68)
+
+[node name="Betel_7" parent="." instance=ExtResource("7")]
+position = Vector3(-2.6, 0, -5)
+rotation = Vector3(0, 1.4, 0)
+scale = Vector3(0.92, 0.92, 0.92)
+
+[node name="Betel_8" parent="." instance=ExtResource("7")]
+position = Vector3(-1.7, 0, -5)
+rotation = Vector3(0, -0.5, 0)
+scale = Vector3(0.74, 0.74, 0.74)
+
+[node name="Betel_9" parent="." instance=ExtResource("7")]
+position = Vector3(11.95, 0, -2.6)
+rotation = Vector3(0, 2, 0)
+scale = Vector3(0.78, 0.78, 0.78)
+
+[node name="Mango_A_10" parent="." instance=ExtResource("4")]
+position = Vector3(-28, 0, -16.01160376253296)
+rotation = Vector3(0, 1.7265041735000826, 0)
+scale = Vector3(0.8970735877545809, 0.8970735877545809, 0.8970735877545809)
+
+[node name="Betel_11" parent="." instance=ExtResource("7")]
+position = Vector3(-24, 0, -16.320149476316455)
+rotation = Vector3(0, 3.6749530259491405, 0)
+scale = Vector3(0.6008042030217421, 0.6008042030217421, 0.6008042030217421)
+
+[node name="Mango_B_12" parent="." instance=ExtResource("5")]
+position = Vector3(-20, 0, -15.625284060417918)
+rotation = Vector3(0, 0.06348705949595201, 0)
+scale = Vector3(0.9103085324105853, 0.9103085324105853, 0.9103085324105853)
+
+[node name="Mango_A_13" parent="." instance=ExtResource("4")]
+position = Vector3(-16, 0, -16.38692798153061)
+rotation = Vector3(0, 1.7724378551929683, 0)
+scale = Vector3(0.785204796844931, 0.785204796844931, 0.785204796844931)
+
+[node name="Mango_B_14" parent="." instance=ExtResource("5")]
+position = Vector3(-12, 0, -13.581913790178127)
+rotation = Vector3(0, 0.4013359169815707, 0)
+scale = Vector3(0.8320893336613575, 0.8320893336613575, 0.8320893336613575)
+
+[node name="Coconut_15" parent="." instance=ExtResource("6")]
+position = Vector3(-8, 0, -13.497385118092982)
+rotation = Vector3(0, 4.958183781232815, 0)
+scale = Vector3(0.8774646714201706, 0.8774646714201706, 0.8774646714201706)
+
+[node name="Mango_B_16" parent="." instance=ExtResource("5")]
+position = Vector3(-4, 0, -18.37165588875626)
+rotation = Vector3(0, 4.860292113677018, 0)
+scale = Vector3(0.6643233739136253, 0.6643233739136253, 0.6643233739136253)
+
+[node name="Betel_17" parent="." instance=ExtResource("7")]
+position = Vector3(0, 0, -15.40394785244371)
+rotation = Vector3(0, 3.864888970549751, 0)
+scale = Vector3(0.6277978613360602, 0.6277978613360602, 0.6277978613360602)
+
+[node name="Mango_B_18" parent="." instance=ExtResource("5")]
+position = Vector3(4, 0, -16.273008619409822)
+rotation = Vector3(0, 5.483803949135012, 0)
+scale = Vector3(0.8783503146605394, 0.8783503146605394, 0.8783503146605394)
+
+[node name="Mango_B_19" parent="." instance=ExtResource("5")]
+position = Vector3(8, 0, -18.681599977284343)
+rotation = Vector3(0, 2.9968911819110433, 0)
+scale = Vector3(0.7000955559193424, 0.7000955559193424, 0.7000955559193424)
+
+[node name="Coconut_20" parent="." instance=ExtResource("6")]
+position = Vector3(12, 0, -11.917721627590405)
+rotation = Vector3(0, 5.26144482029237, 0)
+scale = Vector3(0.6036347274613649, 0.6036347274613649, 0.6036347274613649)
+
+[node name="Coconut_21" parent="." instance=ExtResource("6")]
+position = Vector3(16, 0, -15.214631067215048)
+rotation = Vector3(0, 0.07997017218535496, 0)
+scale = Vector3(0.7641682706524884, 0.7641682706524884, 0.7641682706524884)
+
+[node name="Coconut_22" parent="." instance=ExtResource("6")]
+position = Vector3(20, 0, -15.483315722292494)
+rotation = Vector3(0, 4.491461985457919, 0)
+scale = Vector3(0.7625180783746259, 0.7625180783746259, 0.7625180783746259)
+
+[node name="Mango_A_23" parent="." instance=ExtResource("4")]
+position = Vector3(24, 0, -18.350282365615744)
+rotation = Vector3(0, 5.077841760501547, 0)
+scale = Vector3(0.74904566880261, 0.74904566880261, 0.74904566880261)
+
+[node name="Mango_B_24" parent="." instance=ExtResource("5")]
+position = Vector3(28, 0, -11.136853535141064)
+rotation = Vector3(0, 4.024340283739849, 0)
+scale = Vector3(0.5738222965204535, 0.5738222965204535, 0.5738222965204535)
+
+[node name="BambooFence_25" parent="." instance=ExtResource("8")]
+position = Vector3(-12, 0, 2.14)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_26" parent="." instance=ExtResource("8")]
+position = Vector3(-10, 0, 2.14)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_27" parent="." instance=ExtResource("8")]
+position = Vector3(-8, 0, 2.14)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_28" parent="." instance=ExtResource("8")]
+position = Vector3(1, 0, 2.14)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_29" parent="." instance=ExtResource("8")]
+position = Vector3(12, 0, 2.14)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_30" parent="." instance=ExtResource("8")]
+position = Vector3(14, 0, 2.14)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="PowerPole_31" parent="." instance=ExtResource("9")]
+position = Vector3(-15.68, 0, 3.22)
+rotation = Vector3(0, -1.5707963267948966, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="PowerPole_32" parent="." instance=ExtResource("9")]
+position = Vector3(-7.68, 0, 3.22)
+rotation = Vector3(0, -1.5707963267948966, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Cable8m_33" parent="." instance=ExtResource("10")]
+position = Vector3(-15.68, 6.12, 3.22)
+rotation = Vector3(0, -1.5707963267948966, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_34" parent="." instance=ExtResource("8")]
+position = Vector3(-16, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_35" parent="." instance=ExtResource("8")]
+position = Vector3(-14, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_36" parent="." instance=ExtResource("8")]
+position = Vector3(-12, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_37" parent="." instance=ExtResource("8")]
+position = Vector3(-10, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_38" parent="." instance=ExtResource("8")]
+position = Vector3(-8, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_39" parent="." instance=ExtResource("8")]
+position = Vector3(-6, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_40" parent="." instance=ExtResource("8")]
+position = Vector3(-4, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_41" parent="." instance=ExtResource("8")]
+position = Vector3(-2, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_42" parent="." instance=ExtResource("8")]
+position = Vector3(0, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_43" parent="." instance=ExtResource("8")]
+position = Vector3(2, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_44" parent="." instance=ExtResource("8")]
+position = Vector3(4, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_45" parent="." instance=ExtResource("8")]
+position = Vector3(6, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_46" parent="." instance=ExtResource("8")]
+position = Vector3(8, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_47" parent="." instance=ExtResource("8")]
+position = Vector3(10, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_48" parent="." instance=ExtResource("8")]
+position = Vector3(12, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_49" parent="." instance=ExtResource("8")]
+position = Vector3(14, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_50" parent="." instance=ExtResource("8")]
+position = Vector3(16, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_51" parent="." instance=ExtResource("8")]
+position = Vector3(18, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_52" parent="." instance=ExtResource("8")]
+position = Vector3(20, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BambooFence_53" parent="." instance=ExtResource("8")]
+position = Vector3(22, 0, -8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Verge1_54" parent="." instance=ExtResource("11")]
+position = Vector3(-1.9616118723636609, -0.025, 0.5159791992443943)
+rotation = Vector3(0, 2.1876186216315654, 0)
+scale = Vector3(0.6092762725377411, 0.6092762725377411, 0.6092762725377411)
+
+[node name="Verge2_55" parent="." instance=ExtResource("12")]
+position = Vector3(-7.795435112496797, -0.025, 1.1501750202967291)
+rotation = Vector3(0, 4.629181354156872, 0)
+scale = Vector3(1.060648614045666, 1.060648614045666, 1.060648614045666)
+
+[node name="Verge2_56" parent="." instance=ExtResource("12")]
+position = Vector3(-1.3405317692338217, -0.025, 1.3249694667770426)
+rotation = Vector3(0, 0.7325288107028847, 0)
+scale = Vector3(0.8834072768240324, 0.8834072768240324, 0.8834072768240324)
+
+[node name="Verge1_57" parent="." instance=ExtResource("11")]
+position = Vector3(-1.3128236522909433, -0.025, 1.1137993818015768)
+rotation = Vector3(0, 3.869713772752719, 0)
+scale = Vector3(1.169061822134347, 1.169061822134347, 1.169061822134347)
+
+[node name="Verge2_58" parent="." instance=ExtResource("12")]
+position = Vector3(11.731386016763375, -0.025, -0.7817509931159621)
+rotation = Vector3(0, 2.64358328739812, 0)
+scale = Vector3(0.7847954986655563, 0.7847954986655563, 0.7847954986655563)
+
+[node name="Verge1_59" parent="." instance=ExtResource("11")]
+position = Vector3(11.21567615065481, -0.025, -1.9939720480017313)
+rotation = Vector3(0, 4.2848520521407405, 0)
+scale = Vector3(1.0236117585635949, 1.0236117585635949, 1.0236117585635949)
+
+[node name="Verge1_60" parent="." instance=ExtResource("11")]
+position = Vector3(-7.829600943510959, -0.025, -2.2713601520013893)
+rotation = Vector3(0, 1.0606441369315833, 0)
+scale = Vector3(0.5966137788373281, 0.5966137788373281, 0.5966137788373281)
+
+[node name="Verge1_61" parent="." instance=ExtResource("11")]
+position = Vector3(-1.296818688009279, -0.025, -0.10436950516522892)
+rotation = Vector3(0, 1.3304702378929119, 0)
+scale = Vector3(0.8132452807976398, 0.8132452807976398, 0.8132452807976398)
+
+[node name="Verge3_62" parent="." instance=ExtResource("13")]
+position = Vector3(2.6092041909588555, -0.025, 1.4036020054566087)
+rotation = Vector3(0, 5.627452201917507, 0)
+scale = Vector3(0.6739146275752549, 0.6739146275752549, 0.6739146275752549)
+
+[node name="Verge3_63" parent="." instance=ExtResource("13")]
+position = Vector3(11.570119242457423, -0.025, -0.1498847102472336)
+rotation = Vector3(0, 0.06175876906013622, 0)
+scale = Vector3(1.2093561777089257, 1.2093561777089257, 1.2093561777089257)
+
+[node name="Verge3_64" parent="." instance=ExtResource("13")]
+position = Vector3(-7.230421201744473, -0.025, -1.3709668882199817)
+rotation = Vector3(0, 2.56820381095764, 0)
+scale = Vector3(0.6265204713778467, 0.6265204713778467, 0.6265204713778467)
+
+[node name="Verge2_65" parent="." instance=ExtResource("12")]
+position = Vector3(-1.3078859362067483, -0.025, -0.17175540925229837)
+rotation = Vector3(0, 3.8380596994770206, 0)
+scale = Vector3(0.5643643431368759, 0.5643643431368759, 0.5643643431368759)
+
+[node name="Verge2_66" parent="." instance=ExtResource("12")]
+position = Vector3(11.41241197058537, -0.025, -2.4052574465168077)
+rotation = Vector3(0, 1.0070836208116147, 0)
+scale = Vector3(1.021579073680143, 1.021579073680143, 1.021579073680143)
+
+[node name="Verge3_67" parent="." instance=ExtResource("13")]
+position = Vector3(2.1679832783926476, -0.025, -0.18718810894799143)
+rotation = Vector3(0, 3.9265389944206484, 0)
+scale = Vector3(0.8135443075190911, 0.8135443075190911, 0.8135443075190911)
+
+[node name="Verge3_68" parent="." instance=ExtResource("13")]
+position = Vector3(-7.78493531358276, -0.025, -2.344226382127484)
+rotation = Vector3(0, 4.729393184416012, 0)
+scale = Vector3(0.6404266565534106, 0.6404266565534106, 0.6404266565534106)
+
+[node name="Verge1_69" parent="." instance=ExtResource("11")]
+position = Vector3(-7.3737516293424274, -0.025, 0.49923195767136797)
+rotation = Vector3(0, 2.9595583001213015, 0)
+scale = Vector3(0.5510475313205927, 0.5510475313205927, 0.5510475313205927)
+
+[node name="Verge3_70" parent="." instance=ExtResource("13")]
+position = Vector3(-1.551064224220541, -0.025, 0.5353789536348692)
+rotation = Vector3(0, 4.467283684154164, 0)
+scale = Vector3(0.7255063713381009, 0.7255063713381009, 0.7255063713381009)
+
+[node name="Verge1_71" parent="." instance=ExtResource("11")]
+position = Vector3(2.4158352271422574, -0.025, 0.12103233905850352)
+rotation = Vector3(0, 1.315095080047583, 0)
+scale = Vector3(1.0456577703745076, 1.0456577703745076, 1.0456577703745076)
+
+[node name="Verge1_72" parent="." instance=ExtResource("11")]
+position = Vector3(-1.9623715605786267, -0.025, 2.0188599928890305)
+rotation = Vector3(0, 5.201502740704984, 0)
+scale = Vector3(0.7545118443879828, 0.7545118443879828, 0.7545118443879828)
+
+[node name="Verge1_73" parent="." instance=ExtResource("11")]
+position = Vector3(11.4880854156793, -0.025, -1.3675505311730571)
+rotation = Vector3(0, 1.186493743481113, 0)
+scale = Vector3(0.7634921250069044, 0.7634921250069044, 0.7634921250069044)
+
+[node name="Verge1_74" parent="." instance=ExtResource("11")]
+position = Vector3(-1.6275877518125959, -0.025, -2.409053173294691)
+rotation = Vector3(0, 4.9266483424847145, 0)
+scale = Vector3(1.0763822685968556, 1.0763822685968556, 1.0763822685968556)
+
+[node name="Verge3_75" parent="." instance=ExtResource("13")]
+position = Vector3(11.367832969784107, -0.025, -1.1481875395670174)
+rotation = Vector3(0, 3.2736978806821195, 0)
+scale = Vector3(0.9072069551664189, 0.9072069551664189, 0.9072069551664189)
+
+[node name="Verge2_76" parent="." instance=ExtResource("12")]
+position = Vector3(-7.779601180099558, -0.025, -1.7284480180106505)
+rotation = Vector3(0, 5.880640937418974, 0)
+scale = Vector3(0.7561383090322391, 0.7561383090322391, 0.7561383090322391)
+
+[node name="Verge2_77" parent="." instance=ExtResource("12")]
+position = Vector3(11.57848953819879, -0.025, -1.0932742969758338)
+rotation = Vector3(0, 3.322206314703415, 0)
+scale = Vector3(0.9351234502767198, 0.9351234502767198, 0.9351234502767198)
+
+[node name="Verge3_78" parent="." instance=ExtResource("13")]
+position = Vector3(-7.583932538317414, -0.025, 0.978829569520991)
+rotation = Vector3(0, 3.0314397561437962, 0)
+scale = Vector3(0.6305080390082309, 0.6305080390082309, 0.6305080390082309)
+
+[node name="Verge2_79" parent="." instance=ExtResource("12")]
+position = Vector3(11.79464288911828, -0.025, -0.36655994677097503)
+rotation = Vector3(0, 3.301491108966621, 0)
+scale = Vector3(0.6246753613409032, 0.6246753613409032, 0.6246753613409032)
+
+[node name="Verge2_80" parent="." instance=ExtResource("12")]
+position = Vector3(2.0466723707018404, -0.025, 1.6771064108334173)
+rotation = Vector3(0, 4.138161219233131, 0)
+scale = Vector3(0.6898501280476041, 0.6898501280476041, 0.6898501280476041)
+
+[node name="Verge3_81" parent="." instance=ExtResource("13")]
+position = Vector3(11.736140390914358, -0.025, -1.341159574177857)
+rotation = Vector3(0, 2.5674647541238285, 0)
+scale = Vector3(0.6040605763427502, 0.6040605763427502, 0.6040605763427502)
+
+[node name="Verge1_82" parent="." instance=ExtResource("11")]
+position = Vector3(11.776920893733342, -0.025, -0.575977770638985)
+rotation = Vector3(0, 2.4467300049763097, 0)
+scale = Vector3(0.595858126860018, 0.595858126860018, 0.595858126860018)
+
+[node name="Verge1_83" parent="." instance=ExtResource("11")]
+position = Vector3(-7.523505786786611, -0.025, -1.4760318404571784)
+rotation = Vector3(0, 5.091369211379802, 0)
+scale = Vector3(0.8721708486127802, 0.8721708486127802, 0.8721708486127802)
+
+[node name="Verge1_84" parent="." instance=ExtResource("11")]
+position = Vector3(-1.6805135963380935, -0.025, 0.6654861898552769)
+rotation = Vector3(0, 2.6491124980882104, 0)
+scale = Vector3(0.5783273672273045, 0.5783273672273045, 0.5783273672273045)
+
+[node name="Verge3_85" parent="." instance=ExtResource("13")]
+position = Vector3(11.47060537910928, -0.025, -2.4382022198338356)
+rotation = Vector3(0, 0.5902514026160719, 0)
+scale = Vector3(0.7100606786740744, 0.7100606786740744, 0.7100606786740744)
+
+[node name="Verge1_86" parent="." instance=ExtResource("11")]
+position = Vector3(2.1734561057012525, -0.025, -0.8553593563728636)
+rotation = Vector3(0, 5.26525017437217, 0)
+scale = Vector3(0.8822485899049409, 0.8822485899049409, 0.8822485899049409)
+
+[node name="Verge1_87" parent="." instance=ExtResource("11")]
+position = Vector3(-1.9988382712881383, -0.025, 0.12051468794159681)
+rotation = Vector3(0, 1.6852114954425774, 0)
+scale = Vector3(0.6559010759025445, 0.6559010759025445, 0.6559010759025445)
+
+[node name="Verge1_88" parent="." instance=ExtResource("11")]
+position = Vector3(-1.960984624921983, -0.025, 1.825318557201534)
+rotation = Vector3(0, 3.5157243126684747, 0)
+scale = Vector3(0.7687708513046887, 0.7687708513046887, 0.7687708513046887)
+
+[node name="Verge1_89" parent="." instance=ExtResource("11")]
+position = Vector3(-1.9048030037233916, -0.025, -1.9690114442447189)
+rotation = Vector3(0, 0.265942507391967, 0)
+scale = Vector3(0.771234522532632, 0.771234522532632, 0.771234522532632)
+
+[node name="Verge3_90" parent="." instance=ExtResource("13")]
+position = Vector3(11.744080012575832, -0.025, -0.12028119534613202)
+rotation = Vector3(0, 2.078131265705283, 0)
+scale = Vector3(1.1830524321393867, 1.1830524321393867, 1.1830524321393867)
+
+[node name="Verge2_91" parent="." instance=ExtResource("12")]
+position = Vector3(11.298315812210298, -0.025, -1.7952700583109311)
+rotation = Vector3(0, 5.3551334889695825, 0)
+scale = Vector3(0.9957015167963594, 0.9957015167963594, 0.9957015167963594)
+
+[node name="Verge3_92" parent="." instance=ExtResource("13")]
+position = Vector3(11.505063720647804, -0.025, 0.021811053341808773)
+rotation = Vector3(0, 5.05681445337609, 0)
+scale = Vector3(0.9718955197187062, 0.9718955197187062, 0.9718955197187062)
+
+[node name="Verge1_93" parent="." instance=ExtResource("11")]
+position = Vector3(11.435375037677144, -0.025, 0.7052046760275263)
+rotation = Vector3(0, 2.18028313892324, 0)
+scale = Vector3(0.6800591435380536, 0.6800591435380536, 0.6800591435380536)
+
+[node name="Verge3_94" parent="." instance=ExtResource("13")]
+position = Vector3(-7.255861045843386, -0.025, -1.6727110985260216)
+rotation = Vector3(0, 4.83063441063203, 0)
+scale = Vector3(1.114488013460718, 1.114488013460718, 1.114488013460718)
+
+[node name="Verge2_95" parent="." instance=ExtResource("12")]
+position = Vector3(2.7263267847946167, -0.025, 1.9388931860046243)
+rotation = Vector3(0, 4.041104931008294, 0)
+scale = Vector3(0.6380469140306585, 0.6380469140306585, 0.6380469140306585)
+
+[node name="Verge3_96" parent="." instance=ExtResource("13")]
+position = Vector3(2.23537705219701, -0.025, 1.9576246892053177)
+rotation = Vector3(0, 3.3554213354560027, 0)
+scale = Vector3(1.0933177655567494, 1.0933177655567494, 1.0933177655567494)
+
+[node name="Verge1_97" parent="." instance=ExtResource("11")]
+position = Vector3(-7.8614486799194045, -0.025, -2.3984030334689286)
+rotation = Vector3(0, 1.8227513943825002, 0)
+scale = Vector3(0.7779929066403591, 0.7779929066403591, 0.7779929066403591)
+
+[node name="Verge1_98" parent="." instance=ExtResource("11")]
+position = Vector3(-1.8329541170649093, -0.025, 0.9692031588038716)
+rotation = Vector3(0, 5.147253129620074, 0)
+scale = Vector3(0.9777250572659395, 0.9777250572659395, 0.9777250572659395)
+
+[node name="Verge2_99" parent="." instance=ExtResource("12")]
+position = Vector3(-7.7579573206465495, -0.025, -0.7858232181357274)
+rotation = Vector3(0, 0.4570242211055362, 0)
+scale = Vector3(0.7381845504465898, 0.7381845504465898, 0.7381845504465898)
+
+[node name="Verge2_100" parent="." instance=ExtResource("12")]
+position = Vector3(2.5896815773903565, -0.025, -0.6082294444746368)
+rotation = Vector3(0, 5.786215027351819, 0)
+scale = Vector3(0.9885621776520188, 0.9885621776520188, 0.9885621776520188)
+
+[node name="Verge1_101" parent="." instance=ExtResource("11")]
+position = Vector3(-7.315539123784529, -0.025, -0.03986513894117616)
+rotation = Vector3(0, 2.0297191291074923, 0)
+scale = Vector3(0.6962639138387141, 0.6962639138387141, 0.6962639138387141)
+
+[node name="Verge2_102" parent="." instance=ExtResource("12")]
+position = Vector3(2.0680461352281276, -0.025, -1.5784917811306394)
+rotation = Vector3(0, 5.569742472648891, 0)
+scale = Vector3(0.5715769600934508, 0.5715769600934508, 0.5715769600934508)
+
+[node name="Verge1_103" parent="." instance=ExtResource("11")]
+position = Vector3(2.7183680891470936, -0.025, -1.8232641000588465)
+rotation = Vector3(0, 2.8191382338285855, 0)
+scale = Vector3(1.1086489618581774, 1.1086489618581774, 1.1086489618581774)
+
+[node name="Verge1_104" parent="." instance=ExtResource("11")]
+position = Vector3(-1.762129173473958, -0.025, -1.894631241026747)
+rotation = Vector3(0, 2.2287093204413897, 0)
+scale = Vector3(0.6599236018704032, 0.6599236018704032, 0.6599236018704032)
+
+[node name="Verge2_105" parent="." instance=ExtResource("12")]
+position = Vector3(-1.9828932868509064, -0.025, -1.0367517537627444)
+rotation = Vector3(0, 4.2574463197089, 0)
+scale = Vector3(0.9748344420801842, 0.9748344420801842, 0.9748344420801842)
+
+[node name="Verge1_106" parent="." instance=ExtResource("11")]
+position = Vector3(-1.3371337638266145, -0.025, -1.944550921451421)
+rotation = Vector3(0, 4.14488188490942, 0)
+scale = Vector3(0.6732178613743718, 0.6732178613743718, 0.6732178613743718)
+
+[node name="Verge2_107" parent="." instance=ExtResource("12")]
+position = Vector3(2.402514326027594, -0.025, -0.6317825120259171)
+rotation = Vector3(0, 2.243693178214518, 0)
+scale = Vector3(0.9174013651752402, 0.9174013651752402, 0.9174013651752402)
+
+[node name="Verge1_108" parent="." instance=ExtResource("11")]
+position = Vector3(11.752313255039207, -0.025, -0.9134089634882443)
+rotation = Vector3(0, 2.422073228138829, 0)
+scale = Vector3(0.9805504600015147, 0.9805504600015147, 0.9805504600015147)
+
+[node name="Verge2_109" parent="." instance=ExtResource("12")]
+position = Vector3(-1.5676450884223712, -0.025, -1.3361949759397946)
+rotation = Vector3(0, 5.543473668794925, 0)
+scale = Vector3(0.9448395313018444, 0.9448395313018444, 0.9448395313018444)
+
+[node name="Verge1_110" parent="." instance=ExtResource("11")]
+position = Vector3(-7.814368084875559, -0.025, 1.4855015106159755)
+rotation = Vector3(0, 1.0866684629448455, 0)
+scale = Vector3(0.9807178995608916, 0.9807178995608916, 0.9807178995608916)
+
+[node name="Verge2_111" parent="." instance=ExtResource("12")]
+position = Vector3(2.401448403057681, -0.025, 0.7775397751908355)
+rotation = Vector3(0, 1.1493702083516724, 0)
+scale = Vector3(0.752889936229974, 0.752889936229974, 0.752889936229974)
+
+[node name="Verge1_112" parent="." instance=ExtResource("11")]
+position = Vector3(2.2458691286563033, -0.025, -0.6801220880153234)
+rotation = Vector3(0, 5.4693093401861645, 0)
+scale = Vector3(0.5618302644144394, 0.5618302644144394, 0.5618302644144394)
+
+[node name="Verge1_113" parent="." instance=ExtResource("11")]
+position = Vector3(-7.173296054081144, -0.025, -1.23550042372697)
+rotation = Vector3(0, 4.394445386164443, 0)
+scale = Vector3(0.7818883536883894, 0.7818883536883894, 0.7818883536883894)
+
+[node name="Verge2_114" parent="." instance=ExtResource("12")]
+position = Vector3(2.3837305324304108, -0.025, -1.6622002566891596)
+rotation = Vector3(0, 4.461192030411463, 0)
+scale = Vector3(0.7628405862825846, 0.7628405862825846, 0.7628405862825846)
+
+[node name="Verge2_115" parent="." instance=ExtResource("12")]
+position = Vector3(-1.9885466510253162, -0.025, -1.4616581963898265)
+rotation = Vector3(0, 5.432297851823646, 0)
+scale = Vector3(1.0389768644619881, 1.0389768644619881, 1.0389768644619881)
+
+[node name="Verge1_116" parent="." instance=ExtResource("11")]
+position = Vector3(2.7274617081474486, -0.025, 0.5072461727477566)
+rotation = Vector3(0, 3.327486144228481, 0)
+scale = Vector3(0.8452560737361481, 0.8452560737361481, 0.8452560737361481)
+
+[node name="Verge2_117" parent="." instance=ExtResource("12")]
+position = Vector3(2.508746914936405, -0.025, -1.908857168029535)
+rotation = Vector3(0, 4.2123184761558035, 0)
+scale = Vector3(1.0013320211140413, 1.0013320211140413, 1.0013320211140413)
+
+[node name="Verge1_118" parent="." instance=ExtResource("11")]
+position = Vector3(11.482447454291789, -0.025, -0.36627731010430553)
+rotation = Vector3(0, 4.791538854607113, 0)
+scale = Vector3(0.9383650822623735, 0.9383650822623735, 0.9383650822623735)
+
+[node name="Verge2_119" parent="." instance=ExtResource("12")]
+position = Vector3(13.036559091466781, -0.025, 2.4557171515507035)
+rotation = Vector3(0, 1.2626351349183582, 0)
+scale = Vector3(0.7975182158323704, 0.7975182158323704, 0.7975182158323704)
+
+[node name="Verge3_120" parent="." instance=ExtResource("13")]
+position = Vector3(-14.70347471003161, -0.025, 3.7242685684847023)
+rotation = Vector3(0, 4.268662007505203, 0)
+scale = Vector3(0.6850183268586629, 0.6850183268586629, 0.6850183268586629)
+
+[node name="Verge2_121" parent="." instance=ExtResource("12")]
+position = Vector3(1.8507655201451385, -0.025, 2.4356985080443967)
+rotation = Vector3(0, 5.343650439216491, 0)
+scale = Vector3(0.48025095844112414, 0.48025095844112414, 0.48025095844112414)
+
+[node name="Verge3_122" parent="." instance=ExtResource("13")]
+position = Vector3(14.256591282250948, -0.025, 3.4219383916121866)
+rotation = Vector3(0, 5.625292360360431, 0)
+scale = Vector3(0.6273088607104707, 0.6273088607104707, 0.6273088607104707)
+
+[node name="Verge2_123" parent="." instance=ExtResource("12")]
+position = Vector3(-9.797732495573584, -0.025, 3.417032762886299)
+rotation = Vector3(0, 1.3602771673588936, 0)
+scale = Vector3(0.8662192431036826, 0.8662192431036826, 0.8662192431036826)
+
+[node name="Verge1_124" parent="." instance=ExtResource("11")]
+position = Vector3(11.606916961561065, -0.025, 3.965926508902373)
+rotation = Vector3(0, 2.9956917670730276, 0)
+scale = Vector3(0.6756188621702751, 0.6756188621702751, 0.6756188621702751)
+
+[node name="Verge3_125" parent="." instance=ExtResource("13")]
+position = Vector3(-0.9988563327462217, -0.025, 3.5717847901351982)
+rotation = Vector3(0, 1.106210371183514, 0)
+scale = Vector3(0.8322684457272472, 0.8322684457272472, 0.8322684457272472)
+
+[node name="Verge1_126" parent="." instance=ExtResource("11")]
+position = Vector3(0.8775575439169074, -0.025, 3.2361135824425284)
+rotation = Vector3(0, 5.717230655926338, 0)
+scale = Vector3(0.44681591030458867, 0.44681591030458867, 0.44681591030458867)
+
+[node name="Verge3_127" parent="." instance=ExtResource("13")]
+position = Vector3(-12.097314892561862, -0.025, 3.8346694193399466)
+rotation = Vector3(0, 3.3619882158222376, 0)
+scale = Vector3(0.7701598024411993, 0.7701598024411993, 0.7701598024411993)
+
+[node name="Verge1_128" parent="." instance=ExtResource("11")]
+position = Vector3(0.48871904362941265, -0.025, 3.0205622538676327)
+rotation = Vector3(0, 3.0477865669325714, 0)
+scale = Vector3(0.694656988404385, 0.694656988404385, 0.694656988404385)
+
+[node name="Verge2_129" parent="." instance=ExtResource("12")]
+position = Vector3(-14.073039460919706, -0.025, 2.37431189737343)
+rotation = Vector3(0, 4.969033688994393, 0)
+scale = Vector3(0.5592941107511095, 0.5592941107511095, 0.5592941107511095)
+
+[node name="Verge1_130" parent="." instance=ExtResource("11")]
+position = Vector3(-10.552451404661658, -0.025, 3.6186437853646147)
+rotation = Vector3(0, 1.5275516252883152, 0)
+scale = Vector3(0.7928612375576842, 0.7928612375576842, 0.7928612375576842)
+
+[node name="Verge3_131" parent="." instance=ExtResource("13")]
+position = Vector3(-1.7599467583174384, -0.025, 3.6859305431214127)
+rotation = Vector3(0, 4.606099409333707, 0)
+scale = Vector3(0.5188814670842615, 0.5188814670842615, 0.5188814670842615)
+
+[node name="Verge3_132" parent="." instance=ExtResource("13")]
+position = Vector3(13.0520845085371, -0.025, 2.777125630755143)
+rotation = Vector3(0, 4.070426832580866, 0)
+scale = Vector3(0.45227305012225816, 0.45227305012225816, 0.45227305012225816)
+
+[node name="Verge1_133" parent="." instance=ExtResource("11")]
+position = Vector3(13.1237271182262, -0.025, 3.6401383809361576)
+rotation = Vector3(0, 1.9054823209076832, 0)
+scale = Vector3(0.5130497003764004, 0.5130497003764004, 0.5130497003764004)
+
+[node name="Verge1_134" parent="." instance=ExtResource("11")]
+position = Vector3(2.156149369093569, -0.025, 3.304207428893778)
+rotation = Vector3(0, 3.835908432096714, 0)
+scale = Vector3(0.9112316437001866, 0.9112316437001866, 0.9112316437001866)
+
+[node name="Verge2_135" parent="." instance=ExtResource("12")]
+position = Vector3(-0.6802933232137836, -0.025, 2.7532830865530005)
+rotation = Vector3(0, 3.7292727749910926, 0)
+scale = Vector3(0.5911713265069948, 0.5911713265069948, 0.5911713265069948)
+
+[node name="Verge3_136" parent="." instance=ExtResource("13")]
+position = Vector3(-9.759205634547271, -0.025, 3.9379802789005467)
+rotation = Vector3(0, 0.6559502925172431, 0)
+scale = Vector3(0.6854827158479454, 0.6854827158479454, 0.6854827158479454)
+
+[node name="Verge1_137" parent="." instance=ExtResource("11")]
+position = Vector3(-14.559450697402742, -0.025, 2.8710824585297745)
+rotation = Vector3(0, 3.5469576776617115, 0)
+scale = Vector3(0.5187119755431304, 0.5187119755431304, 0.5187119755431304)
+
+[node name="Verge1_138" parent="." instance=ExtResource("11")]
+position = Vector3(-11.516188190489903, -0.025, 3.43366148279982)
+rotation = Vector3(0, 2.809595130936618, 0)
+scale = Vector3(0.4372327707851016, 0.4372327707851016, 0.4372327707851016)
+
+[node name="Verge2_139" parent="." instance=ExtResource("12")]
+position = Vector3(12.44862399381217, -0.025, 3.8347007381332214)
+rotation = Vector3(0, 5.4127351817134945, 0)
+scale = Vector3(0.6481548243427628, 0.6481548243427628, 0.6481548243427628)
+
+[node name="Verge2_140" parent="." instance=ExtResource("12")]
+position = Vector3(-7.8713817089276406, -0.025, 2.742610713336627)
+rotation = Vector3(0, 1.552868028894322, 0)
+scale = Vector3(0.4486974416338899, 0.4486974416338899, 0.4486974416338899)
+
+[node name="Verge3_141" parent="." instance=ExtResource("13")]
+position = Vector3(15.254741515521317, -0.025, 2.8791616002301312)
+rotation = Vector3(0, 5.338059256841784, 0)
+scale = Vector3(0.6989778314357418, 0.6989778314357418, 0.6989778314357418)
+
+[node name="Verge3_142" parent="." instance=ExtResource("13")]
+position = Vector3(-1.369634332417764, -0.025, 3.903937239624892)
+rotation = Vector3(0, 5.22239450080197, 0)
+scale = Vector3(0.6919695006925275, 0.6919695006925275, 0.6919695006925275)
+
+[node name="Verge3_143" parent="." instance=ExtResource("13")]
+position = Vector3(-5.957910327684944, -0.025, 3.7116530529007354)
+rotation = Vector3(0, 5.28505518034113, 0)
+scale = Vector3(0.8865014321316472, 0.8865014321316472, 0.8865014321316472)
+
+[node name="Verge2_144" parent="." instance=ExtResource("12")]
+position = Vector3(-0.6507598310958045, -0.025, 2.35966206179833)
+rotation = Vector3(0, 5.534536111917802, 0)
+scale = Vector3(0.8718170713707264, 0.8718170713707264, 0.8718170713707264)
+
+[node name="Verge3_145" parent="." instance=ExtResource("13")]
+position = Vector3(-14.99535112996828, -0.025, 2.862400876216361)
+rotation = Vector3(0, 2.345749436499398, 0)
+scale = Vector3(0.597972778304417, 0.597972778304417, 0.597972778304417)
+
+[node name="Verge2_146" parent="." instance=ExtResource("12")]
+position = Vector3(15.87083693938795, -0.025, 2.5458031021925516)
+rotation = Vector3(0, 5.411194297348007, 0)
+scale = Vector3(0.7753085697062254, 0.7753085697062254, 0.7753085697062254)
+
+[node name="Verge2_147" parent="." instance=ExtResource("12")]
+position = Vector3(-10.993608294678069, -0.025, 3.3516158317365594)
+rotation = Vector3(0, 1.70078941442578, 0)
+scale = Vector3(0.6885042466440234, 0.6885042466440234, 0.6885042466440234)
+
+[node name="Verge3_148" parent="." instance=ExtResource("13")]
+position = Vector3(-14.342666560605137, -0.025, 3.259194619134284)
+rotation = Vector3(0, 4.08583402851002, 0)
+scale = Vector3(0.5505293815682764, 0.5505293815682764, 0.5505293815682764)
+
+[node name="Verge1_149" parent="." instance=ExtResource("11")]
+position = Vector3(-8.313927614179468, -0.025, 3.5296473848960632)
+rotation = Vector3(0, 3.8377696058787545, 0)
+scale = Vector3(0.6336790515892223, 0.6336790515892223, 0.6336790515892223)
+
+[node name="Verge3_150" parent="." instance=ExtResource("13")]
+position = Vector3(13.676605380485547, -0.025, 3.4044762177570886)
+rotation = Vector3(0, 1.3170303065548778, 0)
+scale = Vector3(0.6195423180123587, 0.6195423180123587, 0.6195423180123587)
+
+[node name="Verge1_151" parent="." instance=ExtResource("11")]
+position = Vector3(14.403494089670996, -0.025, 3.7471397479332387)
+rotation = Vector3(0, 4.849929430899817, 0)
+scale = Vector3(0.4619964915401966, 0.4619964915401966, 0.4619964915401966)
+
+[node name="Verge1_152" parent="." instance=ExtResource("11")]
+position = Vector3(-14.067343320402502, -0.025, 2.321585322663023)
+rotation = Vector3(0, 4.440967994140574, 0)
+scale = Vector3(0.6508536629920983, 0.6508536629920983, 0.6508536629920983)
+
+[node name="Verge3_153" parent="." instance=ExtResource("13")]
+position = Vector3(-12.963164895441308, -0.025, 2.742805315023692)
+rotation = Vector3(0, 3.3429372688904553, 0)
+scale = Vector3(0.4846192457699554, 0.4846192457699554, 0.4846192457699554)
+
+[node name="Verge3_154" parent="." instance=ExtResource("13")]
+position = Vector3(12.104345321523859, -0.025, 3.66706428396754)
+rotation = Vector3(0, 4.282973924241246, 0)
+scale = Vector3(0.4489910169107998, 0.4489910169107998, 0.4489910169107998)
+
+[node name="Verge2_155" parent="." instance=ExtResource("12")]
+position = Vector3(-0.20073875946445874, -0.025, 3.894677838087293)
+rotation = Vector3(0, 4.777423165372233, 0)
+scale = Vector3(0.5595742564718456, 0.5595742564718456, 0.5595742564718456)
+
+[node name="Verge3_156" parent="." instance=ExtResource("13")]
+position = Vector3(14.44967641122695, -0.025, 3.7682619454257633)
+rotation = Vector3(0, 2.8475661044679077, 0)
+scale = Vector3(0.6061056974589711, 0.6061056974589711, 0.6061056974589711)
+
+[node name="Verge3_157" parent="." instance=ExtResource("13")]
+position = Vector3(-1.7013401224642148, -0.025, 3.72911669751203)
+rotation = Vector3(0, 2.275929942425573, 0)
+scale = Vector3(0.7313628777035622, 0.7313628777035622, 0.7313628777035622)
+
+[node name="Verge1_158" parent="." instance=ExtResource("11")]
+position = Vector3(-13.182596808378065, -0.025, 2.669662745020464)
+rotation = Vector3(0, 4.191245059454484, 0)
+scale = Vector3(0.838301657388985, 0.838301657388985, 0.838301657388985)
+
+[node name="Verge1_159" parent="." instance=ExtResource("11")]
+position = Vector3(-9.336348068019827, -0.025, 3.4309088532680474)
+rotation = Vector3(0, 2.805994649959346, 0)
+scale = Vector3(0.7837515445326229, 0.7837515445326229, 0.7837515445326229)
+
+[node name="Verge3_160" parent="." instance=ExtResource("13")]
+position = Vector3(-12.891612123204931, -0.025, 3.5266708916970195)
+rotation = Vector3(0, 0.8622262948292783, 0)
+scale = Vector3(0.42764630871076414, 0.42764630871076414, 0.42764630871076414)
+
+[node name="Verge1_161" parent="." instance=ExtResource("11")]
+position = Vector3(-7.199426145956691, -0.025, 3.476249796736904)
+rotation = Vector3(0, 5.390665263101331, 0)
+scale = Vector3(0.837091046907291, 0.837091046907291, 0.837091046907291)
+
+[node name="Verge2_162" parent="." instance=ExtResource("12")]
+position = Vector3(11.802760317413473, -0.025, 3.2255293655096224)
+rotation = Vector3(0, 1.2039672657983613, 0)
+scale = Vector3(0.9193967278699241, 0.9193967278699241, 0.9193967278699241)
+
+[node name="Verge3_163" parent="." instance=ExtResource("13")]
+position = Vector3(-8.960423388788, -0.025, 3.2934237386341545)
+rotation = Vector3(0, 3.2441034393958086, 0)
+scale = Vector3(0.8165918401739506, 0.8165918401739506, 0.8165918401739506)
+
+[node name="Verge3_164" parent="." instance=ExtResource("13")]
+position = Vector3(-13.811509201348207, -0.025, 3.3705331406836887)
+rotation = Vector3(0, 1.600592838565233, 0)
+scale = Vector3(0.7155323427694436, 0.7155323427694436, 0.7155323427694436)
+
+[node name="Verge3_165" parent="." instance=ExtResource("13")]
+position = Vector3(2.54431417613619, -0.025, 3.7506245886711462)
+rotation = Vector3(0, 3.7331032808320592, 0)
+scale = Vector3(0.5931342866686049, 0.5931342866686049, 0.5931342866686049)
+
+[node name="Verge1_166" parent="." instance=ExtResource("11")]
+position = Vector3(1.9728238928637474, -0.025, 2.7250092781555004)
+rotation = Vector3(0, 4.802167362521484, 0)
+scale = Vector3(0.653600494252156, 0.653600494252156, 0.653600494252156)
+
+[node name="Verge2_167" parent="." instance=ExtResource("12")]
+position = Vector3(-0.40851853515844994, -0.025, 2.484759176364029)
+rotation = Vector3(0, 3.2854379660932347, 0)
+scale = Vector3(0.5193231357221344, 0.5193231357221344, 0.5193231357221344)
+
+[node name="Verge3_168" parent="." instance=ExtResource("13")]
+position = Vector3(-10.59219167221449, -0.025, 3.7616317020917727)
+rotation = Vector3(0, 1.80181328091217, 0)
+scale = Vector3(0.8669359803478307, 0.8669359803478307, 0.8669359803478307)
+
+[node name="Verge3_169" parent="." instance=ExtResource("13")]
+position = Vector3(1.4657956718736678, -0.025, 2.897123989376254)
+rotation = Vector3(0, 5.3156645768624085, 0)
+scale = Vector3(0.4896912027115329, 0.4896912027115329, 0.4896912027115329)
+
+[node name="Verge3_170" parent="." instance=ExtResource("13")]
+position = Vector3(-0.6627360797297293, -0.025, 3.5709267308805748)
+rotation = Vector3(0, 2.769439247937792, 0)
+scale = Vector3(0.6545358641986023, 0.6545358641986023, 0.6545358641986023)
+
+[node name="Verge3_171" parent="." instance=ExtResource("13")]
+position = Vector3(15.227190742923142, -0.025, 2.6933834730623554)
+rotation = Vector3(0, 3.021008788229558, 0)
+scale = Vector3(0.812495643184493, 0.812495643184493, 0.812495643184493)
+
+[node name="Verge3_172" parent="." instance=ExtResource("13")]
+position = Vector3(-1.9412948651919795, -0.025, 3.7407467898560176)
+rotation = Vector3(0, 2.3710975805479992, 0)
+scale = Vector3(0.43471445789159413, 0.43471445789159413, 0.43471445789159413)
+
+[node name="Verge1_173" parent="." instance=ExtResource("11")]
+position = Vector3(2.3410866709103253, -0.025, 2.5874182029172266)
+rotation = Vector3(0, 4.16828792586681, 0)
+scale = Vector3(0.7617527496406915, 0.7617527496406915, 0.7617527496406915)
+
+[node name="Verge3_174" parent="." instance=ExtResource("13")]
+position = Vector3(11.99358664342953, -0.025, 3.380579238069611)
+rotation = Vector3(0, 3.784620784793157, 0)
+scale = Vector3(0.9034389804926807, 0.9034389804926807, 0.9034389804926807)
+
+[node name="Verge2_175" parent="." instance=ExtResource("12")]
+position = Vector3(-11.279326710491878, -0.025, 3.17080519319439)
+rotation = Vector3(0, 5.5372544303945, 0)
+scale = Vector3(0.5389977177769751, 0.5389977177769751, 0.5389977177769751)
+
+[node name="Verge1_176" parent="." instance=ExtResource("11")]
+position = Vector3(-13.84410368225719, -0.025, 2.6259970009940243)
+rotation = Vector3(0, 5.331582189463733, 0)
+scale = Vector3(0.6414895926005107, 0.6414895926005107, 0.6414895926005107)
+
+[node name="Verge2_177" parent="." instance=ExtResource("12")]
+position = Vector3(1.1739394706116464, -0.025, 3.164161178023822)
+rotation = Vector3(0, 3.174728431985189, 0)
+scale = Vector3(0.37413349188910777, 0.37413349188910777, 0.37413349188910777)
+
+[node name="Verge2_178" parent="." instance=ExtResource("12")]
+position = Vector3(-10.417794471302365, -0.025, 2.8175875956153877)
+rotation = Vector3(0, 4.998699167510984, 0)
+scale = Vector3(0.499384185079642, 0.499384185079642, 0.499384185079642)
+
+[node name="Verge1_179" parent="." instance=ExtResource("11")]
+position = Vector3(-10.308306046038659, -0.025, 2.6369518226195865)
+rotation = Vector3(0, 2.064913738389853, 0)
+scale = Vector3(0.8676145716915002, 0.8676145716915002, 0.8676145716915002)
+
+[node name="Verge1_180" parent="." instance=ExtResource("11")]
+position = Vector3(13.200320709170885, -0.025, 3.409245559778359)
+rotation = Vector3(0, 0.9169370147164122, 0)
+scale = Vector3(0.7894412041656681, 0.7894412041656681, 0.7894412041656681)
+
+[node name="Verge1_181" parent="." instance=ExtResource("11")]
+position = Vector3(12.081869702770895, -0.025, 2.5143807468577872)
+rotation = Vector3(0, 2.183107211361121, 0)
+scale = Vector3(0.8278204767135713, 0.8278204767135713, 0.8278204767135713)
+
+[node name="Verge1_182" parent="." instance=ExtResource("11")]
+position = Vector3(14.780891905418102, -0.025, 3.2014947101361932)
+rotation = Vector3(0, 4.269250338230309, 0)
+scale = Vector3(0.9106888883064448, 0.9106888883064448, 0.9106888883064448)
+
+[node name="Verge1_183" parent="." instance=ExtResource("11")]
+position = Vector3(-7.604482922842257, -0.025, 3.869864468348538)
+rotation = Vector3(0, 5.944824696875433, 0)
+scale = Vector3(0.6660299748150293, 0.6660299748150293, 0.6660299748150293)
+
+[node name="Verge3_184" parent="." instance=ExtResource("13")]
+position = Vector3(-14.977396210212532, -0.025, 2.9891974312562293)
+rotation = Vector3(0, 0.8330728974736143, 0)
+scale = Vector3(0.9276721857579747, 0.9276721857579747, 0.9276721857579747)
+
+[node name="Verge2_185" parent="." instance=ExtResource("12")]
+position = Vector3(-12.688220233679013, -0.025, 2.682116522199646)
+rotation = Vector3(0, 0.16147263022486325, 0)
+scale = Vector3(0.5053231765803535, 0.5053231765803535, 0.5053231765803535)
+
+[node name="Verge3_186" parent="." instance=ExtResource("13")]
+position = Vector3(1.8031739266261688, -0.025, 3.4673259494255113)
+rotation = Vector3(0, 0.3034765597316782, 0)
+scale = Vector3(0.858551829182644, 0.858551829182644, 0.858551829182644)
+
+[node name="Verge1_187" parent="." instance=ExtResource("11")]
+position = Vector3(-12.565590869180536, -0.025, 3.629728045948612)
+rotation = Vector3(0, 1.1339941669732994, 0)
+scale = Vector3(0.7062044511739751, 0.7062044511739751, 0.7062044511739751)
+
+[node name="Verge3_188" parent="." instance=ExtResource("13")]
+position = Vector3(1.593157518406315, -0.025, 3.396597181075797)
+rotation = Vector3(0, 4.756645701946237, 0)
+scale = Vector3(0.6696728841064234, 0.6696728841064234, 0.6696728841064234)
+
+[node name="Verge3_189" parent="." instance=ExtResource("13")]
+position = Vector3(-14.454485019284512, -0.025, 3.134577222440175)
+rotation = Vector3(0, 0.875850708076769, 0)
+scale = Vector3(0.7157243708458118, 0.7157243708458118, 0.7157243708458118)
+
+[node name="Verge2_190" parent="." instance=ExtResource("12")]
+position = Vector3(-10.400318835320437, -0.025, 2.9342546949327035)
+rotation = Vector3(0, 4.153160899628682, 0)
+scale = Vector3(0.40142443375099623, 0.40142443375099623, 0.40142443375099623)
+
+[node name="Verge1_191" parent="." instance=ExtResource("11")]
+position = Vector3(-10.993294411217995, -0.025, 2.8439081183000825)
+rotation = Vector3(0, 3.909198390671845, 0)
+scale = Vector3(0.5586643476611878, 0.5586643476611878, 0.5586643476611878)
+
+[node name="Verge2_192" parent="." instance=ExtResource("12")]
+position = Vector3(-13.32134165832381, -0.025, 3.8205580609898226)
+rotation = Vector3(0, 5.641442815904904, 0)
+scale = Vector3(0.41678737881589284, 0.41678737881589284, 0.41678737881589284)
+
+[node name="Verge2_193" parent="." instance=ExtResource("12")]
+position = Vector3(1.823629500203829, -0.025, 3.557585163642382)
+rotation = Vector3(0, 5.275173272862344, 0)
+scale = Vector3(0.8476773989347508, 0.8476773989347508, 0.8476773989347508)
+
+[node name="Verge2_194" parent="." instance=ExtResource("12")]
+position = Vector3(-12.204315263103615, -0.025, 3.445102740183182)
+rotation = Vector3(0, 0.4334012965507137, 0)
+scale = Vector3(0.7755589671690543, 0.7755589671690543, 0.7755589671690543)
+
+[node name="Verge2_195" parent="." instance=ExtResource("12")]
+position = Vector3(-9.12641211292183, -0.025, 3.1117697727104887)
+rotation = Vector3(0, 1.3885970724815406, 0)
+scale = Vector3(0.8814636491325297, 0.8814636491325297, 0.8814636491325297)
+
+[node name="Verge2_196" parent="." instance=ExtResource("12")]
+position = Vector3(-0.5699644114733449, -0.025, 3.1979285761975405)
+rotation = Vector3(0, 1.3171441836642361, 0)
+scale = Vector3(0.6558617212335718, 0.6558617212335718, 0.6558617212335718)
+
+[node name="Verge2_197" parent="." instance=ExtResource("12")]
+position = Vector3(0.7144134081064539, -0.025, 3.754699197429032)
+rotation = Vector3(0, 4.657760113554904, 0)
+scale = Vector3(0.6521394996827046, 0.6521394996827046, 0.6521394996827046)
+
+[node name="Verge2_198" parent="." instance=ExtResource("12")]
+position = Vector3(-13.895808952560179, -0.025, 3.2560680325054294)
+rotation = Vector3(0, 0.21555956507913598, 0)
+scale = Vector3(0.8938859649567553, 0.8938859649567553, 0.8938859649567553)
+
+[node name="Verge3_199" parent="." instance=ExtResource("13")]
+position = Vector3(-8.193204794013365, -0.025, 3.566220568748834)
+rotation = Vector3(0, 4.3937135745632245, 0)
+scale = Vector3(0.5684321213963879, 0.5684321213963879, 0.5684321213963879)
+
+[node name="Verge2_200" parent="." instance=ExtResource("12")]
+position = Vector3(-6.312215138533373, -0.025, 3.5892545481680633)
+rotation = Vector3(0, 5.815002362394032, 0)
+scale = Vector3(0.6750142173176267, 0.6750142173176267, 0.6750142173176267)
+
+[node name="Verge2_201" parent="." instance=ExtResource("12")]
+position = Vector3(12.109705935512856, -0.025, 2.747050997428981)
+rotation = Vector3(0, 3.462111628783964, 0)
+scale = Vector3(0.7943588616403658, 0.7943588616403658, 0.7943588616403658)
+
+[node name="Verge1_202" parent="." instance=ExtResource("11")]
+position = Vector3(0.29203741649174475, -0.025, 3.7934143807709195)
+rotation = Vector3(0, 5.704837806169398, 0)
+scale = Vector3(0.4303265045678572, 0.4303265045678572, 0.4303265045678572)
+
+[node name="Verge1_203" parent="." instance=ExtResource("11")]
+position = Vector3(-7.185509580110337, -0.025, 3.413854512972904)
+rotation = Vector3(0, 3.853580723284662, 0)
+scale = Vector3(0.7666078288612358, 0.7666078288612358, 0.7666078288612358)
+
+[node name="Verge2_204" parent="." instance=ExtResource("12")]
+position = Vector3(-8.873098470566681, -0.025, 3.6807288092247417)
+rotation = Vector3(0, 4.970516624559415, 0)
+scale = Vector3(0.49694169615906714, 0.49694169615906714, 0.49694169615906714)
+
+[node name="Verge1_205" parent="." instance=ExtResource("11")]
+position = Vector3(-9.694962431260183, -0.025, 3.1304565981720867)
+rotation = Vector3(0, 0.3776995673593544, 0)
+scale = Vector3(0.7510931381110932, 0.7510931381110932, 0.7510931381110932)
+
+[node name="Verge2_206" parent="." instance=ExtResource("12")]
+position = Vector3(-6.525458019179631, -0.025, 3.510828454277455)
+rotation = Vector3(0, 5.685678579338521, 0)
+scale = Vector3(0.5788047492477794, 0.5788047492477794, 0.5788047492477794)
+
+[node name="Verge2_207" parent="." instance=ExtResource("12")]
+position = Vector3(-0.13184731399112692, -0.025, 3.8183404081354313)
+rotation = Vector3(0, 4.2902583635860365, 0)
+scale = Vector3(0.551680455301499, 0.551680455301499, 0.551680455301499)
+
+[node name="Verge2_208" parent="." instance=ExtResource("12")]
+position = Vector3(-14.736593252856908, -0.025, 2.802430633498291)
+rotation = Vector3(0, 1.43789747431955, 0)
+scale = Vector3(0.42201648082259374, 0.42201648082259374, 0.42201648082259374)
+
+[node name="Verge2_209" parent="." instance=ExtResource("12")]
+position = Vector3(-6.616408203955068, -0.025, 3.5592452411633873)
+rotation = Vector3(0, 1.248270863940855, 0)
+scale = Vector3(0.510453493124125, 0.510453493124125, 0.510453493124125)
+
+[node name="Verge3_210" parent="." instance=ExtResource("13")]
+position = Vector3(-12.45062570969704, -0.025, 3.526752350314013)
+rotation = Vector3(0, 1.7486102789769362, 0)
+scale = Vector3(0.508301380284976, 0.508301380284976, 0.508301380284976)
+
+[node name="Verge2_211" parent="." instance=ExtResource("12")]
+position = Vector3(-1.5853821922568159, -0.025, 3.776369347255483)
+rotation = Vector3(0, 2.9887293333239504, 0)
+scale = Vector3(0.8540266160414356, 0.8540266160414356, 0.8540266160414356)
+
+[node name="Verge3_212" parent="." instance=ExtResource("13")]
+position = Vector3(15.81355117015686, -0.025, 3.702769744137891)
+rotation = Vector3(0, 4.221410859617568, 0)
+scale = Vector3(0.9196084079850877, 0.9196084079850877, 0.9196084079850877)
+
+[node name="Verge1_213" parent="." instance=ExtResource("11")]
+position = Vector3(1.7037926150843994, -0.025, 2.3712039522839703)
+rotation = Vector3(0, 3.64070821964251, 0)
+scale = Vector3(0.9141472211129515, 0.9141472211129515, 0.9141472211129515)
+
+[node name="Verge3_214" parent="." instance=ExtResource("13")]
+position = Vector3(-7.402861537495434, -0.025, 2.6901998591372687)
+rotation = Vector3(0, 5.920653711576151, 0)
+scale = Vector3(0.4527055481082629, 0.4527055481082629, 0.4527055481082629)
+
+[node name="Verge1_215" parent="." instance=ExtResource("11")]
+position = Vector3(-14.555110246891104, -0.025, 2.6464257464619303)
+rotation = Vector3(0, 1.7902384457911347, 0)
+scale = Vector3(0.9272287983480392, 0.9272287983480392, 0.9272287983480392)
+
+[node name="Verge2_216" parent="." instance=ExtResource("12")]
+position = Vector3(-12.264367707882702, -0.025, 2.8670071719984405)
+rotation = Vector3(0, 3.795144514982206, 0)
+scale = Vector3(0.6576733170124692, 0.6576733170124692, 0.6576733170124692)
+
+[node name="Verge1_217" parent="." instance=ExtResource("11")]
+position = Vector3(1.752016246818794, -0.025, 3.480325342486469)
+rotation = Vector3(0, 1.72660073188954, 0)
+scale = Vector3(0.6163817368283645, 0.6163817368283645, 0.6163817368283645)
+
+[node name="Verge1_218" parent="." instance=ExtResource("11")]
+position = Vector3(-10.421349642656216, -0.025, 3.6091871375941245)
+rotation = Vector3(0, 1.212488562683358, 0)
+scale = Vector3(0.6597554940251424, 0.6597554940251424, 0.6597554940251424)
+
+[node name="Verge1_219" parent="." instance=ExtResource("11")]
+position = Vector3(14.957540765495853, -0.025, 3.4336125306843277)
+rotation = Vector3(0, 0.21578177781023045, 0)
+scale = Vector3(0.728785845810684, 0.728785845810684, 0.728785845810684)
+
+[node name="Verge1_220" parent="." instance=ExtResource("11")]
+position = Vector3(1.1869858668039477, -0.025, 2.715226972694087)
+rotation = Vector3(0, 4.152494712834304, 0)
+scale = Vector3(0.5968469390596818, 0.5968469390596818, 0.5968469390596818)
+
+[node name="Verge3_221" parent="." instance=ExtResource("13")]
+position = Vector3(1.5140879577531763, -0.025, 2.9975332543299857)
+rotation = Vector3(0, 1.5415175391598832, 0)
+scale = Vector3(0.4445799755743378, 0.4445799755743378, 0.4445799755743378)
+
+[node name="Verge3_222" parent="." instance=ExtResource("13")]
+position = Vector3(15.89044121937404, -0.025, 3.432187856046471)
+rotation = Vector3(0, 0.32090926565104505, 0)
+scale = Vector3(0.6646458448168568, 0.6646458448168568, 0.6646458448168568)
+
+[node name="Verge3_223" parent="." instance=ExtResource("13")]
+position = Vector3(-1.0850390427750884, -0.025, 3.450661989254974)
+rotation = Vector3(0, 3.097507859239492, 0)
+scale = Vector3(0.6163266477756739, 0.6163266477756739, 0.6163266477756739)
+
+[node name="Verge1_224" parent="." instance=ExtResource("11")]
+position = Vector3(-0.9410024719510535, -0.025, 3.6162170699440503)
+rotation = Vector3(0, 5.446262531072291, 0)
+scale = Vector3(0.44419690387870625, 0.44419690387870625, 0.44419690387870625)
+
+[node name="Verge2_225" parent="." instance=ExtResource("12")]
+position = Vector3(15.719748312288615, -0.025, 3.618454576495722)
+rotation = Vector3(0, 5.652317020352886, 0)
+scale = Vector3(0.65600827285399, 0.65600827285399, 0.65600827285399)
+
+[node name="Verge3_226" parent="." instance=ExtResource("13")]
+position = Vector3(1.3496419376538213, -0.025, 3.2287567652986118)
+rotation = Vector3(0, 2.063790839194513, 0)
+scale = Vector3(0.7581815469876139, 0.7581815469876139, 0.7581815469876139)
+
+[node name="Verge3_227" parent="." instance=ExtResource("13")]
+position = Vector3(-10.451069105879492, -0.025, 3.7009486752920644)
+rotation = Vector3(0, 1.6962113500899956, 0)
+scale = Vector3(0.7209884351970035, 0.7209884351970035, 0.7209884351970035)
+
+[node name="Verge2_228" parent="." instance=ExtResource("12")]
+position = Vector3(-10.38739785936856, -0.025, 3.995659246509972)
+rotation = Vector3(0, 1.6725166514374266, 0)
+scale = Vector3(0.497653681181402, 0.497653681181402, 0.497653681181402)
+
+[node name="Verge1_229" parent="." instance=ExtResource("11")]
+position = Vector3(-13.17607144639042, -0.025, 3.927635843090415)
+rotation = Vector3(0, 5.729286152758922, 0)
+scale = Vector3(0.936912693926943, 0.936912693926943, 0.936912693926943)
+
+[node name="Verge1_230" parent="." instance=ExtResource("11")]
+position = Vector3(-0.0768459144780067, -0.025, 3.5027400009648595)
+rotation = Vector3(0, 3.2025995798551707, 0)
+scale = Vector3(0.4435410068155907, 0.4435410068155907, 0.4435410068155907)
+
+[node name="Verge1_231" parent="." instance=ExtResource("11")]
+position = Vector3(-11.587975777735958, -0.025, 3.433134236890395)
+rotation = Vector3(0, 3.184615220714657, 0)
+scale = Vector3(0.5096277697840139, 0.5096277697840139, 0.5096277697840139)
+
+[node name="Verge3_232" parent="." instance=ExtResource("13")]
+position = Vector3(0.8936506992377566, -0.025, 3.446100503441305)
+rotation = Vector3(0, 1.5334709149255241, 0)
+scale = Vector3(0.4471100461869744, 0.4471100461869744, 0.4471100461869744)
+
+[node name="Verge3_233" parent="." instance=ExtResource("13")]
+position = Vector3(11.925671495824908, -0.025, 3.260674837183612)
+rotation = Vector3(0, 4.2469732230267825, 0)
+scale = Vector3(0.47437080445226865, 0.47437080445226865, 0.47437080445226865)
+
+[node name="Verge2_234" parent="." instance=ExtResource("12")]
+position = Vector3(11.89266814695873, -0.025, 3.1839005919535754)
+rotation = Vector3(0, 4.566179043520507, 0)
+scale = Vector3(0.712442033613301, 0.712442033613301, 0.712442033613301)
+
+[node name="Verge1_235" parent="." instance=ExtResource("11")]
+position = Vector3(-8.284628704410338, -0.025, 2.7378686073200234)
+rotation = Vector3(0, 4.951502075002246, 0)
+scale = Vector3(0.7763568406380383, 0.7763568406380383, 0.7763568406380383)
+
+[node name="Verge2_236" parent="." instance=ExtResource("12")]
+position = Vector3(-1.8923630055308642, -0.025, 3.6030812937572225)
+rotation = Vector3(0, 0.3898452787179507, 0)
+scale = Vector3(0.6929849118197418, 0.6929849118197418, 0.6929849118197418)
+
+[node name="Verge3_237" parent="." instance=ExtResource("13")]
+position = Vector3(-9.450852844639577, -0.025, 3.794075719234578)
+rotation = Vector3(0, 3.69755175394342, 0)
+scale = Vector3(0.49934181824611823, 0.49934181824611823, 0.49934181824611823)
+
+[node name="Verge1_238" parent="." instance=ExtResource("11")]
+position = Vector3(1.5423794341983204, -0.025, 2.818917080591694)
+rotation = Vector3(0, 2.932275628184833, 0)
+scale = Vector3(0.7248796891736959, 0.7248796891736959, 0.7248796891736959)
+
+[node name="Verge3_239" parent="." instance=ExtResource("13")]
+position = Vector3(1.5754592063807316, -0.025, 3.0640445761524395)
+rotation = Vector3(0, 0.5944279404896098, 0)
+scale = Vector3(0.3866527435905211, 0.3866527435905211, 0.3866527435905211)
+
+[node name="Verge2_240" parent="." instance=ExtResource("12")]
+position = Vector3(-8.845772219085339, -0.025, 3.3469418555963397)
+rotation = Vector3(0, 1.9548235192367334, 0)
+scale = Vector3(0.756054599585228, 0.756054599585228, 0.756054599585228)
+
+[node name="Verge1_241" parent="." instance=ExtResource("11")]
+position = Vector3(-9.475731684948009, -0.025, 3.064719892802848)
+rotation = Vector3(0, 3.54762846611675, 0)
+scale = Vector3(0.5925477456442583, 0.5925477456442583, 0.5925477456442583)
+
+[node name="Verge3_242" parent="." instance=ExtResource("13")]
+position = Vector3(-1.5460618591032027, -0.025, 3.8991408786187103)
+rotation = Vector3(0, 5.459474256408295, 0)
+scale = Vector3(0.3980395218001296, 0.3980395218001296, 0.3980395218001296)
+
+[node name="Verge1_243" parent="." instance=ExtResource("11")]
+position = Vector3(-12.698038612958408, -0.025, 3.426948418202629)
+rotation = Vector3(0, 4.4440834590631235, 0)
+scale = Vector3(0.8637866534703843, 0.8637866534703843, 0.8637866534703843)
+
+[node name="Verge1_244" parent="." instance=ExtResource("11")]
+position = Vector3(-6.913924548680832, -0.025, 3.816062477306671)
+rotation = Vector3(0, 2.111684826856205, 0)
+scale = Vector3(0.43147187414955823, 0.43147187414955823, 0.43147187414955823)
+
+[node name="Verge2_245" parent="." instance=ExtResource("12")]
+position = Vector3(0.9346249364840737, -0.025, 3.6298225383529097)
+rotation = Vector3(0, 2.2787463351069333, 0)
+scale = Vector3(0.43143833493888306, 0.43143833493888306, 0.43143833493888306)
+
+[node name="Verge1_246" parent="." instance=ExtResource("11")]
+position = Vector3(-14.178496806166489, -0.025, 3.1338378446782578)
+rotation = Vector3(0, 2.0805921738671955, 0)
+scale = Vector3(0.4687655287275946, 0.4687655287275946, 0.4687655287275946)
+
+[node name="Verge1_247" parent="." instance=ExtResource("11")]
+position = Vector3(-4.15558520258935, -0.03, 9.92339641136467)
+rotation = Vector3(0, 5.231488974502872, 0)
+scale = Vector3(0.9662873828697128, 0.9662873828697128, 0.9662873828697128)
+
+[node name="Verge2_248" parent="." instance=ExtResource("12")]
+position = Vector3(-11.164226830012822, -0.03, 10.564330804593247)
+rotation = Vector3(0, 3.7122593193015923, 0)
+scale = Vector3(0.9378403010766473, 0.9378403010766473, 0.9378403010766473)
+
+[node name="Verge1_249" parent="." instance=ExtResource("11")]
+position = Vector3(1.3712322309757212, -0.03, 10.581741254310803)
+rotation = Vector3(0, 5.992519703138548, 0)
+scale = Vector3(0.6399531919223248, 0.6399531919223248, 0.6399531919223248)
+
+[node name="Verge3_250" parent="." instance=ExtResource("13")]
+position = Vector3(-13.81046810013073, -0.03, 11.777418579380809)
+rotation = Vector3(0, 1.0185335727550604, 0)
+scale = Vector3(0.6983083200673323, 0.6983083200673323, 0.6983083200673323)
+
+[node name="Verge1_251" parent="." instance=ExtResource("11")]
+position = Vector3(-14.140634179945767, -0.03, 10.564281671331132)
+rotation = Vector3(0, 5.684038758211055, 0)
+scale = Vector3(0.9169514114438678, 0.9169514114438678, 0.9169514114438678)
+
+[node name="Verge3_252" parent="." instance=ExtResource("13")]
+position = Vector3(-8.55182868591076, -0.03, 10.131606825026793)
+rotation = Vector3(0, 0.27804910338370314, 0)
+scale = Vector3(0.8957690740066748, 0.8957690740066748, 0.8957690740066748)
+
+[node name="Verge1_253" parent="." instance=ExtResource("11")]
+position = Vector3(10.25164634393408, -0.03, 10.215282017932134)
+rotation = Vector3(0, 2.447578527126215, 0)
+scale = Vector3(0.6008500903532114, 0.6008500903532114, 0.6008500903532114)
+
+[node name="Verge3_254" parent="." instance=ExtResource("13")]
+position = Vector3(4.5562210378035815, -0.03, 11.358405372614953)
+rotation = Vector3(0, 0.20446559380712204, 0)
+scale = Vector3(0.6595143190467341, 0.6595143190467341, 0.6595143190467341)
+
+[node name="Verge2_255" parent="." instance=ExtResource("12")]
+position = Vector3(2.208919230333926, -0.03, 10.6410857644493)
+rotation = Vector3(0, 4.468781557953557, 0)
+scale = Vector3(0.5270766927478434, 0.5270766927478434, 0.5270766927478434)
+
+[node name="Verge1_256" parent="." instance=ExtResource("11")]
+position = Vector3(-7.794725857660534, -0.03, 9.933970332607572)
+rotation = Vector3(0, 1.7558448667536222, 0)
+scale = Vector3(0.6706119608400296, 0.6706119608400296, 0.6706119608400296)
+
+[node name="Verge2_257" parent="." instance=ExtResource("12")]
+position = Vector3(2.252959302698031, -0.03, 9.922640891730127)
+rotation = Vector3(0, 2.0467159549907223, 0)
+scale = Vector3(0.9760593314511493, 0.9760593314511493, 0.9760593314511493)
+
+[node name="Verge2_258" parent="." instance=ExtResource("12")]
+position = Vector3(1.5005589111215087, -0.03, 11.732958733426335)
+rotation = Vector3(0, 2.939977937250961, 0)
+scale = Vector3(0.6747219067303722, 0.6747219067303722, 0.6747219067303722)
+
+[node name="Verge1_259" parent="." instance=ExtResource("11")]
+position = Vector3(11.558182042484898, -0.03, 10.036201625281542)
+rotation = Vector3(0, 2.057406818205598, 0)
+scale = Vector3(0.7360896566158208, 0.7360896566158208, 0.7360896566158208)
+
+[node name="Verge1_260" parent="." instance=ExtResource("11")]
+position = Vector3(-10.366167424716654, -0.03, 9.661864187883054)
+rotation = Vector3(0, 5.690111234864211, 0)
+scale = Vector3(0.7940870033456943, 0.7940870033456943, 0.7940870033456943)
+
+[node name="Verge1_261" parent="." instance=ExtResource("11")]
+position = Vector3(-12.339064359746057, -0.03, 10.644543568239445)
+rotation = Vector3(0, 2.469818612450466, 0)
+scale = Vector3(0.8813840203297096, 0.8813840203297096, 0.8813840203297096)
+
+[node name="Verge3_262" parent="." instance=ExtResource("13")]
+position = Vector3(-1.4161168301240536, -0.03, 9.648669496676249)
+rotation = Vector3(0, 2.4236562917539097, 0)
+scale = Vector3(0.5854519496126918, 0.5854519496126918, 0.5854519496126918)
+
+[node name="Verge2_263" parent="." instance=ExtResource("12")]
+position = Vector3(-15.81391319898784, -0.03, 10.974558951655407)
+rotation = Vector3(0, 3.0875194840964655, 0)
+scale = Vector3(0.8076504473710472, 0.8076504473710472, 0.8076504473710472)
+
+[node name="Verge3_264" parent="." instance=ExtResource("13")]
+position = Vector3(8.7986104714515, -0.03, 11.387984139177144)
+rotation = Vector3(0, 3.1081573179693507, 0)
+scale = Vector3(0.812863897880441, 0.812863897880441, 0.812863897880441)
+
+[node name="Verge1_265" parent="." instance=ExtResource("11")]
+position = Vector3(-6.550088172653808, -0.03, 11.323332962177204)
+rotation = Vector3(0, 5.40265021130417, 0)
+scale = Vector3(0.762700043537941, 0.762700043537941, 0.762700043537941)
+
+[node name="Verge1_266" parent="." instance=ExtResource("11")]
+position = Vector3(-7.649695060109998, -0.03, 11.39225530710242)
+rotation = Vector3(0, 3.84877601436357, 0)
+scale = Vector3(0.7641497479199502, 0.7641497479199502, 0.7641497479199502)
+
+[node name="Verge1_267" parent="." instance=ExtResource("11")]
+position = Vector3(2.1383525530014253, -0.03, 9.99525852279227)
+rotation = Vector3(0, 5.356326374721265, 0)
+scale = Vector3(0.794886475502953, 0.794886475502953, 0.794886475502953)
+
+[node name="Verge1_268" parent="." instance=ExtResource("11")]
+position = Vector3(-12.324813234397578, -0.03, 10.142412066513849)
+rotation = Vector3(0, 1.0089138459343172, 0)
+scale = Vector3(0.5924566376888734, 0.5924566376888734, 0.5924566376888734)
+
+[node name="Verge1_269" parent="." instance=ExtResource("11")]
+position = Vector3(9.472395195773839, -0.03, 11.72997231721228)
+rotation = Vector3(0, 1.1906861052726934, 0)
+scale = Vector3(0.9661190762825086, 0.9661190762825086, 0.9661190762825086)
+
+[node name="Verge1_270" parent="." instance=ExtResource("11")]
+position = Vector3(-9.170071520016052, -0.03, 10.022938187681335)
+rotation = Vector3(0, 5.568445319157842, 0)
+scale = Vector3(0.7533675256784904, 0.7533675256784904, 0.7533675256784904)
+
+[node name="Verge2_271" parent="." instance=ExtResource("12")]
+position = Vector3(-15.671551107451862, -0.03, 10.623674530168483)
+rotation = Vector3(0, 2.394506970284434, 0)
+scale = Vector3(0.7005826584932142, 0.7005826584932142, 0.7005826584932142)
+
+[node name="Verge3_272" parent="." instance=ExtResource("13")]
+position = Vector3(7.454910491176339, -0.03, 11.129422464634432)
+rotation = Vector3(0, 4.839868667585614, 0)
+scale = Vector3(0.7224538977570648, 0.7224538977570648, 0.7224538977570648)
+
+[node name="Verge3_273" parent="." instance=ExtResource("13")]
+position = Vector3(-9.379801611460802, -0.03, 11.141582170366515)
+rotation = Vector3(0, 3.080835594772367, 0)
+scale = Vector3(0.7132213653542769, 0.7132213653542769, 0.7132213653542769)
+
+[node name="Verge1_274" parent="." instance=ExtResource("11")]
+position = Vector3(-13.781136430946571, -0.03, 10.121139004998483)
+rotation = Vector3(0, 5.963427033639415, 0)
+scale = Vector3(0.822877820310003, 0.822877820310003, 0.822877820310003)
+
+[node name="Verge2_275" parent="." instance=ExtResource("12")]
+position = Vector3(-14.3207463639834, -0.03, 10.017687366814434)
+rotation = Vector3(0, 0.4324378280339569, 0)
+scale = Vector3(0.7110045265455829, 0.7110045265455829, 0.7110045265455829)
+
+[node name="Verge3_276" parent="." instance=ExtResource("13")]
+position = Vector3(5.431100791931627, -0.03, 11.294602755350029)
+rotation = Vector3(0, 3.7984245124354894, 0)
+scale = Vector3(0.8291433782568388, 0.8291433782568388, 0.8291433782568388)
+
+[node name="Verge3_277" parent="." instance=ExtResource("13")]
+position = Vector3(15.590774048691756, -0.03, 11.789757421240129)
+rotation = Vector3(0, 1.823888338142927, 0)
+scale = Vector3(0.7325108046090485, 0.7325108046090485, 0.7325108046090485)
+
+[node name="Verge2_278" parent="." instance=ExtResource("12")]
+position = Vector3(-1.119731912152588, -0.03, 10.176897135964238)
+rotation = Vector3(0, 3.40339279724438, 0)
+scale = Vector3(0.5708329935980048, 0.5708329935980048, 0.5708329935980048)
+
+[node name="Verge2_279" parent="." instance=ExtResource("12")]
+position = Vector3(6.1425783953405535, -0.03, 10.45584094731907)
+rotation = Vector3(0, 0.3303655788552924, 0)
+scale = Vector3(0.5898580036447612, 0.5898580036447612, 0.5898580036447612)
+
+[node name="Verge3_280" parent="." instance=ExtResource("13")]
+position = Vector3(-5.801439581949861, -0.03, 10.8936613559937)
+rotation = Vector3(0, 4.265663983063781, 0)
+scale = Vector3(0.7448931919874195, 0.7448931919874195, 0.7448931919874195)
+
+[node name="Verge2_281" parent="." instance=ExtResource("12")]
+position = Vector3(8.71516495309541, -0.03, 9.608420624980626)
+rotation = Vector3(0, 3.7560044634121326, 0)
+scale = Vector3(0.9320033167125211, 0.9320033167125211, 0.9320033167125211)
+
+[node name="Verge1_282" parent="." instance=ExtResource("11")]
+position = Vector3(13.410812837564883, -0.03, 11.736805979702599)
+rotation = Vector3(0, 2.7298938122515555, 0)
+scale = Vector3(0.7972816316380091, 0.7972816316380091, 0.7972816316380091)
+
+[node name="Verge2_283" parent="." instance=ExtResource("12")]
+position = Vector3(-4.455754312810392, -0.03, 10.693162442749651)
+rotation = Vector3(0, 4.357708981441954, 0)
+scale = Vector3(0.6695841931090916, 0.6695841931090916, 0.6695841931090916)
+
+[node name="Verge2_284" parent="." instance=ExtResource("12")]
+position = Vector3(7.361993773441867, -0.03, 10.788532936924117)
+rotation = Vector3(0, 4.737905633221578, 0)
+scale = Vector3(0.910360658701086, 0.910360658701086, 0.910360658701086)
+
+[node name="Verge3_285" parent="." instance=ExtResource("13")]
+position = Vector3(10.609617110694952, -0.03, 11.57146839192859)
+rotation = Vector3(0, 5.983177968772576, 0)
+scale = Vector3(0.6936970499707621, 0.6936970499707621, 0.6936970499707621)
+
+[node name="Verge3_286" parent="." instance=ExtResource("13")]
+position = Vector3(12.75503057755419, -0.03, 10.781838578720645)
+rotation = Vector3(0, 2.535161122314208, 0)
+scale = Vector3(0.8898735155122469, 0.8898735155122469, 0.8898735155122469)
+
+[node name="Verge1_287" parent="." instance=ExtResource("11")]
+position = Vector3(-12.970756857888059, -0.03, 11.945075010585297)
+rotation = Vector3(0, 1.2103680573652786, 0)
+scale = Vector3(0.6822953986046227, 0.6822953986046227, 0.6822953986046227)
+
+[node name="Verge2_288" parent="." instance=ExtResource("12")]
+position = Vector3(10.429481361151687, -0.03, 11.628466301267993)
+rotation = Vector3(0, 3.482395061225371, 0)
+scale = Vector3(0.6293121454095244, 0.6293121454095244, 0.6293121454095244)
+
+[node name="Verge2_289" parent="." instance=ExtResource("12")]
+position = Vector3(0.4809297573377407, -0.03, 11.75062414723518)
+rotation = Vector3(0, 0.006174025968985308, 0)
+scale = Vector3(0.9206558677767356, 0.9206558677767356, 0.9206558677767356)
+
+[node name="Verge3_290" parent="." instance=ExtResource("13")]
+position = Vector3(14.1258233990103, -0.03, 9.61356704951825)
+rotation = Vector3(0, 2.0199002874355294, 0)
+scale = Vector3(0.858343665117282, 0.858343665117282, 0.858343665117282)
+
+[node name="Verge2_291" parent="." instance=ExtResource("12")]
+position = Vector3(0.3062319340290536, -0.03, 10.092181657565217)
+rotation = Vector3(0, 1.0499909338221352, 0)
+scale = Vector3(0.9634404669622652, 0.9634404669622652, 0.9634404669622652)
+
+[node name="Verge1_292" parent="." instance=ExtResource("11")]
+position = Vector3(-14.657827390794093, -0.03, 9.762971324946752)
+rotation = Vector3(0, 3.031324096244946, 0)
+scale = Vector3(0.6673067134821093, 0.6673067134821093, 0.6673067134821093)
+
+[node name="Verge3_293" parent="." instance=ExtResource("13")]
+position = Vector3(-12.482208254969326, -0.03, 11.12896972650873)
+rotation = Vector3(0, 4.3522644193510995, 0)
+scale = Vector3(0.6996598744283162, 0.6996598744283162, 0.6996598744283162)
+
+[node name="Verge1_294" parent="." instance=ExtResource("11")]
+position = Vector3(5.0722143690120305, -0.03, 10.864645736345354)
+rotation = Vector3(0, 2.53132547764908, 0)
+scale = Vector3(0.894332588330889, 0.894332588330889, 0.894332588330889)
+
+[node name="Verge2_295" parent="." instance=ExtResource("12")]
+position = Vector3(4.611594302927045, -0.03, 11.104563386012897)
+rotation = Vector3(0, 4.967782529207225, 0)
+scale = Vector3(0.9216078997214914, 0.9216078997214914, 0.9216078997214914)
+
+[node name="Verge1_296" parent="." instance=ExtResource("11")]
+position = Vector3(-14.164386649650808, -0.03, 11.841374230434432)
+rotation = Vector3(0, 4.530277947823361, 0)
+scale = Vector3(0.8048829227551844, 0.8048829227551844, 0.8048829227551844)
+
+[node name="Verge1_297" parent="." instance=ExtResource("11")]
+position = Vector3(3.5124993385854957, -0.03, 10.511149317112904)
+rotation = Vector3(0, 4.391944584560669, 0)
+scale = Vector3(0.9299257852636604, 0.9299257852636604, 0.9299257852636604)
+
+[node name="Verge3_298" parent="." instance=ExtResource("13")]
+position = Vector3(14.458261117254192, -0.03, 11.641350212716144)
+rotation = Vector3(0, 2.426481539413335, 0)
+scale = Vector3(0.713891917700127, 0.713891917700127, 0.713891917700127)
+
+[node name="Verge1_299" parent="." instance=ExtResource("11")]
+position = Vector3(4.047304326296022, -0.03, 11.199999698031686)
+rotation = Vector3(0, 2.7126423123676897, 0)
+scale = Vector3(0.8101883119347077, 0.8101883119347077, 0.8101883119347077)
+
+[node name="Verge3_300" parent="." instance=ExtResource("13")]
+position = Vector3(-4.468527238208878, -0.03, 10.80340871496855)
+rotation = Vector3(0, 2.6044965398587285, 0)
+scale = Vector3(0.6041038109412408, 0.6041038109412408, 0.6041038109412408)
+
+[node name="Verge1_301" parent="." instance=ExtResource("11")]
+position = Vector3(14.674366003976271, -0.03, 11.60653801279251)
+rotation = Vector3(0, 4.260275912625325, 0)
+scale = Vector3(0.5069584545368737, 0.5069584545368737, 0.5069584545368737)
+
+[node name="Verge1_302" parent="." instance=ExtResource("11")]
+position = Vector3(-7.237277077135264, -0.03, 10.823481775327418)
+rotation = Vector3(0, 3.0230510356750626, 0)
+scale = Vector3(0.6768257863851781, 0.6768257863851781, 0.6768257863851781)
+
+[node name="Verge3_303" parent="." instance=ExtResource("13")]
+position = Vector3(-12.922646778960289, -0.03, 11.005182900345298)
+rotation = Vector3(0, 5.31102952318275, 0)
+scale = Vector3(0.7504010611548964, 0.7504010611548964, 0.7504010611548964)
+
+[node name="Verge2_304" parent="." instance=ExtResource("12")]
+position = Vector3(-3.2134821321458915, -0.03, 11.768423857538934)
+rotation = Vector3(0, 5.619817849727316, 0)
+scale = Vector3(0.76429267127778, 0.76429267127778, 0.76429267127778)
+
+[node name="Verge2_305" parent="." instance=ExtResource("12")]
+position = Vector3(-5.653640549157956, -0.03, 11.422266725268864)
+rotation = Vector3(0, 2.766078288995688, 0)
+scale = Vector3(0.8290530916424582, 0.8290530916424582, 0.8290530916424582)
+
+[node name="Verge3_306" parent="." instance=ExtResource("13")]
+position = Vector3(-14.121496552119012, -0.03, 11.588653644526214)
+rotation = Vector3(0, 4.486723706751894, 0)
+scale = Vector3(0.5283939954307328, 0.5283939954307328, 0.5283939954307328)
+
+[node name="Verge1_307" parent="." instance=ExtResource("11")]
+position = Vector3(4.313359844397965, -0.03, 10.847395282631915)
+rotation = Vector3(0, 5.095549035794298, 0)
+scale = Vector3(0.8057521187291476, 0.8057521187291476, 0.8057521187291476)
+
+[node name="Verge2_308" parent="." instance=ExtResource("12")]
+position = Vector3(0.4200072404141757, -0.03, 11.807651643423345)
+rotation = Vector3(0, 1.9888104481414768, 0)
+scale = Vector3(0.9678697267044762, 0.9678697267044762, 0.9678697267044762)
+
+[node name="Verge2_309" parent="." instance=ExtResource("12")]
+position = Vector3(3.3876343651613645, -0.03, 11.633752374688218)
+rotation = Vector3(0, 1.48197496019813, 0)
+scale = Vector3(0.9784574730175748, 0.9784574730175748, 0.9784574730175748)
+
+[node name="Verge2_310" parent="." instance=ExtResource("12")]
+position = Vector3(-15.04462181991229, -0.03, 11.66325888270683)
+rotation = Vector3(0, 3.3208310833552606, 0)
+scale = Vector3(0.5044018700062125, 0.5044018700062125, 0.5044018700062125)
+
+[node name="Verge3_311" parent="." instance=ExtResource("13")]
+position = Vector3(-0.7391032769188222, -0.03, 10.435541596983988)
+rotation = Vector3(0, 1.3748082343084542, 0)
+scale = Vector3(0.816145777310054, 0.816145777310054, 0.816145777310054)
+
+[node name="Terrain" type="Node3D" parent="."]
+[node name="Lane_Packed_1" parent="Terrain" instance=ExtResource("road0")]
+position = Vector3(-32,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_2" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(-32,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_3" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(-32,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_4" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(-32,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_5" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_6" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_7" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_8" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_9" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_10" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_11" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_12" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_13" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_14" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_15" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_16" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_17" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_18" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_19" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_20" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-32,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_2_21" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-32.5,0.005,5.095071063026292)
+rotation = Vector3(0,0.2293040921096478,0)
+[node name="Shingle_2_22" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-32.5,0.005,8.780479883174591)
+rotation = Vector3(0,0.12014846712051258,0)
+[node name="Shingle_1_23" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-31.5,0.005,5.203112729924246)
+rotation = Vector3(0,0.029991826915152398,0)
+[node name="Shingle_2_24" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-30.5,0.005,5.288037040171859)
+rotation = Vector3(0,0.12869755065199767,0)
+[node name="Shingle_2_25" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-30.5,0.005,8.560033175358695)
+rotation = Vector3(0,0.19721253207305867,0)
+[node name="Windfall_26" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-30.65950171925955,0,3.72)
+rotation = Vector3(0,0.04191112911256007,0)
+[node name="Windfall_27" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-30.369661606444197,0,3.72)
+rotation = Vector3(0,0.02621780097040899,0)
+[node name="Lane_Packed_28" parent="Terrain" instance=ExtResource("road0")]
+position = Vector3(-28,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_29" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(-28,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_30" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(-28,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_31" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(-28,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_32" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_33" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_34" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_35" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_36" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_37" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_38" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_39" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_40" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_41" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_42" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_43" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_44" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_45" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_46" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_47" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-28,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_48" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-29.5,0.005,5.134686757095632)
+rotation = Vector3(0,0.2985783603684013,0)
+[node name="Shingle_1_49" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-29.5,0.005,8.63379839263195)
+rotation = Vector3(0,0.05937934011069096,0)
+[node name="Shingle_2_50" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-28.5,0.005,8.661521246177495)
+rotation = Vector3(0,0.004460079580373366,0)
+[node name="Shingle_1_51" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-27.5,0.005,5.05912009649583)
+rotation = Vector3(0,-0.07277257278628099,0)
+[node name="Shingle_1_52" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-27.5,0.005,8.796308560518796)
+rotation = Vector3(0,0.27496420154077683,0)
+[node name="Shingle_2_53" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-26.5,0.005,5.114138900949311)
+rotation = Vector3(0,-0.17831512337717634,0)
+[node name="Windfall_54" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-28.88346902482701,0,3.72)
+rotation = Vector3(0,0.11958757766681025,0)
+[node name="Windfall_55" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-29.56424997965322,0,3.72)
+rotation = Vector3(0,0.24258153400320676,0)
+[node name="Lane_Packed_56" parent="Terrain" instance=ExtResource("road0")]
+position = Vector3(-24,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_57" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(-24,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_58" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(-24,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_59" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(-24,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_60" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_61" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_62" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_63" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_64" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_65" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_66" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_67" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_68" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_69" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_70" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_71" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_72" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_73" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_74" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_75" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-24,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_76" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-25.5,0.005,5.112725526579983)
+rotation = Vector3(0,0.19014305256799385,0)
+[node name="Shingle_1_77" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-25.5,0.005,8.58282257154681)
+rotation = Vector3(0,0.15854983944414536,0)
+[node name="Shingle_2_78" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-24.5,0.005,8.581630389690673)
+rotation = Vector3(0,-0.11884510175984492,0)
+[node name="Shingle_1_79" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-23.5,0.005,5.17095451042209)
+rotation = Vector3(0,-0.00985685869590286,0)
+[node name="Shingle_1_80" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-23.5,0.005,8.635801774804468)
+rotation = Vector3(0,-0.13222787549864787,0)
+[node name="Shingle_2_81" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-22.5,0.005,5.170575473236927)
+rotation = Vector3(0,0.027866929776355298,0)
+[node name="Shingle_2_82" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-22.5,0.005,8.742422938395766)
+rotation = Vector3(0,-0.2266074283704405,0)
+[node name="Windfall_83" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-23.170789564576605,0,3.72)
+rotation = Vector3(0,0.014542660830679234,0)
+[node name="Windfall_84" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-23.625871154992847,0,3.72)
+rotation = Vector3(0,0.1923109136694992,0)
+[node name="Lane_Monsoon_85" parent="Terrain" instance=ExtResource("road1")]
+position = Vector3(-20,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="RutPool_86" parent="Terrain" instance=ExtResource("road5")]
+position = Vector3(-20.09,-0.016,7.64)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_87" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(-20,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_88" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(-20,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_89" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(-20,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_90" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_91" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_92" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_93" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_94" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_95" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_96" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_97" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_98" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_99" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_100" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_101" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_102" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_103" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_104" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_105" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-20,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_106" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-21.5,0.005,5.052272410804629)
+rotation = Vector3(0,-0.2212195835401429,0)
+[node name="Shingle_1_107" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-21.5,0.005,8.704342899376416)
+rotation = Vector3(0,0.0680654589991686,0)
+[node name="Shingle_2_108" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-20.5,0.005,5.251024852410522)
+rotation = Vector3(0,0.06806703835094974,0)
+[node name="Shingle_1_109" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-19.5,0.005,8.765584064516023)
+rotation = Vector3(0,-0.12676085119973612,0)
+[node name="Windfall_110" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-20.842109305299047,0,3.72)
+rotation = Vector3(0,0.031466687311704114,0)
+[node name="Windfall_111" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-20.055082426399707,0,3.72)
+rotation = Vector3(0,0.010139939466750488,0)
+[node name="Lane_Packed_112" parent="Terrain" instance=ExtResource("road0")]
+position = Vector3(-16,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_113" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(-16,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_114" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(-16,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_115" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(-16,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_116" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_117" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_118" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_119" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_120" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_121" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_122" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_123" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_124" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_125" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_126" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_127" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_128" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_129" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_130" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_131" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-16,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_132" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-17.5,0.005,8.642704391014012)
+rotation = Vector3(0,-0.2503526686162951,0)
+[node name="Shingle_1_133" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-15.5,0.005,8.680763520961616)
+rotation = Vector3(0,0.2251886169599262,0)
+[node name="Shingle_2_134" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-14.5,0.005,5.104320405727677)
+rotation = Vector3(0,-0.06252159522568412,0)
+[node name="Windfall_135" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-14.966779409269261,0,3.72)
+rotation = Vector3(0,0.1338668452307536,0)
+[node name="Windfall_136" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-15.11074688797106,0,3.72)
+rotation = Vector3(0,0.22075333927786742,0)
+[node name="Lane_Packed_137" parent="Terrain" instance=ExtResource("road0")]
+position = Vector3(-12,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_138" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(-12,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_139" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(-12,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_140" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(-12,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_141" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_142" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_143" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_144" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_145" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_146" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_147" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_148" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_149" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_150" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_151" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_152" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_153" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_154" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_155" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_156" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-12,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_157" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-13.5,0.005,5.162199975021292)
+rotation = Vector3(0,0.24939298739645693,0)
+[node name="Shingle_1_158" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-13.5,0.005,8.734974971595442)
+rotation = Vector3(0,0.25779862616363214,0)
+[node name="Shingle_1_159" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-11.5,0.005,5.305475601946909)
+rotation = Vector3(0,0.052698730982594866,0)
+[node name="Shingle_1_160" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-11.5,0.005,8.773599326974967)
+rotation = Vector3(0,-0.00909263145317668,0)
+[node name="Shingle_2_161" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-10.5,0.005,5.214308314410898)
+rotation = Vector3(0,0.2879920002099165,0)
+[node name="Shingle_2_162" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-10.5,0.005,8.61594767616207)
+rotation = Vector3(0,0.06848055974476619,0)
+[node name="Windfall_163" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-11.72508719059026,0,3.72)
+rotation = Vector3(0,0.024073503236981528,0)
+[node name="Windfall_164" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-11.505462245126452,0,3.72)
+rotation = Vector3(0,0.2457948701098153,0)
+[node name="Lane_Monsoon_165" parent="Terrain" instance=ExtResource("road1")]
+position = Vector3(-8,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="RutPool_166" parent="Terrain" instance=ExtResource("road5")]
+position = Vector3(-8.09,-0.016,7.64)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_167" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(-8,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_168" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(-8,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_169" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(-8,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_170" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_171" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_172" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_173" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_174" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_175" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_176" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_177" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_178" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_179" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_180" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_181" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_182" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_183" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_184" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_185" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-8,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_186" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-9.5,0.005,5.298546982408812)
+rotation = Vector3(0,-0.2942941387623379,0)
+[node name="Shingle_1_187" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-9.5,0.005,8.665558942135812)
+rotation = Vector3(0,-0.060050112790448196,0)
+[node name="Shingle_2_188" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-8.5,0.005,5.235975814574254)
+rotation = Vector3(0,-0.2752752436759599,0)
+[node name="Shingle_2_189" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-8.5,0.005,8.664067208285232)
+rotation = Vector3(0,-0.12125965465359387,0)
+[node name="Shingle_1_190" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-7.5,0.005,5.1928555638159875)
+rotation = Vector3(0,-0.30642924512217057,0)
+[node name="Shingle_2_191" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-6.5,0.005,5.175066262529325)
+rotation = Vector3(0,-0.2888851012435925,0)
+[node name="Windfall_192" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-6.857639932582946,0,3.72)
+rotation = Vector3(0,0.132120921456866,0)
+[node name="Windfall_193" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-7.497338236472747,0,3.72)
+rotation = Vector3(0,0.2590145002108372,0)
+[node name="Lane_Packed_194" parent="Terrain" instance=ExtResource("road0")]
+position = Vector3(-4,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_195" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(-4,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_196" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(-4,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_BrickLip_197" parent="Terrain" instance=ExtResource("road14")]
+position = Vector3(-4,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_198" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(-4,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_199" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_200" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_201" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_202" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_203" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_204" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_205" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_206" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_207" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_208" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_209" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_210" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_211" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_212" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_213" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_214" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(-4,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_215" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-5.5,0.005,5.150255399787267)
+rotation = Vector3(0,0.0590038882231953,0)
+[node name="Shingle_1_216" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-5.5,0.005,8.6995323622068)
+rotation = Vector3(0,-0.24591431552786902,0)
+[node name="Shingle_2_217" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-4.5,0.005,5.199665456948826)
+rotation = Vector3(0,0.23207535062541756,0)
+[node name="Shingle_1_218" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-3.5,0.005,5.263042189871141)
+rotation = Vector3(0,-0.07737538248657977,0)
+[node name="Shingle_1_219" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-3.5,0.005,8.622361280234376)
+rotation = Vector3(0,-0.24320555940152042,0)
+[node name="Windfall_220" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-5.102859798030836,0,3.72)
+rotation = Vector3(0,0.23692676130543233,0)
+[node name="Windfall_221" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(-4.292370830752062,0,3.72)
+rotation = Vector3(0,0.17511836184328686,0)
+[node name="Lane_Monsoon_222" parent="Terrain" instance=ExtResource("road1")]
+position = Vector3(0,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="RutPool_223" parent="Terrain" instance=ExtResource("road5")]
+position = Vector3(-0.09,-0.016,7.64)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_224" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(0,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_225" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(0,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_226" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(0,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_227" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_228" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_229" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_230" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_231" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_232" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_233" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_234" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_235" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_236" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_237" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_238" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_239" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_240" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_241" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_242" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(0,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_243" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-1.5,0.005,5.127266173409144)
+rotation = Vector3(0,0.15773361534560515,0)
+[node name="Shingle_1_244" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(-1.5,0.005,8.627031717434948)
+rotation = Vector3(0,0.021099927529533047,0)
+[node name="Shingle_2_245" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-0.5,0.005,5.160786605649284)
+rotation = Vector3(0,-0.014466864711524308,0)
+[node name="Shingle_2_246" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(-0.5,0.005,8.607817047348465)
+rotation = Vector3(0,-0.0840773276039036,0)
+[node name="Shingle_1_247" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(0.5,0.005,8.65870909685839)
+rotation = Vector3(0,0.1822784816366515,0)
+[node name="Shingle_2_248" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(1.5,0.005,5.191859525298944)
+rotation = Vector3(0,-0.045447021883132155,0)
+[node name="Shingle_2_249" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(1.5,0.005,8.665083016800377)
+rotation = Vector3(0,-0.0396692558197668,0)
+[node name="Windfall_250" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(1.7757187468382816,0,3.72)
+rotation = Vector3(0,0.2632809500213336,0)
+[node name="Windfall_251" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(1.5827982966421763,0,3.72)
+rotation = Vector3(0,0.22176747087049256,0)
+[node name="Lane_Packed_252" parent="Terrain" instance=ExtResource("road0")]
+position = Vector3(4,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_253" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(4,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_254" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(4,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_BrickLip_255" parent="Terrain" instance=ExtResource("road14")]
+position = Vector3(4,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_256" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(4,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_257" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_258" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_259" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_260" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_261" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_262" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_263" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_264" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_265" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_266" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_267" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_268" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_269" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_270" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_271" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_272" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(4,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_273" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(2.5,0.005,5.263399396222718)
+rotation = Vector3(0,-0.12317746281414826,0)
+[node name="Shingle_2_274" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(3.5,0.005,8.621406183838209)
+rotation = Vector3(0,0.18180849678936495,0)
+[node name="Shingle_1_275" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(4.5,0.005,8.683371874901969)
+rotation = Vector3(0,-0.20169486277446586,0)
+[node name="Shingle_2_276" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(5.5,0.005,5.108603554454719)
+rotation = Vector3(0,0.22846303051889832,0)
+[node name="Windfall_277" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(2.6198736402737084,0,3.72)
+rotation = Vector3(0,0.04023722709203299,0)
+[node name="Windfall_278" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(3.10587309272761,0,3.72)
+rotation = Vector3(0,0.04502275314257582,0)
+[node name="Lane_Packed_279" parent="Terrain" instance=ExtResource("road0")]
+position = Vector3(8,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_280" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(8,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_281" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(8,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_BrickLip_282" parent="Terrain" instance=ExtResource("road14")]
+position = Vector3(8,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_283" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(8,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_284" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_285" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_286" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_287" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_288" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_289" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_290" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_291" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_292" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_293" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_294" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_295" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_296" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_297" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_298" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_299" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(8,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_300" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(6.5,0.005,5.066275393720121)
+rotation = Vector3(0,0.1090115206938036,0)
+[node name="Shingle_1_301" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(8.5,0.005,5.239192404136409)
+rotation = Vector3(0,-0.29143333208722355,0)
+[node name="Shingle_1_302" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(8.5,0.005,8.66837349876009)
+rotation = Vector3(0,0.17634313228852805,0)
+[node name="Windfall_303" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(9.007964048725446,0,3.72)
+rotation = Vector3(0,0.01310587797387199,0)
+[node name="Windfall_304" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(6.338018286295047,0,3.72)
+rotation = Vector3(0,0.0584776002766215,0)
+[node name="Lane_Monsoon_305" parent="Terrain" instance=ExtResource("road1")]
+position = Vector3(12,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="RutPool_306" parent="Terrain" instance=ExtResource("road5")]
+position = Vector3(11.91,-0.016,7.64)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_307" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(12,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_308" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(12,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_BrickLip_309" parent="Terrain" instance=ExtResource("road14")]
+position = Vector3(12,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_310" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(12,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_311" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_312" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_313" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_314" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_315" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_316" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_317" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_318" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_319" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_320" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_321" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_322" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_323" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_324" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_325" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_326" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(12,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_327" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(10.5,0.005,5.2375885756162806)
+rotation = Vector3(0,0.13283161932474002,0)
+[node name="Shingle_1_328" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(10.5,0.005,8.705062636913159)
+rotation = Vector3(0,-0.22509847498871313,0)
+[node name="Shingle_2_329" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(11.5,0.005,8.650675868766717)
+rotation = Vector3(0,0.026605850967861278,0)
+[node name="Shingle_1_330" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(12.5,0.005,8.577295949816058)
+rotation = Vector3(0,-0.011817303720205674,0)
+[node name="Shingle_2_331" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(13.5,0.005,5.206935203297485)
+rotation = Vector3(0,-0.14419516058247234,0)
+[node name="Windfall_332" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(10.71187451548477,0,3.72)
+rotation = Vector3(0,0.09397414700650165,0)
+[node name="Windfall_333" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(13.348979251755143,0,3.72)
+rotation = Vector3(0,0.24472771465067694,0)
+[node name="Lane_Packed_334" parent="Terrain" instance=ExtResource("road0")]
+position = Vector3(16,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_335" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(16,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_336" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(16,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_337" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(16,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_338" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_339" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_340" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_341" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_342" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_343" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_344" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_345" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_346" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_347" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_348" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_349" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_350" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_351" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_352" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_353" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(16,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_354" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(14.5,0.005,5.208853832687988)
+rotation = Vector3(0,-0.1818838053687445,0)
+[node name="Shingle_1_355" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(16.5,0.005,5.176588231244971)
+rotation = Vector3(0,0.14629120309054428,0)
+[node name="Shingle_2_356" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(17.5,0.005,5.125755078011208)
+rotation = Vector3(0,-0.2763344759094211,0)
+[node name="Shingle_2_357" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(17.5,0.005,8.67812309067644)
+rotation = Vector3(0,-0.021519003525806102,0)
+[node name="Windfall_358" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(16.453873204307072,0,3.72)
+rotation = Vector3(0,0.17269718485796012,0)
+[node name="Windfall_359" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(16.879548967522016,0,3.72)
+rotation = Vector3(0,0.22257485295801002,0)
+[node name="Lane_Packed_360" parent="Terrain" instance=ExtResource("road0")]
+position = Vector3(20,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_361" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(20,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_362" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(20,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_363" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(20,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_364" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_365" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_366" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_367" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_368" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_369" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_370" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_371" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_372" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_373" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_374" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_375" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_376" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_377" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_378" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_379" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(20,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_380" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(20.5,0.005,8.600181154296386)
+rotation = Vector3(0,-0.09940187871829786,0)
+[node name="Windfall_381" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(18.269106730370645,0,3.72)
+rotation = Vector3(0,0.03606904863732133,0)
+[node name="Windfall_382" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(19.6226585483288,0,3.72)
+rotation = Vector3(0,0.15662916993080295,0)
+[node name="Lane_Monsoon_383" parent="Terrain" instance=ExtResource("road1")]
+position = Vector3(24,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="RutPool_384" parent="Terrain" instance=ExtResource("road5")]
+position = Vector3(23.91,-0.016,7.64)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_385" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(24,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_386" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(24,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_387" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(24,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_388" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_389" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_390" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_391" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_392" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_393" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_394" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_395" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_396" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_397" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_398" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_399" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_400" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_401" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_402" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_403" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(24,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_404" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(22.5,0.005,8.578816642711077)
+rotation = Vector3(0,0.005569738186077977,0)
+[node name="Shingle_2_405" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(23.5,0.005,5.0585687312505145)
+rotation = Vector3(0,-0.04525078619238998,0)
+[node name="Shingle_1_406" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(24.5,0.005,5.059304520598132)
+rotation = Vector3(0,0.07482665522232707,0)
+[node name="Shingle_2_407" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(25.5,0.005,5.232163278944005)
+rotation = Vector3(0,-0.19917918916307636,0)
+[node name="Windfall_408" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(24.932468050799308,0,3.72)
+rotation = Vector3(0,0.26234985265163896,0)
+[node name="Windfall_409" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(24.470772470875893,0,3.72)
+rotation = Vector3(0,0.03360608132458949,0)
+[node name="Lane_Packed_410" parent="Terrain" instance=ExtResource("road0")]
+position = Vector3(28,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_411" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(28,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_412" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(28,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_413" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(28,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_414" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_415" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_416" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_417" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_418" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_419" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_420" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_421" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_422" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_423" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_424" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_425" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_426" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_427" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_428" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_429" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(28,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_430" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(26.5,0.005,8.643912764329537)
+rotation = Vector3(0,0.1871785123711877,0)
+[node name="Shingle_2_431" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(27.5,0.005,5.05101025395697)
+rotation = Vector3(0,-0.009390794371850142,0)
+[node name="Shingle_1_432" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(28.5,0.005,5.156056144575651)
+rotation = Vector3(0,-0.041579146268996836,0)
+[node name="Windfall_433" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(29.26903257046121,0,3.72)
+rotation = Vector3(0,0.06728891693499962,0)
+[node name="Windfall_434" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(29.19921950050659,0,3.72)
+rotation = Vector3(0,0.10469251837299055,0)
+[node name="Lane_Packed_435" parent="Terrain" instance=ExtResource("road0")]
+position = Vector3(32,0,6.9)
+rotation = Vector3(0,0,0)
+[node name="Drain_Earth_436" parent="Terrain" instance=ExtResource("road8")]
+position = Vector3(32,0,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Water_437" parent="Terrain" instance=ExtResource("road13")]
+position = Vector3(32,-0.131,4.45)
+rotation = Vector3(0,0,0)
+[node name="Shoulder_438" parent="Terrain" instance=ExtResource("road7")]
+position = Vector3(32,0,9.35)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_439" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_440" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,11.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_441" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,-2)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_442" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,15.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_443" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,-6)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_444" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,19.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_445" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,-10)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_446" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,23.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_447" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,-14)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_448" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,27.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_449" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,-18)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_450" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,31.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_451" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,-22)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_452" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,35.8)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_453" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,-26)
+rotation = Vector3(0,0,0)
+[node name="Yard_4m_454" parent="Terrain" instance=ExtResource("road6")]
+position = Vector3(32,0,39.8)
+rotation = Vector3(0,0,0)
+[node name="Shingle_1_455" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(30.5,0.005,5.2356666446393865)
+rotation = Vector3(0,-0.12675521415626237,0)
+[node name="Shingle_1_456" parent="Terrain" instance=ExtResource("road20")]
+position = Vector3(30.5,0.005,8.596758380649408)
+rotation = Vector3(0,-0.25863947741604887,0)
+[node name="Shingle_2_457" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(31.5,0.005,5.20827973711777)
+rotation = Vector3(0,0.3087745022573351,0)
+[node name="Shingle_2_458" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(31.5,0.005,8.622300191379724)
+rotation = Vector3(0,-0.19441921195980155,0)
+[node name="Shingle_2_459" parent="Terrain" instance=ExtResource("road21")]
+position = Vector3(33.5,0.005,8.693914843743114)
+rotation = Vector3(0,0.08300184948725553,0)
+[node name="Windfall_460" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(32.21586170289537,0,3.72)
+rotation = Vector3(0,0.0765547462014149,0)
+[node name="Windfall_461" parent="Terrain" instance=ExtResource("road22")]
+position = Vector3(33.61806896190207,0,3.72)
+rotation = Vector3(0,0.1992316824507478,0)
+[node name="Walkover_Sal_462" parent="Terrain" instance=ExtResource("road15")]
+position = Vector3(-4,0.025,4.45)
+rotation = Vector3(0,0,0)
+[node name="Walkover_Slab_463" parent="Terrain" instance=ExtResource("road16")]
+position = Vector3(4.9,0.01,4.45)
+rotation = Vector3(0,0,0)
+[node name="Walkover_Slab_464" parent="Terrain" instance=ExtResource("road16")]
+position = Vector3(6.9,0.01,4.45)
+rotation = Vector3(0,0,0)
+[node name="Walkover_Sal_465" parent="Terrain" instance=ExtResource("road15")]
+position = Vector3(9.35,0.025,4.45)
+rotation = Vector3(0,0,0)
+[node name="Drain_Grate_466" parent="Terrain" instance=ExtResource("road17")]
+position = Vector3(1.29,0.01,4.45)
+rotation = Vector3(0,0,0)
+[node name="Mud_Rim_467" parent="Terrain" instance=ExtResource("road18")]
+position = Vector3(-6.3,0,3.55)
+rotation = Vector3(0,0.14,0)
+[node name="Mud_Fill_468" parent="Terrain" instance=ExtResource("road19")]
+position = Vector3(-6.3,0,3.55)
+rotation = Vector3(0,0.14,0)
+[node name="Mud_Rim_469" parent="Terrain" instance=ExtResource("road18")]
+position = Vector3(-1.2,0,3.42)
+rotation = Vector3(0,-0.2,0)
+[node name="Mud_Fill_470" parent="Terrain" instance=ExtResource("road19")]
+position = Vector3(-1.2,0,3.42)
+rotation = Vector3(0,-0.2,0)
+[node name="Mud_Rim_471" parent="Terrain" instance=ExtResource("road18")]
+position = Vector3(2.24,0,3.44)
+rotation = Vector3(0,0.12,0)
+[node name="Mud_Fill_472" parent="Terrain" instance=ExtResource("road19")]
+position = Vector3(2.24,0,3.44)
+rotation = Vector3(0,0.12,0)
+[node name="Mud_Rim_473" parent="Terrain" instance=ExtResource("road18")]
+position = Vector3(10.67,0,3.48)
+rotation = Vector3(0,0.16,0)
+[node name="Mud_Fill_474" parent="Terrain" instance=ExtResource("road19")]
+position = Vector3(10.67,0,3.48)
+rotation = Vector3(0,0.16,0)
+[node name="Mud_Rim_475" parent="Terrain" instance=ExtResource("road18")]
+position = Vector3(-4.1,0,9.38)
+rotation = Vector3(0,0.08,0)
+[node name="Mud_Fill_476" parent="Terrain" instance=ExtResource("road19")]
+position = Vector3(-4.1,0,9.38)
+rotation = Vector3(0,0.08,0)
+[node name="Mud_Rim_477" parent="Terrain" instance=ExtResource("road18")]
+position = Vector3(3.24,0,9.38)
+rotation = Vector3(0,-0.06,0)
+[node name="Mud_Fill_478" parent="Terrain" instance=ExtResource("road19")]
+position = Vector3(3.24,0,9.38)
+rotation = Vector3(0,-0.06,0)
+[node name="GroundBody" type="StaticBody3D" parent="Terrain"]
+[node name="Roadbed" type="CollisionShape3D" parent="Terrain/GroundBody"]
+shape = SubResource("Roadbed")
+position = Vector3(0,-0.078,6.9)
+[node name="Frontage" type="CollisionShape3D" parent="Terrain/GroundBody"]
+shape = SubResource("Frontage")
+position = Vector3(0,-0.09,-12)
+[node name="Verge" type="CollisionShape3D" parent="Terrain/GroundBody"]
+shape = SubResource("Verge")
+position = Vector3(0,-0.09,25.35)
+[node name="DrainBed" type="CollisionShape3D" parent="Terrain/GroundBody"]
+shape = SubResource("DrainBed")
+position = Vector3(0,-0.3,4.45)
+[node name="Bridge0" type="CollisionShape3D" parent="Terrain/GroundBody"]
+shape = SubResource("Bridge0")
+position = Vector3(-4,0.0,4.45)
+[node name="Bridge1" type="CollisionShape3D" parent="Terrain/GroundBody"]
+shape = SubResource("Bridge1")
+position = Vector3(5.9,-0.016,4.45)
+[node name="Bridge2" type="CollisionShape3D" parent="Terrain/GroundBody"]
+shape = SubResource("Bridge2")
+position = Vector3(9.35,0.0,4.45)
+[node name="Bridge3" type="CollisionShape3D" parent="Terrain/GroundBody"]
+shape = SubResource("Bridge3")
+position = Vector3(1.29,-0.039999999999999994,4.45)

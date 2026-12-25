@@ -1,0 +1,15 @@
+BicycleStand 136
+BlackBicycle 7340
+CycleRickshaw 19107
+HangingBattens 208
+NoticeFrame 660
+NoticeLeg 132
+Poster_Bridge 96
+Poster_Chai 96
+Poster_Cup 96
+Poster_Regatta 96
+PosterPins 56
+PosterTape 24
+PumpPlatform 1232
+RainCap 1320
+TubeWell 7394

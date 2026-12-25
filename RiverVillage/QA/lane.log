@@ -1,0 +1,110 @@
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\maruf\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+16:02:29 | INFO: Data are loaded, start creating Blender stuff
+16:02:29 | INFO: Blender create Mesh node Bench
+16:02:29 | INFO: Blender create Mesh node Bucket
+16:02:29 | INFO: Blender create Mesh node CanopyPost
+16:02:29 | INFO: Blender create Mesh node ClayJar
+16:02:29 | INFO: Blender create Mesh node Cot
+16:02:29 | INFO: Blender create Mesh node Desk
+16:02:29 | INFO: Blender create Mesh node Door_HingeLeft
+16:02:29 | INFO: Blender create Mesh node Floor_2m
+16:02:29 | INFO: Blender create Mesh node Gable4
+16:02:29 | INFO: Blender create Mesh node Grass
+16:02:29 | INFO: Blender create Mesh node StaticBounds.008
+16:02:29 | INFO: Blender create Mesh node Lamp
+16:02:29 | INFO: Blender create Mesh node Laundry
+16:02:29 | INFO: Blender create Mesh node Panel_Rose
+16:02:29 | INFO: Blender create Mesh node Pillar
+16:02:29 | INFO: Blender create Mesh node Portal_Rose
+16:02:29 | INFO: Blender create Mesh node Ridge
+16:02:29 | INFO: Blender create Mesh node Sandals
+16:02:29 | INFO: Blender create Mesh node Shutter
+16:02:29 | INFO: Blender create Mesh node Slope4
+16:02:29 | INFO: Blender create Mesh node Step
+16:02:29 | INFO: Blender create Mesh node Stool
+16:02:29 | INFO: Blender create Mesh node Taro
+16:02:29 | INFO: Blender create Mesh node Tie
+16:02:29 | INFO: Blender create Mesh node Trunk
+16:02:29 | INFO: Blender create Mesh node Veranda
+16:02:29 | INFO: Blender create Mesh node Window_Rose
+16:02:29 | INFO: Blender create Mesh node WindowGrille
+16:02:29 | INFO: glTF import finished in 0.40s
+16:02:29 | INFO: Data are loaded, start creating Blender stuff
+16:02:29 | INFO: Blender create Mesh node Bell
+16:02:29 | INFO: Blender create Mesh node Bench
+16:02:29 | INFO: Blender create Mesh node BidBox_Indigo
+16:02:29 | INFO: Blender create Mesh node BidBox_Rust
+16:02:29 | INFO: Blender create Mesh node Brace
+16:02:29 | INFO: Blender create Mesh node CanopyPost
+16:02:29 | INFO: Blender create Mesh node ChaCup
+16:02:29 | INFO: Blender create Mesh node Chalkboard
+16:02:29 | INFO: Blender create Mesh node ClayJar
+16:02:29 | INFO: Blender create Mesh node Counter
+16:02:29 | INFO: Blender create Mesh node Desk
+16:02:29 | INFO: Blender create Mesh node Door_HingeLeft
+16:02:29 | INFO: Blender create Mesh node Floor_2m
+16:02:29 | INFO: Blender create Mesh node Gable4
+16:02:29 | INFO: Blender create Mesh node Invoice
+16:02:29 | INFO: Blender create Mesh node Kettle
+16:02:29 | INFO: Blender create Mesh node Panel_Honey
+16:02:29 | INFO: Blender create Mesh node Pillar
+16:02:29 | INFO: Blender create Mesh node Portal_Honey
+16:02:29 | INFO: Blender create Mesh node Ridge
+16:02:29 | INFO: Blender create Mesh node Scallop
+16:02:29 | INFO: Blender create Mesh node Slope4
+16:02:29 | INFO: Blender create Mesh node SpoonPot
+16:02:29 | INFO: Blender create Mesh node Step
+16:02:29 | INFO: Blender create Mesh node Stool
+16:02:29 | INFO: Blender create Mesh node Stove
+16:02:29 | INFO: Blender create Mesh node StaticBounds
+16:02:29 | INFO: Blender create Mesh node Table
+16:02:29 | INFO: Blender create Mesh node Taro
+16:02:29 | INFO: Blender create Mesh node TeaTin
+16:02:29 | INFO: Blender create Mesh node ThickBid
+16:02:29 | INFO: Blender create Mesh node ThinBid
+16:02:29 | INFO: Blender create Mesh node Tie
+16:02:29 | INFO: glTF import finished in 0.31s
+16:02:29 | INFO: Data are loaded, start creating Blender stuff
+16:02:29 | INFO: Blender create Mesh node SM_Tree_Krishnachura_A
+16:02:30 | INFO: glTF import finished in 0.21s
+16:02:30 | INFO: Data are loaded, start creating Blender stuff
+16:02:30 | INFO: Blender create Mesh node SM_Tree_Mango_A
+16:02:30 | INFO: glTF import finished in 0.48s
+16:02:30 | INFO: Data are loaded, start creating Blender stuff
+16:02:30 | INFO: Blender create Mesh node SM_Tree_Mango_B
+16:02:31 | INFO: glTF import finished in 0.38s
+16:02:31 | INFO: Data are loaded, start creating Blender stuff
+16:02:31 | INFO: Blender create Mesh node SM_Tree_Coconut
+16:02:31 | INFO: glTF import finished in 0.29s
+16:02:31 | INFO: Data are loaded, start creating Blender stuff
+16:02:31 | INFO: Blender create Mesh node SM_Tree_Betel
+16:02:31 | INFO: glTF import finished in 0.12s
+16:02:31 | INFO: Data are loaded, start creating Blender stuff
+16:02:31 | INFO: Blender create Mesh node BambooFence
+16:02:31 | INFO: glTF import finished in 0.07s
+16:02:31 | INFO: Data are loaded, start creating Blender stuff
+16:02:31 | INFO: Blender create Mesh node PowerPole
+16:02:31 | INFO: glTF import finished in 0.07s
+16:02:31 | INFO: Data are loaded, start creating Blender stuff
+16:02:31 | INFO: Blender create Mesh node Cable8m
+16:02:31 | INFO: glTF import finished in 0.03s
+16:02:31 | INFO: Data are loaded, start creating Blender stuff
+16:02:31 | INFO: Blender create Mesh node Plane.029
+16:02:31 | INFO: glTF import finished in 0.03s
+16:02:31 | INFO: Data are loaded, start creating Blender stuff
+16:02:31 | INFO: Blender create Mesh node Plane.014
+16:02:31 | INFO: glTF import finished in 0.02s
+16:02:31 | INFO: Data are loaded, start creating Blender stuff
+16:02:31 | INFO: Blender create Mesh node Plane.046
+16:02:31 | INFO: glTF import finished in 0.03s
+E:\0_CorruptionSimulator\RiverVillage\Source\lane.py:104: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes=True
+E:\0_CorruptionSimulator\RiverVillage\Source\lane.py:129: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  s.world.use_nodes=True
+00:05.109  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\maruf\.thumbnails\large\blender_16052_891ddbde6ef819a8b5d585ec27eec097.png.png"
+00:38.515  render           | Saved: 'E:\0_CorruptionSimulator\RiverVillage\Previews\TeaLane.png'
+Info: No new files have been packed
+Info: Saved as "TeaLane.blend"
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

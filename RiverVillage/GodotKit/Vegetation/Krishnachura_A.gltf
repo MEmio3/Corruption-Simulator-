@@ -1,0 +1,411 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.2.40",
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "SM_Tree_Krishnachura_A"
+  }
+ ],
+ "materials": [
+  {
+   "doubleSided": true,
+   "name": "Mat_Krishna_Bark",
+   "normalTexture": {
+    "index": 0,
+    "scale": 0.5299999713897705
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 1
+    },
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8299999833106995,
+    "baseColorFactor": [
+     1,
+     0.94,
+     0.84,
+     1
+    ]
+   }
+  },
+  {
+   "alphaMode": "MASK",
+   "doubleSided": true,
+   "name": "Mat_Krishna_Foliage",
+   "normalTexture": {
+    "index": 2,
+    "scale": 0.5299999713897705
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 3
+    },
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8299999833106995,
+    "baseColorFactor": [
+     1,
+     0.94,
+     0.84,
+     1
+    ]
+   },
+   "alphaCutoff": 0.44
+  },
+  {
+   "alphaMode": "MASK",
+   "doubleSided": true,
+   "name": "Mat_Krishna_Flowers",
+   "normalTexture": {
+    "index": 4,
+    "scale": 0.5299999713897705
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 5
+    },
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8299999833106995,
+    "baseColorFactor": [
+     1,
+     0.94,
+     0.84,
+     1
+    ]
+   },
+   "alphaCutoff": 0.44
+  }
+ ],
+ "meshes": [
+  {
+   "name": "SM_Tree_Krishnachura_A",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2,
+      "TANGENT": 3
+     },
+     "indices": 4,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 5,
+      "NORMAL": 6,
+      "TEXCOORD_0": 7,
+      "TANGENT": 8
+     },
+     "indices": 9,
+     "material": 1
+    },
+    {
+     "attributes": {
+      "POSITION": 10,
+      "NORMAL": 11,
+      "TEXCOORD_0": 12,
+      "TANGENT": 13
+     },
+     "indices": 14,
+     "material": 2
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  },
+  {
+   "sampler": 0,
+   "source": 3
+  },
+  {
+   "sampler": 0,
+   "source": 4
+  },
+  {
+   "sampler": 0,
+   "source": 5
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "T_Krishna_Bark_nor_gl",
+   "uri": "Maps/T_Krishna_Bark_nor_gl.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "T_Krishna_Bark_diff",
+   "uri": "Maps/T_Krishna_Bark_diff.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "T_Krishna_Foliage_N",
+   "uri": "Maps/T_Krishna_Foliage_N.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "T_Krishna_Foliage_D-T_Krishna_Foliage_A",
+   "uri": "Maps/T_Krishna_Foliage_D-T_Krishna_Foliage_A.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "T_Krishna_Flowers_N",
+   "uri": "Maps/T_Krishna_Flowers_N.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "T_Krishna_Flowers_D-T_Krishna_Flowers_A",
+   "uri": "Maps/T_Krishna_Flowers_D-T_Krishna_Flowers_A.png"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 11769,
+   "max": [
+    8.171305656433105,
+    7.846889019012451,
+    6.184292793273926
+   ],
+   "min": [
+    -5.614502429962158,
+    -0.3283798396587372,
+    -6.752626419067383
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 11769,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 11769,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5126,
+   "count": 11769,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5123,
+   "count": 28716,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 15690,
+   "max": [
+    8.961920738220215,
+    8.09311580657959,
+    6.6490888595581055
+   ],
+   "min": [
+    -6.208431243896484,
+    5.155137062072754,
+    -7.516356945037842
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 15690,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5126,
+   "count": 15690,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 15690,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5123,
+   "count": 31380,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 3768,
+   "max": [
+    8.462105751037598,
+    8.023128509521484,
+    6.175629138946533
+   ],
+   "min": [
+    -4.813736438751221,
+    5.472637176513672,
+    -7.059488773345947
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5126,
+   "count": 3768,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 12,
+   "componentType": 5126,
+   "count": 3768,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 13,
+   "componentType": 5126,
+   "count": 3768,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 14,
+   "componentType": 5123,
+   "count": 7536,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 141228,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 141228,
+   "byteOffset": 141228,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 94152,
+   "byteOffset": 282456,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 188304,
+   "byteOffset": 376608,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 57432,
+   "byteOffset": 564912,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 188280,
+   "byteOffset": 622344,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 188280,
+   "byteOffset": 810624,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 125520,
+   "byteOffset": 998904,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 251040,
+   "byteOffset": 1124424,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 62760,
+   "byteOffset": 1375464,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 45216,
+   "byteOffset": 1438224,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 45216,
+   "byteOffset": 1483440,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 30144,
+   "byteOffset": 1528656,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 60288,
+   "byteOffset": 1558800,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 15072,
+   "byteOffset": 1619088,
+   "target": 34963
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 1634160,
+   "uri": "Krishnachura_A.bin"
+  }
+ ]
+}
