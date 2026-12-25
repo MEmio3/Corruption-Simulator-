@@ -1,0 +1,88 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://Game/RiverVillage/RiverVillage.gd" id="1_map"]
+[ext_resource type="Script" path="res://Game/RiverVillage/Player.gd" id="2_player"]
+[ext_resource type="Script" path="res://Game/RiverVillage/VillageHud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://Game/RiverVillage/VillageGame.gd" id="4_game"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.28, 0.50, 0.78, 1)
+sky_horizon_color = Color(0.84, 0.73, 0.58, 1)
+ground_bottom_color = Color(0.24, 0.28, 0.18, 1)
+ground_horizon_color = Color(0.72, 0.64, 0.50, 1)
+sun_angle_max = 16.0
+sun_curve = 0.22
+
+[sub_resource type="Sky" id="VillageSky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="VillageEnv"]
+background_mode = 2
+sky = SubResource("VillageSky")
+ambient_light_source = 3
+ambient_light_color = Color(0.88, 0.82, 0.72, 1)
+ambient_light_sky_contribution = 0.52
+ambient_light_energy = 0.34
+tonemap_mode = 3
+tonemap_exposure = 0.78
+tonemap_white = 2.4
+fog_enabled = true
+fog_light_color = Color(0.82, 0.73, 0.60, 1)
+fog_density = 0.0020
+
+[sub_resource type="CapsuleShape3D" id="PlayerCol"]
+radius = 0.34
+height = 1.72
+
+[sub_resource type="CapsuleMesh" id="PlayerMesh"]
+radius = 0.30
+height = 1.66
+
+[sub_resource type="StandardMaterial3D" id="AvatarMat"]
+albedo_color = Color(0.18, 0.52, 0.54, 1)
+roughness = 0.72
+
+[node name="RiverVillage" type="Node3D"]
+script = ExtResource("1_map")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("VillageEnv")
+
+[node name="AfternoonSun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.514819, 0.525621, -0.677261, 0, 0.789984, 0.613128, 0.857299, -0.31565, 0.406699, 48, 30, 32)
+light_color = Color(1, 0.82, 0.60, 1)
+light_energy = 1.05
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 1.4
+directional_shadow_max_distance = 175.0
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(54.5, 0.25, 12)
+script = ExtResource("2_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("PlayerCol")
+
+[node name="AvatarMesh" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("PlayerMesh")
+surface_material_override/0 = SubResource("AvatarMat")
+
+[node name="CameraPivot" type="Node3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraPivot"]
+spring_length = 4.2
+margin = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D"]
+fov = 68.0
+far = 260.0
+
+[node name="VillageGame" type="Node" parent="."]
+script = ExtResource("4_game")
+
+[node name="VillageHud" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")

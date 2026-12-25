@@ -68,3 +68,6 @@ def account():
         sessions.pop(token)
         return {"ok":True}
     return {"name":user["name"],"admin":user["admin"]}
+
+from game_api import register_game_routes
+register_game_routes(app, sessions, connect)

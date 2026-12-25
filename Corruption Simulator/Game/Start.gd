@@ -121,14 +121,22 @@ func back():
 
 func signed_in(data):
     clear("account")
+    GameSession.token = token
+    GameSession.username = data.name
+    GameSession.is_admin = bool(data.admin)
     var role = "PLAYER"
     if data.admin:
         role = "ADMIN"
-    label("SIGNED IN   /   "+role,55,435,475,27)
-    label(data.name,40,482,506,44)
-    submit = button("LOG OUT",105,593,369,violet,send.bind("logout"))
+    label("SIGNED IN   /   "+role,55,425,475,27)
+    label(data.name,40,468,506,44)
+    var play = button("PLAY RIVER VILLAGE",87,548,405,gold,enter_village,68,28)
+    play.mouse_entered.connect(cast.react.bind(2))
+    submit = button("LOG OUT",105,634,369,violet,send.bind("logout"),58,26)
     check_time = 30
     cast.react(2)
+
+func enter_village():
+    get_tree().change_scene_to_file("res://Game/Lobby.tscn")
 
 func send(action):
     if pending != "":

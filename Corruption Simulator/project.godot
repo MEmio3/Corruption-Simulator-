@@ -14,6 +14,11 @@ config/name="Corruption Simulator"
 run/main_scene="res://Game/Start.tscn"
 config/features=PackedStringArray("4.7")
 
+[autoload]
+
+GameSession="*res://Game/GameSession.gd"
+NetworkManager="*res://Game/NetworkManager.gd"
+
 [display]
 
 window/size/viewport_width=1440
