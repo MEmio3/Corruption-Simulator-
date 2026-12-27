@@ -1,0 +1,15 @@
+{
+  "grid_columns": 381,
+  "grid_rows": 231,
+  "world_x_min": -190.0,
+  "world_x_max": 190.0,
+  "world_z_min": -115.0,
+  "world_z_max": 115.0,
+  "world_width_meters": 380.0,
+  "world_depth_meters": 230.0,
+  "min_height_meters": -2.45,
+  "max_height_meters": 1.9335,
+  "river_water_level_y": -0.72,
+  "pond_water_level_y": -0.58,
+  "vip_pond_water_level_y": -0.45
+}

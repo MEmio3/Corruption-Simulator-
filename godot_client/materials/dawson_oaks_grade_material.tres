@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/dawson_oaks_grade.gdshader" id="1_xk35w"]
+
+[resource]
+shader = ExtResource("1_xk35w")
+shader_parameter/grading_blend_strength = null
+shader_parameter/shadow_lift_color = null
+shader_parameter/midtone_rose_tint = null
+shader_parameter/highlight_peach_tint = null
+shader_parameter/film_grain_strength = null
+shader_parameter/vignette_strength = null

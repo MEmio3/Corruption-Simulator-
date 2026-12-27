@@ -1,0 +1,182 @@
+# File: godot_client/scripts/map_inspector_camera.gd
+# Purpose: Free-fly 3D camera controller for inspecting the Nadia Union terrain map,
+#          roads, POM depth, grass, lighting, and toggleable ground layout markers.
+
+extends Camera3D
+
+# References to optional scene controllers and HUD labels
+@export var lighting_controller_path : NodePath
+@export var ground_markers_root_path : NodePath
+@export var status_banner_label_path : NodePath
+
+# Movement and mouse look settings
+var base_fly_speed_meters_per_second : float = 28.0
+var fast_fly_speed_meters_per_second : float = 75.0
+var mouse_look_sensitivity : float = 0.0028
+
+var camera_yaw_radians : float = 0.0
+var camera_pitch_radians : float = -0.45
+var is_right_mouse_looking : bool = false
+var is_ground_markers_visible : bool = true
+var current_zone_preset_index : int = 0
+
+var lighting_controller_node : Node = null
+var ground_markers_root_node : Node3D = null
+var status_banner_label : Label = null
+
+# Curated camera viewpoints covering every compound, lush 3-tier grass meadow, concrete courtyard, and wide river
+var zone_viewpoint_presets : Array = [
+	{"zone_name": "Nadia Union Overview", "camera_position": Vector3(0.0, 92.0, 118.0), "yaw_degrees": 0.0, "pitch_degrees": -40.0},
+	{"zone_name": "Dense Short Village Grass & Dirt Patches", "camera_position": Vector3(44.0, 1.85, 6.0), "yaw_degrees": -118.0, "pitch_degrees": -18.0},
+	{"zone_name": "Crisscross Brick Road (Close POM Check)", "camera_position": Vector3(-16.0, 4.2, 16.0), "yaw_degrees": -125.0, "pitch_degrees": -24.0},
+	{"zone_name": "Village Haat Open Market Plaza", "camera_position": Vector3(-86.0, 26.0, 74.0), "yaw_degrees": 20.0, "pitch_degrees": -34.0},
+	{"zone_name": "Construction Base & Bamboo Grove", "camera_position": Vector3(68.0, 28.0, -30.0), "yaw_degrees": -24.0, "pitch_degrees": -32.0},
+	{"zone_name": "Union Parishad Paving & VIP Fish Pond", "camera_position": Vector3(30.0, 22.0, 106.0), "yaw_degrees": 32.0, "pitch_degrees": -34.0},
+	{"zone_name": "Union Health Clinic Forecourt", "camera_position": Vector3(84.0, 24.0, 56.0), "yaw_degrees": -28.0, "pitch_degrees": -34.0},
+	{"zone_name": "Wide River Ichamati & Reeds", "camera_position": Vector3(-48.0, 9.0, 2.0), "yaw_degrees": -54.0, "pitch_degrees": -18.0}
+]
+
+
+# Initialize references and place camera at the opening village overview
+func _ready():
+	if lighting_controller_path != NodePath(""):
+		lighting_controller_node = get_node_or_null(lighting_controller_path)
+	if ground_markers_root_path != NodePath(""):
+		ground_markers_root_node = get_node_or_null(ground_markers_root_path)
+	if status_banner_label_path != NodePath(""):
+		status_banner_label = get_node_or_null(status_banner_label_path)
+
+	jump_to_zone_preset(0)
+
+
+# Handle mouse look and keyboard shortcuts (1/2/3 lighting, M markers, G grading, Tab zones)
+func _unhandled_input(input_event : InputEvent):
+	if input_event is InputEventMouseButton:
+		var mouse_button_event : InputEventMouseButton = input_event
+		if mouse_button_event.button_index == MOUSE_BUTTON_RIGHT:
+			is_right_mouse_looking = mouse_button_event.pressed
+			if is_right_mouse_looking == true:
+				Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+			else:
+				Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+	elif input_event is InputEventMouseMotion and is_right_mouse_looking == true:
+		var mouse_motion_event : InputEventMouseMotion = input_event
+		camera_yaw_radians = camera_yaw_radians - (mouse_motion_event.relative.x * mouse_look_sensitivity)
+		camera_pitch_radians = camera_pitch_radians - (mouse_motion_event.relative.y * mouse_look_sensitivity)
+		camera_pitch_radians = clamp(camera_pitch_radians, -1.48, 1.35)
+		apply_camera_rotation()
+
+	elif input_event is InputEventKey and input_event.pressed == true and input_event.echo == false:
+		var key_event : InputEventKey = input_event
+		if key_event.keycode == KEY_M:
+			toggle_ground_layout_markers()
+		elif key_event.keycode == KEY_G:
+			toggle_film_color_grading()
+		elif key_event.keycode == KEY_1:
+			change_lighting_phase(1)
+		elif key_event.keycode == KEY_2:
+			change_lighting_phase(2)
+		elif key_event.keycode == KEY_3:
+			change_lighting_phase(3)
+		elif key_event.keycode == KEY_TAB:
+			var next_preset_index : int = (current_zone_preset_index + 1) % zone_viewpoint_presets.size()
+			jump_to_zone_preset(next_preset_index)
+		elif key_event.keycode == KEY_ESCAPE:
+			is_right_mouse_looking = false
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+
+# Move camera smoothly every frame using WASD + Q/E + Shift
+func _process(delta_seconds : float):
+	var movement_direction : Vector3 = Vector3.ZERO
+
+	if Input.is_key_pressed(KEY_W):
+		movement_direction = movement_direction - global_transform.basis.z
+	if Input.is_key_pressed(KEY_S):
+		movement_direction = movement_direction + global_transform.basis.z
+	if Input.is_key_pressed(KEY_A):
+		movement_direction = movement_direction - global_transform.basis.x
+	if Input.is_key_pressed(KEY_D):
+		movement_direction = movement_direction + global_transform.basis.x
+	if Input.is_key_pressed(KEY_E) or Input.is_key_pressed(KEY_SPACE):
+		movement_direction = movement_direction + Vector3.UP
+	if Input.is_key_pressed(KEY_Q):
+		movement_direction = movement_direction - Vector3.UP
+
+	if movement_direction.length() > 0.001:
+		movement_direction = movement_direction.normalized()
+		var active_speed : float = base_fly_speed_meters_per_second
+		if Input.is_key_pressed(KEY_SHIFT):
+			active_speed = fast_fly_speed_meters_per_second
+		global_position = global_position + (movement_direction * active_speed * delta_seconds)
+		# Keep camera above the riverbed floor
+		if global_position.y < 1.2:
+			global_position.y = 1.2
+
+	update_status_hud_text()
+
+
+# Apply yaw and pitch angles cleanly to the Camera3D basis
+func apply_camera_rotation():
+	rotation = Vector3(camera_pitch_radians, camera_yaw_radians, 0.0)
+
+
+# Jump smoothly to a named village inspection viewpoint
+func jump_to_zone_preset(preset_index : int):
+	current_zone_preset_index = preset_index
+	var preset_dictionary : Dictionary = zone_viewpoint_presets[preset_index]
+	global_position = preset_dictionary["camera_position"]
+	camera_yaw_radians = deg_to_rad(preset_dictionary["yaw_degrees"])
+	camera_pitch_radians = deg_to_rad(preset_dictionary["pitch_degrees"])
+	apply_camera_rotation()
+	update_status_hud_text()
+
+
+# Show or hide all flat architectural ground layout markers
+func toggle_ground_layout_markers():
+	is_ground_markers_visible = not is_ground_markers_visible
+	if ground_markers_root_node != null:
+		ground_markers_root_node.visible = is_ground_markers_visible
+	update_status_hud_text()
+
+
+# Toggle the Dawson Oaks color grading shader on or off
+func toggle_film_color_grading():
+	if lighting_controller_node != null and lighting_controller_node.has_method("set_film_grading_enabled"):
+		var next_enabled_state : bool = not lighting_controller_node.is_film_grading_enabled
+		lighting_controller_node.set_film_grading_enabled(next_enabled_state)
+	update_status_hud_text()
+
+
+# Change lighting preset via keyboard keys 1, 2, or 3
+func change_lighting_phase(phase_number : int):
+	if lighting_controller_node != null and lighting_controller_node.has_method("apply_lighting_phase"):
+		lighting_controller_node.apply_lighting_phase(phase_number)
+	update_status_hud_text()
+
+
+# Refresh the compact top HUD bar with live coordinates and controls
+func update_status_hud_text():
+	if status_banner_label == null:
+		return
+
+	var preset_name : String = zone_viewpoint_presets[current_zone_preset_index]["zone_name"]
+	var lighting_name : String = "Dawson Oaks Afternoon"
+	var grading_status_text : String = "ON"
+	if lighting_controller_node != null:
+		if lighting_controller_node.has_method("get_current_phase_display_name"):
+			lighting_name = lighting_controller_node.get_current_phase_display_name()
+		if lighting_controller_node.is_film_grading_enabled == false:
+			grading_status_text = "OFF"
+
+	var markers_status_text : String = "ON"
+	if is_ground_markers_visible == false:
+		markers_status_text = "OFF"
+
+	var coordinate_text : String = "X=%.1fm  Y=%.1fm  Z=%.1fm" % [global_position.x, global_position.y, global_position.z]
+	status_banner_label.text = (
+		"NADIA UNION TERRAIN MAP  |  View: %s  |  %s  |  Lighting: %s  |  Grading [G]: %s  |  Markers [M]: %s\n"
+		% [preset_name, coordinate_text, lighting_name, grading_status_text, markers_status_text]
+		+ "Controls: [WASD + Q/E] Fly  |  [Shift] Fast  |  [Right-Click Drag] Look  |  [Tab] Next Zone  |  [1/2/3] Morning/Afternoon/Sunset"
+	)

@@ -1,0 +1,14 @@
+# Godot 4 auto-generated import cache & local editor state
+godot_client/.godot/
+.godot/
+
+# Python & OS temp files
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Raw unextracted third-party vegetation source archive packs (already staged into godot_ready/ and godot_client/)
+assets/models_3d/vegetation/source_packs/

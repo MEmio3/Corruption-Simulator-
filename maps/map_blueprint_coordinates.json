@@ -1,0 +1,2967 @@
+{
+  "meta": {
+    "map_name": "Nadia Union — River Ichamati Village",
+    "game": "Corruption Simulator (Village Edition)",
+    "style": "GTA Vice City Official Cartography + True 90-Degree Compound Architecture & Plaza Flares",
+    "engine": "Godot 4 (1 unit = 1.0 meter, Y-up, -Z = North, +X = East)",
+    "world_bounds_meters": {
+      "x_min": -190.0,
+      "x_max": 190.0,
+      "z_min": -115.0,
+      "z_max": 115.0,
+      "width": 380.0,
+      "depth": 230.0
+    },
+    "grid_columns": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "grid_rows": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "column_width_m": 47.5,
+    "row_height_m": 28.75,
+    "match_duration_minutes": 15.0
+  },
+  "district_parcels": [
+    {
+      "id": "D_HAAT",
+      "name": "VILLAGE HAAT",
+      "color": "#E8D2C2",
+      "label_xz": [
+        -116,
+        -9
+      ],
+      "poly": [
+        [
+          -154.6,
+          21.6
+        ],
+        [
+          -73.3,
+          -21.6
+        ],
+        [
+          -40.5,
+          40.2
+        ],
+        [
+          -121.7,
+          83.4
+        ]
+      ]
+    },
+    {
+      "id": "D_CONST",
+      "name": "CONSTRUCTION BASE",
+      "color": "#EFE3BB",
+      "label_xz": [
+        56,
+        -108
+      ],
+      "poly": [
+        [
+          45.9,
+          -82.1
+        ],
+        [
+          115.3,
+          -113.0
+        ],
+        [
+          138.1,
+          -61.9
+        ],
+        [
+          68.7,
+          -31.0
+        ]
+      ]
+    },
+    {
+      "id": "D_CLINIC",
+      "name": "UNION HEALTH CLINIC",
+      "color": "#CDE1D7",
+      "label_xz": [
+        86,
+        -12
+      ],
+      "poly": [
+        [
+          72.3,
+          11.9
+        ],
+        [
+          124.4,
+          -13.5
+        ],
+        [
+          143.7,
+          26.1
+        ],
+        [
+          91.6,
+          51.5
+        ]
+      ]
+    },
+    {
+      "id": "D_UNION",
+      "name": "UNION PARISHAD",
+      "color": "#E7CFD4",
+      "label_xz": [
+        -18,
+        43
+      ],
+      "poly": [
+        [
+          -30.6,
+          60.1
+        ],
+        [
+          21.5,
+          34.7
+        ],
+        [
+          42.6,
+          77.9
+        ],
+        [
+          -9.5,
+          103.3
+        ]
+      ]
+    },
+    {
+      "id": "D_INVEST",
+      "name": "CENTRAL CHECKPOINT",
+      "color": "#DED3E8",
+      "label_xz": [
+        12,
+        0
+      ],
+      "poly": [
+        [
+          -10,
+          2
+        ],
+        [
+          38,
+          2
+        ],
+        [
+          38,
+          19
+        ],
+        [
+          -10,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "D_SHOME",
+      "name": "SOUTH HOMESTEADS",
+      "color": "#E9E0CA",
+      "label_xz": [
+        -118,
+        108
+      ],
+      "poly": [
+        [
+          -122,
+          64
+        ],
+        [
+          -44,
+          64
+        ],
+        [
+          -44,
+          112
+        ],
+        [
+          -122,
+          112
+        ]
+      ]
+    },
+    {
+      "id": "D_EHOME",
+      "name": "EAST HOMESTEADS",
+      "color": "#E9E0CA",
+      "label_xz": [
+        146,
+        51
+      ],
+      "poly": [
+        [
+          96,
+          54
+        ],
+        [
+          160,
+          54
+        ],
+        [
+          160,
+          112
+        ],
+        [
+          96,
+          112
+        ]
+      ]
+    }
+  ],
+  "courtyard_plazas": [
+    {
+      "id": "PL_HAAT",
+      "name": "Village Haat Central Open Plaza",
+      "poly": [
+        [
+          -132.1,
+          25.5
+        ],
+        [
+          -84.4,
+          0.1
+        ],
+        [
+          -64.7,
+          37.2
+        ],
+        [
+          -112.4,
+          62.6
+        ]
+      ]
+    },
+    {
+      "id": "PL_CONST",
+      "name": "Construction Base Open Work Courtyard",
+      "poly": [
+        [
+          55.2,
+          -71.0
+        ],
+        [
+          111.9,
+          -96.2
+        ],
+        [
+          125.7,
+          -65.1
+        ],
+        [
+          69.1,
+          -39.9
+        ]
+      ]
+    },
+    {
+      "id": "PL_UNION",
+      "name": "Union Parishad Flagpole Plaza",
+      "poly": [
+        [
+          -16.4,
+          68.8
+        ],
+        [
+          19.6,
+          51.2
+        ],
+        [
+          32.7,
+          78.2
+        ],
+        [
+          -3.2,
+          95.7
+        ]
+      ]
+    },
+    {
+      "id": "PL_CLINIC",
+      "name": "Union Health Clinic Open Forecourt",
+      "poly": [
+        [
+          85.6,
+          18.8
+        ],
+        [
+          119.8,
+          2.1
+        ],
+        [
+          131.2,
+          25.5
+        ],
+        [
+          97.0,
+          42.1
+        ]
+      ]
+    },
+    {
+      "id": "PL_EHOME",
+      "name": "East Homesteads Central Bari Yard",
+      "poly": [
+        [
+          112,
+          68
+        ],
+        [
+          142,
+          68
+        ],
+        [
+          142,
+          92
+        ],
+        [
+          112,
+          92
+        ]
+      ]
+    },
+    {
+      "id": "PL_SHOME",
+      "name": "South Homesteads Central Bari Yard",
+      "poly": [
+        [
+          -96,
+          76
+        ],
+        [
+          -66,
+          76
+        ],
+        [
+          -66,
+          98
+        ],
+        [
+          -96,
+          98
+        ]
+      ]
+    }
+  ],
+  "greenbelts": [
+    {
+      "id": "G_NW_FOREST",
+      "name": "North-West River Woodland",
+      "color": "#9AC082",
+      "poly": [
+        [
+          -190,
+          -115
+        ],
+        [
+          -100,
+          -115
+        ],
+        [
+          -112,
+          -88
+        ],
+        [
+          -152,
+          -80
+        ],
+        [
+          -190,
+          -80
+        ]
+      ]
+    },
+    {
+      "id": "G_BAMBOO",
+      "name": "Bamboo Harvest Grove",
+      "color": "#89B768",
+      "is_bamboo": true,
+      "poly": [
+        [
+          134,
+          -108
+        ],
+        [
+          190,
+          -108
+        ],
+        [
+          190,
+          -52
+        ],
+        [
+          134,
+          -46
+        ]
+      ]
+    },
+    {
+      "id": "G_WEST_BANK",
+      "name": "West Riverbank Grove",
+      "color": "#9AC082",
+      "poly": [
+        [
+          -190,
+          -32
+        ],
+        [
+          -142,
+          -30
+        ],
+        [
+          -146,
+          -10
+        ],
+        [
+          -190,
+          -8
+        ]
+      ]
+    },
+    {
+      "id": "G_EAST_BANK",
+      "name": "East Riverbank Grove",
+      "color": "#9AC082",
+      "poly": [
+        [
+          144,
+          -26
+        ],
+        [
+          190,
+          -30
+        ],
+        [
+          190,
+          -8
+        ],
+        [
+          146,
+          -8
+        ]
+      ]
+    },
+    {
+      "id": "G_SW_WOODS",
+      "name": "South-West Pond Woods",
+      "color": "#9AC082",
+      "poly": [
+        [
+          -190,
+          78
+        ],
+        [
+          -128,
+          84
+        ],
+        [
+          -128,
+          115
+        ],
+        [
+          -190,
+          115
+        ]
+      ]
+    },
+    {
+      "id": "G_SE_WOODS",
+      "name": "South-East Pond Woods",
+      "color": "#9AC082",
+      "poly": [
+        [
+          164,
+          86
+        ],
+        [
+          190,
+          84
+        ],
+        [
+          190,
+          115
+        ],
+        [
+          164,
+          115
+        ]
+      ]
+    }
+  ],
+  "paddy_fields": [
+    {
+      "id": "P01",
+      "name": "NW Paddy Terrace A",
+      "poly": [
+        [
+          -142.27525649067266,
+          -102.63325502487268
+        ],
+        [
+          -116.84341887159373,
+          -108.03895898613442
+        ],
+        [
+          -113.72474350932733,
+          -93.36674497512732
+        ],
+        [
+          -139.15658112840626,
+          -87.96104101386558
+        ]
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "NW Paddy Terrace B",
+      "poly": [
+        [
+          -105.2025635015457,
+          -108.21599482678975
+        ],
+        [
+          -81.33403801270715,
+          -105.70731170836608
+        ],
+        [
+          -82.7974364984543,
+          -91.78400517321025
+        ],
+        [
+          -106.66596198729285,
+          -94.29268829163392
+        ]
+      ]
+    },
+    {
+      "id": "P09",
+      "name": "NW Paddy Terrace C",
+      "poly": [
+        [
+          -173.5757971561665,
+          -92.9491916815667
+        ],
+        [
+          -150.7504407650828,
+          -100.36559954656545
+        ],
+        [
+          -146.4242028438335,
+          -87.0508083184333
+        ],
+        [
+          -169.2495592349172,
+          -79.63440045343455
+        ]
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "North-Central Paddy A",
+      "poly": [
+        [
+          -43.74845240871283,
+          -59.99500786097657
+        ],
+        [
+          -21.496039899109935,
+          -68.98556610295846
+        ],
+        [
+          -16.251547591287167,
+          -56.00499213902343
+        ],
+        [
+          -38.50396010089006,
+          -47.01443389704154
+        ]
+      ]
+    },
+    {
+      "id": "P04",
+      "name": "North-Central Paddy B",
+      "poly": [
+        [
+          -30.63396525743809,
+          -79.90602252710909
+        ],
+        [
+          -10.235920456968767,
+          -88.14736758225916
+        ],
+        [
+          -5.3660347425619115,
+          -76.09397747289091
+        ],
+        [
+          -25.764079543031233,
+          -67.85263241774084
+        ]
+      ]
+    },
+    {
+      "id": "P05",
+      "name": "West Haat Edge Paddy",
+      "poly": [
+        [
+          -184.82061517938013,
+          17.68713041770035
+        ],
+        [
+          -163.6298729507659,
+          6.419812910838966
+        ],
+        [
+          -155.17938482061987,
+          22.31286958229965
+        ],
+        [
+          -176.3701270492341,
+          33.580187089161036
+        ]
+      ]
+    },
+    {
+      "id": "P06",
+      "name": "SW Market Paddy",
+      "poly": [
+        [
+          -164.94911372639214,
+          94.69378025771772
+        ],
+        [
+          -132.61319217235692,
+          84.18720244896951
+        ],
+        [
+          -127.05088627360786,
+          101.30621974228228
+        ],
+        [
+          -159.38680782764308,
+          111.81279755103049
+        ]
+      ]
+    },
+    {
+      "id": "P07",
+      "name": "East Clinic Paddy North",
+      "poly": [
+        [
+          149.9564704483972,
+          0.3859493419203961
+        ],
+        [
+          175.53574326239,
+          -11.00267666420201
+        ],
+        [
+          182.0435295516028,
+          3.614050658079604
+        ],
+        [
+          156.46425673761,
+          15.00267666420201
+        ]
+      ]
+    },
+    {
+      "id": "P08",
+      "name": "East Clinic Paddy South",
+      "poly": [
+        [
+          153.07338422757766,
+          20.435985427665894
+        ],
+        [
+          176.8255661262853,
+          9.860832707695092
+        ],
+        [
+          182.92661577242234,
+          23.564014572334106
+        ],
+        [
+          159.1744338737147,
+          34.139167292304904
+        ]
+      ]
+    }
+  ],
+  "water_bodies": [
+    {
+      "id": "W01",
+      "name": "River Ichamati",
+      "type": "river",
+      "water_level_y": -2.2,
+      "poly": [
+        [
+          -190,
+          -68
+        ],
+        [
+          -148,
+          -62
+        ],
+        [
+          -104,
+          -56
+        ],
+        [
+          -68,
+          -50
+        ],
+        [
+          -32,
+          -42
+        ],
+        [
+          4,
+          -38
+        ],
+        [
+          44,
+          -34
+        ],
+        [
+          86,
+          -34
+        ],
+        [
+          126,
+          -40
+        ],
+        [
+          162,
+          -48
+        ],
+        [
+          190,
+          -54
+        ],
+        [
+          190,
+          -28
+        ],
+        [
+          158,
+          -23
+        ],
+        [
+          122,
+          -19
+        ],
+        [
+          82,
+          -15
+        ],
+        [
+          42,
+          -12
+        ],
+        [
+          2,
+          -14
+        ],
+        [
+          -34,
+          -18
+        ],
+        [
+          -70,
+          -24
+        ],
+        [
+          -108,
+          -32
+        ],
+        [
+          -148,
+          -38
+        ],
+        [
+          -190,
+          -44
+        ]
+      ]
+    },
+    {
+      "id": "W02",
+      "name": "NW Agricultural Pond",
+      "type": "natural_pond",
+      "water_level_y": -1.4,
+      "poly": [
+        [
+          -32.0,
+          -78.0
+        ],
+        [
+          -34.411542731880104,
+          -73.0
+        ],
+        [
+          -41.0,
+          -69.33974596215562
+        ],
+        [
+          -50.0,
+          -68.0
+        ],
+        [
+          -59.0,
+          -69.33974596215562
+        ],
+        [
+          -65.5884572681199,
+          -73.0
+        ],
+        [
+          -68.0,
+          -78.0
+        ],
+        [
+          -65.5884572681199,
+          -83.0
+        ],
+        [
+          -59.00000000000001,
+          -86.66025403784438
+        ],
+        [
+          -50.0,
+          -88.0
+        ],
+        [
+          -41.0,
+          -86.66025403784438
+        ],
+        [
+          -34.41154273188011,
+          -83.0
+        ]
+      ]
+    },
+    {
+      "id": "W03",
+      "name": "West Creek Pool",
+      "type": "natural_pond",
+      "water_level_y": -1.4,
+      "poly": [
+        [
+          -190,
+          -26
+        ],
+        [
+          -164,
+          -26
+        ],
+        [
+          -156,
+          -18
+        ],
+        [
+          -164,
+          -10
+        ],
+        [
+          -190,
+          -10
+        ]
+      ]
+    },
+    {
+      "id": "W04",
+      "name": "SW Market Pond",
+      "type": "natural_pond",
+      "water_level_y": -1.4,
+      "poly": [
+        [
+          -138.0,
+          62.0
+        ],
+        [
+          -140.67949192431124,
+          68.0
+        ],
+        [
+          -148.0,
+          72.39230484541326
+        ],
+        [
+          -158.0,
+          74.0
+        ],
+        [
+          -168.0,
+          72.39230484541326
+        ],
+        [
+          -175.32050807568876,
+          68.0
+        ],
+        [
+          -178.0,
+          62.0
+        ],
+        [
+          -175.32050807568876,
+          56.0
+        ],
+        [
+          -168.0,
+          51.607695154586736
+        ],
+        [
+          -158.0,
+          50.0
+        ],
+        [
+          -148.0,
+          51.607695154586736
+        ],
+        [
+          -140.67949192431124,
+          55.99999999999999
+        ]
+      ]
+    },
+    {
+      "id": "W05",
+      "name": "VIP Fish Pond (Chairman's Brick Pond)",
+      "type": "brick_pond",
+      "water_level_y": -1.2,
+      "poly": [
+        [
+          2.6294443369995992,
+          71.16960082621253
+        ],
+        [
+          10.95849612599207,
+          88.2466877058967
+        ],
+        [
+          1.9705556630004004,
+          92.63039917378748
+        ],
+        [
+          -6.358496125992071,
+          75.5533122941033
+        ]
+      ]
+    },
+    {
+      "id": "W06",
+      "name": "SE Homestead Pond",
+      "type": "natural_pond",
+      "water_level_y": -1.4,
+      "poly": [
+        [
+          186.0,
+          66.0
+        ],
+        [
+          184.12435565298213,
+          72.0
+        ],
+        [
+          179.0,
+          76.39230484541326
+        ],
+        [
+          172.0,
+          78.0
+        ],
+        [
+          165.0,
+          76.39230484541326
+        ],
+        [
+          159.87564434701787,
+          72.0
+        ],
+        [
+          158.0,
+          66.0
+        ],
+        [
+          159.87564434701787,
+          60.0
+        ],
+        [
+          165.0,
+          55.607695154586736
+        ],
+        [
+          172.0,
+          54.0
+        ],
+        [
+          179.0,
+          55.607695154586736
+        ],
+        [
+          184.12435565298213,
+          59.99999999999999
+        ]
+      ]
+    }
+  ],
+  "roads": [
+    {
+      "id": "R01",
+      "name": "Main Brick Arterial Highway (North -> Bridge -> Union Parishad -> South)",
+      "road_type": "main_arterial",
+      "width_m": 9.0,
+      "entry_exit": "NORTH HIGHWAY IN/OUT <-> Village Bridge <-> SOUTH HIGHWAY IN/OUT",
+      "points": [
+        [
+          16,
+          -115
+        ],
+        [
+          14,
+          -96
+        ],
+        [
+          24,
+          -74
+        ],
+        [
+          18,
+          -56
+        ],
+        [
+          6,
+          -40
+        ],
+        [
+          -5,
+          -26
+        ],
+        [
+          -16,
+          -12
+        ],
+        [
+          -26,
+          6
+        ],
+        [
+          -14,
+          22
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          48,
+          32
+        ],
+        [
+          70,
+          52
+        ],
+        [
+          80,
+          82
+        ],
+        [
+          84,
+          115
+        ]
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "Construction Base Yard Entrance",
+      "road_type": "collector",
+      "width_m": 6.0,
+      "entry_exit": "Forks EAST off Main Arterial -> Flares into Construction Base Courtyard",
+      "points": [
+        [
+          24,
+          -74
+        ],
+        [
+          46,
+          -70
+        ],
+        [
+          65.4,
+          -58.0
+        ]
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "NW Pond & North Ferry Landing Road",
+      "road_type": "collector",
+      "width_m": 5.5,
+      "entry_exit": "Forks WEST off North Arterial -> Loops NW Pond -> North Ferry Dock",
+      "points": [
+        [
+          14,
+          -96
+        ],
+        [
+          -20,
+          -98
+        ],
+        [
+          -62,
+          -96
+        ],
+        [
+          -80,
+          -82
+        ],
+        [
+          -80,
+          -58
+        ]
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "NW Paddy Stealth Trail (West Exit)",
+      "road_type": "stealth",
+      "width_m": 3.0,
+      "entry_exit": "Branches WEST from NW Pond Road -> Exits WEST Riverbank",
+      "points": [
+        [
+          -80,
+          -82
+        ],
+        [
+          -114,
+          -79
+        ],
+        [
+          -152,
+          -74
+        ],
+        [
+          -190,
+          -74
+        ]
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "Village Haat Entrance Road (Flares into Central Haat Plaza)",
+      "road_type": "collector",
+      "width_m": 6.0,
+      "entry_exit": "Forks WEST from South Bridge Approach -> Enters between Bazaar Office & Tea Stall -> Haat Plaza",
+      "points": [
+        [
+          -26,
+          6
+        ],
+        [
+          -42,
+          22
+        ],
+        [
+          -50,
+          48
+        ],
+        [
+          -80.3,
+          59.1
+        ],
+        [
+          -89.5,
+          45.9
+        ]
+      ]
+    },
+    {
+      "id": "R06",
+      "name": "Haat North Plaza to South Ferry Ghat",
+      "road_type": "collector",
+      "width_m": 5.0,
+      "entry_exit": "Leaves Haat Courtyard cleanly between Main Stall & Wholesaler Station -> South Ferry Ghat",
+      "points": [
+        [
+          -88.7,
+          9.2
+        ],
+        [
+          -97.1,
+          -6.7
+        ],
+        [
+          -82,
+          -14
+        ],
+        [
+          -66,
+          -15
+        ]
+      ]
+    },
+    {
+      "id": "R07",
+      "name": "South Homesteads & Union Parishad South Ring Road",
+      "road_type": "collector",
+      "width_m": 5.5,
+      "entry_exit": "Forks SOUTH from Haat Entrance -> South Homesteads -> Sweeps South of VIP Pond -> Joins Welcome Gate Road",
+      "points": [
+        [
+          -50,
+          48
+        ],
+        [
+          -50,
+          74
+        ],
+        [
+          -34,
+          98
+        ],
+        [
+          -8,
+          109
+        ],
+        [
+          28,
+          108
+        ],
+        [
+          54,
+          92
+        ],
+        [
+          79,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "R08",
+      "name": "SW Homesteads Lane (Flares into South Bari Yard -> South Exit)",
+      "road_type": "collector",
+      "width_m": 5.0,
+      "entry_exit": "Enters South Homesteads Courtyard -> Exits SOUTH edge",
+      "points": [
+        [
+          -50,
+          74
+        ],
+        [
+          -78,
+          86
+        ],
+        [
+          -84,
+          100
+        ],
+        [
+          -88,
+          115
+        ]
+      ]
+    },
+    {
+      "id": "R09",
+      "name": "Union Parishad Welcome Gate Driveway",
+      "road_type": "collector",
+      "width_m": 5.5,
+      "entry_exit": "Branches off South Ring Road -> Through Welcome Gate -> Flares into Union Parishad Flagpole Plaza",
+      "points": [
+        [
+          54,
+          92
+        ],
+        [
+          38,
+          96
+        ],
+        [
+          22.4,
+          88.8
+        ],
+        [
+          15.7,
+          79.8
+        ]
+      ]
+    },
+    {
+      "id": "R10",
+      "name": "Union Health Clinic Arterial & East Exit Road",
+      "road_type": "collector",
+      "width_m": 6.0,
+      "entry_exit": "Branches EAST from Main Arterial -> Runs south of Clinic -> Exits EAST edge",
+      "points": [
+        [
+          70,
+          52
+        ],
+        [
+          96,
+          56
+        ],
+        [
+          124,
+          52
+        ],
+        [
+          156,
+          42
+        ],
+        [
+          190,
+          36
+        ]
+      ]
+    },
+    {
+      "id": "R11",
+      "name": "Clinic West Gate Entrance",
+      "road_type": "collector",
+      "width_m": 5.0,
+      "entry_exit": "Branches EAST off Main Arterial -> Through Clinic West Gate -> Flares into Clinic Open Courtyard",
+      "points": [
+        [
+          48,
+          32
+        ],
+        [
+          66,
+          30
+        ],
+        [
+          85.9,
+          37.6
+        ],
+        [
+          98.5,
+          31.4
+        ]
+      ]
+    },
+    {
+      "id": "R12",
+      "name": "East Homesteads Access & SE Exit",
+      "road_type": "collector",
+      "width_m": 5.0,
+      "entry_exit": "Branches SOUTH from Clinic Road -> East Homesteads Bari Yard -> Exits SE edge",
+      "points": [
+        [
+          124,
+          52
+        ],
+        [
+          126,
+          68
+        ],
+        [
+          126,
+          92
+        ],
+        [
+          126,
+          115
+        ]
+      ]
+    },
+    {
+      "id": "R13",
+      "name": "East Homesteads Link to Main Arterial",
+      "road_type": "collector",
+      "width_m": 4.8,
+      "entry_exit": "Connects Main Arterial Eastward into East Homesteads Bari Yard",
+      "points": [
+        [
+          80,
+          82
+        ],
+        [
+          104,
+          82
+        ],
+        [
+          122,
+          82
+        ]
+      ]
+    },
+    {
+      "id": "R14",
+      "name": "Route B — Stealth Bamboo Smuggler Trail",
+      "road_type": "stealth",
+      "width_m": 3.0,
+      "entry_exit": "Depot Rear Pry Gap -> Behind Tool Shed -> Through Bamboo Grove -> Scrap Yard Gate",
+      "points": [
+        [
+          67.0,
+          -93.7
+        ],
+        [
+          100.1,
+          -112.8
+        ],
+        [
+          148,
+          -90
+        ],
+        [
+          164,
+          -68
+        ],
+        [
+          148,
+          -48
+        ],
+        [
+          131.6,
+          -76.5
+        ]
+      ]
+    },
+    {
+      "id": "R15",
+      "name": "Route C — Stealth Haat Backroom & Market Pond Alley",
+      "road_type": "stealth",
+      "width_m": 3.0,
+      "entry_exit": "Behind Secret Backroom Shed -> Around Rice Warehouse & SW Pond -> South Homesteads",
+      "points": [
+        [
+          -141.3,
+          16.8
+        ],
+        [
+          -141.5,
+          41.8
+        ],
+        [
+          -125.6,
+          71.8
+        ],
+        [
+          -128,
+          66
+        ],
+        [
+          -114,
+          76
+        ]
+      ]
+    },
+    {
+      "id": "R16",
+      "name": "Route D — Stealth Clinic Rear Smuggler Trail",
+      "road_type": "stealth",
+      "width_m": 3.0,
+      "entry_exit": "Clinic Rear Gate -> Behind VIP Clinic Ward -> West of SE Pond -> East Homesteads",
+      "points": [
+        [
+          106.9,
+          -6.1
+        ],
+        [
+          131.5,
+          -8.0
+        ],
+        [
+          150,
+          22
+        ],
+        [
+          156,
+          52
+        ],
+        [
+          154,
+          68
+        ]
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "B01",
+      "num": 1,
+      "name": "Chairman's Office",
+      "bengali": "ইউনিয়ন পরিষদ কার্যালয়",
+      "zone": "Union Parishad",
+      "zcol": "#B83B4B",
+      "owner": "Politician",
+      "x": -7.3,
+      "z": 59.9,
+      "w": 20.0,
+      "d": 10.0,
+      "h": 8.2,
+      "rot": -26.0,
+      "shape": "office",
+      "facing_direction": "SE"
+    },
+    {
+      "id": "B02",
+      "num": 2,
+      "name": "Govt Treasury Vault",
+      "bengali": "সরকারী কোষাগার",
+      "zone": "Union Parishad",
+      "zcol": "#B83B4B",
+      "owner": "Politician",
+      "x": 20.0,
+      "z": 56.6,
+      "w": 15.0,
+      "d": 8.5,
+      "h": 4.6,
+      "rot": 64.0,
+      "shape": "rect",
+      "facing_direction": "SW"
+    },
+    {
+      "id": "B03",
+      "num": 3,
+      "name": "VIP Fish Pond Pavilion",
+      "bengali": "ভিআইপি মাছের পুকুর",
+      "zone": "Union Parishad",
+      "zcol": "#B83B4B",
+      "owner": "Politician",
+      "x": -8.1,
+      "z": 88.1,
+      "w": 7.0,
+      "d": 5.0,
+      "h": 3.8,
+      "rot": -116.0,
+      "shape": "rect",
+      "facing_direction": "NE"
+    },
+    {
+      "id": "B04",
+      "num": 4,
+      "name": "Welcome Gate Arch & Plaza",
+      "bengali": "স্বাগতম তোরণ ও নোটিশ বোর্ড",
+      "zone": "Union Parishad",
+      "zcol": "#B83B4B",
+      "owner": "Shared Civic",
+      "x": 21.5,
+      "z": 87.0,
+      "w": 9.5,
+      "d": 4.0,
+      "h": 5.2,
+      "rot": -26.0,
+      "shape": "gate",
+      "allow_road": true,
+      "facing_direction": "SE"
+    },
+    {
+      "id": "B05",
+      "num": 5,
+      "name": "Village Bridge (5-Section Mega Project)",
+      "bengali": "নির্মাণাধীন নদীয়া কেন্দ্রীয় সেতু",
+      "zone": "Construction Base",
+      "zcol": "#C97122",
+      "owner": "Constructor",
+      "x": -5.0,
+      "z": -26.0,
+      "w": 39.0,
+      "d": 11.0,
+      "h": 6.5,
+      "rot": -52.0,
+      "shape": "bridge",
+      "allow_road": true,
+      "allow_water": true,
+      "facing_direction": "SE"
+    },
+    {
+      "id": "B06",
+      "num": 6,
+      "name": "Material Supply Depot",
+      "bengali": "উপাদান সরবরাহ ডিপো",
+      "zone": "Construction Base",
+      "zcol": "#C97122",
+      "owner": "Constructor/Wholesaler",
+      "x": 71.5,
+      "z": -83.7,
+      "w": 20.0,
+      "d": 9.5,
+      "h": 4.8,
+      "rot": -24.0,
+      "shape": "rect",
+      "facing_direction": "SE"
+    },
+    {
+      "id": "B08",
+      "num": 8,
+      "name": "Tool & Plastering Shed",
+      "bengali": "সরঞ্জাম ও প্লাস্টারিং শেড",
+      "zone": "Construction Base",
+      "zcol": "#C97122",
+      "owner": "Constructor",
+      "x": 109.0,
+      "z": -92.7,
+      "w": 15.0,
+      "d": 8.5,
+      "h": 4.0,
+      "rot": 66.0,
+      "shape": "rect",
+      "facing_direction": "SW"
+    },
+    {
+      "id": "B07",
+      "num": 7,
+      "name": "Cement Mixers & Rebar Yard",
+      "bengali": "সিমেন্ট মিক্সার ও রড ইয়ার্ড",
+      "zone": "Construction Base",
+      "zcol": "#C97122",
+      "owner": "Constructor",
+      "x": 85.9,
+      "z": -56.2,
+      "w": 18.0,
+      "d": 11.0,
+      "h": 2.8,
+      "rot": -24.0,
+      "shape": "yard",
+      "facing_direction": "SE"
+    },
+    {
+      "id": "B09",
+      "num": 9,
+      "name": "Scrap Dealer Yard & Twin Jetties",
+      "bengali": "নদীয়া ভাঙারি ইয়ার্ড",
+      "zone": "Construction Base",
+      "zcol": "#C97122",
+      "owner": "Wholesaler/Scrap",
+      "x": 118.6,
+      "z": -66.3,
+      "w": 13.0,
+      "d": 8.5,
+      "h": 4.2,
+      "rot": 66.0,
+      "shape": "scrap",
+      "facing_direction": "SW"
+    },
+    {
+      "id": "B10",
+      "num": 10,
+      "name": "Bamboo Harvest Grove & Shed",
+      "bengali": "বাঁশ সংগ্রহ ও কাটিং শেড",
+      "zone": "Construction Base",
+      "zcol": "#C97122",
+      "owner": "Constructor",
+      "x": 150.0,
+      "z": -74.0,
+      "w": 11.0,
+      "d": 7.5,
+      "h": 3.8,
+      "rot": 90.0,
+      "shape": "rect",
+      "facing_direction": "W"
+    },
+    {
+      "id": "B12",
+      "num": 12,
+      "name": "Secret Backroom Shed",
+      "bengali": "প্রবেশ নিষেধ",
+      "zone": "Village Haat",
+      "zcol": "#2B8556",
+      "owner": "Wholesaler",
+      "x": -131.3,
+      "z": 20.5,
+      "w": 11.0,
+      "d": 7.5,
+      "h": 3.8,
+      "rot": -28.0,
+      "shape": "rect",
+      "facing_direction": "SE"
+    },
+    {
+      "id": "B11",
+      "num": 11,
+      "name": "Wholesaler's Main Stall",
+      "bengali": "মেসার্স ভাই ভাই আড়ত",
+      "zone": "Village Haat",
+      "zcol": "#2B8556",
+      "owner": "Wholesaler",
+      "x": -110.2,
+      "z": 9.3,
+      "w": 22.0,
+      "d": 9.0,
+      "h": 4.5,
+      "rot": -28.0,
+      "shape": "rect",
+      "facing_direction": "SE"
+    },
+    {
+      "id": "B13",
+      "num": 13,
+      "name": "Rice & Onion Warehouse",
+      "bengali": "মেসার্স সততা চাল ও পেঁয়াজ ভাণ্ডার",
+      "zone": "Village Haat",
+      "zcol": "#2B8556",
+      "owner": "Wholesaler",
+      "x": -128.1,
+      "z": 41.5,
+      "w": 16.0,
+      "d": 9.0,
+      "h": 4.8,
+      "rot": -118.0,
+      "shape": "rect",
+      "facing_direction": "NE"
+    },
+    {
+      "id": "B15B",
+      "num": 16,
+      "name": "Fish & Vegetable Shop",
+      "bengali": "তাজা মাছ ও সবজি বাজার",
+      "zone": "Village Haat",
+      "zcol": "#2B8556",
+      "owner": "Village Haat",
+      "x": -118.7,
+      "z": 59.2,
+      "w": 14.0,
+      "d": 8.5,
+      "h": 3.6,
+      "rot": -118.0,
+      "shape": "rect",
+      "facing_direction": "NE"
+    },
+    {
+      "id": "B14A",
+      "num": 14,
+      "name": "Wholesaler's Station",
+      "bengali": "পাইকারি হিসাব ও আড়ত ঘর",
+      "zone": "Village Haat",
+      "zcol": "#2B8556",
+      "owner": "Wholesaler",
+      "x": -75.3,
+      "z": 8.9,
+      "w": 18.0,
+      "d": 8.5,
+      "h": 4.2,
+      "rot": 62.0,
+      "shape": "rect",
+      "facing_direction": "SW"
+    },
+    {
+      "id": "B14B",
+      "num": 15,
+      "name": "Weighing Station (Magnet Scale)",
+      "bengali": "ওজন ও পরিমাপ কেন্দ্র",
+      "zone": "Village Haat",
+      "zcol": "#2B8556",
+      "owner": "Wholesaler",
+      "x": -66.3,
+      "z": 25.6,
+      "w": 10.0,
+      "d": 7.5,
+      "h": 3.8,
+      "rot": 62.0,
+      "shape": "rect",
+      "facing_direction": "SW"
+    },
+    {
+      "id": "B16",
+      "num": 17,
+      "name": "Bazaar Management Office",
+      "bengali": "হাট-বাজার পরিচালনা কমিটি",
+      "zone": "Village Haat",
+      "zcol": "#2B8556",
+      "owner": "Chairman/Wholesaler",
+      "x": -97.7,
+      "z": 60.4,
+      "w": 12.0,
+      "d": 7.5,
+      "h": 4.0,
+      "rot": 152.0,
+      "shape": "rect",
+      "facing_direction": "NW"
+    },
+    {
+      "id": "B17",
+      "num": 18,
+      "name": "Village Tea Stall (Gossip Hub)",
+      "bengali": "নদীয়া চা-স্টল",
+      "zone": "Village Haat",
+      "zcol": "#2B8556",
+      "owner": "Shared Gossip",
+      "x": -68.5,
+      "z": 44.9,
+      "w": 11.0,
+      "d": 7.5,
+      "h": 3.5,
+      "rot": 152.0,
+      "shape": "rect",
+      "facing_direction": "NW"
+    },
+    {
+      "id": "B15T1",
+      "num": 16,
+      "name": "Haat Central Canopies (3+2 Tents)",
+      "bengali": "হাট বাজার তাঁবু",
+      "zone": "Village Haat",
+      "zcol": "#2B8556",
+      "owner": "Village Haat",
+      "x": -110.6,
+      "z": 27.6,
+      "w": 6.5,
+      "d": 5.5,
+      "h": 3.0,
+      "rot": -118.0,
+      "shape": "tent_cyan",
+      "is_tent": true,
+      "facing_direction": "NE"
+    },
+    {
+      "id": "B15T2",
+      "num": 16,
+      "name": "Haat Central Canopies (3+2 Tents)",
+      "bengali": "হাট বাজার তাঁবু",
+      "zone": "Village Haat",
+      "zcol": "#2B8556",
+      "owner": "Village Haat",
+      "x": -105.9,
+      "z": 36.5,
+      "w": 6.5,
+      "d": 5.5,
+      "h": 3.0,
+      "rot": -118.0,
+      "shape": "tent_yellow",
+      "is_tent": true,
+      "facing_direction": "NE"
+    },
+    {
+      "id": "B15T3",
+      "num": 16,
+      "name": "Haat Central Canopies (3+2 Tents)",
+      "bengali": "হাট বাজার তাঁবু",
+      "zone": "Village Haat",
+      "zcol": "#2B8556",
+      "owner": "Village Haat",
+      "x": -101.2,
+      "z": 45.3,
+      "w": 6.5,
+      "d": 5.5,
+      "h": 3.0,
+      "rot": -118.0,
+      "shape": "tent_red",
+      "is_tent": true,
+      "facing_direction": "NE"
+    },
+    {
+      "id": "B15T4",
+      "num": 16,
+      "name": "Haat Central Canopies (3+2 Tents)",
+      "bengali": "হাট বাজার তাঁবু",
+      "zone": "Village Haat",
+      "zcol": "#2B8556",
+      "owner": "Village Haat",
+      "x": -94.6,
+      "z": 23.7,
+      "w": 6.5,
+      "d": 5.5,
+      "h": 3.0,
+      "rot": 62.0,
+      "shape": "tent_blue",
+      "is_tent": true,
+      "facing_direction": "SW"
+    },
+    {
+      "id": "B15T5",
+      "num": 16,
+      "name": "Haat Central Canopies (3+2 Tents)",
+      "bengali": "হাট বাজার তাঁবু",
+      "zone": "Village Haat",
+      "zcol": "#2B8556",
+      "owner": "Village Haat",
+      "x": -89.4,
+      "z": 33.4,
+      "w": 6.5,
+      "d": 5.5,
+      "h": 3.0,
+      "rot": 62.0,
+      "shape": "tent_green",
+      "is_tent": true,
+      "facing_direction": "SW"
+    },
+    {
+      "id": "B18",
+      "num": 19,
+      "name": "Clinic Main Building (L-Shaped)",
+      "bengali": "নদীয়া ইউনিয়ন স্বাস্থ্য কেন্দ্র",
+      "zone": "Health Clinic",
+      "zcol": "#227A9E",
+      "owner": "Clinic Worker",
+      "x": 100.0,
+      "z": 11.8,
+      "w": 22.0,
+      "d": 17.0,
+      "h": 5.2,
+      "rot": -26.0,
+      "shape": "l_clinic",
+      "facing_direction": "SE"
+    },
+    {
+      "id": "B20",
+      "num": 21,
+      "name": "VIP Clinic Ward (Under Construction)",
+      "bengali": "ভিআইপি ক্লিনিক ওয়ার্ড",
+      "zone": "Health Clinic",
+      "zcol": "#227A9E",
+      "owner": "Clinic/Constructor",
+      "x": 126.4,
+      "z": 11.1,
+      "w": 13.0,
+      "d": 8.5,
+      "h": 6.8,
+      "rot": 64.0,
+      "shape": "rect",
+      "facing_direction": "SW"
+    },
+    {
+      "id": "B19",
+      "num": 20,
+      "name": "Medicine Storage Tent / Shed",
+      "bengali": "ঔষধ সংরক্ষণ শেড",
+      "zone": "Health Clinic",
+      "zcol": "#227A9E",
+      "owner": "Clinic Worker",
+      "x": 86.5,
+      "z": 25.0,
+      "w": 10.0,
+      "d": 7.0,
+      "h": 3.8,
+      "rot": -116.0,
+      "shape": "tent",
+      "facing_direction": "NE"
+    },
+    {
+      "id": "B21",
+      "num": 22,
+      "name": "Waiting Area, Syrup & Expense Board",
+      "bengali": "রোগী অপেক্ষা ও খরচের বোর্ড",
+      "zone": "Health Clinic",
+      "zcol": "#227A9E",
+      "owner": "Clinic/Chairman",
+      "x": 115.5,
+      "z": 32.0,
+      "w": 16.0,
+      "d": 7.5,
+      "h": 3.6,
+      "rot": 154.0,
+      "shape": "tent",
+      "facing_direction": "NW"
+    },
+    {
+      "id": "B23",
+      "num": 24,
+      "name": "Reporter Press Tent",
+      "bengali": "প্রেস ও গণমাধ্যম বুথ",
+      "zone": "Investigation",
+      "zcol": "#78449C",
+      "owner": "News Reporter",
+      "x": 2.0,
+      "z": 10.0,
+      "w": 9.0,
+      "d": 6.5,
+      "h": 3.5,
+      "rot": 0.0,
+      "shape": "tent",
+      "facing_direction": "S"
+    },
+    {
+      "id": "B22",
+      "num": 23,
+      "name": "Police Checkpost & Audit Booth",
+      "bengali": "পুলিশ চেকপোস্ট ও অডিট বুথ",
+      "zone": "Investigation",
+      "zcol": "#78449C",
+      "owner": "Police/Audit",
+      "x": 22.0,
+      "z": 12.0,
+      "w": 8.5,
+      "d": 6.0,
+      "h": 3.6,
+      "rot": 12.0,
+      "shape": "rect",
+      "facing_direction": "S"
+    },
+    {
+      "id": "B24",
+      "num": 25,
+      "name": "Nadia Ferry Ghat (South & North Docks)",
+      "bengali": "নদীয়া খেয়া ঘাট",
+      "zone": "River Transit",
+      "zcol": "#227A9E",
+      "owner": "Shared Transit",
+      "x": -62.0,
+      "z": -23.0,
+      "w": 11.5,
+      "d": 6.0,
+      "h": 3.5,
+      "rot": 166.0,
+      "shape": "ferry",
+      "allow_water": true,
+      "facing_direction": "N"
+    },
+    {
+      "id": "B27",
+      "num": 28,
+      "name": "North Bank Boatman's Hut",
+      "bengali": "উত্তর পাড় মাঝির ঘর",
+      "zone": "River Transit",
+      "zcol": "#7A5E44",
+      "owner": "Villagers",
+      "x": -104.0,
+      "z": -70.0,
+      "w": 8.5,
+      "d": 6.0,
+      "h": 3.6,
+      "rot": 10.0,
+      "shape": "rect",
+      "facing_direction": "S"
+    },
+    {
+      "id": "B25A",
+      "num": 26,
+      "name": "South Homestead 1 (Worker Stash)",
+      "bengali": "দক্ষিণ পাড়া বাড়ি-১",
+      "zone": "South Homesteads",
+      "zcol": "#7A5E44",
+      "owner": "Constructor",
+      "x": -106.0,
+      "z": 80.0,
+      "w": 10.0,
+      "d": 6.5,
+      "h": 3.8,
+      "rot": -90.0,
+      "shape": "rect",
+      "facing_direction": "E"
+    },
+    {
+      "id": "B25B",
+      "num": 26,
+      "name": "South Homestead 2",
+      "bengali": "দক্ষিণ পাড়া বাড়ি-২",
+      "zone": "South Homesteads",
+      "zcol": "#7A5E44",
+      "owner": "Villagers",
+      "x": -106.0,
+      "z": 98.0,
+      "w": 10.0,
+      "d": 6.5,
+      "h": 3.8,
+      "rot": -90.0,
+      "shape": "rect",
+      "facing_direction": "E"
+    },
+    {
+      "id": "B25C",
+      "num": 26,
+      "name": "South Homestead 3",
+      "bengali": "দক্ষিণ পাড়া বাড়ি-৩",
+      "zone": "South Homesteads",
+      "zcol": "#7A5E44",
+      "owner": "Villagers",
+      "x": -80.0,
+      "z": 71.0,
+      "w": 10.0,
+      "d": 6.5,
+      "h": 3.8,
+      "rot": 0.0,
+      "shape": "rect",
+      "facing_direction": "S"
+    },
+    {
+      "id": "B25D",
+      "num": 26,
+      "name": "South Homestead 4 (Wholesaler Silo)",
+      "bengali": "দক্ষিণ পাড়া বাড়ি-৪",
+      "zone": "South Homesteads",
+      "zcol": "#7A5E44",
+      "owner": "Wholesaler",
+      "x": -60.0,
+      "z": 90.0,
+      "w": 10.0,
+      "d": 6.5,
+      "h": 3.8,
+      "rot": 90.0,
+      "shape": "rect",
+      "facing_direction": "W"
+    },
+    {
+      "id": "B25E",
+      "num": 26,
+      "name": "South Homestead 5",
+      "bengali": "দক্ষিণ পাড়া বাড়ি-৫",
+      "zone": "South Homesteads",
+      "zcol": "#7A5E44",
+      "owner": "Villagers",
+      "x": -64.0,
+      "z": 106.0,
+      "w": 10.0,
+      "d": 6.0,
+      "h": 3.8,
+      "rot": 180.0,
+      "shape": "rect",
+      "facing_direction": "N"
+    },
+    {
+      "id": "B26A",
+      "num": 27,
+      "name": "East Homestead 1 (Clinic Trunk Stash)",
+      "bengali": "পূর্ব পাড়া বাড়ি-১",
+      "zone": "East Homesteads",
+      "zcol": "#7A5E44",
+      "owner": "Clinic Worker",
+      "x": 105.0,
+      "z": 67.0,
+      "w": 10.0,
+      "d": 6.5,
+      "h": 3.8,
+      "rot": -90.0,
+      "shape": "rect",
+      "facing_direction": "E"
+    },
+    {
+      "id": "B26B",
+      "num": 27,
+      "name": "East Homestead 2",
+      "bengali": "পূর্ব পাড়া বাড়ি-২",
+      "zone": "East Homesteads",
+      "zcol": "#7A5E44",
+      "owner": "Villagers",
+      "x": 140.0,
+      "z": 62.0,
+      "w": 10.0,
+      "d": 6.5,
+      "h": 3.8,
+      "rot": 0.0,
+      "shape": "rect",
+      "facing_direction": "S"
+    },
+    {
+      "id": "B26C",
+      "num": 27,
+      "name": "East Homestead 3",
+      "bengali": "পূর্ব পাড়া বাড়ি-৩",
+      "zone": "East Homesteads",
+      "zcol": "#7A5E44",
+      "owner": "Villagers",
+      "x": 149.0,
+      "z": 78.0,
+      "w": 10.0,
+      "d": 6.5,
+      "h": 3.8,
+      "rot": 90.0,
+      "shape": "rect",
+      "facing_direction": "W"
+    },
+    {
+      "id": "B26D",
+      "num": 27,
+      "name": "East Homestead 4",
+      "bengali": "পূর্ব পাড়া বাড়ি-৪",
+      "zone": "East Homesteads",
+      "zcol": "#7A5E44",
+      "owner": "Villagers",
+      "x": 105.0,
+      "z": 97.0,
+      "w": 10.0,
+      "d": 6.5,
+      "h": 3.8,
+      "rot": -90.0,
+      "shape": "rect",
+      "facing_direction": "E"
+    },
+    {
+      "id": "B26E",
+      "num": 27,
+      "name": "East Homestead 5",
+      "bengali": "পূর্ব পাড়া বাড়ি-৫",
+      "zone": "East Homesteads",
+      "zcol": "#7A5E44",
+      "owner": "Villagers",
+      "x": 149.0,
+      "z": 96.0,
+      "w": 10.0,
+      "d": 6.5,
+      "h": 3.8,
+      "rot": 90.0,
+      "shape": "rect",
+      "facing_direction": "W"
+    },
+    {
+      "id": "B26F",
+      "num": 27,
+      "name": "East Homestead 6",
+      "bengali": "পূর্ব পাড়া বাড়ি-৬",
+      "zone": "East Homesteads",
+      "zcol": "#7A5E44",
+      "owner": "Villagers",
+      "x": 138.0,
+      "z": 109.0,
+      "w": 9.5,
+      "d": 6.0,
+      "h": 3.8,
+      "rot": 180.0,
+      "shape": "rect",
+      "facing_direction": "N"
+    }
+  ],
+  "fences_and_walls": [
+    {
+      "id": "F01A",
+      "name": "Union Parishad Red-Brick Wall (W, N & E, 1.8m · Blocks LOS)",
+      "material": "brick_wall",
+      "height_m": 1.8,
+      "blocks_los": true,
+      "points": [
+        [
+          -9.1,
+          101.9
+        ],
+        [
+          -29.2,
+          60.6
+        ],
+        [
+          21.1,
+          36.1
+        ],
+        [
+          41.2,
+          77.4
+        ],
+        [
+          26.9,
+          84.4
+        ]
+      ]
+    },
+    {
+      "id": "F01B",
+      "name": "Union Parishad Red-Brick Wall (South-West, 1.8m · Blocks LOS)",
+      "material": "brick_wall",
+      "height_m": 1.8,
+      "blocks_los": true,
+      "points": [
+        [
+          16.1,
+          89.7
+        ],
+        [
+          -9.1,
+          101.9
+        ]
+      ]
+    },
+    {
+      "id": "F02A",
+      "name": "Construction Base Tin Fence (W-North, N & E-Upper, 2.0m)",
+      "material": "tin_fence",
+      "height_m": 2.0,
+      "blocks_los": true,
+      "points": [
+        [
+          56.6,
+          -60.6
+        ],
+        [
+          47.2,
+          -81.6
+        ],
+        [
+          114.8,
+          -111.7
+        ],
+        [
+          128.2,
+          -81.6
+        ]
+      ]
+    },
+    {
+      "id": "F02B",
+      "name": "Construction Base Tin Fence (E-Lower to Jetty Opening, 2.0m)",
+      "material": "tin_fence",
+      "height_m": 2.0,
+      "blocks_los": true,
+      "points": [
+        [
+          132.7,
+          -71.5
+        ],
+        [
+          136.8,
+          -62.4
+        ],
+        [
+          131.3,
+          -59.9
+        ]
+      ]
+    },
+    {
+      "id": "F02C",
+      "name": "Construction Base Tin Fence (South-West to Road Gate, 2.0m)",
+      "material": "tin_fence",
+      "height_m": 2.0,
+      "blocks_los": true,
+      "points": [
+        [
+          114.9,
+          -52.6
+        ],
+        [
+          69.2,
+          -32.3
+        ],
+        [
+          62.3,
+          -47.8
+        ]
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "Depot Rear Pryable Loose Tin Panel (Crowbar Break-In!)",
+      "material": "pry_gap",
+      "height_m": 2.0,
+      "blocks_los": true,
+      "points": [
+        [
+          63.7,
+          -88.9
+        ],
+        [
+          72.8,
+          -93.0
+        ]
+      ]
+    },
+    {
+      "id": "F04A",
+      "name": "Clinic Whitewashed Brick Wall (NW Corner, 1.5m)",
+      "material": "clinic_wall",
+      "height_m": 1.5,
+      "blocks_los": true,
+      "points": [
+        [
+          83.3,
+          32.2
+        ],
+        [
+          73.6,
+          12.4
+        ],
+        [
+          104.2,
+          -2.5
+        ]
+      ]
+    },
+    {
+      "id": "F04B",
+      "name": "Clinic Whitewashed Brick Wall (NE & East, Rear Exit at u=10)",
+      "material": "clinic_wall",
+      "height_m": 1.5,
+      "blocks_los": true,
+      "points": [
+        [
+          111.4,
+          -6.0
+        ],
+        [
+          124.0,
+          -12.1
+        ],
+        [
+          142.4,
+          25.6
+        ],
+        [
+          129.8,
+          31.7
+        ]
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "Clinic South Forecourt Low Wooden Picket Fence (1.2m)",
+      "material": "wooden_fence",
+      "height_m": 1.2,
+      "blocks_los": false,
+      "points": [
+        [
+          88.5,
+          43.0
+        ],
+        [
+          92.0,
+          50.1
+        ],
+        [
+          129.8,
+          31.7
+        ]
+      ]
+    },
+    {
+      "id": "F06",
+      "name": "Roadside Wooden Guardrail (West of Bridge Approach)",
+      "material": "wooden_fence",
+      "height_m": 1.1,
+      "blocks_los": false,
+      "points": [
+        [
+          -40,
+          38
+        ],
+        [
+          -22,
+          46
+        ]
+      ]
+    },
+    {
+      "id": "F07",
+      "name": "Village Haat NW Bamboo Fence (Bera, 1.2m)",
+      "material": "bamboo_fence",
+      "height_m": 1.2,
+      "blocks_los": false,
+      "points": [
+        [
+          -122.9,
+          72.7
+        ],
+        [
+          -150.6,
+          20.6
+        ],
+        [
+          -102.9,
+          -4.8
+        ]
+      ]
+    },
+    {
+      "id": "F08",
+      "name": "Village Haat NE Bamboo Fence (Bera, 1.2m)",
+      "material": "bamboo_fence",
+      "height_m": 1.2,
+      "blocks_los": false,
+      "points": [
+        [
+          -87.9,
+          -12.8
+        ],
+        [
+          -76.4,
+          -18.9
+        ],
+        [
+          -51.5,
+          27.9
+        ]
+      ]
+    },
+    {
+      "id": "F09",
+      "name": "South Homesteads Bamboo Yard Fence (1.2m)",
+      "material": "bamboo_fence",
+      "height_m": 1.2,
+      "blocks_los": false,
+      "points": [
+        [
+          -118,
+          70
+        ],
+        [
+          -118,
+          110
+        ],
+        [
+          -96,
+          110
+        ]
+      ]
+    },
+    {
+      "id": "F10",
+      "name": "East Homesteads Bamboo Courtyard Fence (1.2m)",
+      "material": "bamboo_fence",
+      "height_m": 1.2,
+      "blocks_los": false,
+      "points": [
+        [
+          158,
+          56
+        ],
+        [
+          158,
+          110
+        ],
+        [
+          134,
+          110
+        ]
+      ]
+    }
+  ],
+  "roadside_props": [
+    {
+      "id": "V01",
+      "type": "vespa",
+      "name": "Chairman's Teal Vespa",
+      "x": 62.0,
+      "z": 72.0,
+      "asset": "assets/models_3d/vehicles/vespa_scooter/vespa_scooter.gltf"
+    },
+    {
+      "id": "V02",
+      "type": "vespa",
+      "name": "Reporter's Press Vespa",
+      "x": -8.0,
+      "z": 11.0,
+      "asset": "assets/models_3d/vehicles/vespa_scooter/vespa_scooter.gltf"
+    },
+    {
+      "id": "V03",
+      "type": "vespa",
+      "name": "Haat Delivery Vespa",
+      "x": -75.8,
+      "z": 59.0,
+      "asset": "assets/models_3d/vehicles/vespa_scooter/vespa_scooter.gltf"
+    },
+    {
+      "id": "V04",
+      "type": "vespa",
+      "name": "Clinic Field-Triage Vespa",
+      "x": 74.0,
+      "z": 41.0,
+      "asset": "assets/models_3d/vehicles/vespa_scooter/vespa_scooter.gltf"
+    },
+    {
+      "id": "P_RK1",
+      "type": "rickshaw",
+      "name": "Haat Entrance Rickshaw",
+      "x": -44.0,
+      "z": 42.0,
+      "asset": "assets/models_3d/roadside_props/godot_ready/CycleRickshaw.gltf"
+    },
+    {
+      "id": "P_RK2",
+      "type": "rickshaw",
+      "name": "Ferry Ghat Waiting Rickshaw",
+      "x": -78.0,
+      "z": -22.0,
+      "asset": "assets/models_3d/roadside_props/godot_ready/CycleRickshaw.gltf"
+    },
+    {
+      "id": "P_RK3",
+      "type": "rickshaw",
+      "name": "Clinic Gate Rickshaw",
+      "x": 106.0,
+      "z": 48.0,
+      "asset": "assets/models_3d/roadside_props/godot_ready/CycleRickshaw.gltf"
+    },
+    {
+      "id": "P_RK4",
+      "type": "rickshaw",
+      "name": "Union Plaza Rickshaw",
+      "x": 62.0,
+      "z": 80.0,
+      "asset": "assets/models_3d/roadside_props/godot_ready/CycleRickshaw.gltf"
+    },
+    {
+      "id": "P_TW1",
+      "type": "tubewell",
+      "name": "Tea Stall Tube Well",
+      "x": -59.3,
+      "z": 38.9,
+      "asset": "assets/models_3d/roadside_props/godot_ready/TubeWell.gltf"
+    },
+    {
+      "id": "P_TW2",
+      "type": "tubewell",
+      "name": "Clinic Syrup Tube Well",
+      "x": 126.3,
+      "z": 24.5,
+      "asset": "assets/models_3d/roadside_props/godot_ready/TubeWell.gltf"
+    },
+    {
+      "id": "P_TW3",
+      "type": "tubewell",
+      "name": "South Homesteads Tube Well",
+      "x": -78.0,
+      "z": 92.0,
+      "asset": "assets/models_3d/roadside_props/godot_ready/TubeWell.gltf"
+    },
+    {
+      "id": "P_TW4",
+      "type": "tubewell",
+      "name": "East Homesteads Tube Well",
+      "x": 134.0,
+      "z": 78.0,
+      "asset": "assets/models_3d/roadside_props/godot_ready/TubeWell.gltf"
+    },
+    {
+      "id": "P_NB1",
+      "type": "notice_board",
+      "name": "Union Notice Board Plaza",
+      "x": 31.0,
+      "z": 70.1,
+      "asset": "assets/models_3d/roadside_props/godot_ready/NoticeFrame.gltf"
+    },
+    {
+      "id": "P_NB2",
+      "type": "notice_board",
+      "name": "Bridge Project Info Board",
+      "x": -14.0,
+      "z": -1.0,
+      "asset": "assets/models_3d/roadside_props/godot_ready/NoticeFrame.gltf"
+    },
+    {
+      "id": "P_NB3",
+      "type": "notice_board",
+      "name": "Haat Official Price Board",
+      "x": -106.4,
+      "z": 16.3,
+      "asset": "assets/models_3d/roadside_props/godot_ready/NoticeFrame.gltf"
+    },
+    {
+      "id": "S01",
+      "type": "stash",
+      "name": "VIP Pond Secret Hidden Stash (Chairman)",
+      "x": 9.4,
+      "z": 89.6
+    },
+    {
+      "id": "S02",
+      "type": "stash",
+      "name": "South Homestead Floorboard (Worker)",
+      "x": -99.0,
+      "z": 80.0
+    },
+    {
+      "id": "S03",
+      "type": "stash",
+      "name": "Tea Stall Rear Stash (Wholesaler)",
+      "x": -61.8,
+      "z": 47.0
+    },
+    {
+      "id": "S04",
+      "type": "stash",
+      "name": "East Homestead Tin Trunk (Clinic)",
+      "x": 112.0,
+      "z": 67.0
+    },
+    {
+      "id": "S05",
+      "type": "stash",
+      "name": "Press Tent Floor Plank (Reporter)",
+      "x": 10.0,
+      "z": 10.0
+    }
+  ],
+  "vegetation": [
+    {
+      "species": "mango",
+      "asset": "assets/models_3d/vegetation/godot_ready/Mango_A.gltf",
+      "points": [
+        [
+          -168,
+          -98
+        ],
+        [
+          -146,
+          -90
+        ],
+        [
+          -172,
+          -104
+        ],
+        [
+          40,
+          -104
+        ],
+        [
+          174,
+          -96
+        ],
+        [
+          -164,
+          38
+        ],
+        [
+          -176,
+          98
+        ],
+        [
+          -28,
+          66
+        ],
+        [
+          -28,
+          92
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          174,
+          -14
+        ],
+        [
+          176,
+          98
+        ],
+        [
+          68,
+          102
+        ],
+        [
+          44,
+          -4
+        ],
+        [
+          -132,
+          104
+        ]
+      ]
+    },
+    {
+      "species": "krishnachura",
+      "asset": "assets/models_3d/vegetation/godot_ready/Krishnachura_A.gltf",
+      "points": [
+        [
+          36,
+          -54
+        ],
+        [
+          6,
+          -70
+        ],
+        [
+          -36,
+          26
+        ],
+        [
+          38,
+          12
+        ],
+        [
+          90,
+          62
+        ],
+        [
+          -36,
+          52
+        ],
+        [
+          146,
+          28
+        ],
+        [
+          -92,
+          -16
+        ]
+      ]
+    },
+    {
+      "species": "coconut",
+      "asset": "assets/models_3d/vegetation/godot_ready/Coconut.gltf",
+      "points": [
+        [
+          -136,
+          -66
+        ],
+        [
+          -100,
+          -60
+        ],
+        [
+          -48,
+          -48
+        ],
+        [
+          34,
+          -40
+        ],
+        [
+          142,
+          -46
+        ],
+        [
+          176,
+          -58
+        ],
+        [
+          -170,
+          -36
+        ],
+        [
+          -122,
+          -26
+        ],
+        [
+          -40,
+          -10
+        ],
+        [
+          50,
+          -4
+        ],
+        [
+          172,
+          -16
+        ],
+        [
+          -68,
+          -72
+        ],
+        [
+          -26,
+          -80
+        ],
+        [
+          -180,
+          58
+        ],
+        [
+          -136,
+          74
+        ],
+        [
+          -166,
+          78
+        ],
+        [
+          164,
+          48
+        ],
+        [
+          182,
+          52
+        ],
+        [
+          182,
+          80
+        ]
+      ]
+    },
+    {
+      "species": "betel",
+      "asset": "assets/models_3d/vegetation/godot_ready/Betel.gltf",
+      "points": [
+        [
+          -158,
+          16
+        ],
+        [
+          -122,
+          98
+        ],
+        [
+          98,
+          100
+        ],
+        [
+          160,
+          100
+        ],
+        [
+          56,
+          2
+        ]
+      ]
+    },
+    {
+      "species": "bamboo",
+      "asset": "assets/models_3d/vegetation/source_packs/bamboo_pack_1/",
+      "points": [
+        [
+          156,
+          -90
+        ],
+        [
+          170,
+          -86
+        ],
+        [
+          178,
+          -70
+        ],
+        [
+          172,
+          -54
+        ],
+        [
+          158,
+          -102
+        ],
+        [
+          -144,
+          -22
+        ],
+        [
+          -132,
+          -20
+        ],
+        [
+          -58,
+          -62
+        ]
+      ]
+    }
+  ],
+  "road_entry_exit_markers": [
+    {
+      "label": "NORTH HIGHWAY IN / OUT",
+      "x": 16,
+      "z": -108
+    },
+    {
+      "label": "SOUTH HIGHWAY IN / OUT",
+      "x": 84,
+      "z": 108
+    },
+    {
+      "label": "EAST CLINIC ROAD IN / OUT",
+      "x": 170,
+      "z": 38
+    },
+    {
+      "label": "NW PADDY TRAIL OUT",
+      "x": -168,
+      "z": -74
+    },
+    {
+      "label": "SW HOMESTEAD EXIT",
+      "x": -88,
+      "z": 108
+    },
+    {
+      "label": "SE HOMESTEAD EXIT",
+      "x": 126,
+      "z": 108
+    }
+  ]
+}
