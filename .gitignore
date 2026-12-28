@@ -19,3 +19,6 @@ Thumbs.db
 
 # Raw unextracted third-party vegetation source archive packs (already staged into godot_ready/ and godot_client/)
 assets/models_3d/vegetation/source_packs/
+
+# Thirdparty binaries
+thirdparty/
