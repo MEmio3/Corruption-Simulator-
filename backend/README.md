@@ -1,12 +1,13 @@
-# Backend, MySQL 8 Database & Web Admin Console (`backend/`)
+# Backend & Raw MySQL 8 Database Layer (`backend/`)
 
-> **Stack:** Python `Flask` + **MySQL 8.x ONLY (`mysql-connector-python`, STRICTLY NO ORM!)** + SMTP Email OTP + Standalone Web Admin Console (`/admin`)
+> **CSE370 Rule:** Python `Flask` + **MySQL 8.x ONLY (`mysql-connector-python`, STRICTLY NO ORM)**. Every feature is backed by clean, commented raw SQL queries, joins, aggregations, and atomic transactions.
 
-## Ownership Split Inside `backend/` (Zero Merge Conflicts)
-See [`../docs/TEAM_WORK_SPLIT.md`](../docs/TEAM_WORK_SPLIT.md) for the full guide:
-- **Maruf (`MEmio3`) owns:** `schema_setup.sql` (Master 3NF DDL), `game_lobby_routes.py` (Lobby/Leaderboard/Profile SQL), and `match_sync_routes.py` (5-Checkpoint Match & Action SQL).
-- **Abrar owns:** `app.py`, `database_connection.py`, `email_service.py` (6-digit OTP + Welcome Email + Forgot Password), `authentication_routes.py` (`/api/auth/*`), `admin_console_routes.py` + `templates/` + `static/` (7-module Standalone Web Admin Console at `/admin` + Moderation/Analytics SQL), `seed_demo_data.sql`, and `test_api_endpoints.py`.
-
-## Reference Docs
-- **Parts XV, XVI, and XVII** of [`../docs/CORRUPTION_SIMULATOR_MASTER_DOCUMENTATION.md`](../docs/CORRUPTION_SIMULATOR_MASTER_DOCUMENTATION.md)
-- [`../docs/coding_style_guide.md`](../docs/coding_style_guide.md) (strict raw MySQL, no ORM, full descriptive variable names, comments on everything, never commit `.env`)
+## Database Feature Ownership Split (`docs/TEAM_WORK_SPLIT.md`)
+- **Maruf (`MEmio3`) — Core Match, Economy & Scoring SQL (Features F1–F6):**
+  - `schema_setup.sql` — Master 14-table 3NF DDL (`PK`, `FK`, `UNIQUE`, `CHECK`, `ROLE` seed)
+  - `game_lobby_routes.py` — Lobby/Team `INNER JOIN` + `LEFT JOIN`, Player Career Profile & All-Time Leaderboard
+  - `match_sync_routes.py` — 3-Day Lifecycle, `ACTS` Self-Referencing `LEFT JOIN` Ledger, Stash/Vault Transactions, Opening Day Ranking & Rollup
+- **Abrar — Auth/OTP, Moderation, RBAC & Analytics SQL (Features A1–A6):**
+  - `app.py`, `database_connection.py`, `.env.example`, `seed_demo_data.sql`, `test_api_endpoints.py`
+  - `email_service.py` & `authentication_routes.py` — Atomic Email OTP Signup, Welcome Email, Forgot Password + Session Revocation, RBAC `LEFT JOIN` Login + Ban Check
+  - `admin_console_routes.py` + `templates/` + `static/` — All-Users `LEFT JOIN` Directory, Transactional Warn/Ban/Unban + Notification, Role Win-Rate / Scam Economy / Raid Audit Multi-Table `JOIN` + `GROUP BY` Analytics, Live Match Abort & Role CRUD

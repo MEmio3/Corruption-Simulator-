@@ -1,13 +1,13 @@
-# Corruption Simulator: Village Edition (Village_Map_corruption)
+# Corruption Simulator: Village Edition
 
 > **CSE370 Database Systems & Multiplayer Game Rebuild**
 > **Stack:** Godot 4 (`GDScript`) + Python `Flask` Backend + **MySQL 8.x ONLY (`mysql-connector-python`, STRICTLY NO ORM!)** + Standalone Web Admin Console + SMTP Email OTP Verification
 
 ---
 
-## Start Here (Master Bible & Team Split)
+## Start Here (Master Bible & CSE370 Database Feature Split)
 
-- **[TEAM_WORK_SPLIT.md](docs/TEAM_WORK_SPLIT.md)** — Exact **Maruf (`MEmio3`) vs. Abrar** work split, zero-conflict folder ownership, branch map (`main`, `legacy-main-v1`, `feature-maruf-game`, `feature-abrar-backend`), and shared REST API integration checkpoints.
+- **[TEAM_WORK_SPLIT.md](docs/TEAM_WORK_SPLIT.md)** — Exact **12-Feature CSE370 Database Split** (6 Core Match/Economy DB Features for **Maruf (`MEmio3`)** + 6 Auth/OTP/Moderation/Analytics DB Features for **Abrar**), strict zero-conflict file boundaries, and branch map (`main`, `legacy-main-v1`, `feature-maruf-game`, `feature-abrar-db-backend`).
 - **[CORRUPTION_SIMULATOR_MASTER_DOCUMENTATION.md](docs/CORRUPTION_SIMULATOR_MASTER_DOCUMENTATION.md)** — Complete, exhaustive top-to-bottom Game Design, Asset Catalog, 15-Minute Pacing, Role Mechanics, Email OTP Auth, Flask Admin Dashboard, 3NF SQL Schema, Dawson Oaks Color Grading, and Godot Architecture Bible.
 - **[coding_style_guide.md](docs/coding_style_guide.md)** — Beginner-friendly coding standards, full descriptive variable naming rules, mandatory commenting rules, simple SQL conventions, and strict database abstraction rules.
 
@@ -15,8 +15,8 @@
 
 ## Current Build Progress (`main`)
 
-- **Game World & Core Game SQL (`godot_client/` + Core Match SQL — Maruf):** `380m × 230m` Village_Map_corruption 3D Village Map (`Village_Map_corruption.tscn`), POM roads & courtyards, Village River + 5 ponds + shoreline reeds/stones, 3-ring dense short grass, clean vine-free village canopy, Dawson Oaks lighting/color grading, and **Building #1 (`Village Homestead` — Hybrid 9,668 tris)** deployed across all 11 South & East Bari residential pads with runtime veranda collisions.
-- **Auth/OTP, Web Admin Console & Analytics SQL (`backend/` — Abrar):** Ready for Milestones `A1`–`A4` (Flask + MySQL 8 connection setup, 6-digit SMTP Email OTP + Welcome Email + Forgot Password, 7-module Standalone Web Admin Console at `/admin`, Moderation & Analytics SQL, and API smoke tests).
+- **3D World & Core Match/Economy SQL (Maruf — DB Features `F1–F6`):** `380m × 230m` 3D map ([Village_Map_corruption.tscn](godot_client/scenes/Village_Map_corruption.tscn)) with POM roads & courtyards, animated river + 5 ponds + shoreline reeds/stones, 3-ring dense short grass, clean vine-free forest canopy, Dawson Oaks lighting/color grading, and **Building #1 (`Village Homestead` — Hybrid 9,668 tris)** deployed across all 11 South & East Bari pads; owns 3NF DDL (`schema_setup.sql`) + Lobby/Match/Action/Scoring SQL.
+- **Auth/OTP, RBAC, Moderation & Analytics SQL (Abrar — DB Features `A1–A6`):** Ready to branch from `main` onto `feature-abrar-db-backend` for atomic Email OTP Signup/Welcome/Forgot-Password SQL, RBAC `LEFT JOIN` Login/Ban check, All-Users `LEFT JOIN` Directory + Transactional Warn/Ban/Unban, Multi-Table `JOIN` + `GROUP BY` Role/Scam/Raid Analytics, and Live Match Abort / Role CRUD.
 
 ---
 
