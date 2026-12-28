@@ -1,10 +1,10 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cs2bocc5ddbpp"]
 
-[ext_resource type="Shader" path="res://shaders/village_hero_tree.gdshader" id="1_hx8he"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Krishna_Bark_diff.png" id="2_hwltp"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Krishna_Bark_ao.png" id="3_ill8k"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Krishna_Bark_height.png" id="4_bm52s"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Krishna_Bark_nor_gl.png" id="5_fd703"]
+[ext_resource type="Shader" uid="uid://bcj5eecu4vef5" path="res://shaders/village_hero_tree.gdshader" id="1_hx8he"]
+[ext_resource type="Texture2D" uid="uid://cbt2f8j2y2j8v" path="res://textures/hero_trees/T_Krishna_Bark_diff.png" id="2_hwltp"]
+[ext_resource type="Texture2D" uid="uid://bjo0naehbooqv" path="res://textures/hero_trees/T_Krishna_Bark_ao.png" id="3_ill8k"]
+[ext_resource type="Texture2D" uid="uid://bi6pjwxtilido" path="res://textures/hero_trees/T_Krishna_Bark_height.png" id="4_bm52s"]
+[ext_resource type="Texture2D" uid="uid://ctgxfsjg6kwug" path="res://textures/hero_trees/T_Krishna_Bark_nor_gl.png" id="5_fd703"]
 
 [resource]
 resource_name = "krishnachura_hero_Mat_Krishna_Bark"

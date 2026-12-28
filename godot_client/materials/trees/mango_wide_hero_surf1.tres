@@ -1,10 +1,10 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dtwjwl682mvu7"]
 
-[ext_resource type="Shader" path="res://shaders/village_hero_tree.gdshader" id="1_c0y6j"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Mango_Branch_diff.png" id="2_kfwlv"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Mango_Branch_ao.png" id="3_tjrjn"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Mango_Branch_height.png" id="4_cfole"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Mango_Branch_nor_gl.png" id="5_dbtb5"]
+[ext_resource type="Shader" uid="uid://bcj5eecu4vef5" path="res://shaders/village_hero_tree.gdshader" id="1_c0y6j"]
+[ext_resource type="Texture2D" uid="uid://bnxwecmr6lsuc" path="res://textures/hero_trees/T_Mango_Branch_diff.png" id="2_kfwlv"]
+[ext_resource type="Texture2D" uid="uid://dufruug1o8n50" path="res://textures/hero_trees/T_Mango_Branch_ao.png" id="3_tjrjn"]
+[ext_resource type="Texture2D" uid="uid://b37eemjy73mnp" path="res://textures/hero_trees/T_Mango_Branch_height.png" id="4_cfole"]
+[ext_resource type="Texture2D" uid="uid://dovsf1ewhu8vw" path="res://textures/hero_trees/T_Mango_Branch_nor_gl.png" id="5_dbtb5"]
 
 [resource]
 resource_name = "mango_wide_hero_Mat_Mango_Branch"

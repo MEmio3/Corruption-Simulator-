@@ -26,7 +26,9 @@ var status_banner_label : Label = null
 
 # Curated camera viewpoints covering every compound, lush 3-tier grass meadow, concrete courtyard, and wide river
 var zone_viewpoint_presets : Array = [
-	{"zone_name": "Nadia Union Overview", "camera_position": Vector3(0.0, 92.0, 118.0), "yaw_degrees": 0.0, "pitch_degrees": -40.0},
+	{"zone_name": "Village_Map_corruption Overview", "camera_position": Vector3(0.0, 92.0, 118.0), "yaw_degrees": 0.0, "pitch_degrees": -40.0},
+	{"zone_name": "South Bari Homesteads (5 Hybrid Tin Houses)", "camera_position": Vector3(-84.0, 12.0, 108.0), "yaw_degrees": 14.0, "pitch_degrees": -22.0},
+	{"zone_name": "East Bari Homesteads (6 Hybrid Tin Houses)", "camera_position": Vector3(124.0, 14.0, 114.0), "yaw_degrees": -6.0, "pitch_degrees": -24.0},
 	{"zone_name": "Eye-Level Brick Road & Village Forest", "camera_position": Vector3(14.0, 2.2, 26.0), "yaw_degrees": -148.0, "pitch_degrees": -8.0},
 	{"zone_name": "Dense Short Village Grass & Dirt Patches", "camera_position": Vector3(44.0, 1.85, 6.0), "yaw_degrees": -118.0, "pitch_degrees": -18.0},
 	{"zone_name": "Crisscross Brick Road (Close POM Check)", "camera_position": Vector3(-16.0, 4.2, 16.0), "yaw_degrees": -125.0, "pitch_degrees": -24.0},
@@ -177,7 +179,7 @@ func update_status_hud_text():
 
 	var coordinate_text : String = "X=%.1fm  Y=%.1fm  Z=%.1fm" % [global_position.x, global_position.y, global_position.z]
 	status_banner_label.text = (
-		"NADIA UNION TERRAIN MAP  |  View: %s  |  %s  |  Lighting: %s  |  Grading [G]: %s  |  Markers [M]: %s\n"
+		"Village_Map_corruption  |  View: %s  |  %s  |  Lighting: %s  |  Grading [G]: %s  |  Markers [M]: %s\n"
 		% [preset_name, coordinate_text, lighting_name, grading_status_text, markers_status_text]
 		+ "Controls: [WASD + Q/E] Fly  |  [Shift] Fast  |  [Right-Click Drag] Look  |  [Tab] Next Zone  |  [1/2/3] Morning/Afternoon/Sunset"
 	)

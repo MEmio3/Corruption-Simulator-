@@ -1,10 +1,10 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dogm27wmov552"]
 
-[ext_resource type="Shader" path="res://shaders/village_hero_tree.gdshader" id="1_v6js6"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Coco_Trunk_diff.png" id="2_oopq7"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Coco_Trunk_ao.png" id="3_2rrl1"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Coco_Trunk_height.png" id="4_pcl5d"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Coco_Trunk_nor_gl.png" id="5_o2jkp"]
+[ext_resource type="Shader" uid="uid://bcj5eecu4vef5" path="res://shaders/village_hero_tree.gdshader" id="1_v6js6"]
+[ext_resource type="Texture2D" uid="uid://b06ef0faqayja" path="res://textures/hero_trees/T_Coco_Trunk_diff.png" id="2_oopq7"]
+[ext_resource type="Texture2D" uid="uid://bh8u1bav3fm6v" path="res://textures/hero_trees/T_Coco_Trunk_ao.png" id="3_2rrl1"]
+[ext_resource type="Texture2D" uid="uid://cel0ocuyhngrf" path="res://textures/hero_trees/T_Coco_Trunk_height.png" id="4_pcl5d"]
+[ext_resource type="Texture2D" uid="uid://cv8ivwy345m38" path="res://textures/hero_trees/T_Coco_Trunk_nor_gl.png" id="5_o2jkp"]
 
 [resource]
 resource_name = "coconut_palm_a_hero_Mat_Coco_Trunk"

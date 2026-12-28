@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="Corruption Simulator"
-config/description="Corruption Simulator: Village Edition (Nadia Union - River Ichamati)"
-run/main_scene="res://scenes/nadia_village_map.tscn"
+config/description="Corruption Simulator: Village Edition (Village_Map_corruption)"
+run/main_scene="res://scenes/Village_Map_corruption.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]

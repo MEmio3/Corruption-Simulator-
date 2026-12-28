@@ -1,10 +1,10 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cqkx1ep4hg238"]
 
-[ext_resource type="Shader" path="res://shaders/village_hero_tree.gdshader" id="1_bfewp"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Betel_Shaft_D.png" id="2_7ilem"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Betel_Shaft_ao.png" id="3_widh1"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Betel_Shaft_height.png" id="4_l2nty"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Betel_Shaft_N.png" id="5_korie"]
+[ext_resource type="Shader" uid="uid://bcj5eecu4vef5" path="res://shaders/village_hero_tree.gdshader" id="1_bfewp"]
+[ext_resource type="Texture2D" uid="uid://3on2ea3lemi" path="res://textures/hero_trees/T_Betel_Shaft_D.png" id="2_7ilem"]
+[ext_resource type="Texture2D" uid="uid://cqh06pc7n6fep" path="res://textures/hero_trees/T_Betel_Shaft_ao.png" id="3_widh1"]
+[ext_resource type="Texture2D" uid="uid://cbwcat28s5346" path="res://textures/hero_trees/T_Betel_Shaft_height.png" id="4_l2nty"]
+[ext_resource type="Texture2D" uid="uid://ccwbqgiy8d0gt" path="res://textures/hero_trees/T_Betel_Shaft_N.png" id="5_korie"]
 
 [resource]
 resource_name = "betel_palm_hero_Mat_Betel_Shaft"

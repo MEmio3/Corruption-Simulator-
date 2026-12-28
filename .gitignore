@@ -2,7 +2,14 @@
 godot_client/.godot/
 .godot/
 
-# Python & OS temp files
+# Blender automatic backup files
+*.blend1
+*.blend2
+
+# Python virtual environments, bytecode, local secrets & OS temp files
+venv/
+.venv/
+.env
 __pycache__/
 *.pyc
 *.pyo

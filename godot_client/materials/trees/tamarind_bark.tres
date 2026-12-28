@@ -1,11 +1,11 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c17a4rgn0ffh4"]
 
-[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_slcmm"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/bark_brown_02/albedo.jpg" id="2_q0q3k"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/bark_brown_02/ao.png" id="3_osqpj"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/bark_brown_02/height.png" id="4_g8h2a"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/bark_brown_02/roughness.png" id="5_o0ck2"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/bark_brown_02/normal.png" id="6_xwpgv"]
+[ext_resource type="Shader" uid="uid://bryajrpvqfwil" path="res://shaders/village_tree_foliage.gdshader" id="1_slcmm"]
+[ext_resource type="Texture2D" uid="uid://f0utnwm7i6we" path="res://textures/polyhaven_bark/bark_brown_02/albedo.jpg" id="2_q0q3k"]
+[ext_resource type="Texture2D" uid="uid://d2fk7w87mkp3c" path="res://textures/polyhaven_bark/bark_brown_02/ao.png" id="3_osqpj"]
+[ext_resource type="Texture2D" uid="uid://fkpjxrstr2gn" path="res://textures/polyhaven_bark/bark_brown_02/height.png" id="4_g8h2a"]
+[ext_resource type="Texture2D" uid="uid://dno0c6kybgr5g" path="res://textures/polyhaven_bark/bark_brown_02/roughness.png" id="5_o0ck2"]
+[ext_resource type="Texture2D" uid="uid://b184alwkx4knn" path="res://textures/polyhaven_bark/bark_brown_02/normal.png" id="6_xwpgv"]
 
 [resource]
 resource_name = "tamarind_bark"

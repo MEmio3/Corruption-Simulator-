@@ -40,7 +40,7 @@
       "role": "blueprint_landmark"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": -146.0,
       "y": 0.007,
       "z": -90.0,
@@ -58,7 +58,7 @@
       "role": "blueprint_landmark"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": 40.0,
       "y": 0.459,
       "z": -104.0,
@@ -76,7 +76,7 @@
       "role": "blueprint_landmark"
     },
     {
-      "species": "indian_banyan",
+      "species": "tamarind",
       "x": -164.0,
       "y": 1.209,
       "z": 38.0,
@@ -400,7 +400,7 @@
       "role": "behind_building_palm"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": -11.47,
       "y": -0.092,
       "z": 44.24,
@@ -436,7 +436,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "tamarind",
       "x": -25.48,
       "y": 0.102,
       "z": 49.89,
@@ -724,7 +724,7 @@
       "role": "behind_building_palm"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": -19.59,
       "y": -0.029,
       "z": 83.06,
@@ -751,7 +751,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": -15.63,
       "y": -0.038,
       "z": 78.54,
@@ -895,7 +895,7 @@
       "role": "behind_building_palm"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": 79.51,
       "y": -0.002,
       "z": -96.73,
@@ -1084,7 +1084,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": 120.67,
       "y": -0.119,
       "z": -91.98,
@@ -1093,7 +1093,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": 126.76,
       "y": -0.049,
       "z": -90.66,
@@ -1228,7 +1228,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": 131.4,
       "y": -0.02,
       "z": -65.0,
@@ -1336,7 +1336,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": 161.43,
       "y": 0.27,
       "z": -86.89,
@@ -1345,7 +1345,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": 166.88,
       "y": -0.022,
       "z": -69.2,
@@ -1489,7 +1489,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": -144.69,
       "y": -0.098,
       "z": 20.54,
@@ -1732,7 +1732,7 @@
       "role": "behind_building_palm"
     },
     {
-      "species": "indian_banyan",
+      "species": "tamarind",
       "x": -145.32,
       "y": -0.019,
       "z": 46.25,
@@ -1867,7 +1867,7 @@
       "role": "behind_building_palm"
     },
     {
-      "species": "indian_banyan",
+      "species": "tamarind",
       "x": -123.71,
       "y": -0.041,
       "z": 77.45,
@@ -1894,7 +1894,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": -114.47,
       "y": -0.031,
       "z": 69.53,
@@ -2173,7 +2173,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": -61.72,
       "y": -0.069,
       "z": 32.66,
@@ -2272,7 +2272,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": -92.53,
       "y": -0.057,
       "z": 73.09,
@@ -2281,7 +2281,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "tamarind",
       "x": -107.5,
       "y": -0.092,
       "z": 68.52,
@@ -2371,7 +2371,7 @@
       "role": "behind_building_palm"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": -69.73,
       "y": -0.065,
       "z": 64.42,
@@ -2677,7 +2677,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "tamarind",
       "x": 124.83,
       "y": -0.088,
       "z": -4.78,
@@ -2776,7 +2776,7 @@
       "role": "behind_building_palm"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": 74.93,
       "y": 0.029,
       "z": 24.22,
@@ -2893,7 +2893,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "krishnachura",
       "x": 113.23,
       "y": 0.015,
       "z": 45.7,
@@ -2902,7 +2902,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "krishnachura",
       "x": 119.4,
       "y": -0.055,
       "z": 41.66,
@@ -3280,7 +3280,7 @@
       "role": "behind_building_palm"
     },
     {
-      "species": "indian_banyan",
+      "species": "tamarind",
       "x": -68.78,
       "y": 0.024,
       "z": -9.11,
@@ -3847,7 +3847,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": -48.05,
       "y": -0.046,
       "z": 93.27,
@@ -3964,7 +3964,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "neem",
       "x": -53.28,
       "y": -0.045,
       "z": 112.41,
@@ -4315,7 +4315,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": 156.1,
       "y": -0.08,
       "z": 76.91,
@@ -4450,7 +4450,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": 89.45,
       "y": -0.021,
       "z": 88.39,
@@ -4468,7 +4468,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": 99.46,
       "y": -0.076,
       "z": 88.7,
@@ -4576,7 +4576,7 @@
       "role": "behind_building_canopy"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": 164.77,
       "y": 0.31,
       "z": 92.31,
@@ -4675,7 +4675,7 @@
       "role": "behind_building_shrub"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": 148.01,
       "y": -0.049,
       "z": 110.93,
@@ -5602,7 +5602,7 @@
       "role": "riverbank_grove"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": -89.32,
       "y": -0.048,
       "z": -64.8,
@@ -5674,7 +5674,7 @@
       "role": "riverbank_grove"
     },
     {
-      "species": "indian_banyan",
+      "species": "krishnachura",
       "x": -116.4,
       "y": -0.17,
       "z": -69.09,
@@ -5692,7 +5692,7 @@
       "role": "riverbank_grove"
     },
     {
-      "species": "indian_banyan",
+      "species": "tamarind",
       "x": 101.05,
       "y": -0.112,
       "z": -45.38,
@@ -5863,7 +5863,7 @@
       "role": "riverbank_grove"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": 63.55,
       "y": 0.998,
       "z": 2.26,
@@ -5881,7 +5881,7 @@
       "role": "riverbank_grove"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": 73.45,
       "y": 0.27,
       "z": -1.93,
@@ -6457,7 +6457,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": -185.58,
       "y": 0.217,
       "z": -97.31,
@@ -6574,7 +6574,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": 179.71,
       "y": 1.203,
       "z": 92.52,
@@ -6718,7 +6718,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": -122.83,
       "y": 0.0,
       "z": 103.87,
@@ -6754,7 +6754,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": -170.55,
       "y": -0.066,
       "z": 100.08,
@@ -6835,7 +6835,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": -169.18,
       "y": -0.031,
       "z": 86.45,
@@ -6853,7 +6853,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "krishnachura",
       "x": -168.18,
       "y": 0.011,
       "z": 105.55,
@@ -7240,7 +7240,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "neem",
       "x": 51.25,
       "y": 0.043,
       "z": -106.25,
@@ -7366,7 +7366,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "krishnachura",
       "x": 5.41,
       "y": -0.038,
       "z": -103.66,
@@ -7420,7 +7420,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": 65.04,
       "y": -0.105,
       "z": 107.73,
@@ -7555,7 +7555,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "krishnachura",
       "x": -159.17,
       "y": -0.048,
       "z": 87.45,
@@ -8500,7 +8500,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "krishnachura",
       "x": -105.18,
       "y": -0.108,
       "z": 111.3,
@@ -8518,7 +8518,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": 182.43,
       "y": -0.114,
       "z": -16.17,
@@ -8752,7 +8752,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "neem",
       "x": -181.04,
       "y": 1.226,
       "z": 1.62,
@@ -8815,7 +8815,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": -181.05,
       "y": -0.039,
       "z": 63.62,
@@ -8842,7 +8842,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "neem",
       "x": 161.24,
       "y": 0.022,
       "z": 51.57,
@@ -9184,7 +9184,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_large",
       "x": -153.05,
       "y": -0.038,
       "z": -102.52,
@@ -9247,7 +9247,7 @@
       "role": "village_border_forest"
     },
     {
-      "species": "indian_banyan",
+      "species": "mango_wide",
       "x": 27.45,
       "y": 0.395,
       "z": -103.05,
@@ -10370,6 +10370,582 @@
       "yaw_deg": 96.8,
       "scale": 1.112,
       "role": "interior_village_grove"
+    },
+    {
+      "species": "village_shrub",
+      "x": 7.64,
+      "y": 0.017,
+      "z": -108.08,
+      "yaw_deg": 148.1,
+      "scale": 0.9,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 6.85,
+      "y": 0.027,
+      "z": -106.68,
+      "yaw_deg": 109.7,
+      "scale": 0.59,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 10.17,
+      "y": 0.034,
+      "z": -86.1,
+      "yaw_deg": 159.9,
+      "scale": 0.9,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 15.05,
+      "y": -0.038,
+      "z": -66.84,
+      "yaw_deg": 294.5,
+      "scale": 0.91,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -19.69,
+      "y": -0.022,
+      "z": 5.15,
+      "yaw_deg": 138.8,
+      "scale": 0.91,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": -25.1,
+      "y": -0.06,
+      "z": 21.76,
+      "yaw_deg": 35.1,
+      "scale": 0.85,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": -3.48,
+      "y": -0.097,
+      "z": 17.76,
+      "yaw_deg": 8.3,
+      "scale": 0.84,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 11.66,
+      "y": -0.036,
+      "z": 31.18,
+      "yaw_deg": 86.7,
+      "scale": 0.9,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 12.43,
+      "y": 0.006,
+      "z": 32.31,
+      "yaw_deg": 46.3,
+      "scale": 0.81,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 31.42,
+      "y": 0.06,
+      "z": 34.93,
+      "yaw_deg": 266.5,
+      "scale": 0.69,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 28.88,
+      "y": 0.058,
+      "z": 34.43,
+      "yaw_deg": 21.3,
+      "scale": 0.98,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 41.64,
+      "y": -0.005,
+      "z": 36.26,
+      "yaw_deg": 174.7,
+      "scale": 1.02,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 62.41,
+      "y": -0.056,
+      "z": 52.61,
+      "yaw_deg": 54.7,
+      "scale": 0.8,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 69.64,
+      "y": -0.021,
+      "z": 66.38,
+      "yaw_deg": 8.0,
+      "scale": 0.8,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 71.67,
+      "y": -0.016,
+      "z": 77.34,
+      "yaw_deg": 350.9,
+      "scale": 0.74,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 71.24,
+      "y": -0.015,
+      "z": 76.09,
+      "yaw_deg": 310.6,
+      "scale": 0.67,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 89.09,
+      "y": -0.024,
+      "z": 90.3,
+      "yaw_deg": 254.8,
+      "scale": 0.62,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 88.52,
+      "y": -0.024,
+      "z": 92.24,
+      "yaw_deg": 279.8,
+      "scale": 1.0,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 30.39,
+      "y": -0.072,
+      "z": -78.01,
+      "yaw_deg": 188.4,
+      "scale": 0.84,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 50.66,
+      "y": -0.068,
+      "z": -61.49,
+      "yaw_deg": 271.4,
+      "scale": 0.8,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 49.07,
+      "y": -0.006,
+      "z": -62.94,
+      "yaw_deg": 113.1,
+      "scale": 0.72,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -2.17,
+      "y": 0.02,
+      "z": -102.11,
+      "yaw_deg": 291.4,
+      "scale": 0.95,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": -20.46,
+      "y": -0.126,
+      "z": -102.99,
+      "yaw_deg": 277.8,
+      "scale": 0.87,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -38.39,
+      "y": 0.06,
+      "z": -92.3,
+      "yaw_deg": 209.6,
+      "scale": 0.62,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": -56.55,
+      "y": -0.121,
+      "z": -92.41,
+      "yaw_deg": 235.3,
+      "scale": 0.83,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -53.65,
+      "y": -0.1,
+      "z": -92.89,
+      "yaw_deg": 76.6,
+      "scale": 0.91,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -70.54,
+      "y": 0.0,
+      "z": -85.64,
+      "yaw_deg": 230.4,
+      "scale": 0.86,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": -76.93,
+      "y": -0.095,
+      "z": -74.84,
+      "yaw_deg": 297.7,
+      "scale": 0.94,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": -33.35,
+      "y": -0.037,
+      "z": 5.3,
+      "yaw_deg": 81.1,
+      "scale": 0.62,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": -49.1,
+      "y": -0.052,
+      "z": 27.73,
+      "yaw_deg": 203.4,
+      "scale": 0.72,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -49.58,
+      "y": -0.062,
+      "z": 26.25,
+      "yaw_deg": 334.5,
+      "scale": 0.84,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": -52.01,
+      "y": -0.013,
+      "z": 41.0,
+      "yaw_deg": 351.3,
+      "scale": 0.76,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -71.27,
+      "y": -0.102,
+      "z": 62.8,
+      "yaw_deg": 181.2,
+      "scale": 0.91,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -89.98,
+      "y": -0.031,
+      "z": -0.73,
+      "yaw_deg": 144.7,
+      "scale": 0.71,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -87.96,
+      "y": -0.088,
+      "z": -17.92,
+      "yaw_deg": 90.6,
+      "scale": 0.72,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -44.9,
+      "y": -0.046,
+      "z": 54.23,
+      "yaw_deg": 195.8,
+      "scale": 0.93,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -45.22,
+      "y": -0.099,
+      "z": 72.41,
+      "yaw_deg": 37.9,
+      "scale": 0.88,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": -39.21,
+      "y": 0.053,
+      "z": 83.21,
+      "yaw_deg": 119.1,
+      "scale": 0.58,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": -38.26,
+      "y": 0.026,
+      "z": 100.59,
+      "yaw_deg": 182.4,
+      "scale": 0.78,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -37.59,
+      "y": 0.001,
+      "z": 102.04,
+      "yaw_deg": 309.1,
+      "scale": 1.01,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -25.73,
+      "y": 0.007,
+      "z": 109.58,
+      "yaw_deg": 217.0,
+      "scale": 0.59,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -5.01,
+      "y": -0.057,
+      "z": 104.52,
+      "yaw_deg": 245.7,
+      "scale": 0.74,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": -6.39,
+      "y": -0.075,
+      "z": 104.07,
+      "yaw_deg": 346.3,
+      "scale": 0.86,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 57.18,
+      "y": -0.012,
+      "z": 95.47,
+      "yaw_deg": 173.4,
+      "scale": 0.65,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 70.73,
+      "y": -0.017,
+      "z": 88.76,
+      "yaw_deg": 296.3,
+      "scale": 0.91,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -56.52,
+      "y": -0.067,
+      "z": 81.05,
+      "yaw_deg": 231.5,
+      "scale": 0.58,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -55.49,
+      "y": -0.029,
+      "z": 81.91,
+      "yaw_deg": 272.8,
+      "scale": 0.82,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -54.73,
+      "y": -0.035,
+      "z": 80.43,
+      "yaw_deg": 305.3,
+      "scale": 1.0,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": -81.87,
+      "y": -0.044,
+      "z": 110.31,
+      "yaw_deg": 55.3,
+      "scale": 0.78,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 29.49,
+      "y": -0.025,
+      "z": 88.01,
+      "yaw_deg": 99.3,
+      "scale": 0.6,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 30.82,
+      "y": -0.01,
+      "z": 87.32,
+      "yaw_deg": 12.6,
+      "scale": 0.92,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 75.37,
+      "y": 0.029,
+      "z": 47.12,
+      "yaw_deg": 57.4,
+      "scale": 0.9,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 108.71,
+      "y": -0.095,
+      "z": 49.78,
+      "yaw_deg": 290.5,
+      "scale": 0.85,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 106.69,
+      "y": -0.112,
+      "z": 50.16,
+      "yaw_deg": 175.4,
+      "scale": 0.82,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 138.93,
+      "y": -0.067,
+      "z": 42.05,
+      "yaw_deg": 312.9,
+      "scale": 0.99,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 157.09,
+      "y": -0.072,
+      "z": 36.6,
+      "yaw_deg": 327.3,
+      "scale": 0.82,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 172.85,
+      "y": -0.057,
+      "z": 34.02,
+      "yaw_deg": 77.7,
+      "scale": 0.69,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 50.36,
+      "y": -0.046,
+      "z": 26.22,
+      "yaw_deg": 214.0,
+      "scale": 0.92,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 66.69,
+      "y": 0.014,
+      "z": 35.67,
+      "yaw_deg": 355.4,
+      "scale": 0.91,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 68.65,
+      "y": -0.024,
+      "z": 35.81,
+      "yaw_deg": 210.9,
+      "scale": 0.88,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 120.45,
+      "y": -0.124,
+      "z": 58.72,
+      "yaw_deg": 63.3,
+      "scale": 0.95,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_hibiscus",
+      "x": 130.75,
+      "y": -0.081,
+      "z": 109.82,
+      "yaw_deg": 258.3,
+      "scale": 0.59,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 87.59,
+      "y": -0.059,
+      "z": 86.94,
+      "yaw_deg": 95.5,
+      "scale": 0.62,
+      "zone": "roadside_bush"
+    },
+    {
+      "species": "village_shrub",
+      "x": 108.69,
+      "y": -0.049,
+      "z": 77.95,
+      "yaw_deg": 0.5,
+      "scale": 0.93,
+      "zone": "roadside_bush"
     }
   ]
 }

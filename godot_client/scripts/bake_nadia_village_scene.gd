@@ -2,7 +2,7 @@
 # Purpose: Headless Godot 4.7 builder script that assembles the complete Nadia Union
 #          terrain map (sculpted terrain, crisscross red brick POM road, dirt/concrete
 #          roads & courtyards, water, 3D wind grass, Dawson Oaks lighting/sky/grading,
-#          and flat ground layout markers) and saves res://scenes/nadia_village_map.tscn.
+#          and flat ground layout markers) and saves res://scenes/Village_Map_corruption.tscn.
 # Usage:   Godot_v4.7.2-stable_win64_console.exe --headless --path E:\0_correption_redo\godot_client --script res://scripts/bake_nadia_village_scene.gd
 
 extends SceneTree
@@ -10,7 +10,7 @@ extends SceneTree
 
 # Main entry point executed automatically when run via Godot --script
 func _initialize():
-	print("=== Building Nadia Union 3D Map Scene in Godot 4.7 ===")
+	print("=== Building Village_Map_corruption 3D Map Scene in Godot 4.7 ===")
 
 	# Ensure output directories exist
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://scenes"))
@@ -37,7 +37,7 @@ func _initialize():
 
 	# 3. Create root scene node
 	var scene_root : Node3D = Node3D.new()
-	scene_root.name = "NadiaVillageMap"
+	scene_root.name = "Village_Map_corruption"
 
 	# 4. Create Dawson Oaks Lighting, Sky, Fog, SSAO & Bloom Rig
 	var sun_light : DirectionalLight3D = create_dawson_oaks_sun_light()
@@ -103,7 +103,7 @@ func _initialize():
 
 	var status_label : Label = Label.new()
 	status_label.name = "InspectorStatusLabel"
-	status_label.text = "NADIA UNION TERRAIN MAP"
+	status_label.text = "Village_Map_corruption"
 	status_label.add_theme_font_size_override("font_size", 15)
 	status_label.add_theme_color_override("font_color", Color("#FFF4E0"))
 	hud_panel.add_child(status_label)
@@ -134,22 +134,22 @@ func _initialize():
 	# 10. Assign scene owner recursively so EVERY mesh, collider, label, and HUD node packs cleanly!
 	assign_scene_owner_recursively(scene_root, scene_root)
 
-	# 11. Save PackedScene to res://scenes/nadia_village_map.tscn
+	# 11. Save PackedScene to res://scenes/Village_Map_corruption.tscn
 	var packed_scene : PackedScene = PackedScene.new()
 	var pack_result : Error = packed_scene.pack(scene_root)
 	if pack_result != OK:
-		push_error("Failed to pack nadia_village_map.tscn: error " + str(pack_result))
+		push_error("Failed to pack Village_Map_corruption.tscn: error " + str(pack_result))
 		quit(1)
 		return
 
-	var save_path : String = "res://scenes/nadia_village_map.tscn"
+	var save_path : String = "res://scenes/Village_Map_corruption.tscn"
 	var save_result : Error = ResourceSaver.save(packed_scene, save_path)
 	if save_result != OK:
-		push_error("Failed to save nadia_village_map.tscn: error " + str(save_result))
+		push_error("Failed to save Village_Map_corruption.tscn: error " + str(save_result))
 		quit(1)
 		return
 
-	print("SUCCESS: Baked complete Nadia Union 3D map scene -> " + save_path)
+	print("SUCCESS: Baked complete Village_Map_corruption 3D map scene -> " + save_path)
 	if grass_field_root != null:
 		print("  - Grass field root: " + grass_field_root.name)
 	print("  - Ground markers group: " + ground_markers_root.name)

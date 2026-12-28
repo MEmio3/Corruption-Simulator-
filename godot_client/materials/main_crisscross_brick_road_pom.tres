@@ -1,10 +1,10 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://2c3qj3sma7m"]
 
-[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/albedo.jpg" id="1_h1rb0"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/ao.png" id="2_wjbxe"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/height_pom.png" id="3_m33x2"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/normal.png" id="4_fwqww"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/roughness.png" id="5_eoh38"]
+[ext_resource type="Texture2D" uid="uid://dql80g83bau1n" path="res://textures/polyhaven/herringbone_brick_03/albedo.jpg" id="1_h1rb0"]
+[ext_resource type="Texture2D" uid="uid://dbagb2o6rwg2s" path="res://textures/polyhaven/herringbone_brick_03/ao.png" id="2_wjbxe"]
+[ext_resource type="Texture2D" uid="uid://6wyj4efn7j4e" path="res://textures/polyhaven/herringbone_brick_03/height_pom.png" id="3_m33x2"]
+[ext_resource type="Texture2D" uid="uid://cw0xg4bqeql0b" path="res://textures/polyhaven/herringbone_brick_03/normal.png" id="4_fwqww"]
+[ext_resource type="Texture2D" uid="uid://mb85l8n37kce" path="res://textures/polyhaven/herringbone_brick_03/roughness.png" id="5_eoh38"]
 
 [resource]
 albedo_color = Color(1.06, 0.92, 0.84, 1)

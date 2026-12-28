@@ -1,9 +1,9 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://u3d0n2vgadg4"]
 
-[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_jmgn6"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/mango_large_leaf_albedo.png" id="2_dpy42"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/mango_large_leaf_normal.png" id="3_1oqne"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/mango_large_leaf_orm.png" id="4_mmdfc"]
+[ext_resource type="Shader" uid="uid://bryajrpvqfwil" path="res://shaders/village_tree_foliage.gdshader" id="1_jmgn6"]
+[ext_resource type="Texture2D" uid="uid://du6fdj8j60ipq" path="res://textures/treegen_baked/mango_large_leaf_albedo.png" id="2_dpy42"]
+[ext_resource type="Texture2D" uid="uid://bvsosp6uxxy2p" path="res://textures/treegen_baked/mango_large_leaf_normal.png" id="3_1oqne"]
+[ext_resource type="Texture2D" uid="uid://cfrgsw3ib8xce" path="res://textures/treegen_baked/mango_large_leaf_orm.png" id="4_mmdfc"]
 
 [resource]
 resource_name = "mango_large_leaf"
@@ -13,9 +13,9 @@ shader_parameter/albedo_map = ExtResource("2_dpy42")
 shader_parameter/normal_map = ExtResource("3_1oqne")
 shader_parameter/orm_map = ExtResource("4_mmdfc")
 shader_parameter/use_polyhaven_bark = false
-shader_parameter/bark_uv_scale = null
-shader_parameter/pom_height_scale = null
-shader_parameter/bark_tint_color = null
+shader_parameter/bark_uv_scale = 1.65
+shader_parameter/pom_height_scale = 0.042
+shader_parameter/bark_tint_color = Vector3(1, 0.97, 0.92)
 shader_parameter/leaf = true
 shader_parameter/opacity = 1.0
 shader_parameter/underside = Vector4(0.6866853, 0.83076984, 0.5028865, 0.15)

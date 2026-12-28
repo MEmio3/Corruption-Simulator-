@@ -1,9 +1,9 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c0325mfmlhqde"]
 
-[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_c1bnd"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/village_shrub_leaf_albedo.png" id="2_f2tf0"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/village_shrub_leaf_normal.png" id="3_viik8"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/village_shrub_leaf_orm.png" id="4_hllh7"]
+[ext_resource type="Shader" uid="uid://bryajrpvqfwil" path="res://shaders/village_tree_foliage.gdshader" id="1_c1bnd"]
+[ext_resource type="Texture2D" uid="uid://clgdcuc2etred" path="res://textures/treegen_baked/village_shrub_leaf_albedo.png" id="2_f2tf0"]
+[ext_resource type="Texture2D" uid="uid://cqp2qyrr223u" path="res://textures/treegen_baked/village_shrub_leaf_normal.png" id="3_viik8"]
+[ext_resource type="Texture2D" uid="uid://cmrgie6knr684" path="res://textures/treegen_baked/village_shrub_leaf_orm.png" id="4_hllh7"]
 
 [resource]
 resource_name = "village_shrub_leaf"
@@ -13,9 +13,9 @@ shader_parameter/albedo_map = ExtResource("2_f2tf0")
 shader_parameter/normal_map = ExtResource("3_viik8")
 shader_parameter/orm_map = ExtResource("4_hllh7")
 shader_parameter/use_polyhaven_bark = false
-shader_parameter/bark_uv_scale = null
-shader_parameter/pom_height_scale = null
-shader_parameter/bark_tint_color = null
+shader_parameter/bark_uv_scale = 1.65
+shader_parameter/pom_height_scale = 0.042
+shader_parameter/bark_tint_color = Vector3(1, 0.97, 0.92)
 shader_parameter/leaf = true
 shader_parameter/opacity = 1.0
 shader_parameter/underside = Vector4(0.6866853, 0.7912979, 0.43415362, 0.25)

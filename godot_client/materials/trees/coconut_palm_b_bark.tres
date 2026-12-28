@@ -1,11 +1,11 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dq4vb8krja2ir"]
 
-[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_rpwtw"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/palm_bark/albedo.jpg" id="2_ai1sc"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/palm_bark/ao.png" id="3_sijpd"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/palm_bark/height.png" id="4_jv7ry"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/palm_bark/roughness.png" id="5_o7e0j"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/palm_bark/normal.png" id="6_mef73"]
+[ext_resource type="Shader" uid="uid://bryajrpvqfwil" path="res://shaders/village_tree_foliage.gdshader" id="1_rpwtw"]
+[ext_resource type="Texture2D" uid="uid://b7y2dhopvppsm" path="res://textures/polyhaven_bark/palm_bark/albedo.jpg" id="2_ai1sc"]
+[ext_resource type="Texture2D" uid="uid://dcj4ucv16eco6" path="res://textures/polyhaven_bark/palm_bark/ao.png" id="3_sijpd"]
+[ext_resource type="Texture2D" uid="uid://v2e4nb7njwy7" path="res://textures/polyhaven_bark/palm_bark/height.png" id="4_jv7ry"]
+[ext_resource type="Texture2D" uid="uid://bgjxm7rv3aail" path="res://textures/polyhaven_bark/palm_bark/roughness.png" id="5_o7e0j"]
+[ext_resource type="Texture2D" uid="uid://3v6vibw4kw8u" path="res://textures/polyhaven_bark/palm_bark/normal.png" id="6_mef73"]
 
 [resource]
 resource_name = "coconut_palm_b_bark"

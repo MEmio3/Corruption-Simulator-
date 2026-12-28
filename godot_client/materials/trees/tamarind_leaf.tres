@@ -1,9 +1,9 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c63qcb6jnmx1s"]
 
-[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_gy71q"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/tamarind_leaf_albedo.png" id="2_auiuy"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/tamarind_leaf_normal.png" id="3_e2qvu"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/tamarind_leaf_orm.png" id="4_4evp5"]
+[ext_resource type="Shader" uid="uid://bryajrpvqfwil" path="res://shaders/village_tree_foliage.gdshader" id="1_gy71q"]
+[ext_resource type="Texture2D" uid="uid://bafpmwr34m7ak" path="res://textures/treegen_baked/tamarind_leaf_albedo.png" id="2_auiuy"]
+[ext_resource type="Texture2D" uid="uid://c8mnnrp7fm8u6" path="res://textures/treegen_baked/tamarind_leaf_normal.png" id="3_e2qvu"]
+[ext_resource type="Texture2D" uid="uid://chdjba130xmyg" path="res://textures/treegen_baked/tamarind_leaf_orm.png" id="4_4evp5"]
 
 [resource]
 resource_name = "tamarind_leaf"
@@ -13,9 +13,9 @@ shader_parameter/albedo_map = ExtResource("2_auiuy")
 shader_parameter/normal_map = ExtResource("3_e2qvu")
 shader_parameter/orm_map = ExtResource("4_4evp5")
 shader_parameter/use_polyhaven_bark = false
-shader_parameter/bark_uv_scale = null
-shader_parameter/pom_height_scale = null
-shader_parameter/bark_tint_color = null
+shader_parameter/bark_uv_scale = 1.65
+shader_parameter/pom_height_scale = 0.042
+shader_parameter/bark_tint_color = Vector3(1, 0.97, 0.92)
 shader_parameter/leaf = true
 shader_parameter/opacity = 1.0
 shader_parameter/underside = Vector4(0.6866853, 0.83076984, 0.5028865, 0.15)

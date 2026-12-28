@@ -1,10 +1,10 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d1qpr3d75q4rd"]
 
-[ext_resource type="Shader" path="res://shaders/village_hero_tree.gdshader" id="1_hjfno"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Coco_Boot_diff.png" id="2_25pgp"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Coco_Boot_ao.png" id="3_32gg8"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Coco_Boot_height.png" id="4_0q4rk"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Coco_Boot_nor_gl.png" id="5_pov4r"]
+[ext_resource type="Shader" uid="uid://bcj5eecu4vef5" path="res://shaders/village_hero_tree.gdshader" id="1_hjfno"]
+[ext_resource type="Texture2D" uid="uid://5uq04d2evkut" path="res://textures/hero_trees/T_Coco_Boot_diff.png" id="2_25pgp"]
+[ext_resource type="Texture2D" uid="uid://8ux7b15rbprc" path="res://textures/hero_trees/T_Coco_Boot_ao.png" id="3_32gg8"]
+[ext_resource type="Texture2D" uid="uid://c8aqjmfhbtend" path="res://textures/hero_trees/T_Coco_Boot_height.png" id="4_0q4rk"]
+[ext_resource type="Texture2D" uid="uid://du1kjhwcrxml5" path="res://textures/hero_trees/T_Coco_Boot_nor_gl.png" id="5_pov4r"]
 
 [resource]
 resource_name = "coconut_palm_a_hero_Mat_Coco_Boot"

@@ -1,9 +1,9 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://exvow72u4vmo"]
 
-[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_kuwbw"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/indian_banyan_leaf_albedo.png" id="2_yrhj0"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/indian_banyan_leaf_normal.png" id="3_233os"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/indian_banyan_leaf_orm.png" id="4_sdjub"]
+[ext_resource type="Shader" uid="uid://bryajrpvqfwil" path="res://shaders/village_tree_foliage.gdshader" id="1_kuwbw"]
+[ext_resource type="Texture2D" uid="uid://bu53sksrs7o4f" path="res://textures/treegen_baked/indian_banyan_leaf_albedo.png" id="2_yrhj0"]
+[ext_resource type="Texture2D" uid="uid://bhpvcun255nub" path="res://textures/treegen_baked/indian_banyan_leaf_normal.png" id="3_233os"]
+[ext_resource type="Texture2D" uid="uid://bu058tg2heay5" path="res://textures/treegen_baked/indian_banyan_leaf_orm.png" id="4_sdjub"]
 
 [resource]
 resource_name = "indian_banyan_leaf"
@@ -13,9 +13,9 @@ shader_parameter/albedo_map = ExtResource("2_yrhj0")
 shader_parameter/normal_map = ExtResource("3_233os")
 shader_parameter/orm_map = ExtResource("4_sdjub")
 shader_parameter/use_polyhaven_bark = false
-shader_parameter/bark_uv_scale = null
-shader_parameter/pom_height_scale = null
-shader_parameter/bark_tint_color = null
+shader_parameter/bark_uv_scale = 1.65
+shader_parameter/pom_height_scale = 0.042
+shader_parameter/bark_tint_color = Vector3(1, 0.97, 0.92)
 shader_parameter/leaf = true
 shader_parameter/opacity = 1.0
 shader_parameter/underside = Vector4(0.6866853, 0.83076984, 0.5028865, 0.15)

@@ -1,9 +1,9 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://mdhkxi31xsl1"]
 
-[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_ii46o"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/banana_plant_leaf_albedo.png" id="2_l6mj6"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/banana_plant_leaf_normal.png" id="3_axigr"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/banana_plant_leaf_orm.png" id="4_ta2wa"]
+[ext_resource type="Shader" uid="uid://bryajrpvqfwil" path="res://shaders/village_tree_foliage.gdshader" id="1_ii46o"]
+[ext_resource type="Texture2D" uid="uid://dppwy74timt3p" path="res://textures/treegen_baked/banana_plant_leaf_albedo.png" id="2_l6mj6"]
+[ext_resource type="Texture2D" uid="uid://d1wexo63o4q62" path="res://textures/treegen_baked/banana_plant_leaf_normal.png" id="3_axigr"]
+[ext_resource type="Texture2D" uid="uid://chcgawkahg6i0" path="res://textures/treegen_baked/banana_plant_leaf_orm.png" id="4_ta2wa"]
 
 [resource]
 resource_name = "banana_plant_leaf"
@@ -13,9 +13,9 @@ shader_parameter/albedo_map = ExtResource("2_l6mj6")
 shader_parameter/normal_map = ExtResource("3_axigr")
 shader_parameter/orm_map = ExtResource("4_ta2wa")
 shader_parameter/use_polyhaven_bark = false
-shader_parameter/bark_uv_scale = null
-shader_parameter/pom_height_scale = null
-shader_parameter/bark_tint_color = null
+shader_parameter/bark_uv_scale = 1.65
+shader_parameter/pom_height_scale = 0.042
+shader_parameter/bark_tint_color = Vector3(1, 0.97, 0.92)
 shader_parameter/leaf = true
 shader_parameter/opacity = 1.0
 shader_parameter/underside = Vector4(0.6866853, 0.7912979, 0.43415362, 0.25)
@@ -23,5 +23,5 @@ shader_parameter/transmission = 1.0
 shader_parameter/motion = Vector4(0.5, 1, 1, 2.4)
 shader_parameter/tree_height = 4.3
 shader_parameter/canopy_normal_softness = 0.22
-shader_parameter/canopy_center_height = 1.9350000858306886
+shader_parameter/canopy_center_height = 1.9350000858306888
 shader_parameter/wind_flow = Vector2(0.86, 0.51)

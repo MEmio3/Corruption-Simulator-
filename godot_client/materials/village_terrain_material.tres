@@ -1,31 +1,31 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://78ogi3nuu0hd"]
 
-[ext_resource type="Shader" path="res://shaders/village_terrain.gdshader" id="1_e6bjs"]
-[ext_resource type="Texture2D" path="res://textures/map_generated/terrain_splatmap.png" id="2_ehdkw"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/dirt_floor/albedo.jpg" id="3_domcy"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/dirt_floor/height_pom.png" id="4_tumxh"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/dirt_floor/normal.png" id="5_gqxlu"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/dirt_floor/roughness.png" id="6_omdaw"]
-[ext_resource type="Texture2D" path="res://textures/ambientcg/Grass001/albedo.jpg" id="7_yfj8s"]
-[ext_resource type="Texture2D" path="res://textures/ambientcg/Grass001/height.jpg" id="8_h5g8j"]
-[ext_resource type="Texture2D" path="res://textures/ambientcg/Grass001/normal.jpg" id="9_jdxyj"]
-[ext_resource type="Texture2D" path="res://textures/ambientcg/Grass001/roughness.jpg" id="10_iv2ap"]
-[ext_resource type="Texture2D" path="res://textures/ambientcg/Grass004/albedo.jpg" id="11_3fa85"]
-[ext_resource type="Texture2D" path="res://textures/ambientcg/Grass004/height.jpg" id="12_u0icj"]
-[ext_resource type="Texture2D" path="res://textures/ambientcg/Grass004/normal.jpg" id="13_y7kc6"]
-[ext_resource type="Texture2D" path="res://textures/ambientcg/Grass004/roughness.jpg" id="14_jnkpp"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/brown_mud_02/albedo.jpg" id="15_11ct0"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/brown_mud_02/height_pom.png" id="16_ouesx"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/brown_mud_02/normal.png" id="17_wjrlr"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/brown_mud_02/roughness.png" id="18_42fcg"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/ganges_river_pebbles/albedo.jpg" id="19_3d62i"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/ganges_river_pebbles/height_pom.png" id="20_25mwh"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/ganges_river_pebbles/normal.png" id="21_mnpbd"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/ganges_river_pebbles/roughness.png" id="22_ww7ih"]
-[ext_resource type="Texture2D" path="res://textures/ambientcg/Ground048/albedo.jpg" id="23_aotuu"]
-[ext_resource type="Texture2D" path="res://textures/ambientcg/Ground048/height.jpg" id="24_iw0p4"]
-[ext_resource type="Texture2D" path="res://textures/ambientcg/Ground048/normal.jpg" id="25_dulm6"]
-[ext_resource type="Texture2D" path="res://textures/ambientcg/Ground048/roughness.jpg" id="26_ijceb"]
+[ext_resource type="Shader" uid="uid://bjxeoqjuvnoos" path="res://shaders/village_terrain.gdshader" id="1_e6bjs"]
+[ext_resource type="Texture2D" uid="uid://dgr0278hjmmw0" path="res://textures/map_generated/terrain_splatmap.png" id="2_ehdkw"]
+[ext_resource type="Texture2D" uid="uid://c63l22cmnnam8" path="res://textures/polyhaven/dirt_floor/albedo.jpg" id="3_domcy"]
+[ext_resource type="Texture2D" uid="uid://biw26il3thguq" path="res://textures/polyhaven/dirt_floor/height_pom.png" id="4_tumxh"]
+[ext_resource type="Texture2D" uid="uid://b8e8bpepugnk8" path="res://textures/polyhaven/dirt_floor/normal.png" id="5_gqxlu"]
+[ext_resource type="Texture2D" uid="uid://cyxewyk05rxtm" path="res://textures/polyhaven/dirt_floor/roughness.png" id="6_omdaw"]
+[ext_resource type="Texture2D" uid="uid://bvheuqy7p806k" path="res://textures/ambientcg/Grass001/albedo.jpg" id="7_yfj8s"]
+[ext_resource type="Texture2D" uid="uid://dyu5jntxpawqv" path="res://textures/ambientcg/Grass001/height.jpg" id="8_h5g8j"]
+[ext_resource type="Texture2D" uid="uid://hdpp3m8i8ykj" path="res://textures/ambientcg/Grass001/normal.jpg" id="9_jdxyj"]
+[ext_resource type="Texture2D" uid="uid://dpvyic3iaqi7f" path="res://textures/ambientcg/Grass001/roughness.jpg" id="10_iv2ap"]
+[ext_resource type="Texture2D" uid="uid://b0ipoipqkygfg" path="res://textures/ambientcg/Grass004/albedo.jpg" id="11_3fa85"]
+[ext_resource type="Texture2D" uid="uid://bxv4bdhbdc0fl" path="res://textures/ambientcg/Grass004/height.jpg" id="12_u0icj"]
+[ext_resource type="Texture2D" uid="uid://b6lgoceufadaq" path="res://textures/ambientcg/Grass004/normal.jpg" id="13_y7kc6"]
+[ext_resource type="Texture2D" uid="uid://b8lafbxkub0hu" path="res://textures/ambientcg/Grass004/roughness.jpg" id="14_jnkpp"]
+[ext_resource type="Texture2D" uid="uid://bq5d0711eohaf" path="res://textures/polyhaven/brown_mud_02/albedo.jpg" id="15_11ct0"]
+[ext_resource type="Texture2D" uid="uid://cq4nkbxmrwqp4" path="res://textures/polyhaven/brown_mud_02/height_pom.png" id="16_ouesx"]
+[ext_resource type="Texture2D" uid="uid://b77lv5rf8ac74" path="res://textures/polyhaven/brown_mud_02/normal.png" id="17_wjrlr"]
+[ext_resource type="Texture2D" uid="uid://dlre0mxmj2aq3" path="res://textures/polyhaven/brown_mud_02/roughness.png" id="18_42fcg"]
+[ext_resource type="Texture2D" uid="uid://83p7u551wr5i" path="res://textures/polyhaven/ganges_river_pebbles/albedo.jpg" id="19_3d62i"]
+[ext_resource type="Texture2D" uid="uid://n7134mguysk8" path="res://textures/polyhaven/ganges_river_pebbles/height_pom.png" id="20_25mwh"]
+[ext_resource type="Texture2D" uid="uid://cdy0l008rw5xc" path="res://textures/polyhaven/ganges_river_pebbles/normal.png" id="21_mnpbd"]
+[ext_resource type="Texture2D" uid="uid://dmcd78yc20j63" path="res://textures/polyhaven/ganges_river_pebbles/roughness.png" id="22_ww7ih"]
+[ext_resource type="Texture2D" uid="uid://1n1xa37b1v22" path="res://textures/ambientcg/Ground048/albedo.jpg" id="23_aotuu"]
+[ext_resource type="Texture2D" uid="uid://d2xdds5hrjqc" path="res://textures/ambientcg/Ground048/height.jpg" id="24_iw0p4"]
+[ext_resource type="Texture2D" uid="uid://c4h48t0uv6w5v" path="res://textures/ambientcg/Ground048/normal.jpg" id="25_dulm6"]
+[ext_resource type="Texture2D" uid="uid://b1ftd5yk145bk" path="res://textures/ambientcg/Ground048/roughness.jpg" id="26_ijceb"]
 
 [resource]
 render_priority = 0
@@ -55,19 +55,19 @@ shader_parameter/earth_albedo_texture = ExtResource("3_domcy")
 shader_parameter/earth_normal_texture = ExtResource("5_gqxlu")
 shader_parameter/earth_roughness_texture = ExtResource("6_omdaw")
 shader_parameter/earth_height_texture = ExtResource("4_tumxh")
-shader_parameter/grass_uv_tile_scale = null
-shader_parameter/under_dirt_uv_tile_scale = null
-shader_parameter/sand_uv_tile_scale = null
-shader_parameter/mud_uv_tile_scale = null
-shader_parameter/earth_uv_tile_scale = null
-shader_parameter/height_blend_sharpness = null
-shader_parameter/normal_map_depth_scale = null
-shader_parameter/terrain_pom_depth_meters = null
+shader_parameter/grass_uv_tile_scale = 0.38
+shader_parameter/under_dirt_uv_tile_scale = 0.36
+shader_parameter/sand_uv_tile_scale = 0.24
+shader_parameter/mud_uv_tile_scale = 0.22
+shader_parameter/earth_uv_tile_scale = 0.24
+shader_parameter/height_blend_sharpness = 0.16
+shader_parameter/normal_map_depth_scale = 1.58
+shader_parameter/terrain_pom_depth_meters = 0.068
 shader_parameter/river_water_level_y = -0.72
-shader_parameter/grass_deep_lush_tint = null
-shader_parameter/grass_sunlit_patch_tint = null
-shader_parameter/under_dirt_tint_color = null
-shader_parameter/sand_tint_color = null
-shader_parameter/mud_tint_color = null
-shader_parameter/earth_tint_color = null
-shader_parameter/dirt_patch_coverage_strength = null
+shader_parameter/grass_deep_lush_tint = Color(0.92, 1, 0.86, 1)
+shader_parameter/grass_sunlit_patch_tint = Color(0.94, 0.99, 0.86, 1)
+shader_parameter/under_dirt_tint_color = Color(0.76, 0.76, 0.7, 1)
+shader_parameter/sand_tint_color = Color(0.95, 0.88, 0.72, 1)
+shader_parameter/mud_tint_color = Color(0.66, 0.58, 0.43, 1)
+shader_parameter/earth_tint_color = Color(0.86, 0.77, 0.62, 1)
+shader_parameter/dirt_patch_coverage_strength = 0.86

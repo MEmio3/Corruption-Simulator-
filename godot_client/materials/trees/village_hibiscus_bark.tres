@@ -1,11 +1,11 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ce4g5odmhjm60"]
 
-[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_at80u"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/albedo.jpg" id="2_efq1p"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/ao.png" id="3_0y0x8"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/height.png" id="4_xtabl"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/roughness.png" id="5_ij5b4"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/normal.png" id="6_fvdnk"]
+[ext_resource type="Shader" uid="uid://bryajrpvqfwil" path="res://shaders/village_tree_foliage.gdshader" id="1_at80u"]
+[ext_resource type="Texture2D" uid="uid://0luym6qgwgq8" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/albedo.jpg" id="2_efq1p"]
+[ext_resource type="Texture2D" uid="uid://bivwq76smla84" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/ao.png" id="3_0y0x8"]
+[ext_resource type="Texture2D" uid="uid://dpakho5cxwk11" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/height.png" id="4_xtabl"]
+[ext_resource type="Texture2D" uid="uid://c5aqty60ruw26" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/roughness.png" id="5_ij5b4"]
+[ext_resource type="Texture2D" uid="uid://bchhiaw0240l7" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/normal.png" id="6_fvdnk"]
 
 [resource]
 resource_name = "village_hibiscus_bark"

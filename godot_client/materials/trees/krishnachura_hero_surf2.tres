@@ -1,8 +1,8 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://na8b083n8qhh"]
 
-[ext_resource type="Shader" path="res://shaders/village_hero_tree.gdshader" id="1_n4caw"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Krishna_Flowers_D-T_Krishna_Flowers_A.png" id="2_mjpo4"]
-[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Krishna_Flowers_N.png" id="3_12wjy"]
+[ext_resource type="Shader" uid="uid://bcj5eecu4vef5" path="res://shaders/village_hero_tree.gdshader" id="1_n4caw"]
+[ext_resource type="Texture2D" uid="uid://ckookx7xr0oit" path="res://textures/hero_trees/T_Krishna_Flowers_D-T_Krishna_Flowers_A.png" id="2_mjpo4"]
+[ext_resource type="Texture2D" uid="uid://cw3tukq01s6un" path="res://textures/hero_trees/T_Krishna_Flowers_N.png" id="3_12wjy"]
 
 [resource]
 resource_name = "krishnachura_hero_Mat_Krishna_Flowers"
@@ -21,7 +21,7 @@ shader_parameter/is_flower = true
 shader_parameter/base_color_tint = Vector4(1, 0.94, 0.84, 1)
 shader_parameter/roughness_value = 0.83
 shader_parameter/normal_strength = 1.15
-shader_parameter/pom_height_scale = null
+shader_parameter/pom_height_scale = 0.042
 shader_parameter/transmission_strength = 1.0
 shader_parameter/canopy_normal_softness = 0.42
 shader_parameter/canopy_center_height = 6.8

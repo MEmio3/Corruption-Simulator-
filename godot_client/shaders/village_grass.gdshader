@@ -61,6 +61,7 @@ varying float local_dirt_patch;
 varying float local_meadow_sun;
 varying float active_gust_wave;
 varying float tuft_visibility_scale;
+varying float tall_wild_grass_factor;
 
 // Rotate 2D vector (identical helper to village_terrain.gdshader)
 vec2 rotate_2d(vec2 input_vec, float angle_radians)
@@ -198,6 +199,7 @@ void vertex()
 		tuft_visibility_scale = 0.0;
 		local_meadow_sun = 0.5;
 		active_gust_wave = 0.0;
+		tall_wild_grass_factor = 0.0;
 		VERTEX = vec3(0.0);
 	}
 	else
@@ -217,12 +219,30 @@ void vertex()
 		float rand_scale_xz = mix(0.88, 1.24, hash_2d(stable_cell_id + vec2(44.1, 88.5)));
 		float rand_scale_y = mix(0.78, 1.26, hash_2d(stable_cell_id + vec2(12.9, 27.4))) * mix(0.82, 1.18, clump_wave);
 
-		// Feather smoothly shorter near roads/courtyards, shorter over dirt patches, AND taller wild grass right around tree trunks!
-		float road_edge_scale = smoothstep(0.16, 0.76, mask_density);
+		// Read 3-channel height variety map:
+		//   R = tall grass around tree trunks & roadside bushes
+		//   G = roadside verge zone (0.25m..4.8m outside brick & dirt roads)
+		//   B = multi-length organic roadside patches (short worn verge -> medium clumps -> tall overgrown pockets!)
+		vec3 height_variety_sample = texture(tree_tall_grass_mask_texture, mask_uv).rgb;
+		float tree_and_bush_tall_mask = height_variety_sample.r;
+		float roadside_zone_mask = height_variety_sample.g;
+		float roadside_patch_length = height_variety_sample.b;
+
+		// Fine clump-level roadside height variation so short, medium & tall tufts mingle naturally!
+		float roadside_micro_variety = quintic_noise_2d(rotate_2d(tuft_world_xz, 1.28) * 1.10 + vec2(4.1, 7.9));
+		float roadside_length_blend = clamp((roadside_patch_length * 0.72) + (roadside_micro_variety * 0.28), 0.0, 1.0);
+		float roadside_height_scale = mix(0.58, 2.42, smoothstep(0.10, 0.90, roadside_length_blend));
+		float active_roadside_scale = mix(1.0, roadside_height_scale, roadside_zone_mask);
+
+		// Keep right-at-pavement-edge blades neat while letting varied roadside tufts & bush-base grass rise organically!
+		float road_edge_scale = smoothstep(0.14, 0.56, mask_density);
 		float dirt_height_scale = mix(1.0, 0.62, dirt_patch);
-		float tree_base_boost = mix(1.0, 2.05, texture(tree_tall_grass_mask_texture, mask_uv).r);
-		float final_scale_y = rand_scale_y * road_edge_scale * dirt_height_scale * tree_base_boost * ring_fade;
-		float final_scale_xz = rand_scale_xz * mix(0.74, 1.0, ring_fade);
+		float tree_base_boost = mix(1.0, 2.05, tree_and_bush_tall_mask);
+		float combined_height_boost = max(tree_base_boost, active_roadside_scale);
+		tall_wild_grass_factor = smoothstep(1.25, 2.30, combined_height_boost);
+
+		float final_scale_y = rand_scale_y * road_edge_scale * dirt_height_scale * combined_height_boost * ring_fade;
+		float final_scale_xz = rand_scale_xz * mix(1.0, 1.16, tall_wild_grass_factor) * mix(0.74, 1.0, ring_fade);
 		tuft_visibility_scale = ring_fade;
 
 		// Rotate local multi-species tuft by deterministic yaw & scale
@@ -253,7 +273,7 @@ void vertex()
 		vec2 combined_bend_vec = (groomed_flow_dir * natural_meadow_groom_radians)
 			+ (wind_dir * (wind_base_breeze_radians + (gust_wave * wind_gust_max_radians) + (flutter_osc * wind_micro_flutter_radians)));
 
-		float total_bend_mag = length(combined_bend_vec) * blade_flexibility;
+		float total_bend_mag = length(combined_bend_vec) * blade_flexibility * mix(1.0, 1.32, tall_wild_grass_factor);
 		vec2 active_bend_dir = (total_bend_mag > 0.0001) ? (combined_bend_vec / max(length(combined_bend_vec), 0.0001)) : wind_dir;
 
 		// Quadratic stem stiffness keeps roots anchored while upper slender blades arc cleanly (zero stretching!)
@@ -295,9 +315,10 @@ void fragment()
 	// Root color seamlessly matches deep turf shadow OR earthy loam over dirt patches
 	vec3 matched_root_color = mix(turf_root_color, dirt_root_color, local_dirt_patch * 0.70);
 
-	// Rich deep natural chlorophyll tones (deep emerald-olive body + selective sunlit warm tips!)
+	// Rich deep natural chlorophyll tones (deep emerald-olive body + warm sun-kissed tips on tall roadside tufts!)
 	vec3 species_mid_color = mix(deep_blade_mid_color, sunlit_blade_mid_color, clamp((local_meadow_sun * 0.62) + (blade_species_id * 0.42), 0.0, 1.0));
-	vec3 species_tip_color = mix(sunlit_blade_tip_color, warm_dry_tip_accent, smoothstep(0.46, 0.92, local_meadow_sun) * 0.34);
+	float dry_tip_mix = clamp((smoothstep(0.46, 0.92, local_meadow_sun) * 0.34) + (tall_wild_grass_factor * 0.36), 0.0, 0.65);
+	vec3 species_tip_color = mix(sunlit_blade_tip_color, warm_dry_tip_accent, dry_tip_mix);
 
 	// Broadleaf / clover species (blade_species_id > 0.75) gets cooler matte deep clover-leaf tones
 	float clover_mask = smoothstep(0.72, 0.88, blade_species_id);

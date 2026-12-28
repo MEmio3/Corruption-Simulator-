@@ -1,9 +1,9 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dnww1v1x05txm"]
 
-[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_d4aj5"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/betel_palm_leaf_albedo.png" id="2_6k0bo"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/betel_palm_leaf_normal.png" id="3_u8wqt"]
-[ext_resource type="Texture2D" path="res://textures/treegen_baked/betel_palm_leaf_orm.png" id="4_j51h4"]
+[ext_resource type="Shader" uid="uid://bryajrpvqfwil" path="res://shaders/village_tree_foliage.gdshader" id="1_d4aj5"]
+[ext_resource type="Texture2D" uid="uid://dt2u2lhg2chq3" path="res://textures/treegen_baked/betel_palm_leaf_albedo.png" id="2_6k0bo"]
+[ext_resource type="Texture2D" uid="uid://32n5t8feqsm1" path="res://textures/treegen_baked/betel_palm_leaf_normal.png" id="3_u8wqt"]
+[ext_resource type="Texture2D" uid="uid://dkcmy4fedfj6e" path="res://textures/treegen_baked/betel_palm_leaf_orm.png" id="4_j51h4"]
 
 [resource]
 resource_name = "betel_palm_leaf"
@@ -13,9 +13,9 @@ shader_parameter/albedo_map = ExtResource("2_6k0bo")
 shader_parameter/normal_map = ExtResource("3_u8wqt")
 shader_parameter/orm_map = ExtResource("4_j51h4")
 shader_parameter/use_polyhaven_bark = false
-shader_parameter/bark_uv_scale = null
-shader_parameter/pom_height_scale = null
-shader_parameter/bark_tint_color = null
+shader_parameter/bark_uv_scale = 1.65
+shader_parameter/pom_height_scale = 0.042
+shader_parameter/bark_tint_color = Vector3(1, 0.97, 0.92)
 shader_parameter/leaf = true
 shader_parameter/opacity = 1.0
 shader_parameter/underside = Vector4(0.6866853, 0.83076984, 0.5028865, 0.15)

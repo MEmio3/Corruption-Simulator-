@@ -1,11 +1,11 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ct7tjb8cyw0qv"]
 
-[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_4quoa"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/bark_platanus/albedo.jpg" id="2_3e8sa"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/bark_platanus/ao.png" id="3_526pv"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/bark_platanus/height.png" id="4_kw62o"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/bark_platanus/roughness.png" id="5_2qa14"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/bark_platanus/normal.png" id="6_6p1mh"]
+[ext_resource type="Shader" uid="uid://bryajrpvqfwil" path="res://shaders/village_tree_foliage.gdshader" id="1_4quoa"]
+[ext_resource type="Texture2D" uid="uid://dj3au5y6exhhb" path="res://textures/polyhaven_bark/bark_platanus/albedo.jpg" id="2_3e8sa"]
+[ext_resource type="Texture2D" uid="uid://caiu6jtv2uosl" path="res://textures/polyhaven_bark/bark_platanus/ao.png" id="3_526pv"]
+[ext_resource type="Texture2D" uid="uid://b4s8kl11nj75x" path="res://textures/polyhaven_bark/bark_platanus/height.png" id="4_kw62o"]
+[ext_resource type="Texture2D" uid="uid://caettuay70xob" path="res://textures/polyhaven_bark/bark_platanus/roughness.png" id="5_2qa14"]
+[ext_resource type="Texture2D" uid="uid://cpmdy08qan2nj" path="res://textures/polyhaven_bark/bark_platanus/normal.png" id="6_6p1mh"]
 
 [resource]
 resource_name = "krishnachura_bark"

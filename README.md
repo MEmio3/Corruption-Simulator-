@@ -5,10 +5,18 @@
 
 ---
 
-## Start Here (Master Bible)
+## Start Here (Master Bible & Team Split)
 
+- **[TEAM_WORK_SPLIT.md](docs/TEAM_WORK_SPLIT.md)** — Exact **Maruf (`MEmio3`) vs. Abrar** work split, zero-conflict folder ownership, branch map (`main`, `legacy-main-v1`, `feature-maruf-game`, `feature-abrar-backend`), and shared REST API integration checkpoints.
 - **[CORRUPTION_SIMULATOR_MASTER_DOCUMENTATION.md](docs/CORRUPTION_SIMULATOR_MASTER_DOCUMENTATION.md)** — Complete, exhaustive top-to-bottom Game Design, Asset Catalog, 15-Minute Pacing, Role Mechanics, Email OTP Auth, Flask Admin Dashboard, 3NF SQL Schema, Dawson Oaks Color Grading, and Godot Architecture Bible.
 - **[coding_style_guide.md](docs/coding_style_guide.md)** — Beginner-friendly coding standards, full descriptive variable naming rules, mandatory commenting rules, simple SQL conventions, and strict database abstraction rules.
+
+---
+
+## Current Build Progress (`main`)
+
+- **Game World & Core Game SQL (`godot_client/` + Core Match SQL — Maruf):** `380m × 230m` Nadia Union 3D Village Map (`Village_Map_corruption.tscn`), POM roads & courtyards, River Ichamati + 5 ponds + shoreline reeds/stones, 3-ring dense short grass, clean vine-free village canopy, Dawson Oaks lighting/color grading, and **Building #1 (`Village Homestead` — Hybrid 9,668 tris)** deployed across all 11 South & East Bari residential pads with runtime veranda collisions.
+- **Auth/OTP, Web Admin Console & Analytics SQL (`backend/` — Abrar):** Ready for Milestones `A1`–`A4` (Flask + MySQL 8 connection setup, 6-digit SMTP Email OTP + Welcome Email + Forgot Password, 7-module Standalone Web Admin Console at `/admin`, Moderation & Analytics SQL, and API smoke tests).
 
 ---
 

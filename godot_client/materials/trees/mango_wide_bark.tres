@@ -1,11 +1,11 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bofyf14t7opa5"]
 
-[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_m042p"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/albedo.jpg" id="2_yaisi"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/ao.png" id="3_3y12h"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/height.png" id="4_ssble"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/roughness.png" id="5_yprhj"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/normal.png" id="6_yv4fx"]
+[ext_resource type="Shader" uid="uid://bryajrpvqfwil" path="res://shaders/village_tree_foliage.gdshader" id="1_m042p"]
+[ext_resource type="Texture2D" uid="uid://0luym6qgwgq8" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/albedo.jpg" id="2_yaisi"]
+[ext_resource type="Texture2D" uid="uid://bivwq76smla84" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/ao.png" id="3_3y12h"]
+[ext_resource type="Texture2D" uid="uid://dpakho5cxwk11" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/height.png" id="4_ssble"]
+[ext_resource type="Texture2D" uid="uid://c5aqty60ruw26" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/roughness.png" id="5_yprhj"]
+[ext_resource type="Texture2D" uid="uid://bchhiaw0240l7" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/normal.png" id="6_yv4fx"]
 
 [resource]
 resource_name = "mango_wide_bark"

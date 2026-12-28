@@ -1,12 +1,12 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bvksx5eipgd7i"]
 
-[ext_resource type="Shader" path="res://shaders/dawson_oaks_grade.gdshader" id="1_xk35w"]
+[ext_resource type="Shader" uid="uid://cp6m2dxjsexdk" path="res://shaders/dawson_oaks_grade.gdshader" id="1_xk35w"]
 
 [resource]
 shader = ExtResource("1_xk35w")
-shader_parameter/grading_blend_strength = null
-shader_parameter/shadow_lift_color = null
-shader_parameter/midtone_rose_tint = null
-shader_parameter/highlight_peach_tint = null
-shader_parameter/film_grain_strength = null
-shader_parameter/vignette_strength = null
+shader_parameter/grading_blend_strength = 1.0
+shader_parameter/shadow_lift_color = Vector3(0.048, 0.024, 0.034)
+shader_parameter/midtone_rose_tint = Vector3(1.032, 0.975, 0.942)
+shader_parameter/highlight_peach_tint = Vector3(1.048, 0.984, 0.905)
+shader_parameter/film_grain_strength = 0.017
+shader_parameter/vignette_strength = 0.18
