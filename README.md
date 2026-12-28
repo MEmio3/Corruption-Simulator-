@@ -5,9 +5,10 @@
 
 ---
 
-## Start Here (Master Bible & CSE370 Database Feature Split)
+## Start Here (Official Features, Master Bible & CSE370 Split)
 
-- **[TEAM_WORK_SPLIT.md](docs/TEAM_WORK_SPLIT.md)** — Exact **12-Feature CSE370 Database Split** (6 Core Match/Economy DB Features for **Maruf (`MEmio3`)** + 6 Auth/OTP/Moderation/Analytics DB Features for **Abrar**), strict zero-conflict file boundaries, and branch map (`main`, `legacy-main-v1`, `feature-maruf-game`, `feature-abrar-db-backend`).
+- **[PROJECT_FEATURES.md](docs/PROJECT_FEATURES.md)** — **Updated Official 13 CSE370 Database Features** for the rebuilt 5-Role / 15-Minute Village Edition (replaces the outdated 12-role prototype PDF, detailing every MySQL table, `JOIN`, `GROUP BY`/`HAVING`, subquery, and atomic transaction!).
+- **[TEAM_WORK_SPLIT.md](docs/TEAM_WORK_SPLIT.md)** — Exact 1-to-1 team split across all 13 features (**7 Core In-Game SQL Features `#4, #6–#11`** for **Maruf (`MEmio3`)** + **6 Account/Admin/Profile/Role/Scoring/Notification SQL Features `#1–#3, #5, #12–#13`** for **Abrar**), strict zero-conflict file boundaries, and branch map (`main`, `legacy-main-v1`, `feature-maruf-game`, `feature-abrar-db-backend`).
 - **[CORRUPTION_SIMULATOR_MASTER_DOCUMENTATION.md](docs/CORRUPTION_SIMULATOR_MASTER_DOCUMENTATION.md)** — Complete, exhaustive top-to-bottom Game Design, Asset Catalog, 15-Minute Pacing, Role Mechanics, Email OTP Auth, Flask Admin Dashboard, 3NF SQL Schema, Dawson Oaks Color Grading, and Godot Architecture Bible.
 - **[coding_style_guide.md](docs/coding_style_guide.md)** — Beginner-friendly coding standards, full descriptive variable naming rules, mandatory commenting rules, simple SQL conventions, and strict database abstraction rules.
 
@@ -15,8 +16,8 @@
 
 ## Current Build Progress (`main`)
 
-- **3D World & Core Match/Economy SQL (Maruf — DB Features `F1–F6`):** `380m × 230m` 3D map ([Village_Map_corruption.tscn](godot_client/scenes/Village_Map_corruption.tscn)) with POM roads & courtyards, animated river + 5 ponds + shoreline reeds/stones, 3-ring dense short grass, clean vine-free forest canopy, Dawson Oaks lighting/color grading, and **Building #1 (`Village Homestead` — Hybrid 9,668 tris)** deployed across all 11 South & East Bari pads; owns 3NF DDL (`schema_setup.sql`) + Lobby/Match/Action/Scoring SQL.
-- **Auth/OTP, RBAC, Moderation & Analytics SQL (Abrar — DB Features `A1–A6`):** Ready to branch from `main` onto `feature-abrar-db-backend` for atomic Email OTP Signup/Welcome/Forgot-Password SQL, RBAC `LEFT JOIN` Login/Ban check, All-Users `LEFT JOIN` Directory + Transactional Warn/Ban/Unban, Multi-Table `JOIN` + `GROUP BY` Role/Scam/Raid Analytics, and Live Match Abort / Role CRUD.
+- **3D World & Core Gameplay SQL (Maruf — Official Features `#4, #6–#11`):** `380m × 230m` 3D map ([Village_Map_corruption.tscn](godot_client/scenes/Village_Map_corruption.tscn)) with POM roads & courtyards, animated river + 5 ponds + shoreline reeds/stones, 3-ring dense short grass, clean vine-free forest canopy, Dawson Oaks lighting/color grading, and **Building #1 (`Village Homestead` — Hybrid 9,668 tris)** deployed across all 11 South & East Bari pads; owns prerequisite DDL (`schema_setup.sql`) + Features `#4` Lobby/Match, `#6` Round Tracking, `#7` Corruption Actions, `#8` Heat/Raids/Arrests, `#9` Laundering/Stashes, `#10` Backstabbing, and `#11` Random Events.
+- **Auth/OTP, Admin Analytics, Profiles, Roles, Scoring & Notifications SQL (Abrar — Official Features `#1–#3, #5, #12–#13`):** Ready to branch from `main` onto `feature-abrar-db-backend` for `#1` Login/OTP/Forgot Password, `#2` Admin Dashboard & Multi-Table Reports, `#3` Player Profile Management, `#5` Role Management, `#12` Scoring & All-Time Leaderboard, and `#13` Notifications.
 
 ---
 

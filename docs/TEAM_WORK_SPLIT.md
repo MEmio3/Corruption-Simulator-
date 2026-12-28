@@ -1,11 +1,12 @@
-# CSE370 Database Feature Split & Team Workflow — Corruption Simulator
+# CSE370 Official 13-Feature Split & Team Workflow — Corruption Simulator
 
 > **Course:** CSE370 Database Systems (BRAC University)  
+> **Source of Truth:** Updated Official 13 CSE370 Project Features in [`docs/PROJECT_FEATURES.md`](PROJECT_FEATURES.md) (superseding the outdated prototype draft in `docs/source_pdfs/01_project_features.pdf`) and [`CORRUPTION_SIMULATOR_MASTER_DOCUMENTATION.md`](CORRUPTION_SIMULATOR_MASTER_DOCUMENTATION.md)  
 > **Repository:** `https://github.com/MEmio3/Corruption-Simulator-`  
-> **Strict DB Stack:** **MySQL 8.x ONLY** via `mysql-connector-python` (**STRICTLY NO ORM**, raw parameterized SQL, 3NF normalized schema)  
+> **Strict Stack:** **MySQL 8.x ONLY** via `mysql-connector-python` (**STRICTLY NO ORM**, raw parameterized SQL, 3NF normalized schema)  
 > **Team:** **Maruf (`MEmio3`)** & **Abrar**
 
-> **CSE370 Course Reminder:** In CSE370, **UI screens are NOT database features**. A feature is defined strictly by **how an action hits MySQL** — which tables are read/written, what `PK`/`FK`/`UNIQUE`/`CHECK` constraints and transactions are enforced, and what `INNER JOIN`, `LEFT JOIN`, multi-table `JOIN`, `GROUP BY`, `HAVING`, aggregate (`SUM`/`COUNT`/`AVG`), or subquery logic executes.
+> **CSE370 Rule:** Creating tables (`CREATE TABLE` DDL), seeding static data, or designing UI buttons/screens are **setup prerequisites — NOT counted as features**. Every one of the **13 official features** below is evaluated by the real MySQL queries, joins (`INNER JOIN`, `LEFT JOIN`, self-joins), aggregations (`GROUP BY`, `HAVING`, `SUM`, `AVG`, `COUNT`, `CASE WHEN`), subqueries, and atomic transactions it executes.
 
 ---
 
@@ -16,16 +17,20 @@
 | **`main`** | Active clean rebuild branch (always runnable). | Merge via PR |
 | **`legacy-main-v1`** | Archived snapshot of previous v1 `main` (do not delete). | Read-only archive |
 | **`feature-abrar`** | Previous v1 branch (do not delete). | Preserved archive |
-| **`feature-maruf-game`** | Maruf's active branch (Godot 3D Game + Core Match/Economy SQL). | **Maruf (`MEmio3`)** |
-| **`feature-abrar-db-backend`** | Abrar's fresh branch off new `main` (Auth/OTP SQL + Moderation/Analytics SQL + Flask Server). | **Abrar** |
+| **`feature-maruf-game`** | Maruf's active branch: 100% of 3D Game/Graphics + Official Features **#4, #6, #7, #8, #9, #10, #11**. | **Maruf (`MEmio3`)** |
+| **`feature-abrar-db-backend`** | Abrar's fresh branch off new `main`: Official Features **#1, #2, #3, #5, #12, #13** + Flask setup. | **Abrar** |
 
 ### Strict File Ownership (Zero Merge Conflicts)
 - **Maruf (`MEmio3`) owns:**
   - All 3D game & graphical folders: `godot_client/`, `assets/`, `maps/`
-  - Core Game & Match SQL files: `backend/schema_setup.sql`, `backend/game_lobby_routes.py`, `backend/match_sync_routes.py`
+  - Prerequisite schema DDL: `backend/schema_setup.sql`
+  - Core gameplay SQL routes (`#4, #6, #7, #8, #9, #10, #11`): `backend/game_lobby_routes.py`, `backend/match_gameplay_routes.py`
 - **Abrar owns:**
-  - Server & Auth/OTP SQL files: `backend/app.py`, `backend/database_connection.py`, `backend/email_service.py`, `backend/authentication_routes.py`
-  - Moderation, Admin & Analytics SQL files: `backend/admin_console_routes.py`, `backend/templates/`, `backend/static/`, `backend/seed_demo_data.sql`, `backend/test_api_endpoints.py`
+  - Prerequisite Flask & MySQL bootstrap: `backend/app.py`, `backend/database_connection.py`, `backend/.env.example`, `backend/seed_demo_data.sql`, `backend/test_api_endpoints.py`
+  - Auth/OTP SQL routes (`#1`): `backend/email_service.py`, `backend/authentication_routes.py`
+  - Profile & Leaderboard SQL routes (`#3, #12`): `backend/profile_and_leaderboard_routes.py`
+  - Role & Notification SQL routes (`#5, #13`): `backend/role_and_notification_routes.py`
+  - Admin Dashboard & Analytics SQL routes (`#2`): `backend/admin_console_routes.py`, `backend/templates/`, `backend/static/`
 
 ```bash
 # Commands for Abrar to start cleanly from the new main:
@@ -35,47 +40,50 @@ git checkout -b feature-abrar-db-backend origin/main
 
 ---
 
-## 2. Complete 12-Feature CSE370 Database Split (6 Core DB Features Each)
-
-Every feature below maps directly to real MySQL 8 tables, relational joins, aggregations, and transactions (referenced in **Parts XV, XVI, and XVII** of [`CORRUPTION_SIMULATOR_MASTER_DOCUMENTATION.md`](CORRUPTION_SIMULATOR_MASTER_DOCUMENTATION.md)).
-
-### PART A — Maruf (`MEmio3`): 6 Core Match, Economy & Scoring DB Features (+ 100% of 3D Game)
-
-| # | CSE370 Database Feature | Tables Touched | SQL Operations, Joins & Integrity Rules | File(s) |
-| :-: | :--- | :--- | :--- | :--- |
-| **F1** | **Master 3NF Schema, Constraints & Seeding** | All 14 normalized tables (`USER`, `ADMIN`, `PLAYER`, `EMAIL_OTP_VERIFICATION`, `PLAYER_SESSION`, `PLAYER_MODERATION`, `ROLE`, `GAME_MATCH`, `TEAM`, `JOINS`, `PROJECT`, `ROUND`, `PLAYS`, `ACTS`, `NOTIFICATION`) | `CREATE TABLE`, composite & surrogate `PRIMARY KEY`s, `FOREIGN KEY`s (`ON DELETE CASCADE / RESTRICT`), `UNIQUE` constraints, `ENUM` & `CHECK` bounds, initial `ROLE` seed `INSERT`s | `backend/schema_setup.sql` |
-| **F2** | **Match Lobby Creation, Team Assignment & Join Code Lookup** | `GAME_MATCH`, `TEAM`, `JOINS`, `PLAYER`, `USER` | Multi-table **`INNER JOIN`** (`GAME_MATCH` → `TEAM` → `JOINS` → `PLAYER`) + **`LEFT JOIN`** for Solo mode (nullable `team_id`), duplicate-join check (`EXISTS` / `UNIQUE(match_id, player_id)`), seat-limit count (`COUNT(*)`) inside a transaction | `backend/game_lobby_routes.py` |
-| **F3** | **3-Day Match Lifecycle, Project Budget Scaling & Daily Event Roll** | `GAME_MATCH`, `PROJECT`, `ROUND`, `PLAYS`, `ROLE` | Atomic Day-Start transaction inserting `PROJECT`, `ROUND`, and all 5 `PLAYS` rows (`0:00`, `4:40`, `9:20`); reads current round state via **3-table `INNER JOIN`** (`GAME_MATCH` → `ROUND` → `PROJECT`) | `backend/match_sync_routes.py` |
-| **F4** | **Corruption Action Ledger & Inter-Player Backstabbing** | `ACTS`, `PLAYS`, `PLAYER`, `ROLE` | `INSERT` into `ACTS` for scams, bribes, snitches, framing & busts; queries full match event feed via **`INNER JOIN`** on `initiator_id` + **self-referencing `LEFT JOIN`** on nullable `target_id` (so both solo scams and player-vs-player backstabs resolve cleanly!) | `backend/match_sync_routes.py` |
-| **F5** | **Three-Tier Money Security, Stash Banking & Heat Sync** | `PLAYS`, `TEAM`, `ROUND` | Atomic sunset checkpoint transaction updating `pocket_cash`, `hidden_cash`, `heat`, and `TEAM.vault_cash` with balance conservation checks (`UPDATE` + `SUM()` / `CASE WHEN` heat-tier computation) | `backend/match_sync_routes.py` |
-| **F6** | **Opening Day Bridge Evaluation, Ranking, Career Rollup & Player Profile** | `ROUND`, `JOINS`, `PLAYS`, `PLAYER`, `TEAM`, `ROLE`, `GAME_MATCH` | Atomic match-finish `COMMIT` saving `ROUND.outcome`, `JOINS.final_score` & `final_rank`, incrementing `PLAYER.matches_played` / `total_wins`; Player Career History & All-Time Leaderboard via **5-table `INNER JOIN` + `LEFT JOIN TEAM`** + `ORDER BY total_wins DESC, final_score DESC` | `backend/match_sync_routes.py`, `backend/game_lobby_routes.py` |
-
-*(Maruf also handles 100% of `godot_client/`, `assets/`, and `maps/`, triggering Features F2–F6 and A1–A2 via clean JSON `HTTPRequest` calls with strict DB abstraction.)*
+## 2. Shared Prerequisites *(Foundation Setup — NOT Counted as Features)*
+- **Maruf:** Writes and freezes `backend/schema_setup.sql` (the 14 normalized 3NF tables + `PK`/`FK`/`UNIQUE`/`CHECK` constraints from **Part XVI**).
+- **Abrar:** Sets up `backend/app.py`, `backend/database_connection.py` (`mysql-connector-python`, `.env.example`), and `backend/seed_demo_data.sql` so all queries can be tested immediately against real MySQL rows.
 
 ---
 
-### PART B — Abrar: 6 Auth, Moderation, RBAC & Analytics DB Features (+ Flask/SMTP/Web Portal)
+## 3. Official 13 CSE370 Project Features — Split 7 (Maruf) / 6 (Abrar)
 
-| # | CSE370 Database Feature | Tables Touched | SQL Operations, Joins & Integrity Rules | File(s) |
+### PART A — Maruf (`MEmio3`): **7 Core In-Game SQL Features (`#4, #6, #7, #8, #9, #10, #11`)** *(+ 100% of 3D Game/Graphics)*
+
+| Official # | Official Feature (`PROJECT_FEATURES.md`) | Tables Touched | Database Heavy Lifting (Joins, Aggregations & Transactions) | File |
 | :-: | :--- | :--- | :--- | :--- |
-| **A1** | **Two-Step Email OTP Registration & Atomic User Provisioning** | `EMAIL_OTP_VERIFICATION`, `USER`, `PLAYER`, `PLAYER_SESSION` | `INSERT` 6-digit OTP with `expires_at` + attempt counter (`UPDATE attempts = attempts + 1`); on verification, atomic transaction (`is_used = TRUE` → `INSERT USER` → `INSERT PLAYER` → `INSERT PLAYER_SESSION`) + triggers SMTP OTP & Welcome Email | `backend/email_service.py`, `backend/authentication_routes.py` |
-| **A2** | **Forgot Password OTP Reset & Session Revocation** | `USER`, `EMAIL_OTP_VERIFICATION`, `PLAYER_SESSION` | Validates email existence, inserts reset OTP, verifies code & expiry, atomically executes `UPDATE USER SET password_hash = %s` + **`DELETE FROM PLAYER_SESSION WHERE user_id = %s`** to kick stale tokens | `backend/email_service.py`, `backend/authentication_routes.py` |
-| **A3** | **RBAC Authentication Gate & Active Ban Enforcement** | `USER`, `ADMIN`, `PLAYER`, `PLAYER_SESSION`, `PLAYER_MODERATION` | Single **3-table `LEFT JOIN`** (`USER` `LEFT JOIN` `ADMIN` `LEFT JOIN` `PLAYER`) + subquery / `LEFT JOIN` checking active ban status in `PLAYER_MODERATION` before issuing session token and staff privilege level (`MODERATOR` / `GAME_ADMIN` / `SUPER_ADMIN`) | `backend/authentication_routes.py` |
-| **A4** | **All-Users Directory, Full Player Dossier & Transactional Moderation** | `USER`, `PLAYER`, `JOINS`, `PLAYER_MODERATION`, `NOTIFICATION`, `ADMIN` | Directory query using **`LEFT JOIN` + `GROUP BY user_id` + `COALESCE(COUNT(...), 0)`** (so brand-new users with 0 matches still appear!); Warn/Ban/Unban transaction executing `INSERT PLAYER_MODERATION` + `UPDATE USER.account_status` + `INSERT NOTIFICATION` + `DELETE PLAYER_SESSION` (on ban) | `backend/admin_console_routes.py` |
-| **A5** | **Multi-Table Role Balance, Scam Economy & Raid Audit Analytics** | `ROLE`, `PLAYS`, `JOINS`, `ACTS`, `GAME_MATCH`, `PLAYER` | Three heavy CSE370 analytical queries: **(1)** Role Win-Rate (**4-table `LEFT JOIN`/`INNER JOIN`** + `GROUP BY role_name` + `SUM(CASE WHEN final_rank = 1 THEN 1 ELSE 0 END) / COUNT(*)`), **(2)** Most-Used Scams Economy (`ACTS` `INNER JOIN` `PLAYS` `INNER JOIN` `ROLE` + `GROUP BY action_type` + `COUNT`, `SUM(cash_delta)`, `AVG(heat_delta)`, `HAVING COUNT(*) >= 1`), **(3)** Raids & Busts Audit (**`INNER JOIN` initiator + `LEFT JOIN` target** `PLAYER` + `GAME_MATCH`) | `backend/admin_console_routes.py` |
-| **A6** | **Live Match Monitoring, Force-Abort Transaction & Role/Settings CRUD** | `GAME_MATCH`, `ROUND`, `JOINS`, `ROLE`, `ADMIN` | Active matches query (`GAME_MATCH` `INNER JOIN` `ROUND` `LEFT JOIN` `JOINS` + `GROUP BY match_id` + `MAX(day_number)` + `COUNT(player_id)`), atomic `UPDATE GAME_MATCH SET status = 'ABORTED'`, and full `INSERT / UPDATE / DELETE` CRUD on `ROLE` (guarded by `GAME_ADMIN`/`SUPER_ADMIN` RBAC check) | `backend/admin_console_routes.py`, `backend/app.py`, `backend/database_connection.py` |
+| **#4** | **Lobby & Match Management** | `GAME_MATCH`, `TEAM`, `JOINS`, `PLAYER`, `USER` | Atomic create/join transaction enforcing mode (`SOLO_5P` / `TEAM_5V5`), team seat cap (`COUNT(*)` + `GROUP BY team_id`), and duplicate guard (`NOT EXISTS`); loads live lobby roster via **4-table `INNER JOIN` + `LEFT JOIN TEAM`** | `game_lobby_routes.py` |
+| **#6** | **Round & State Tracking (15-Min / 3 Days)** | `GAME_MATCH`, `PROJECT`, `ROUND`, `PLAYS`, `ROLE` | Atomic Day-Start rollover (`0:00`, `4:40`, `9:20`) inserting `PROJECT`, `ROUND`, and 5× `PLAYS` rows; pulls prior day's carry-over cash & heat via **subquery / `INNER JOIN`** on previous `ROUND` + `PLAYS` joined with `ROLE` | `match_gameplay_routes.py` |
+| **#7** | **Corruption Action Management** | `ACTS`, `PLAYS`, `ROLE`, `PLAYER` | Records every scam (`cost`, `reward`, `heat_delta`) into `ACTS` while atomically updating `PLAYS`; aggregates per-match scam history via **`INNER JOIN` + `GROUP BY action_type`** | `match_gameplay_routes.py` |
+| **#8** | **Heat, Raid & Arrest Tracking** | `PLAYS`, `ACTS`, `PLAYER`, `GAME_MATCH` | Atomic raid/bust transaction on Unfair-Cut Police Raids, Reporter Busts, or `85%+` arrest warrants: confiscates unhidden `pocket_cash`, computes Heat tiers via `CASE WHEN`, logs bust into `ACTS`, and summarizes player raids via **`INNER JOIN` + `COUNT()` + `SUM(cash_delta)`** | `match_gameplay_routes.py` |
+| **#9** | **Money Laundering & Hidden Stashes / Assets** | `PLAYS`, `TEAM`, `ACTS`, `ROUND` | Atomic balance transfer moving `pocket_cash` → `hidden_cash` (stashes) or `TEAM.vault_cash` (deducting `10%` VIP Pond laundering fee) with server-side `pocket_cash >= amount` validation; totals secured vs. exposed wealth per team via **`INNER JOIN` + `GROUP BY team_id` + `SUM()`** | `match_gameplay_routes.py` |
+| **#10** | **Player Interaction (Backstabbing)** | `ACTS`, `PLAYS`, `PLAYER`, `ROLE` | Records cash bribes, whistleblowing/Police snitches, Burner SIM leaks, Scapegoat framing, and betrayals with `initiator_id` + `target_id`; queries chronological match scandal feed via **`INNER JOIN` on `initiator_id` + self-referencing `LEFT JOIN` on nullable `target_id`** | `match_gameplay_routes.py` |
+| **#11** | **Random Event Management** | `ROUND`, `GAME_MATCH` | Rolls one Daily Bulletin event each morning (Monsoon, Haat Day, Onion Crisis, Flu Surge, Surprise Audit, VIP Tour, Festival), persists `ROUND.daily_event`, and queries active/historical event modifiers joined to `GAME_MATCH` | `match_gameplay_routes.py` |
 
-*(Abrar also sets up `backend/seed_demo_data.sql`, `backend/test_api_endpoints.py`, and the lightweight HTML/JS pages in `backend/templates/` purely as a clean web interface to trigger and display Features A3–A6 during the CSE370 demo & viva.)*
+*(Maruf also owns 100% of `godot_client/`, `assets/`, and `maps/`, triggering all gameplay endpoints via clean JSON `HTTPRequest` calls with strict DB abstraction.)*
 
 ---
 
-## 3. Coding & SQL Rules (Both Developers)
+### PART B — Abrar: **6 Account, Profile, Role, Scoring, Notification & Admin Features (`#1, #2, #3, #5, #12, #13`)** *(Zero Godot Needed)*
+
+| Official # | Official Feature (`PROJECT_FEATURES.md`) | Tables Touched | Database Heavy Lifting (Joins, Aggregations & Transactions) | File |
+| :-: | :--- | :--- | :--- | :--- |
+| **#1** | **User Login, Registration, Email OTP, Welcome Email & Forgot Password** | `USER`, `ADMIN`, `PLAYER`, `EMAIL_OTP_VERIFICATION`, `PLAYER_SESSION`, `PLAYER_MODERATION` | Duplicate check (`EXISTS`), timed 6-digit SMTP OTP + attempt counter; **4-table atomic signup transaction** (`is_used = TRUE` → `INSERT USER` → `INSERT PLAYER` → `INSERT PLAYER_SESSION`) + Welcome Email; Forgot-Password reset + **`DELETE FROM PLAYER_SESSION`** revocation; **3-table `LEFT JOIN` RBAC Login + correlated active-ban subquery** | `email_service.py`, `authentication_routes.py` |
+| **#2** | **Admin Dashboard & Reports (Standalone Web Console)** | `USER`, `ADMIN`, `PLAYER`, `GAME_MATCH`, `ROUND`, `JOINS`, `PLAYS`, `ACTS`, `ROLE`, `PLAYER_MODERATION` | **All-Users Directory** (`LEFT JOIN` + `GROUP BY user_id` + `COALESCE` so 0-match users appear) + **4-step atomic Warn/Ban/Unban**; **Role Win-Rate Report** (**4-table `LEFT JOIN`/`INNER JOIN`** + `GROUP BY role_name` + `SUM(CASE WHEN final_rank = 1 ...)`), **Most-Used Scams Report** (`GROUP BY action_type` + `SUM`, `AVG`, `HAVING`), **Raids & Arrests Audit** (`INNER`+`LEFT JOIN`), and **Live Match Monitor + Force-Abort** | `admin_console_routes.py`, `templates/`, `static/` |
+| **#3** | **Player Profile Management** | `USER`, `PLAYER`, `JOINS`, `GAME_MATCH`, `PLAYS`, `ROLE`, `TEAM` | Read/update player profile (`display_name`, titles) and load full career match history, total wins & win % via a **5-table `INNER JOIN` + `LEFT JOIN TEAM`** (`PLAYER` → `JOINS` → `GAME_MATCH` → `PLAYS` → `ROLE` + `TEAM`) | `profile_and_leaderboard_routes.py` |
+| **#5** | **Role Management** | `ROLE`, `PLAYS`, `ADMIN`, `GAME_MATCH` | RBAC-guarded `INSERT / UPDATE / DELETE / SELECT` CRUD on `ROLE` + secret non-duplicate role assignment transaction assigning distinct active roles from `ROLE` to all participants of a `match_id` | `role_and_notification_routes.py` |
+| **#12** | **Scoring & Leaderboard** | `ROUND`, `JOINS`, `PLAYS`, `PLAYER`, `TEAM`, `USER` | Atomic match-finish `COMMIT` storing `ROUND.outcome` (Opening Day Bridge Test), aggregating 3-day `PLAYS` via `SUM()` into `JOINS.final_score` & `final_rank`, updating `PLAYER.matches_played` & `total_wins`; serves **All-Time Leaderboard** (`USER` `INNER JOIN` `PLAYER` `LEFT JOIN` `JOINS` + `GROUP BY player_id` + `AVG()`, `MAX()`, `ORDER BY`) | `profile_and_leaderboard_routes.py` |
+| **#13** | **Notifications** | `NOTIFICATION`, `USER`, `JOINS`, `GAME_MATCH` | Fetches unread alerts (`WHERE user_id = %s AND is_read = FALSE ORDER BY created_at DESC`), marks notifications read (`UPDATE`), and performs batch alerts for lobby invites, raids, staff warnings & match aborts via **`INSERT INTO NOTIFICATION (...) SELECT ... FROM JOINS WHERE match_id = %s`** | `role_and_notification_routes.py` |
+
+---
+
+## 4. Strict Coding & SQL Standards (Both Developers)
 1. **Raw MySQL 8 ONLY (`mysql-connector-python`) — ZERO ORM.**
-2. **Every SQL query must use parameterized `%s` placeholders** (prevent SQL injection).
-3. **Full descriptive variable names + comments explaining every query** (`docs/coding_style_guide.md`).
+2. **Parameterized `%s` placeholders everywhere** (zero SQL injection).
+3. **Full descriptive variable names + comments explaining every SQL query** (`docs/coding_style_guide.md`).
 4. **Never commit `.env` secrets** — only commit `.env.example`.
 
-## 4. Sync Order
-1. **Sync 1 (Schema Freeze):** Maruf pushes `backend/schema_setup.sql` (Feature **F1**) to `main`.
-2. **Sync 2 (Parallel Build):** Abrar builds **A1–A6** on `feature-abrar-db-backend` using `seed_demo_data.sql` while Maruf builds Godot + **F2–F6** on `feature-maruf-game`.
-3. **Sync 3 (Viva Integration):** Merge both branches into `main` and demo live Godot gameplay triggering **F2–F6 + A1–A2** alongside the live SQL analytics & moderation console (**A3–A6**).
+## 5. Sync Checkpoints
+1. **Sync 1 (Schema Freeze):** Maruf commits `backend/schema_setup.sql` to `main`.
+2. **Sync 2 (Parallel Build):** Abrar implements Features **#1, #2, #3, #5, #12, #13** on `feature-abrar-db-backend` (testing with `seed_demo_data.sql` + `test_api_endpoints.py`) while Maruf builds Godot + Features **#4, #6, #7, #8, #9, #10, #11** on `feature-maruf-game`.
+3. **Sync 3 (Final CSE370 Viva):** Merge both branches into `main` and demo all **13 official features** running end-to-end on live MySQL 8!
