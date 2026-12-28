@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/village_river_rock.gdshader" id="1_g1no7"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/dark_rock/albedo.jpg" id="2_4rsjy"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/dark_rock/ao.png" id="3_7has3"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/dark_rock/normal.png" id="4_rp5wb"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/dark_rock/roughness.png" id="5_cb654"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_g1no7")
+shader_parameter/rock_albedo_map = ExtResource("2_4rsjy")
+shader_parameter/rock_normal_map = ExtResource("4_rp5wb")
+shader_parameter/rock_roughness_map = ExtResource("5_cb654")
+shader_parameter/rock_ao_map = ExtResource("3_7has3")
+shader_parameter/rock_uv_scale = null
+shader_parameter/river_water_level_y = -0.72
+shader_parameter/stone_base_warm_tan = null
+shader_parameter/stone_base_cool_grey = null
+shader_parameter/river_moss_color = null

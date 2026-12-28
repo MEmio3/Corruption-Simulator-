@@ -215,10 +215,11 @@ func build_sculpted_terrain_node(parent_node : Node3D) -> MeshInstance3D:
 	terrain_material.set_shader_parameter("under_dirt_roughness_texture", load_texture_resource("res://textures/ambientcg/Ground048/roughness.jpg"))
 	terrain_material.set_shader_parameter("under_dirt_height_texture", load_texture_resource("res://textures/ambientcg/Ground048/height.jpg"))
 
-	terrain_material.set_shader_parameter("sand_albedo_texture", load_texture_resource("res://textures/polyhaven/coast_sand_01/albedo.jpg"))
-	terrain_material.set_shader_parameter("sand_normal_texture", load_texture_resource("res://textures/polyhaven/coast_sand_01/normal.png"))
-	terrain_material.set_shader_parameter("sand_roughness_texture", load_texture_resource("res://textures/polyhaven/coast_sand_01/roughness.png"))
-	terrain_material.set_shader_parameter("sand_height_texture", load_texture_resource("res://textures/polyhaven/coast_sand_01/height_pom.png"))
+	terrain_material.set_shader_parameter("sand_albedo_texture", load_texture_resource("res://textures/polyhaven/ganges_river_pebbles/albedo.jpg"))
+	terrain_material.set_shader_parameter("sand_normal_texture", load_texture_resource("res://textures/polyhaven/ganges_river_pebbles/normal.png"))
+	terrain_material.set_shader_parameter("sand_roughness_texture", load_texture_resource("res://textures/polyhaven/ganges_river_pebbles/roughness.png"))
+	terrain_material.set_shader_parameter("sand_height_texture", load_texture_resource("res://textures/polyhaven/ganges_river_pebbles/height_pom.png"))
+	terrain_material.set_shader_parameter("river_water_level_y", river_water_level_y)
 
 	terrain_material.set_shader_parameter("mud_albedo_texture", load_texture_resource("res://textures/polyhaven/brown_mud_02/albedo.jpg"))
 	terrain_material.set_shader_parameter("mud_normal_texture", load_texture_resource("res://textures/polyhaven/brown_mud_02/normal.png"))
@@ -767,6 +768,7 @@ func build_water_surfaces(parent_node : Node3D, map_blueprint : Dictionary) -> N
 	water_material.shader = water_shader
 	water_material.set_shader_parameter("water_normal_texture_a", load_texture_resource("res://textures/map_generated/water_normal_a.png"))
 	water_material.set_shader_parameter("water_normal_texture_b", load_texture_resource("res://textures/map_generated/water_normal_b.png"))
+	water_material.set_shader_parameter("water_foam_noise_texture", load_texture_resource("res://textures/map_generated/water_foam_noise.png"))
 
 	# Wide high-resolution subdivided River Ichamati plane for smooth organic wave swells
 	var river_plane_mesh : PlaneMesh = PlaneMesh.new()

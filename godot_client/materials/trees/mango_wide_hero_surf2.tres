@@ -1,0 +1,32 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/village_hero_tree.gdshader" id="1_pljgv"]
+[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Mango_Foliage_D-T_Mango_Foliage_A.png" id="2_vi1e1"]
+[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Mango_Foliage_N.png" id="3_sa4hm"]
+
+[resource]
+resource_name = "mango_wide_hero_Mat_Mango_Foliage"
+render_priority = 0
+shader = ExtResource("1_pljgv")
+shader_parameter/albedo_map = ExtResource("2_vi1e1")
+shader_parameter/normal_map = ExtResource("3_sa4hm")
+shader_parameter/use_albedo_texture = true
+shader_parameter/use_normal_texture = true
+shader_parameter/use_height_pom = false
+shader_parameter/use_ao_texture = false
+shader_parameter/use_alpha_scissor = true
+shader_parameter/alpha_scissor_threshold = 0.44
+shader_parameter/is_foliage = true
+shader_parameter/is_flower = false
+shader_parameter/base_color_tint = Vector4(1, 0.94, 0.84, 1)
+shader_parameter/roughness_value = 0.83
+shader_parameter/normal_strength = 1.15
+shader_parameter/pom_height_scale = null
+shader_parameter/transmission_strength = 1.0
+shader_parameter/canopy_normal_softness = 0.42
+shader_parameter/canopy_center_height = 6.6
+shader_parameter/tree_height = 11.486897468566896
+shader_parameter/wind_sway_strength = 0.26
+shader_parameter/wind_speed = 0.95
+shader_parameter/foliage_flutter_strength = 0.085
+shader_parameter/wind_flow = Vector2(0.86, 0.51)

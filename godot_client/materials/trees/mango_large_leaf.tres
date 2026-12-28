@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_jmgn6"]
+[ext_resource type="Texture2D" path="res://textures/treegen_baked/mango_large_leaf_albedo.png" id="2_dpy42"]
+[ext_resource type="Texture2D" path="res://textures/treegen_baked/mango_large_leaf_normal.png" id="3_1oqne"]
+[ext_resource type="Texture2D" path="res://textures/treegen_baked/mango_large_leaf_orm.png" id="4_mmdfc"]
+
+[resource]
+resource_name = "mango_large_leaf"
+render_priority = 0
+shader = ExtResource("1_jmgn6")
+shader_parameter/albedo_map = ExtResource("2_dpy42")
+shader_parameter/normal_map = ExtResource("3_1oqne")
+shader_parameter/orm_map = ExtResource("4_mmdfc")
+shader_parameter/use_polyhaven_bark = false
+shader_parameter/bark_uv_scale = null
+shader_parameter/pom_height_scale = null
+shader_parameter/bark_tint_color = null
+shader_parameter/leaf = true
+shader_parameter/opacity = 1.0
+shader_parameter/underside = Vector4(0.6866853, 0.83076984, 0.5028865, 0.15)
+shader_parameter/transmission = 0.72
+shader_parameter/motion = Vector4(0.5, 1, 1, 2.4)
+shader_parameter/tree_height = 12.15494
+shader_parameter/canopy_normal_softness = 0.44
+shader_parameter/canopy_center_height = 7.049864997863769
+shader_parameter/wind_flow = Vector2(0.86, 0.51)

@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_bkat1"]
+[ext_resource type="Texture2D" path="res://textures/treegen_baked/village_hibiscus_leaf_albedo.png" id="2_7m5ud"]
+[ext_resource type="Texture2D" path="res://textures/treegen_baked/village_hibiscus_leaf_normal.png" id="3_58bcx"]
+[ext_resource type="Texture2D" path="res://textures/treegen_baked/village_hibiscus_leaf_orm.png" id="4_touwn"]
+
+[resource]
+resource_name = "village_hibiscus_leaf"
+render_priority = 0
+shader = ExtResource("1_bkat1")
+shader_parameter/albedo_map = ExtResource("2_7m5ud")
+shader_parameter/normal_map = ExtResource("3_58bcx")
+shader_parameter/orm_map = ExtResource("4_touwn")
+shader_parameter/use_polyhaven_bark = false
+shader_parameter/bark_uv_scale = null
+shader_parameter/pom_height_scale = null
+shader_parameter/bark_tint_color = null
+shader_parameter/leaf = true
+shader_parameter/opacity = 1.0
+shader_parameter/underside = Vector4(0.6866853, 0.83076984, 0.5028865, 0.15)
+shader_parameter/transmission = 1.0
+shader_parameter/motion = Vector4(0.5, 1, 1, 2.4)
+shader_parameter/tree_height = 2.3702943101525307
+shader_parameter/canopy_normal_softness = 0.44
+shader_parameter/canopy_center_height = 1.0666324395686388
+shader_parameter/wind_flow = Vector2(0.86, 0.51)

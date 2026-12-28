@@ -54,9 +54,13 @@ func _initialize():
 	# Save reusable editable .tres PBR/POM materials so they can be tweaked cleanly in Godot Inspector!
 	save_editable_materials(terrain_node, roads_root, water_root)
 
-	# 6. Scatter 4-Tier Realistic Wind-Swaying Grass Field & Flat Ground Architectural Markers
+	# 6. Scatter 3-Ring Dense Short Grass Field, High-Detail Village Forest, Shoreline Reeds & Stones, & Ground Markers
 	var grass_and_markers_builder : VillageGrassAndMarkers = VillageGrassAndMarkers.new()
 	var grass_field_root : Node3D = grass_and_markers_builder.build_village_grass_multimesh(scene_root, terrain_and_roads_builder)
+	var trees_builder = preload("res://scripts/village_trees_builder.gd").new()
+	var village_trees_root : Node3D = trees_builder.build_village_trees_system(scene_root)
+	var shoreline_props_builder = preload("res://scripts/village_shoreline_props_builder.gd").new()
+	var shoreline_props_root : Node3D = shoreline_props_builder.build_village_shoreline_props(scene_root)
 	var ground_markers_root : Node3D = grass_and_markers_builder.build_flat_ground_layout_markers(scene_root, terrain_and_roads_builder, map_blueprint)
 
 	# 7. Create Full-Screen Dawson Oaks Film Grading Post-Process Layer (layer = 1)

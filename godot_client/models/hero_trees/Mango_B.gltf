@@ -1,0 +1,409 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.2.40",
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "SM_Tree_Mango_B"
+  }
+ ],
+ "materials": [
+  {
+   "doubleSided": true,
+   "name": "Mat_Mango_Trunk",
+   "normalTexture": {
+    "index": 0,
+    "scale": 0.5299999713897705
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 1
+    },
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8299999833106995,
+    "baseColorFactor": [
+     1,
+     0.94,
+     0.84,
+     1
+    ]
+   }
+  },
+  {
+   "doubleSided": true,
+   "name": "Mat_Mango_Branch",
+   "normalTexture": {
+    "index": 2,
+    "scale": 0.5299999713897705
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 3
+    },
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8299999833106995,
+    "baseColorFactor": [
+     1,
+     0.94,
+     0.84,
+     1
+    ]
+   }
+  },
+  {
+   "alphaMode": "MASK",
+   "doubleSided": true,
+   "name": "Mat_Mango_Foliage",
+   "normalTexture": {
+    "index": 4,
+    "scale": 0.5299999713897705
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 5
+    },
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8299999833106995,
+    "baseColorFactor": [
+     1,
+     0.94,
+     0.84,
+     1
+    ]
+   },
+   "alphaCutoff": 0.44
+  }
+ ],
+ "meshes": [
+  {
+   "name": "SM_Tree_Mango_B",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2,
+      "TANGENT": 3
+     },
+     "indices": 4,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 5,
+      "NORMAL": 6,
+      "TEXCOORD_0": 7,
+      "TANGENT": 8
+     },
+     "indices": 9,
+     "material": 1
+    },
+    {
+     "attributes": {
+      "POSITION": 10,
+      "NORMAL": 11,
+      "TEXCOORD_0": 12,
+      "TANGENT": 13
+     },
+     "indices": 14,
+     "material": 2
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  },
+  {
+   "sampler": 0,
+   "source": 3
+  },
+  {
+   "sampler": 0,
+   "source": 4
+  },
+  {
+   "sampler": 0,
+   "source": 5
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "T_Mango_Trunk_nor_gl",
+   "uri": "Maps/T_Mango_Trunk_nor_gl.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "T_Mango_Trunk_diff",
+   "uri": "Maps/T_Mango_Trunk_diff.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "T_Mango_Branch_nor_gl",
+   "uri": "Maps/T_Mango_Branch_nor_gl.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "T_Mango_Branch_diff",
+   "uri": "Maps/T_Mango_Branch_diff.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "T_Mango_Foliage_N",
+   "uri": "Maps/T_Mango_Foliage_N.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "T_Mango_Foliage_D-T_Mango_Foliage_A",
+   "uri": "Maps/T_Mango_Foliage_D-T_Mango_Foliage_A.png"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 6242,
+   "max": [
+    5.453465461730957,
+    9.046283721923828,
+    5.003953456878662
+   ],
+   "min": [
+    -4.691596031188965,
+    -0.42183351516723633,
+    -4.2521538734436035
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 6242,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 6242,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5126,
+   "count": 6242,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5123,
+   "count": 19497,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 59948,
+   "max": [
+    6.903505802154541,
+    10.534598350524902,
+    6.602461338043213
+   ],
+   "min": [
+    -6.17604398727417,
+    3.1885085105895996,
+    -5.94666862487793
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 59948,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5126,
+   "count": 59948,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 59948,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5123,
+   "count": 105021,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 14472,
+   "max": [
+    7.79094123840332,
+    11.486897468566895,
+    7.782431602478027
+   ],
+   "min": [
+    -6.992260456085205,
+    2.9604332447052,
+    -7.044825077056885
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5126,
+   "count": 14472,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 12,
+   "componentType": 5126,
+   "count": 14472,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 13,
+   "componentType": 5126,
+   "count": 14472,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 14,
+   "componentType": 5123,
+   "count": 28944,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 74904,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 74904,
+   "byteOffset": 74904,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 49936,
+   "byteOffset": 149808,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 99872,
+   "byteOffset": 199744,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 38994,
+   "byteOffset": 299616,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 719376,
+   "byteOffset": 338612,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 719376,
+   "byteOffset": 1057988,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 479584,
+   "byteOffset": 1777364,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 959168,
+   "byteOffset": 2256948,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 210042,
+   "byteOffset": 3216116,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 173664,
+   "byteOffset": 3426160,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 173664,
+   "byteOffset": 3599824,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 115776,
+   "byteOffset": 3773488,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 231552,
+   "byteOffset": 3889264,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 57888,
+   "byteOffset": 4120816,
+   "target": 34963
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 4178704,
+   "uri": "Mango_B.bin"
+  }
+ ]
+}

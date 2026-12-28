@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_gy71q"]
+[ext_resource type="Texture2D" path="res://textures/treegen_baked/tamarind_leaf_albedo.png" id="2_auiuy"]
+[ext_resource type="Texture2D" path="res://textures/treegen_baked/tamarind_leaf_normal.png" id="3_e2qvu"]
+[ext_resource type="Texture2D" path="res://textures/treegen_baked/tamarind_leaf_orm.png" id="4_4evp5"]
+
+[resource]
+resource_name = "tamarind_leaf"
+render_priority = 0
+shader = ExtResource("1_gy71q")
+shader_parameter/albedo_map = ExtResource("2_auiuy")
+shader_parameter/normal_map = ExtResource("3_e2qvu")
+shader_parameter/orm_map = ExtResource("4_4evp5")
+shader_parameter/use_polyhaven_bark = false
+shader_parameter/bark_uv_scale = null
+shader_parameter/pom_height_scale = null
+shader_parameter/bark_tint_color = null
+shader_parameter/leaf = true
+shader_parameter/opacity = 1.0
+shader_parameter/underside = Vector4(0.6866853, 0.83076984, 0.5028865, 0.15)
+shader_parameter/transmission = 1.26
+shader_parameter/motion = Vector4(0.5, 1, 1, 2.4)
+shader_parameter/tree_height = 11.924377
+shader_parameter/canopy_normal_softness = 0.44
+shader_parameter/canopy_center_height = 6.916138916015624
+shader_parameter/wind_flow = Vector2(0.86, 0.51)

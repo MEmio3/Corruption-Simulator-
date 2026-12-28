@@ -11,9 +11,10 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
-// Exact 32-bit float terrain elevation map (381x231) & crisp road/plaza/water exclusion mask (1520x920)
+// Exact 32-bit float terrain elevation map (381x231), exclusion mask (1520x920), & tree-base tall grass mask!
 uniform sampler2D terrain_height_texture : filter_nearest, repeat_disable;
 uniform sampler2D grass_mask_texture : filter_linear, repeat_disable;
+uniform sampler2D tree_tall_grass_mask_texture : hint_default_black, filter_linear, repeat_disable;
 
 // Real photo-scanned lengthwise blade vein texture from local grass_pack_1
 uniform sampler2D blade_albedo_texture : source_color, filter_linear_mipmap, repeat_disable;
@@ -216,10 +217,11 @@ void vertex()
 		float rand_scale_xz = mix(0.88, 1.24, hash_2d(stable_cell_id + vec2(44.1, 88.5)));
 		float rand_scale_y = mix(0.78, 1.26, hash_2d(stable_cell_id + vec2(12.9, 27.4))) * mix(0.82, 1.18, clump_wave);
 
-		// Feather smoothly shorter near roads/courtyards & naturally shorter over dirt patches underneath
+		// Feather smoothly shorter near roads/courtyards, shorter over dirt patches, AND taller wild grass right around tree trunks!
 		float road_edge_scale = smoothstep(0.16, 0.76, mask_density);
 		float dirt_height_scale = mix(1.0, 0.62, dirt_patch);
-		float final_scale_y = rand_scale_y * road_edge_scale * dirt_height_scale * ring_fade;
+		float tree_base_boost = mix(1.0, 2.05, texture(tree_tall_grass_mask_texture, mask_uv).r);
+		float final_scale_y = rand_scale_y * road_edge_scale * dirt_height_scale * tree_base_boost * ring_fade;
 		float final_scale_xz = rand_scale_xz * mix(0.74, 1.0, ring_fade);
 		tuft_visibility_scale = ring_fade;
 

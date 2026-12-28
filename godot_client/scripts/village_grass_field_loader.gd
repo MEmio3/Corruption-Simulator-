@@ -12,6 +12,7 @@ extends Node3D
 const TERRAIN_HEIGHTS_BINARY_PATH : String = "res://textures/map_generated/terrain_heights_f32.bin"
 const TERRAIN_METADATA_JSON_PATH : String = "res://data/terrain_metadata.json"
 const GRASS_MASK_TEXTURE_PATH : String = "res://textures/map_generated/grass_mask.png"
+const TREE_TALL_GRASS_MASK_PATH : String = "res://textures/map_generated/tree_tall_grass_mask.png"
 
 # Ring 0 (Hero Silky Plush Close Carpet): 4x4 tiles of 7.2m x 7.2m = 28.8m x 28.8m (30x30 tufts/tile = 17.4 tufts/m^2!)
 const RING_0_TILE_SIZE : float = 7.2
@@ -124,6 +125,7 @@ func initialize_dense_short_grass_rings():
 		return
 
 	var grass_mask_texture : Texture2D = load_safe_texture(GRASS_MASK_TEXTURE_PATH)
+	var tree_tall_grass_mask : Texture2D = load_safe_texture(TREE_TALL_GRASS_MASK_PATH)
 	var mesh_paths : Array = [
 		"res://meshes/dense_short_turf_lod0.res",
 		"res://meshes/dense_short_turf_lod1.res",
@@ -159,6 +161,8 @@ func initialize_dense_short_grass_rings():
 
 		ring_mat.set_shader_parameter("terrain_height_texture", height_texture)
 		ring_mat.set_shader_parameter("grass_mask_texture", grass_mask_texture)
+		if tree_tall_grass_mask != null:
+			ring_mat.set_shader_parameter("tree_tall_grass_mask_texture", tree_tall_grass_mask)
 		ring_mat.set_shader_parameter("terrain_world_min", world_min_vec)
 		ring_mat.set_shader_parameter("terrain_world_size", world_size_vec)
 		ring_mat.set_shader_parameter("terrain_grid_size", grid_size_vec)

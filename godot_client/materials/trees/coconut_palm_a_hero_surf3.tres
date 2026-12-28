@@ -1,0 +1,36 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/village_hero_tree.gdshader" id="1_hjfno"]
+[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Coco_Boot_diff.png" id="2_25pgp"]
+[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Coco_Boot_ao.png" id="3_32gg8"]
+[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Coco_Boot_height.png" id="4_0q4rk"]
+[ext_resource type="Texture2D" path="res://textures/hero_trees/T_Coco_Boot_nor_gl.png" id="5_pov4r"]
+
+[resource]
+resource_name = "coconut_palm_a_hero_Mat_Coco_Boot"
+render_priority = 0
+shader = ExtResource("1_hjfno")
+shader_parameter/albedo_map = ExtResource("2_25pgp")
+shader_parameter/normal_map = ExtResource("5_pov4r")
+shader_parameter/height_map = ExtResource("4_0q4rk")
+shader_parameter/ao_map = ExtResource("3_32gg8")
+shader_parameter/use_albedo_texture = true
+shader_parameter/use_normal_texture = true
+shader_parameter/use_height_pom = true
+shader_parameter/use_ao_texture = true
+shader_parameter/use_alpha_scissor = false
+shader_parameter/alpha_scissor_threshold = 0.44
+shader_parameter/is_foliage = false
+shader_parameter/is_flower = false
+shader_parameter/base_color_tint = Vector4(1, 0.94, 0.84, 1)
+shader_parameter/roughness_value = 0.83
+shader_parameter/normal_strength = 1.65
+shader_parameter/pom_height_scale = 0.042
+shader_parameter/transmission_strength = 1.0
+shader_parameter/canopy_normal_softness = 0.0
+shader_parameter/canopy_center_height = 10.2
+shader_parameter/tree_height = 14.521937370300291
+shader_parameter/wind_sway_strength = 0.26
+shader_parameter/wind_speed = 0.95
+shader_parameter/foliage_flutter_strength = 0.0
+shader_parameter/wind_flow = Vector2(0.86, 0.51)

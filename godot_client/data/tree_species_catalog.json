@@ -1,0 +1,1008 @@
+{
+	"banana_plant": {
+		"has_hero_gltf": false,
+		"height_meters": 4.30000019073486,
+		"lods": [
+			[
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/banana_plant_leaf.tres",
+					"mesh_path": "res://meshes/trees/banana_plant_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/banana_plant_leaf.tres",
+					"mesh_path": "res://meshes/trees/banana_plant_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "banana_plant",
+		"trunk_capsules": []
+	},
+	"betel_palm": {
+		"has_hero_gltf": true,
+		"height_meters": 9.66914176940918,
+		"lods": [
+			[
+				{
+					"is_leaf": true,
+					"is_multi_surface": true,
+					"material_path": "",
+					"mesh_path": "res://meshes/trees/betel_palm_hero_lod0.res",
+					"part_name": "hero_combined",
+					"surface_bindings": [
+						{
+							"material_path": "res://materials/trees/betel_palm_hero_surf0.tres"
+						},
+						{
+							"material_path": "res://materials/trees/betel_palm_hero_surf1.tres"
+						},
+						{
+							"material_path": "res://materials/trees/betel_palm_hero_surf2.tres"
+						},
+						{
+							"material_path": "res://materials/trees/betel_palm_hero_surf4.tres"
+						},
+						{
+							"material_path": "res://materials/trees/betel_palm_hero_surf5.tres"
+						}
+					]
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/betel_palm_bark.tres",
+					"mesh_path": "res://meshes/trees/betel_palm_treegen_lod0_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/betel_palm_leaf.tres",
+					"mesh_path": "res://meshes/trees/betel_palm_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/betel_palm_bark.tres",
+					"mesh_path": "res://meshes/trees/betel_palm_treegen_lod1_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/betel_palm_leaf.tres",
+					"mesh_path": "res://meshes/trees/betel_palm_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "betel_palm",
+		"trunk_capsules": [
+			{
+				"end": [
+					-0.0458715629047219,
+					0.810263684019446,
+					-0.0130253977567918
+				],
+				"radius": 0.144302009550681,
+				"start": [
+					-0.00815527769802733,
+					0.144052764085834,
+					-0.00231572083972504
+				]
+			},
+			{
+				"end": [
+					-0.0417969182926754,
+					1.80123704858124,
+					-0.0423724499569289
+				],
+				"radius": 0.102454150687018,
+				"start": [
+					-0.0458715629047219,
+					0.810263684019446,
+					-0.0130253977567918
+				]
+			}
+		]
+	},
+	"coconut_palm_a": {
+		"has_hero_gltf": true,
+		"height_meters": 14.9465360641479,
+		"lods": [
+			[
+				{
+					"is_leaf": true,
+					"is_multi_surface": true,
+					"material_path": "",
+					"mesh_path": "res://meshes/trees/coconut_palm_a_hero_lod0.res",
+					"part_name": "hero_combined",
+					"surface_bindings": [
+						{
+							"material_path": "res://materials/trees/coconut_palm_a_hero_surf0.tres"
+						},
+						{
+							"material_path": "res://materials/trees/coconut_palm_a_hero_surf2.tres"
+						},
+						{
+							"material_path": "res://materials/trees/coconut_palm_a_hero_surf3.tres"
+						},
+						{
+							"material_path": "res://materials/trees/coconut_palm_a_hero_surf4.tres"
+						},
+						{
+							"material_path": "res://materials/trees/coconut_palm_a_hero_surf5.tres"
+						}
+					]
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/coconut_palm_a_bark.tres",
+					"mesh_path": "res://meshes/trees/coconut_palm_a_treegen_lod0_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/coconut_palm_a_leaf.tres",
+					"mesh_path": "res://meshes/trees/coconut_palm_a_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/coconut_palm_a_bark.tres",
+					"mesh_path": "res://meshes/trees/coconut_palm_a_treegen_lod1_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/coconut_palm_a_leaf.tres",
+					"mesh_path": "res://meshes/trees/coconut_palm_a_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "coconut_palm_a",
+		"trunk_capsules": [
+			{
+				"end": [
+					0.0584499748365488,
+					1.32296262122691,
+					-0.0378330461317091
+				],
+				"radius": 0.313378306441924,
+				"start": [
+					0.0138186132682898,
+					0.31294840113309,
+					-0.00894979268619939
+				]
+			},
+			{
+				"end": [
+					0.284657710348256,
+					2.94126978889108,
+					-0.13772407898432
+				],
+				"radius": 0.235228263795656,
+				"start": [
+					0.0584499748365488,
+					1.32296262122691,
+					-0.0378330461317091
+				]
+			}
+		]
+	},
+	"coconut_palm_b": {
+		"has_hero_gltf": true,
+		"height_meters": 12.8222665786743,
+		"lods": [
+			[
+				{
+					"is_leaf": true,
+					"is_multi_surface": true,
+					"material_path": "",
+					"mesh_path": "res://meshes/trees/coconut_palm_b_hero_lod0.res",
+					"part_name": "hero_combined",
+					"surface_bindings": [
+						{
+							"material_path": "res://materials/trees/coconut_palm_b_hero_surf0.tres"
+						},
+						{
+							"material_path": "res://materials/trees/coconut_palm_b_hero_surf2.tres"
+						},
+						{
+							"material_path": "res://materials/trees/coconut_palm_b_hero_surf3.tres"
+						},
+						{
+							"material_path": "res://materials/trees/coconut_palm_b_hero_surf4.tres"
+						},
+						{
+							"material_path": "res://materials/trees/coconut_palm_b_hero_surf5.tres"
+						}
+					]
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/coconut_palm_b_bark.tres",
+					"mesh_path": "res://meshes/trees/coconut_palm_b_treegen_lod0_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/coconut_palm_b_leaf.tres",
+					"mesh_path": "res://meshes/trees/coconut_palm_b_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/coconut_palm_b_bark.tres",
+					"mesh_path": "res://meshes/trees/coconut_palm_b_treegen_lod1_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/coconut_palm_b_leaf.tres",
+					"mesh_path": "res://meshes/trees/coconut_palm_b_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "coconut_palm_b",
+		"trunk_capsules": [
+			{
+				"end": [
+					0.224591803515068,
+					1.13452110253274,
+					0.0493004805894088
+				],
+				"radius": 0.311561141225641,
+				"start": [
+					0.060430951726654,
+					0.305381041057968,
+					0.0132703926675321
+				]
+			},
+			{
+				"end": [
+					0.321520346449688,
+					2.51759044080973,
+					0.0935100172500825
+				],
+				"radius": 0.236050859339186,
+				"start": [
+					0.224591803515068,
+					1.13452110253274,
+					0.0493004805894088
+				]
+			}
+		]
+	},
+	"indian_banyan": {
+		"has_hero_gltf": false,
+		"height_meters": 10.2485256195068,
+		"lods": [
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/indian_banyan_bark.tres",
+					"mesh_path": "res://meshes/trees/indian_banyan_treegen_lod0_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/indian_banyan_leaf.tres",
+					"mesh_path": "res://meshes/trees/indian_banyan_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/indian_banyan_bark.tres",
+					"mesh_path": "res://meshes/trees/indian_banyan_treegen_lod1_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/indian_banyan_leaf.tres",
+					"mesh_path": "res://meshes/trees/indian_banyan_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/indian_banyan_bark.tres",
+					"mesh_path": "res://meshes/trees/indian_banyan_treegen_lod2_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/indian_banyan_leaf.tres",
+					"mesh_path": "res://meshes/trees/indian_banyan_treegen_lod2_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "indian_banyan",
+		"trunk_capsules": [
+			{
+				"end": [
+					-0.143572410896013,
+					1.00475205294788,
+					-0.0193693490873557
+				],
+				"radius": 0.854807957786744,
+				"start": [
+					-0.114857928018319,
+					0.803801642358303,
+					-0.0154954790632473
+				]
+			},
+			{
+				"end": [
+					-0.146543138136622,
+					2.22912945970893,
+					-0.121081055256127
+				],
+				"radius": 0.543799056153275,
+				"start": [
+					-0.143572410896013,
+					1.00475205294788,
+					-0.0193693490873557
+				]
+			}
+		]
+	},
+	"jackfruit": {
+		"has_hero_gltf": false,
+		"height_meters": 10.5234594345093,
+		"lods": [
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/jackfruit_bark.tres",
+					"mesh_path": "res://meshes/trees/jackfruit_treegen_lod0_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/jackfruit_leaf.tres",
+					"mesh_path": "res://meshes/trees/jackfruit_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/jackfruit_bark.tres",
+					"mesh_path": "res://meshes/trees/jackfruit_treegen_lod1_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/jackfruit_leaf.tres",
+					"mesh_path": "res://meshes/trees/jackfruit_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/jackfruit_bark.tres",
+					"mesh_path": "res://meshes/trees/jackfruit_treegen_lod2_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/jackfruit_leaf.tres",
+					"mesh_path": "res://meshes/trees/jackfruit_treegen_lod2_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "jackfruit",
+		"trunk_capsules": [
+			{
+				"end": [
+					0.0634805918962229,
+					1.24575638584793,
+					-0.0143354865140282
+				],
+				"radius": 0.624927233910801,
+				"start": [
+					0.0318013443515374,
+					0.624076235496744,
+					-0.00718152989656643
+				]
+			},
+			{
+				"end": [
+					0.163880430860445,
+					2.7657012604177,
+					0.0179317039146554
+				],
+				"radius": 0.418330986577793,
+				"start": [
+					0.0634805918962229,
+					1.24575638584793,
+					-0.0143354865140282
+				]
+			}
+		]
+	},
+	"krishnachura": {
+		"has_hero_gltf": true,
+		"height_meters": 8.93337821960449,
+		"lods": [
+			[
+				{
+					"is_leaf": true,
+					"is_multi_surface": true,
+					"material_path": "",
+					"mesh_path": "res://meshes/trees/krishnachura_hero_lod0.res",
+					"part_name": "hero_combined",
+					"surface_bindings": [
+						{
+							"material_path": "res://materials/trees/krishnachura_hero_surf0.tres"
+						},
+						{
+							"material_path": "res://materials/trees/krishnachura_hero_surf1.tres"
+						},
+						{
+							"material_path": "res://materials/trees/krishnachura_hero_surf2.tres"
+						}
+					]
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/krishnachura_bark.tres",
+					"mesh_path": "res://meshes/trees/krishnachura_treegen_lod0_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/krishnachura_leaf.tres",
+					"mesh_path": "res://meshes/trees/krishnachura_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/krishnachura_bark.tres",
+					"mesh_path": "res://meshes/trees/krishnachura_treegen_lod1_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/krishnachura_leaf.tres",
+					"mesh_path": "res://meshes/trees/krishnachura_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "krishnachura",
+		"trunk_capsules": [
+			{
+				"end": [
+					-0.0336706662069446,
+					0.837725278921425,
+					0.0276811024377821
+				],
+				"radius": 0.474312912893681,
+				"start": [
+					-0.019038290724957,
+					0.473672153853872,
+					0.0156516325088595
+				]
+			},
+			{
+				"end": [
+					-0.17542859477544,
+					1.85893457382917,
+					0.0111998527863761
+				],
+				"radius": 0.314107181816292,
+				"start": [
+					-0.0336706662069446,
+					0.837725278921425,
+					0.0276811024377821
+				]
+			}
+		]
+	},
+	"mango_large": {
+		"has_hero_gltf": true,
+		"height_meters": 12.1549396514893,
+		"lods": [
+			[
+				{
+					"is_leaf": true,
+					"is_multi_surface": true,
+					"material_path": "",
+					"mesh_path": "res://meshes/trees/mango_large_hero_lod0.res",
+					"part_name": "hero_combined",
+					"surface_bindings": [
+						{
+							"material_path": "res://materials/trees/mango_large_hero_surf0.tres"
+						},
+						{
+							"material_path": "res://materials/trees/mango_large_hero_surf1.tres"
+						},
+						{
+							"material_path": "res://materials/trees/mango_large_hero_surf2.tres"
+						}
+					]
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/mango_large_bark.tres",
+					"mesh_path": "res://meshes/trees/mango_large_treegen_lod0_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/mango_large_leaf.tres",
+					"mesh_path": "res://meshes/trees/mango_large_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/mango_large_bark.tres",
+					"mesh_path": "res://meshes/trees/mango_large_treegen_lod1_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/mango_large_leaf.tres",
+					"mesh_path": "res://meshes/trees/mango_large_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "mango_large",
+		"trunk_capsules": [
+			{
+				"end": [
+					0.19351832025859,
+					1.38094910606742,
+					-0.0128698019543663
+				],
+				"radius": 0.6605659413771,
+				"start": [
+					0.0915909287440807,
+					0.654138110485016,
+					-0.0062741961111106
+				]
+			},
+			{
+				"end": [
+					0.362955944991882,
+					3.07467953488231,
+					0.121817564740923
+				],
+				"radius": 0.442753149764267,
+				"start": [
+					0.19351832025859,
+					1.38094910606742,
+					-0.0128698019543663
+				]
+			}
+		]
+	},
+	"mango_wide": {
+		"has_hero_gltf": true,
+		"height_meters": 10.3425188064575,
+		"lods": [
+			[
+				{
+					"is_leaf": true,
+					"is_multi_surface": true,
+					"material_path": "",
+					"mesh_path": "res://meshes/trees/mango_wide_hero_lod0.res",
+					"part_name": "hero_combined",
+					"surface_bindings": [
+						{
+							"material_path": "res://materials/trees/mango_wide_hero_surf0.tres"
+						},
+						{
+							"material_path": "res://materials/trees/mango_wide_hero_surf1.tres"
+						},
+						{
+							"material_path": "res://materials/trees/mango_wide_hero_surf2.tres"
+						}
+					]
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/mango_wide_bark.tres",
+					"mesh_path": "res://meshes/trees/mango_wide_treegen_lod0_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/mango_wide_leaf.tres",
+					"mesh_path": "res://meshes/trees/mango_wide_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/mango_wide_bark.tres",
+					"mesh_path": "res://meshes/trees/mango_wide_treegen_lod1_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/mango_wide_leaf.tres",
+					"mesh_path": "res://meshes/trees/mango_wide_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "mango_wide",
+		"trunk_capsules": [
+			{
+				"end": [
+					-0.0220821921539027,
+					0.877279899083078,
+					0.0238201479369309
+				],
+				"radius": 0.596699579268237,
+				"start": [
+					-0.0150631018956111,
+					0.59629685814077,
+					0.0162431219593581
+				]
+			},
+			{
+				"end": [
+					-0.11989035186707,
+					1.95086204819381,
+					0.0122645227675093
+				],
+				"radius": 0.399011769410961,
+				"start": [
+					-0.0220821921539027,
+					0.877279899083078,
+					0.0238201479369309
+				]
+			}
+		]
+	},
+	"neem": {
+		"has_hero_gltf": false,
+		"height_meters": 10.0087366104126,
+		"lods": [
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/neem_bark.tres",
+					"mesh_path": "res://meshes/trees/neem_treegen_lod0_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/neem_leaf.tres",
+					"mesh_path": "res://meshes/trees/neem_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/neem_bark.tres",
+					"mesh_path": "res://meshes/trees/neem_treegen_lod1_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/neem_leaf.tres",
+					"mesh_path": "res://meshes/trees/neem_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/neem_bark.tres",
+					"mesh_path": "res://meshes/trees/neem_treegen_lod2_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/neem_leaf.tres",
+					"mesh_path": "res://meshes/trees/neem_treegen_lod2_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "neem",
+		"trunk_capsules": [
+			{
+				"end": [
+					-0.0974869564015535,
+					0.907381014898419,
+					-0.00979901489336043
+				],
+				"radius": 0.492000198054689,
+				"start": [
+					-0.0525090689400181,
+					0.489150594927183,
+					-0.00522512111630628
+				]
+			},
+			{
+				"end": [
+					-0.133746143088501,
+					2.01877962239087,
+					-0.0636338762742525
+				],
+				"radius": 0.329066601287974,
+				"start": [
+					-0.0974869564015535,
+					0.907381014898419,
+					-0.00979901489336043
+				]
+			}
+		]
+	},
+	"tamarind": {
+		"has_hero_gltf": false,
+		"height_meters": 11.9243774414063,
+		"lods": [
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/tamarind_bark.tres",
+					"mesh_path": "res://meshes/trees/tamarind_treegen_lod0_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/tamarind_leaf.tres",
+					"mesh_path": "res://meshes/trees/tamarind_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/tamarind_bark.tres",
+					"mesh_path": "res://meshes/trees/tamarind_treegen_lod1_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/tamarind_leaf.tres",
+					"mesh_path": "res://meshes/trees/tamarind_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/tamarind_bark.tres",
+					"mesh_path": "res://meshes/trees/tamarind_treegen_lod2_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/tamarind_leaf.tres",
+					"mesh_path": "res://meshes/trees/tamarind_treegen_lod2_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "tamarind",
+		"trunk_capsules": [
+			{
+				"end": [
+					-0.0325766258174554,
+					1.11181689426303,
+					-0.0472190855944064
+				],
+				"radius": 0.946442509834784,
+				"start": [
+					-0.0261596465948969,
+					0.889453515410423,
+					-0.0377686512016226
+				]
+			},
+			{
+				"end": [
+					0.122272598280688,
+					2.46964849531651,
+					-0.0689750359015306
+				],
+				"radius": 0.634378251233598,
+				"start": [
+					-0.0325766258174554,
+					1.11181689426303,
+					-0.0472190855944064
+				]
+			}
+		]
+	},
+	"village_bamboo": {
+		"has_hero_gltf": false,
+		"height_meters": 10.1999998092651,
+		"lods": [
+			[
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/village_bamboo_leaf.tres",
+					"mesh_path": "res://meshes/trees/village_bamboo_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/village_bamboo_leaf.tres",
+					"mesh_path": "res://meshes/trees/village_bamboo_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "village_bamboo",
+		"trunk_capsules": []
+	},
+	"village_hibiscus": {
+		"has_hero_gltf": false,
+		"height_meters": 2.37029431015253,
+		"lods": [
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/village_hibiscus_bark.tres",
+					"mesh_path": "res://meshes/trees/village_hibiscus_treegen_lod0_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/village_hibiscus_leaf.tres",
+					"mesh_path": "res://meshes/trees/village_hibiscus_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/village_hibiscus_bark.tres",
+					"mesh_path": "res://meshes/trees/village_hibiscus_treegen_lod1_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/village_hibiscus_leaf.tres",
+					"mesh_path": "res://meshes/trees/village_hibiscus_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": false,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/village_hibiscus_bark.tres",
+					"mesh_path": "res://meshes/trees/village_hibiscus_treegen_lod2_bark.res",
+					"part_name": "bark"
+				},
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/village_hibiscus_leaf.tres",
+					"mesh_path": "res://meshes/trees/village_hibiscus_treegen_lod2_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "village_hibiscus",
+		"trunk_capsules": []
+	},
+	"village_shrub": {
+		"has_hero_gltf": false,
+		"height_meters": 1.79999995231628,
+		"lods": [
+			[
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/village_shrub_leaf.tres",
+					"mesh_path": "res://meshes/trees/village_shrub_treegen_lod0_leaf.res",
+					"part_name": "leaf"
+				}
+			],
+			[
+				{
+					"is_leaf": true,
+					"is_multi_surface": false,
+					"material_path": "res://materials/trees/village_shrub_leaf.tres",
+					"mesh_path": "res://meshes/trees/village_shrub_treegen_lod1_leaf.res",
+					"part_name": "leaf"
+				}
+			]
+		],
+		"species_id": "village_shrub",
+		"trunk_capsules": []
+	}
+}

@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_rpwtw"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/palm_bark/albedo.jpg" id="2_ai1sc"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/palm_bark/ao.png" id="3_sijpd"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/palm_bark/height.png" id="4_jv7ry"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/palm_bark/roughness.png" id="5_o7e0j"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/palm_bark/normal.png" id="6_mef73"]
+
+[resource]
+resource_name = "coconut_palm_b_bark"
+render_priority = 0
+shader = ExtResource("1_rpwtw")
+shader_parameter/albedo_map = ExtResource("2_ai1sc")
+shader_parameter/normal_map = ExtResource("6_mef73")
+shader_parameter/use_polyhaven_bark = true
+shader_parameter/bark_height_map = ExtResource("4_jv7ry")
+shader_parameter/bark_ao_map = ExtResource("3_sijpd")
+shader_parameter/bark_roughness_map = ExtResource("5_o7e0j")
+shader_parameter/bark_uv_scale = 1.8
+shader_parameter/pom_height_scale = 0.044
+shader_parameter/bark_tint_color = Vector3(0.98, 0.95, 0.9)
+shader_parameter/leaf = false
+shader_parameter/opacity = 1.0
+shader_parameter/underside = Vector4(0.4072402, 0.50888133, 0.18782076, 0.29)
+shader_parameter/transmission = 1.0
+shader_parameter/motion = Vector4(0.5, 1, 1, 2.4)
+shader_parameter/tree_height = 12.822267
+shader_parameter/canopy_normal_softness = 0.44
+shader_parameter/canopy_center_height = 7.436914615631103
+shader_parameter/wind_flow = Vector2(0.86, 0.51)

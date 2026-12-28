@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_at80u"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/albedo.jpg" id="2_efq1p"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/ao.png" id="3_0y0x8"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/height.png" id="4_xtabl"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/roughness.png" id="5_ij5b4"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven_bark/jolcham_oak_bark_01/normal.png" id="6_fvdnk"]
+
+[resource]
+resource_name = "village_hibiscus_bark"
+render_priority = 0
+shader = ExtResource("1_at80u")
+shader_parameter/albedo_map = ExtResource("2_efq1p")
+shader_parameter/normal_map = ExtResource("6_fvdnk")
+shader_parameter/use_polyhaven_bark = true
+shader_parameter/bark_height_map = ExtResource("4_xtabl")
+shader_parameter/bark_ao_map = ExtResource("3_0y0x8")
+shader_parameter/bark_roughness_map = ExtResource("5_ij5b4")
+shader_parameter/bark_uv_scale = 1.5
+shader_parameter/pom_height_scale = 0.044
+shader_parameter/bark_tint_color = Vector3(0.95, 0.94, 0.88)
+shader_parameter/leaf = false
+shader_parameter/opacity = 1.0
+shader_parameter/underside = Vector4(0.6866853, 0.83076984, 0.5028865, 0.15)
+shader_parameter/transmission = 1.0
+shader_parameter/motion = Vector4(0.5, 1, 1, 2.4)
+shader_parameter/tree_height = 2.3702943101525307
+shader_parameter/canopy_normal_softness = 0.44
+shader_parameter/canopy_center_height = 1.0666324395686388
+shader_parameter/wind_flow = Vector2(0.86, 0.51)

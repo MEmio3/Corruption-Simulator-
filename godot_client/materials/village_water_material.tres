@@ -1,21 +1,26 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://shaders/village_water.gdshader" id="1_wpaaq"]
-[ext_resource type="Texture2D" path="res://textures/map_generated/water_normal_a.png" id="2_mpw1f"]
-[ext_resource type="Texture2D" path="res://textures/map_generated/water_normal_b.png" id="3_ok0t3"]
+[ext_resource type="Shader" path="res://shaders/village_water.gdshader" id="1_mpw1f"]
+[ext_resource type="Texture2D" path="res://textures/map_generated/water_foam_noise.png" id="2_ok0t3"]
+[ext_resource type="Texture2D" path="res://textures/map_generated/water_normal_a.png" id="3_8u31t"]
+[ext_resource type="Texture2D" path="res://textures/map_generated/water_normal_b.png" id="4_umhk5"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_wpaaq")
-shader_parameter/water_normal_texture_a = ExtResource("2_mpw1f")
-shader_parameter/water_normal_texture_b = ExtResource("3_ok0t3")
+shader = ExtResource("1_mpw1f")
+shader_parameter/water_normal_texture_a = ExtResource("3_8u31t")
+shader_parameter/water_normal_texture_b = ExtResource("4_umhk5")
+shader_parameter/water_foam_noise_texture = ExtResource("2_ok0t3")
 shader_parameter/shallow_water_color = null
 shader_parameter/mid_river_color = null
 shader_parameter/deep_river_color = null
 shader_parameter/shoreline_foam_color = null
+shader_parameter/caustic_light_color = null
 shader_parameter/sky_reflection_tint = null
 shader_parameter/river_flow_speed = null
 shader_parameter/ripple_uv_scale = null
 shader_parameter/refraction_distortion_strength = null
 shader_parameter/water_depth_fade_meters = null
-shader_parameter/foam_shore_width_meters = null
+shader_parameter/edge_feather_depth_meters = null
+shader_parameter/foam_contact_depth_meters = null
+shader_parameter/foam_wave_zone_meters = null

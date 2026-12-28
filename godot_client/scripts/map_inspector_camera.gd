@@ -27,6 +27,7 @@ var status_banner_label : Label = null
 # Curated camera viewpoints covering every compound, lush 3-tier grass meadow, concrete courtyard, and wide river
 var zone_viewpoint_presets : Array = [
 	{"zone_name": "Nadia Union Overview", "camera_position": Vector3(0.0, 92.0, 118.0), "yaw_degrees": 0.0, "pitch_degrees": -40.0},
+	{"zone_name": "Eye-Level Brick Road & Village Forest", "camera_position": Vector3(14.0, 2.2, 26.0), "yaw_degrees": -148.0, "pitch_degrees": -8.0},
 	{"zone_name": "Dense Short Village Grass & Dirt Patches", "camera_position": Vector3(44.0, 1.85, 6.0), "yaw_degrees": -118.0, "pitch_degrees": -18.0},
 	{"zone_name": "Crisscross Brick Road (Close POM Check)", "camera_position": Vector3(-16.0, 4.2, 16.0), "yaw_degrees": -125.0, "pitch_degrees": -24.0},
 	{"zone_name": "Village Haat Open Market Plaza", "camera_position": Vector3(-86.0, 26.0, 74.0), "yaw_degrees": 20.0, "pitch_degrees": -34.0},

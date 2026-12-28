@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/village_tree_foliage.gdshader" id="1_ii46o"]
+[ext_resource type="Texture2D" path="res://textures/treegen_baked/banana_plant_leaf_albedo.png" id="2_l6mj6"]
+[ext_resource type="Texture2D" path="res://textures/treegen_baked/banana_plant_leaf_normal.png" id="3_axigr"]
+[ext_resource type="Texture2D" path="res://textures/treegen_baked/banana_plant_leaf_orm.png" id="4_ta2wa"]
+
+[resource]
+resource_name = "banana_plant_leaf"
+render_priority = 0
+shader = ExtResource("1_ii46o")
+shader_parameter/albedo_map = ExtResource("2_l6mj6")
+shader_parameter/normal_map = ExtResource("3_axigr")
+shader_parameter/orm_map = ExtResource("4_ta2wa")
+shader_parameter/use_polyhaven_bark = false
+shader_parameter/bark_uv_scale = null
+shader_parameter/pom_height_scale = null
+shader_parameter/bark_tint_color = null
+shader_parameter/leaf = true
+shader_parameter/opacity = 1.0
+shader_parameter/underside = Vector4(0.6866853, 0.7912979, 0.43415362, 0.25)
+shader_parameter/transmission = 1.0
+shader_parameter/motion = Vector4(0.5, 1, 1, 2.4)
+shader_parameter/tree_height = 4.3
+shader_parameter/canopy_normal_softness = 0.22
+shader_parameter/canopy_center_height = 1.9350000858306886
+shader_parameter/wind_flow = Vector2(0.86, 0.51)
