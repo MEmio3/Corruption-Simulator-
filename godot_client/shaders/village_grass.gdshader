@@ -19,7 +19,7 @@ uniform sampler2D tree_tall_grass_mask_texture : hint_default_black, filter_line
 // Real photo-scanned lengthwise blade vein texture from local grass_pack_1
 uniform sampler2D blade_albedo_texture : source_color, filter_linear_mipmap, repeat_disable;
 
-// Exact Nadia Union terrain world bounds & heightfield grid resolution
+// Exact Village_Map_corruption terrain world bounds & heightfield grid resolution
 uniform vec2 terrain_world_min = vec2(-190.0, -115.0);
 uniform vec2 terrain_world_size = vec2(380.0, 230.0);
 uniform vec2 terrain_grid_size = vec2(381.0, 231.0);

@@ -1,9 +1,9 @@
-# File: godot_client/scripts/bake_nadia_village_scene.gd
-# Purpose: Headless Godot 4.7 builder script that assembles the complete Nadia Union
+# File: godot_client/scripts/bake_village_map_scene.gd
+# Purpose: Headless Godot 4.7 builder script that assembles the complete Village_Map_corruption
 #          terrain map (sculpted terrain, crisscross red brick POM road, dirt/concrete
 #          roads & courtyards, water, 3D wind grass, Dawson Oaks lighting/sky/grading,
 #          and flat ground layout markers) and saves res://scenes/Village_Map_corruption.tscn.
-# Usage:   Godot_v4.7.2-stable_win64_console.exe --headless --path E:\0_correption_redo\godot_client --script res://scripts/bake_nadia_village_scene.gd
+# Usage:   Godot_v4.7.2-stable_win64_console.exe --headless --path E:\0_correption_redo\godot_client --script res://scripts/bake_village_map_scene.gd
 
 extends SceneTree
 
@@ -265,7 +265,7 @@ func save_editable_materials(terrain_node : MeshInstance3D, roads_root : Node3D,
 				ResourceSaver.save(mesh_child.material_override, target_path)
 				mesh_child.material_override = load(target_path)
 
-	var river_child : MeshInstance3D = water_root.get_node_or_null("RiverIchamatiWater")
+	var river_child : MeshInstance3D = water_root.get_node_or_null("VillageRiverWater")
 	if river_child != null and river_child.material_override != null:
 		ResourceSaver.save(river_child.material_override, "res://materials/village_water_material.tres")
 		var shared_water_mat : Material = load("res://materials/village_water_material.tres")

@@ -1,5 +1,5 @@
 # File: godot_client/scripts/village_buildings_loader.gd
-# Purpose: Production @tool loader for all finished 3D village buildings in Nadia Union.
+# Purpose: Production @tool loader for all finished 3D village buildings in the village.
 #          Reads exact building pad coordinates and facing angles from map_blueprint_coordinates.json,
 #          grounds every building cleanly on the baked terrain heightmap, applies calibrated PBR
 #          and custom POM/Curved tin shaders with per-building rust variation, and builds

@@ -1,5 +1,5 @@
 // File: godot_client/shaders/village_water.gdshader
-// Purpose: High-craft animated liquid River Ichamati & village ponds shader for Godot 4.7:
+// Purpose: High-craft animated liquid Village River & village ponds shader for Godot 4.7:
 //          - True world-space vertical water depth (works identically at eye-level & aerial!)
 //          - Crystal-clear sunlit jade-turquoise shallows -> rich river teal -> deep blue-teal
 //          - Depth-verified screen refraction showing submerged Ganges River Pebbles clearly

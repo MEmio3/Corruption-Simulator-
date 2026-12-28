@@ -31,7 +31,7 @@ func _ready():
 	set_film_grading_enabled(true)
 
 
-# Switch between the 3 official Nadia Union day lighting phases
+# Switch between the 3 official Village_Map_corruption day lighting phases
 func apply_lighting_phase(phase_number : int):
 	current_lighting_phase_number = phase_number
 	if sun_directional_light == null or world_environment_node == null:

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "map_name": "Nadia Union — River Ichamati Village",
+    "map_name": "Village_Map_corruption",
     "game": "Corruption Simulator (Village Edition)",
     "style": "GTA Vice City Official Cartography + True 90-Degree Compound Architecture & Plaza Flares",
     "engine": "Godot 4 (1 unit = 1.0 meter, Y-up, -Z = North, +X = East)",
@@ -709,7 +709,7 @@
   "water_bodies": [
     {
       "id": "W01",
-      "name": "River Ichamati",
+      "name": "Village River",
       "type": "river",
       "water_level_y": -2.2,
       "poly": [
@@ -1572,7 +1572,7 @@
       "id": "B05",
       "num": 5,
       "name": "Village Bridge (5-Section Mega Project)",
-      "bengali": "নির্মাণাধীন নদীয়া কেন্দ্রীয় সেতু",
+      "bengali": "নির্মাণাধীন কেন্দ্রীয় গ্রাম সেতু",
       "zone": "Construction Base",
       "zcol": "#C97122",
       "owner": "Constructor",
@@ -1642,7 +1642,7 @@
       "id": "B09",
       "num": 9,
       "name": "Scrap Dealer Yard & Twin Jetties",
-      "bengali": "নদীয়া ভাঙারি ইয়ার্ড",
+      "bengali": "ভাঙারি ইয়ার্ড",
       "zone": "Construction Base",
       "zcol": "#C97122",
       "owner": "Wholesaler/Scrap",
@@ -1795,7 +1795,7 @@
       "id": "B17",
       "num": 18,
       "name": "Village Tea Stall (Gossip Hub)",
-      "bengali": "নদীয়া চা-স্টল",
+      "bengali": "গ্রাম চা-স্টল",
       "zone": "Village Haat",
       "zcol": "#2B8556",
       "owner": "Shared Gossip",
@@ -1902,7 +1902,7 @@
       "id": "B18",
       "num": 19,
       "name": "Clinic Main Building (L-Shaped)",
-      "bengali": "নদীয়া ইউনিয়ন স্বাস্থ্য কেন্দ্র",
+      "bengali": "গ্রাম ইউনিয়ন স্বাস্থ্য কেন্দ্র",
       "zone": "Health Clinic",
       "zcol": "#227A9E",
       "owner": "Clinic Worker",
@@ -2003,8 +2003,8 @@
     {
       "id": "B24",
       "num": 25,
-      "name": "Nadia Ferry Ghat (South & North Docks)",
-      "bengali": "নদীয়া খেয়া ঘাট",
+      "name": "Village Ferry Ghat (South & North Docks)",
+      "bengali": "খেয়া ঘাট",
       "zone": "River Transit",
       "zcol": "#227A9E",
       "owner": "Shared Transit",

@@ -1,4 +1,4 @@
-# Corruption Simulator: Village Edition (Nadia Union — River Ichamati)
+# Corruption Simulator: Village Edition (Village_Map_corruption)
 
 > **CSE370 Database Systems & Multiplayer Game Rebuild**
 > **Stack:** Godot 4 (`GDScript`) + Python `Flask` Backend + **MySQL 8.x ONLY (`mysql-connector-python`, STRICTLY NO ORM!)** + Standalone Web Admin Console + SMTP Email OTP Verification
@@ -15,18 +15,18 @@
 
 ## Current Build Progress (`main`)
 
-- **Game World & Core Game SQL (`godot_client/` + Core Match SQL — Maruf):** `380m × 230m` Nadia Union 3D Village Map (`Village_Map_corruption.tscn`), POM roads & courtyards, River Ichamati + 5 ponds + shoreline reeds/stones, 3-ring dense short grass, clean vine-free village canopy, Dawson Oaks lighting/color grading, and **Building #1 (`Village Homestead` — Hybrid 9,668 tris)** deployed across all 11 South & East Bari residential pads with runtime veranda collisions.
+- **Game World & Core Game SQL (`godot_client/` + Core Match SQL — Maruf):** `380m × 230m` Village_Map_corruption 3D Village Map (`Village_Map_corruption.tscn`), POM roads & courtyards, Village River + 5 ponds + shoreline reeds/stones, 3-ring dense short grass, clean vine-free village canopy, Dawson Oaks lighting/color grading, and **Building #1 (`Village Homestead` — Hybrid 9,668 tris)** deployed across all 11 South & East Bari residential pads with runtime veranda collisions.
 - **Auth/OTP, Web Admin Console & Analytics SQL (`backend/` — Abrar):** Ready for Milestones `A1`–`A4` (Flask + MySQL 8 connection setup, 6-digit SMTP Email OTP + Welcome Email + Forgot Password, 7-module Standalone Web Admin Console at `/admin`, Moderation & Analytics SQL, and API smoke tests).
 
 ---
 
 ## Interactive & Architectural Maps (`maps/`)
 
-- **[Master Architectural Top-Down Map (PNG)](maps/river_ichamati_master_architectural_map.png)** — True 90° orthographic **GTA Vice City-styled** architectural masterplan of Nadia Union (`380m × 230m`, both North & South banks of River Ichamati) with exact 90° compound orientations, front-door/shopfront facing arrows, `3+2 = 5` central Haat tents, seamless road-to-courtyard plaza flares, and SAT mathematically verified **ZERO collisions** across all `42` structures!
-- **[In-Game Vice City Flat HUD Radar (PNG)](maps/river_ichamati_minimap_vice_city.png)** — Authentic GTA Vice City flat 2D radar (cerulean water, neutral concrete-grey terrain, seamless white black-outlined roads & open courtyard plazas, dark-slate architectural footprints, neon-pink frame).
-- **[Interactive Architectural Map Viewer (HTML)](maps/river_ichamati_interactive_map.html)** — Offline interactive browser viewer with layer toggles, front-facing direction arrows, click-to-inspect exact Godot `(X, Z)` coordinates for all `42` structures (`Pins 1–28`), and Original AI Map opacity toggle.
-- **[Master Architectural Map (SVG Vector)](maps/river_ichamati_master_architectural_map.svg)** & **[Godot Coordinate Blueprint (JSON)](maps/map_blueprint_coordinates.json)** — Scalable vector blueprint and machine-readable Godot 4 level loader (including exact `rot` and `facing_direction` per building).
-- **[OpenCV 1:1 Trace Overlay (PNG)](maps/river_ichamati_trace_overlay.png)** & **[Original AI Concept Map (JPEG)](maps/river_ichamati_ai_concept_map.jpeg)** — Original reference artwork and topology trace.
+- **[Master Architectural Top-Down Map (PNG)](maps/village_master_architectural_map.png)** — True 90° orthographic **GTA Vice City-styled** architectural masterplan of the village (`380m × 230m`, both North & South banks of Village River) with exact 90° compound orientations, front-door/shopfront facing arrows, `3+2 = 5` central Haat tents, seamless road-to-courtyard plaza flares, and SAT mathematically verified **ZERO collisions** across all `42` structures!
+- **[In-Game Vice City Flat HUD Radar (PNG)](maps/village_minimap_vice_city.png)** — Authentic GTA Vice City flat 2D radar (cerulean water, neutral concrete-grey terrain, seamless white black-outlined roads & open courtyard plazas, dark-slate architectural footprints, neon-pink frame).
+- **[Interactive Architectural Map Viewer (HTML)](maps/village_interactive_map.html)** — Offline interactive browser viewer with layer toggles, front-facing direction arrows, click-to-inspect exact Godot `(X, Z)` coordinates for all `42` structures (`Pins 1–28`), and Original AI Map opacity toggle.
+- **[Master Architectural Map (SVG Vector)](maps/village_master_architectural_map.svg)** & **[Godot Coordinate Blueprint (JSON)](maps/map_blueprint_coordinates.json)** — Scalable vector blueprint and machine-readable Godot 4 level loader (including exact `rot` and `facing_direction` per building).
+- **[OpenCV 1:1 Trace Overlay (PNG)](maps/village_trace_overlay.png)** & **[Original AI Concept Map (JPEG)](maps/village_ai_concept_map.jpeg)** — Original reference artwork and topology trace.
 
 ---
 

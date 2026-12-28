@@ -17,7 +17,7 @@
    - **Email OTP Service:** Python standard library `smtplib` + `email.message.EmailMessage`
 3. **Strict Abstraction Law (CRITICAL — ZERO EXCEPTIONS):**
    - **NEVER** display SQL queries, database table names (`USER`, `PLAYS`, `ACTS`, `JOINS`), column names (`treasury_total`, `heat_delta`), raw MySQL errors, or course names (`CSE370`) anywhere inside the Godot game client, HUD, Login screen, Lobby, or player-facing UI messages.
-   - Players see ONLY clean, immersive in-game language (e.g., *"Check your email and password."*, *"Match saved!"*, *"Connecting to Nadia Union..."*).
+   - Players see ONLY clean, immersive in-game language (e.g., *"Check your email and password."*, *"Match saved!"*, *"Connecting to Village_Map_corruption..."*).
    - All SQL queries live strictly inside the Python Flask backend (`backend/`), completely hidden behind clean JSON HTTP endpoints.
 
 ---

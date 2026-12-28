@@ -1,7 +1,7 @@
 # CORRUPTION SIMULATOR: VILLAGE EDITION
 ## Master Game Design, Architectural World, Asset Catalog, Database & Engineering Documentation
 
-> **Canonical Edition:** Village Edition — *Nadia Union (River Ichamati Village)*
+> **Canonical Edition:** Village Edition — *Village_Map_corruption (Village River Village)*
 > **Course & Project:** CSE370 Database Systems Course Project — *Corruption Simulator: Multiplayer Game Management & Scoring System*
 > **Match Duration:** **15 Minutes (900 Seconds)** — 3 Full Days (`4:40` per Day) + `1:00` Opening Day Bridge Test & Judgment Day Finale
 > **Game Modes:** 5-Player Solo Mode (`SOLO_5P`: 4 Crooks vs. 1 Reporter) & 5v5 Cross-Village Team Mode (`TEAM_5V5`: Village A & Village B)
@@ -37,7 +37,7 @@
 # PART I — Executive Vision, Framework Stack & Reconciliation Audit
 
 ## 1.1 High-Concept Pitch
-**Corruption Simulator: Village Edition** is a **15-minute, 5-player (and 5v5 Team Mode) third-person slapstick cartoon stealth-and-social-satire party game** set inside a single lively rural Bangladeshi riverside union: **Nadia Union (River Ichamati Village)**.
+**Corruption Simulator: Village Edition** is a **15-minute, 5-player (and 5v5 Team Mode) third-person slapstick cartoon stealth-and-social-satire party game** set inside a single lively rural Bangladeshi riverside union: **Village_Map_corruption (Village River Village)**.
 
 Four players assume tightly interconnected civic and commercial village roles:
 1. **Politician (Local Union Parishad Chairman / Neta / VIP)** — controls the hidden Union Treasury Ledger, Skim Slider, Bazaar Tax %, Daily Village Upgrades, and political patronage.
@@ -45,7 +45,7 @@ Four players assume tightly interconnected civic and commercial village roles:
 3. **Wholesaler (Paikar / Village Haat & Material Supplier)** — controls both the Village Haat marketplace (rice, onions, milk, oil, weighing scales, Secret Backroom Shed) and construction supply logistics (cement dilution with stone ash, magnet-rigged scales, rust-painted scrap rebar, ghost delivery challans, riverboat fencing).
 4. **Clinic Worker (Village Clinic Officer / Compounder)** — runs the Union Health Clinic, Waiting Area, Water-Syrup & ORS Tent, and VIP Clinic Ward, balancing public Village Health against dyed sugar-water syrup dilution, expiry-date foil scraping, candy-pill swaps, fake patient queues, ghost-patient register padding, inflated Clinic Expense Boards, and fencing government medicine crates.
 
-The fifth player is the **News Reporter (Sangbadik / Investigative Journalist & Anomaly Hunter)** — roaming Nadia Union with an analog button phone, 4-tool inspection kit (Camera, Tap Hammer, Pocket Scale & Thermometer, Price & Invoice Clipboard), press vest/civilian *gamcha* disguise, and broadsheet layout desk to catch scams red-handed, publish exposés at Notice Board Plaza, trigger Police/Audit busts — or turn rogue into a *Catch-and-Kill* blackmail extortionist.
+The fifth player is the **News Reporter (Sangbadik / Investigative Journalist & Anomaly Hunter)** — roaming Village_Map_corruption with an analog button phone, 4-tool inspection kit (Camera, Tap Hammer, Pocket Scale & Thermometer, Price & Invoice Clipboard), press vest/civilian *gamcha* disguise, and broadsheet layout desk to catch scams red-handed, publish exposés at Notice Board Plaza, trigger Police/Audit busts — or turn rogue into a *Catch-and-Kill* blackmail extortionist.
 
 Every scam happens **physically on the open 320m × 220m village map**. Crooks must conceal dirty actions from wandering NPC villagers' vision cones, balance greed against Heat and structural collapse, ride vintage teal Vespa scooters or push rattling wheelbarrows down stealth dirt backpaths, and bank bulging Pocket Cash inside Hidden Stashes before the sunset bell rings — while watching whether the Chairman is greedily starving them of grant money and whether the Reporter is hiding behind a bamboo clump with a telephoto lens.
 
@@ -65,7 +65,7 @@ Every scam happens **physically on the open 320m × 220m village map**. Crooks m
 
 | Layer | Technology | Responsibility | Isolation Rule |
 | :--- | :--- | :--- | :--- |
-| **3D Game Client** | **Godot 4.x (`GDScript`)** | Renders 320m × 220m Nadia Union map, Dawson Oaks color grading, Login/OTP/Forgot-Password screens, Lobby, 5 playable roles, minigames, NPCs, Vespas, HUD, Vice City minimap. | Talks ONLY to Godot Multiplayer Host/Server (live gameplay) and Python Flask API (auth, OTP, lobby, checkpoints). Contains **ZERO** SQL credentials and **ZERO** Admin screens. |
+| **3D Game Client** | **Godot 4.x (`GDScript`)** | Renders 320m × 220m Village_Map_corruption map, Dawson Oaks color grading, Login/OTP/Forgot-Password screens, Lobby, 5 playable roles, minigames, NPCs, Vespas, HUD, Vice City minimap. | Talks ONLY to Godot Multiplayer Host/Server (live gameplay) and Python Flask API (auth, OTP, lobby, checkpoints). Contains **ZERO** SQL credentials and **ZERO** Admin screens. |
 | **Authoritative Match Simulation** | **Godot 4 Multiplayer Server / Host (`ENetMultiplayerPeer`)** | Runs the 15-minute match loop in RAM (`30–60 ticks/sec`): player movement, Vespa physics, NPC vision cones, gossip timers, bridge integrity, minigame outcomes, timers. | Syncs to Flask API ONLY at 5 clean event/day checkpoints — NEVER runs database queries inside `_physics_process()`. |
 | **Backend REST API & Mailer** | **Python 3.12 + `Flask` + `mysql-connector-python` (Raw SQL, STRICT NO ORM!) + `smtplib`** | The **ONLY** component holding MySQL credentials. Handles Login, Sign Up + 6-Digit Email OTP, Welcome Email, Forgot Password OTP, Lobby codes, Match checkpoints, and Admin APIs. | Simple beginner-friendly Flask routes split cleanly across small files; **STRICTLY NO ORM** (no SQLAlchemy/Peewee/etc.) — all queries are simple raw parameterized MySQL SQL; enforces RBAC (`PLAYER` vs `ADMIN`). |
 | **Relational Database** | **MySQL 8.x ONLY** (No SQLite / No PostgreSQL) | Stores the 11 core CSE370 3NF tables (`USER`, `ADMIN`, `PLAYER`, `ROLE`, `GAME_MATCH`, `TEAM`, `ROUND`, `PROJECT`, `JOINS`, `PLAYS`, `ACTS`) plus 3 auth/moderation support tables (`EMAIL_OTP_VERIFICATION`, `PLAYER_MODERATION`, `NOTIFICATION`). | Single source of truth for accounts, matches, roles, scam logs, leaderboards, and moderation history accessed strictly via raw `mysql-connector-python` cursors. |
@@ -86,7 +86,7 @@ During the full audit of the 8 original source documents (`docs/source_pdfs/01�
 | **4** | Village GDD used `Tk 30–80 Lakh` randomized Treasury pools while individual Role PDFs used `500–15,000 BDT` task payouts and `100,000 BDT` grant tranches. | Unified with a single **Dynamic Treasury Pool (`300,000 – 800,000 BDT` base; `100,000 BDT` reference tranche)** scaled dynamically by `treasury_scale_multiplier` (`0.75×` to `2.00×`), keeping all role BDT tables 100% accurate and proportional! |
 | **5** | GDD treated Reporter purely as a righteous Anomaly Hunter (100% Exposé win) while Reporter PDF added *Catch-and-Kill* extortion & Press Credibility. | Unified cleanly: in Solo Mode, Reporter has **Dual Win Paths** — (A) Immediate Truth Victory at `100% Exposé Meter` (5 busts across `≥ 3` crooks, Credibility `≥ 50%`), OR (B) Shadow Extortion Wealth Victory competing on total Hidden Cash at `15:00`! In `5v5`, Away Reporter focuses on Exposé Bounties. |
 | **6** | Old Login page accepted any fake email string without verification and lacked a Forgot Password button. | Upgraded with **6-Digit Email OTP Sign-Up Verification**, automatic **"Thank You for Creating an Account"** Welcome Email, and a **"FORGOT PASSWORD?"** button at the bottom of the Login form with OTP reset flow. |
-| **7** | Old project mixed town names (*Shalikhpur* vs. *Nadia Union* vs. *River Ichamati Village*). | Canonical name locked to **Nadia Union — River Ichamati Village**, matching 100% of Bengali signboards in the 64 concept art images and all 5 Role PDFs. |
+| **7** | Old project mixed town names (*Shalikhpur* vs. *Village_Map_corruption* vs. *Village River Village*). | Canonical name locked to **Village_Map_corruption**, matching 100% of Bengali signboards in the 64 concept art images and all 5 Role PDFs. |
 | **8** | Missing standalone concept art for **Village Tea Stall**, **Medicine Storage Shed**, **Cement Mixers Yard**, and **Welcome Gate/Notice Plaza**, plus 3D `.blend` character rigs for 4 of the 5 playable roles (all 5 character 2D turnaround sets, including the Reporter, are now complete!). | Explicitly cataloged in **Part XIII (Section 13.5 Missing Asset Production Checklist)** with exact visual/metric specifications so 3D artists can model the remaining meshes seamlessly. |
 
 ---
@@ -131,7 +131,7 @@ E:\0_correption_redo\
     ├── scenes\
     │   ├── auth\login_screen.tscn     (Home, Login, Sign Up, OTP Verification, Forgot Password Reset)
     │   ├── lobby\match_lobby.tscn     (Solo 5P / Team 5v5 / Practice Room + Join Code + 5 Seat Roster)
-    │   ├── world\nadia_union_world.tscn (320m×220m village built 1:1 from map_blueprint_coordinates.json)
+    │   ├── world\village_union_world.tscn (320m×220m village built 1:1 from map_blueprint_coordinates.json)
     │   └── ui\gameplay_hud.tscn       (15:00 Timer, Vice City Minimap, Role Meters, Button Phone, Minigames)
     └── scripts\                       (Small modular beginner-commented GDScript controllers)
 ```
@@ -141,7 +141,7 @@ E:\0_correption_redo\
 # PART III — Complete 15-Minute Match Structure, Dynamic Economy Scaling & Game Modes
 
 ## 3.1 The 15-Minute Match Loop (900 Seconds Total)
-The match length is extended from the older 12-minute prototype to **exactly 15:00 minutes (900 seconds)** so all five players have generous breathing room to run multi-site schemes, ride Vespas across Nadia Union, set up stakeouts, execute phone stings, bluff at the Notice Board, and stage dramatic sunset cash dashes without feeling rushed.
+The match length is extended from the older 12-minute prototype to **exactly 15:00 minutes (900 seconds)** so all five players have generous breathing room to run multi-site schemes, ride Vespas across the village, set up stakeouts, execute phone stings, bluff at the Notice Board, and stage dramatic sunset cash dashes without feeling rushed.
 
 ```mermaid
 flowchart LR
@@ -166,7 +166,7 @@ flowchart LR
 | **Day 1** | `0:00 – 4:40` | **30%** of Hidden Match Pool | **Calm Village Morning** (`1.0×` market & clinic demand) | Bridge Stage 1 (Foundations & South/North Piers `BR1–BR2`) opens. Clinic Main Building & Village Haat open at baseline rates. Wholesaler may hire Constructor to construct the **Secret Backroom Shed**. |
 | **Day 2** | `4:40 – 9:20` | **30%** of Hidden Match Pool | **Haat Day & Monsoon Rain** (`1.25×` market & clinic patient flow; muddy dirt paths slow wheelbarrows & add Vespa drift) | Crowded Village Haat with +40% NPC villager foot traffic (higher witness risk + richer sales!). Bridge Stage 2 (Center Span & North Pier `BR3–BR4`) opens. Clinic Officer may hire Constructor to build the **VIP Clinic Ward**. Random Daily Event fires. |
 | **Day 3** | `9:20 – 14:00` | **40%** of Hidden Match Pool | **Opening Day Eve Sprint** (`1.5×` scam payouts & urgent construction deadlines) | Bridge Stage 3 (Final Deck, Approaches & Mandatory Plaster Finish `BR5`) must be completed. Final Chairman Village Upgrade ribbon-cutting! High-stakes Reporter ambush window as crooks rush to launder/bank their largest hauls. |
-| **Opening Day Bridge Test** | `14:00 – 14:30` | Finale Resolution | **Ceremonial Truck Crossing** (Cinematic multi-angle camera lock on `B05`) | At `14:00`, a heavily loaded yellow Bangladeshi cargo lorry drives onto the Village Bridge (`BR1 -> BR5`). **If Bridge Strength `≥ 60%`**: Bridge holds firm; villagers cheer; Constructor & Chairman earn a **+15% Reputation Bonus** into their Hidden Stash! **If Bridge Strength `< 60%`**: Bridge cracks, wobbles, and **collapses like a biscuit** into River Ichamati (slapstick splash + dust cloud); Constructor & Chairman suffer a **-25% Scandal Fine** from their Stash! (If `< 35%`, collapse begins catastrophically on Pier 2!). |
+| **Opening Day Bridge Test** | `14:00 – 14:30` | Finale Resolution | **Ceremonial Truck Crossing** (Cinematic multi-angle camera lock on `B05`) | At `14:00`, a heavily loaded yellow Bangladeshi cargo lorry drives onto the Village Bridge (`BR1 -> BR5`). **If Bridge Strength `≥ 60%`**: Bridge holds firm; villagers cheer; Constructor & Chairman earn a **+15% Reputation Bonus** into their Hidden Stash! **If Bridge Strength `< 60%`**: Bridge cracks, wobbles, and **collapses like a biscuit** into Village River (slapstick splash + dust cloud); Constructor & Chairman suffer a **-25% Scandal Fine** from their Stash! (If `< 35%`, collapse begins catastrophically on Pier 2!). |
 | **Judgment Day Tally & Podium** | `14:30 – 15:00` | Final Database Sync | **Scoreboard, Awards & Titles** | All Hidden Stashes unsealed; Exposé Meter & Credibility tallied; **Corruption Score** calculated; Judgment Day Titles awarded; Final SQL Checkpoint updates `MATCH`, `ROUND`, `JOINS`, and `PLAYER`. |
 
 ---
@@ -179,9 +179,9 @@ At `0:00` (match start), the authoritative match server rolls a secret randomize
 - **Dynamic Scaling Multiplier (`treasury_scale_multiplier`):** Computed once at match start as `treasury_total / 500000.0` (yielding `0.60×` in a Tight Budget match up to `1.60×` in a Mega Development Package match).
 - **What Scales Proportionally:** Daily grant tranches (`Day 1: 30%`, `Day 2: 30%`, `Day 3: 40%`), official material costs, market stall base profits, and project invoice baselines multiply by `treasury_scale_multiplier`, preventing players from ever memorizing static spreadsheets!
 - **Secret Treasury Ledger Access:** **ONLY the Local Chairman** can inspect the exact `treasury_total` inside the Union Treasury Ledger (`B01` / `B02`). All other players hear only the Morning Radio tier announcement:
-  - `300,000 – 449,999 BDT` -> *"Tight austerity season in Nadia Union — stretch every brick!"*
+  - `300,000 – 449,999 BDT` -> *"Tight austerity season in the village — stretch every brick!"*
   - `450,000 – 649,999 BDT` -> *"Standard Union Development Tranche approved by Dhaka!"*
-  - `650,000 – 800,000 BDT` -> *"MEGA DEVELOPMENT PACKAGE! Rivers of Taka flowing into Nadia Union!"*
+  - `650,000 – 800,000 BDT` -> *"MEGA DEVELOPMENT PACKAGE! Rivers of Taka flowing into Village_Map_corruption!"*
 
 ### Chairman's Grant Skim Slider (`0% – 70%`) & Bazaar Tax Percentage (`0% – 70%`)
 Before signing the daily **Bridge Grant** (to Constructor) and **Health Grant** (to Clinic Worker), and setting the **Bazaar Tax %** (auto-deducted from Wholesaler stall revenue), the Chairman slides their cut between `0%` and `70%`. A **Hard Floor of `30%`** ensures no worker is ever soft-locked with `0 BDT`.
@@ -224,7 +224,7 @@ One random event rolls at the start of each Day (enabled/disabled by `GAME_ADMIN
 ## 3.4 Game Modes, Win Conditions & Scoring Formulas
 
 ### Mode A: 5-Player Solo Mode (`SOLO_5P`)
-- **Cast:** 4 Crooks (**Politician/Chairman**, **Construction Worker**, **Wholesaler**, **Clinic Worker**) vs. 1 **News Reporter** in one instance of Nadia Union. (Supports `1–4` human players + AI bots in **Solo Practice / Custom Match** so the game is always playable and demo-ready for CSE370 viva!)
+- **Cast:** 4 Crooks (**Politician/Chairman**, **Construction Worker**, **Wholesaler**, **Clinic Worker**) vs. 1 **News Reporter** in one instance of the village. (Supports `1–4` human players + AI bots in **Solo Practice / Custom Match** so the game is always playable and demo-ready for CSE370 viva!)
 - **How Anyone Wins (Solo Mode):**
   1. **News Reporter — Immediate Truth Victory:** Wins *immediately* mid-match upon reaching **`100% Exposé Meter`** (requires **5 verified Breaking News busts** across **at least 3 different crooks**, with `Press Credibility ≥ 50%`) before `14:00`!
   2. **Crook Victory (or Shadow Extortion Reporter Victory):** If the Reporter does not hit `100%` Exposé before Opening Day resolves (`14:30`), every player's **Final Corruption Score** is calculated:
@@ -235,7 +235,7 @@ One random event rolls at the start of each Day (enabled/disabled by `GAME_ADMIN
      - **Tie-Breaker:** (1) Fewest times busted by Reporter/Police -> (2) Lowest final `heat` -> (3) Earliest last stash timestamp.
 
 ### Mode B: 5v5 Cross-Village "Away Reporter" Team Mode (`TEAM_5V5`)
-- **Simultaneous Dual-Village Architecture:** Two identical instances of Nadia Union run concurrently (`Village A` and `Village B`) on the same 15:00 clock:
+- **Simultaneous Dual-Village Architecture:** Two identical instances of the village run concurrently (`Village A` and `Village B`) on the same 15:00 clock:
   - **Village A:** Hosts **Team A's 4 Crooks** + **Team B's 1 Away Reporter**.
   - **Village B:** Hosts **Team B's 4 Crooks** + **Team A's 1 Away Reporter**.
   - Every single one of the 10 players stays 100% active at all times!
@@ -245,7 +245,7 @@ One random event rolls at the start of each Day (enabled/disabled by `GAME_ADMIN
 - **Team Win Condition:** After both bridges undergo the Opening Day Truck Test (`14:00–14:30`), the team with the highest `TEAM.vault_cash` wins!
 
 ### Judgment Day Titles (Awarded Automatically & Saved to Player Profile)
-- **Mastermind of Nadia Union** — Overall Match Winner (`final_rank = 1`).
+- **Mastermind of the village** — Overall Match Winner (`final_rank = 1`).
 - **The Bamboo Architect** — Constructor who passed Opening Day (`≥ 60%`) while sneaking at least 1 bamboo section past the Reporter!
 - **Biscuit Bridge Legend** — Constructor or Chairman whose bridge collapsed catastrophically (`< 35%`) during the Opening Day truck crossing.
 - **Ghost Baron** — Crook who finished with `0` busts and `< 25%` final Heat.
@@ -319,7 +319,7 @@ Every one of the four Crook roles is tuned so a skilled player executing honest 
 # PART V — Core Shared Gameplay Systems (Button Phone, Witness Stealth & Gossip, Heat/Raids, Stashes & Vespa Vehicles)
 
 ## 5.1 The Analog Button Phone (Feature Phone) System
-Every single one of the 5 playable roles in Nadia Union carries an indestructible physical-keypad feature phone (classic Nokia-style handset). It serves as the unified diegetic communication, economy, stealth-evidence, and whistleblowing hub.
+Every single one of the 5 playable roles in the village carries an indestructible physical-keypad feature phone (classic Nokia-style handset). It serves as the unified diegetic communication, economy, stealth-evidence, and whistleblowing hub.
 
 ### Universal Phone Capabilities
 | Feature / App | Keybind | Gameplay Function | Evidence / Stealth Liability |
@@ -337,7 +337,7 @@ Every single one of the 5 playable roles in Nadia Union carries an indestructibl
 
 ## 5.2 Witness Sight & Bad Experience Gossip System (Zero Random Chatter)
 
-Villagers in Nadia Union **never** spam unprompted gossip. The village remains peaceful unless a crook slips up and activates one of **two strict deterministic triggers**:
+Villagers in the village **never** spam unprompted gossip. The village remains peaceful unless a crook slips up and activates one of **two strict deterministic triggers**:
 
 ### Trigger A — Direct Sight ("Caught in the Act")
 Implemented in Godot via a lightweight, beginner-friendly 3-step check inside the NPC villager controller (`scripts/npc_villager_witness.gd`):
@@ -397,7 +397,7 @@ Four drivable vintage teal **Vespa Scooters** (`assets/models_3d/vehicles/vespa_
 | Parameter | Value | Gameplay Behavior & Comic Polish |
 | :--- | :--- | :--- |
 | **Mount / Dismount** | Press `E` within `2.2m` | Smooth `0.6s` hop-on animation; player sits upright with hands gripping handlebars. Any player may borrow any unattended Vespa! |
-| **Top Speed / Acceleration** | `13.5 m/s` on brick roads (`9.5 m/s` on dirt trails) | Doubles traversal speed (`3.5×` walk speed, `2.1×` sprint speed), letting the Reporter intercept across River Ichamati in `~12 seconds` or crooks race to Hidden Stashes during the 40s Sunset Dash! |
+| **Top Speed / Acceleration** | `13.5 m/s` on brick roads (`9.5 m/s` on dirt trails) | Doubles traversal speed (`3.5×` walk speed, `2.1×` sprint speed), letting the Reporter intercept across Village River in `~12 seconds` or crooks race to Hidden Stashes during the 40s Sunset Dash! |
 | **Carry Restriction** | Pockets & Small Props ONLY | Players **cannot** drive a Vespa while pushing a Wheelbarrow, Handcart, or carrying heavy shoulder loads (cement bag / rebar bundle / bamboo bundle / heavy laundry hamper) — keeps hauling high-tension! |
 | **Audio & Visual Stealth Tell** | Classic 2-stroke *"putt-putt-BRAAAP!"* engine (`22m` hearing radius) + pale exhaust puff VFX | High visibility and loud engine sound immediately alert nearby players & Checkpost guards; horn (`H`) makes villagers jump aside comically! |
 | **Monsoon Day 2 Physics** | `-20%` traction on wet dirt backpaths | Tight turns on muddy Day 2 trails trigger hilarious mild rear-wheel fishtail skids kicking up mud droplets! |
@@ -422,7 +422,7 @@ Four drivable vintage teal **Vespa Scooters** (`assets/models_3d/vehicles/vespa_
 ## 6.2 Role Overview, Core Fantasy & Tension
 - **Role Name:** Politician (Local Union Parishad Chairman / Neta / VIP)
 - **Primary Hubs:** Union Parishad Complex — Chairman's Office (`B01`), Govt Treasury Vault (`B02`), VIP Fish Pond (`B03`), Welcome Gate & Notice Board Plaza (`B04`).
-- **Core Fantasy:** You are the undisputed political patron of Nadia Union. Every Taka of government development funding for the Village Bridge, VIP Clinic Ward, and Union Health Clinic flows through your official rubber stamp and signature. You never touch a trowel, carry bricks, or inhale cement dust. Instead, you secretly drag the Skim Slider on daily grants, squeeze Bazaar Tax from the Wholesaler, order oversized ceremonial Village Upgrades while secretly funding tiny waist-high versions, alter chalk numbers on the Clinic Expense Board, funnel physical dirty cash through your private **VIP Fish Pond Laundromat**, buy off Police Auditors and Reporters, and ruthlessly plant contraband to frame Construction Workers when scandals erupt!
+- **Core Fantasy:** You are the undisputed political patron of the village. Every Taka of government development funding for the Village Bridge, VIP Clinic Ward, and Union Health Clinic flows through your official rubber stamp and signature. You never touch a trowel, carry bricks, or inhale cement dust. Instead, you secretly drag the Skim Slider on daily grants, squeeze Bazaar Tax from the Wholesaler, order oversized ceremonial Village Upgrades while secretly funding tiny waist-high versions, alter chalk numbers on the Clinic Expense Board, funnel physical dirty cash through your private **VIP Fish Pond Laundromat**, buy off Police Auditors and Reporters, and ruthlessly plant contraband to frame Construction Workers when scandals erupt!
 - **Core Tension:** **Public Approval (`≥ 55%` Electoral Survival)** vs. **Personal Greed (Skimmed Taka & Laundered Wealth)** vs. **Scandal & Police Audit Exposure (`0–100%`)**. Starving sites degrades bridge strength and causes clinic riots; allocating `100%` honestly keeps approval high but leaves your vault empty!
 - **Win / Progression Goals:** Amass top clean laundered Taka in the VIP Fish Pond safe (`S01`, base target `200,000 BDT × scale`), maintain Public Approval above `55%`, keep Scandal below `85%`, and survive Opening Day without bridge collapse penalties or Police Unfair-Cut busts.
 
@@ -567,7 +567,7 @@ var current_scapegoat_target_player_id = -1 # Targeted subordinate for planted c
 - **Role Name:** Construction Worker / Constructor (*Nirman Shromik / Mistri*)
 - **Primary Hubs:** Village Bridge (`B05`), Material Supply Depot (`B06`), Cement Mixers & Rebar Yard (`B07`), Tool & Plastering Shed (`B08`), Scrap Dealer Yard (`B09`), Bamboo Harvest Grove (`B10`), plus side sites: VIP Clinic Ward (`B20`), Secret Backroom Shed (`B12`), Chairman's Daily Upgrade (`B04`/`B03`), and Village Road Pothole Patches!
 - **Why 5 Active Job Sites Matter:** Working across 5 distinct build sites guarantees the News Reporter can never win cheaply by camping solely at the Village Bridge!
-- **Core Fantasy:** You are the hands on the ground building Nadia Union's marquee infrastructure. Underpaid on paper and squeezed by the Chairman's Skim Slider, you are surrounded by high-value steel rebar, Portland cement, and tools. Choose your strategy every Day: honest master craftsman, stealth steel thief (*Ghost Supply*), paid saboteur substituting grey-painted green bamboo inside bridge piers, or a ruthless double-agent snitching on your own conspirators!
+- **Core Fantasy:** You are the hands on the ground building the Village's marquee infrastructure. Underpaid on paper and squeezed by the Chairman's Skim Slider, you are surrounded by high-value steel rebar, Portland cement, and tools. Choose your strategy every Day: honest master craftsman, stealth steel thief (*Ghost Supply*), paid saboteur substituting grey-painted green bamboo inside bridge piers, or a ruthless double-agent snitching on your own conspirators!
 - **Core Tension:** **Time & Grant Budget** vs. **Bridge Structural Integrity (`≥ 60%` for Opening Day Bonus; `< 35%` catastrophic collapse!)** vs. **Personal Taka Greed** vs. **Reporter Tap Hammer & Police Checkpost Suspicion**.
 
 ## 7.3 Material Carrying, Inventory Rules & 4 Resource Nodes
@@ -718,8 +718,8 @@ var is_plaster_chipped_exposed = false        # True for 15s when Reporter Tap H
 
 ## 8.2 Role Overview, Core Fantasy & Dual Market+Supply Domain
 - **Role Name:** Wholesaler (*Paikari Byabshayi* / Material Supplier & Syndicate Broker)
-- **Primary Hubs:** Village Haat & Marketplace — Wholesaler's Main Stall (`B11`), Secret Backroom Shed (`B12`), Rice & Onion Warehouse (`B13`), Wholesaler's Station & Weighing Station (`B14`), Fish & Vegetable Stalls (`B15`), Bazaar Management Office (`B16`), Village Tea Stall (`B17`), PLUS Material Supply Depot (`B06`) & Scrap Dealer Yard Jetty (`B09`) across River Ichamati!
-- **Core Fantasy:** You are both the **Village Haat Marketplace Boss** AND the **Construction Material Supply-Chain Kingpin** of Nadia Union. Every sack of rice, onion, milk can, cooking oil bottle, 50kg bag of Portland cement, and bundle of steel rebar passes through your scales, chalk price boards, and carbon delivery *challans*. Decide between honest wholesale trading OR running an audacious multi-layered supply racket: hiring the Constructor to erect a **Secret Backroom Shed (`B12`)** to hoard sacks and triple Haat prices, mixing white pebbles/sand into rice, diluting milk cans with drum water, snapping a hidden **Red Magnet** under platform scales (`1 kg -> 600g`), slicing 50kg cement bags to blend in stone ash and resealing them with a curved needle, wire-brushing & grey-painting rusty scrap iron rods with fake `GRADE-60` stencils, billing phantom *Ghost Challan* deliveries, reselling stolen Clinic medicine crates, and running the **Infinite Double-Dip Rebar Loop**!
+- **Primary Hubs:** Village Haat & Marketplace — Wholesaler's Main Stall (`B11`), Secret Backroom Shed (`B12`), Rice & Onion Warehouse (`B13`), Wholesaler's Station & Weighing Station (`B14`), Fish & Vegetable Stalls (`B15`), Bazaar Management Office (`B16`), Village Tea Stall (`B17`), PLUS Material Supply Depot (`B06`) & Scrap Dealer Yard Jetty (`B09`) across Village River!
+- **Core Fantasy:** You are both the **Village Haat Marketplace Boss** AND the **Construction Material Supply-Chain Kingpin** of the village. Every sack of rice, onion, milk can, cooking oil bottle, 50kg bag of Portland cement, and bundle of steel rebar passes through your scales, chalk price boards, and carbon delivery *challans*. Decide between honest wholesale trading OR running an audacious multi-layered supply racket: hiring the Constructor to erect a **Secret Backroom Shed (`B12`)** to hoard sacks and triple Haat prices, mixing white pebbles/sand into rice, diluting milk cans with drum water, snapping a hidden **Red Magnet** under platform scales (`1 kg -> 600g`), slicing 50kg cement bags to blend in stone ash and resealing them with a curved needle, wire-brushing & grey-painting rusty scrap iron rods with fake `GRADE-60` stencils, billing phantom *Ghost Challan* deliveries, reselling stolen Clinic medicine crates, and running the **Infinite Double-Dip Rebar Loop**!
 - **Core Tension:** **Massive Profit Margin** vs. **Bazaar Tax Squeeze (from Chairman)** vs. **Reporter Pocket Scale / Stock Audit Exposure**.
 
 ## 8.3 Wholesaler's Button Phone & Diegetic Calculator
@@ -812,7 +812,7 @@ var saved_carbon_copy_leverage_items = []
 ## 9.2 Role Overview, Core Fantasy & Medical Tension
 - **Role Name:** Clinic Worker / Village Clinic Officer (*Compounder* / Community Health Assistant)
 - **Primary Hubs:** Union Health Clinic Complex — Clinic Main Building (`B18`), Medicine Storage Shed (`B19`), VIP Clinic Ward (`B20`), Waiting Area, Ticket Counter, Water-Syrup Tent & Clinic Expense Board (`B21`), plus Tube Well (`P_TW2`) and East Village Homesteads (`B26A` Stash `S04`).
-- **Core Fantasy:** You hold the keys to Nadia Union's health, worker stamina, and free government medicine supply. Construction Workers rely on your ORS saline and emergency bandaging; villagers queue for fever syrup; the Chairman needs your signature on the inflated Clinic Expense Board. Decide whether to be a beloved rural healer OR a slick medical hustler: siphoning pure government syrup to sell at the jetty while refilling the public cooler with red-dyed sugar-water, scraping expiry dates off blister foil with a razor blade, swapping real antibiotics for white chalk/candy pills, hiring 3 healthy villagers to fake-cough in the waiting room to trigger an **Emergency Surge Grant**, padding the Patient Intake Register with Ghost Patients using alternating blue/black pens, charging illegal `50–150 BDT` fees for free government care, overbilling `200 BDT` pillows as `20,000 BDT` on the Expense Board, renting unfinished VIP Clinic Ward beds as hideouts for wanted workers, and smuggling "NOT FOR SALE" medicine crates beneath dirty bedsheets in a laundry hamper!
+- **Core Fantasy:** You hold the keys to the Village's health, worker stamina, and free government medicine supply. Construction Workers rely on your ORS saline and emergency bandaging; villagers queue for fever syrup; the Chairman needs your signature on the inflated Clinic Expense Board. Decide whether to be a beloved rural healer OR a slick medical hustler: siphoning pure government syrup to sell at the jetty while refilling the public cooler with red-dyed sugar-water, scraping expiry dates off blister foil with a razor blade, swapping real antibiotics for white chalk/candy pills, hiring 3 healthy villagers to fake-cough in the waiting room to trigger an **Emergency Surge Grant**, padding the Patient Intake Register with Ghost Patients using alternating blue/black pens, charging illegal `50–150 BDT` fees for free government care, overbilling `200 BDT` pillows as `20,000 BDT` on the Expense Board, renting unfinished VIP Clinic Ward beds as hideouts for wanted workers, and smuggling "NOT FOR SALE" medicine crates beneath dirty bedsheets in a laundry hamper!
 - **Core Tension:** **Village Health Rating (`≥ 50%` Outbreak/Protest Survival)** vs. **Black-Market Medical Profit** vs. **Reporter Thermometer / Medical Audit Exposure**.
 
 ## 9.3 Clinic Worker's Button Phone, Daily Loop & 4 Map Routes
@@ -887,7 +887,7 @@ var has_duplicate_doctor_seal = false
 ## 10.2 Role Overview, Dual Win Paths & Core Tension
 - **Role Name:** News Reporter (*Sangbadik* / District Correspondent & Anomaly Hunter)
 - **Primary Hub:** Reporter Press Tent (`B23`), Notice Board Plaza (`B04`), Village Tea Stall Gossip Hub (`B17`), and roaming all 5 village zones (with Press Vespa `V02` parked right outside `B23`!).
-- **Core Fantasy:** Armed with a 4-Tool Inspection Kit, keypad button phone, disguise toggle, and manual broadsheet printing desk, you wield Nadia Union's deadliest weapon: **Public Exposure**. Follow villager Tea Stall gossip, inspect suspicious bridges with your Tap Hammer, weigh Haat bags with your Pocket Scale, take clinic patients' temperatures with your Thermometer, cross-check inflated Notice Boards, ambush suspects with a live microphone — and at your Press Tent Layout Desk choose your moral destiny:
+- **Core Fantasy:** Armed with a 4-Tool Inspection Kit, keypad button phone, disguise toggle, and manual broadsheet printing desk, you wield the Village's deadliest weapon: **Public Exposure**. Follow villager Tea Stall gossip, inspect suspicious bridges with your Tap Hammer, weigh Haat bags with your Pocket Scale, take clinic patients' temperatures with your Thermometer, cross-check inflated Notice Boards, ambush suspects with a live microphone — and at your Press Tent Layout Desk choose your moral destiny:
   - **Path 1 — Fearless Truth-Seeker (Immediate Solo Victory):** Publish verified broadsheets (`Validity ≥ 80%`) -> pin on Notice Board Plaza (`B04`) / upload Breaking News -> hit **`100% Exposé Meter`** (5 verified busts across `≥ 3` different crooks, maintaining `Press Credibility ≥ 50%`) to **WIN IMMEDIATELY** before `14:00`!
   - **Path 2 — "Catch-and-Kill" Shadow Extortionist:** Summon the caught crook to a secluded spot, present the verified proof sheet on the **Extortion Leverage Slider (`1,500–5,000 BDT`)**, collect physical hush money, and burn the negatives in a tin ashtray (`Anim_Burn_Proof_Lighter`)! Compete directly on Hidden Stash Wealth at `15:00`!
   - **Path 3 — Quiet Audit Handover:** Deliver evidence dossiers silently to an honest Auditor at Checkpost (`B22`) for a moderate clean bounty with zero public Retaliation Heat!
@@ -940,7 +940,7 @@ var printed_broadsheet_stories = []           # Ready to pin at Notice Board Pla
 
 # PART XI — Non-Player Characters (NPCs), AI Patrols & Opening Day Bridge Test Simulation
 
-To make Nadia Union feel alive while remaining beginner-simple to program in Godot 4 (`NavigationAgent3D` + simple `if / elif` state machine), every NPC runs inside authoritative Server RAM with clean deterministic states:
+To make Village_Map_corruption feel alive while remaining beginner-simple to program in Godot 4 (`NavigationAgent3D` + simple `if / elif` state machine), every NPC runs inside authoritative Server RAM with clean deterministic states:
 
 ## 11.1 Complete NPC Cast & State Machines
 
@@ -951,14 +951,14 @@ To make Nadia Union feel alive while remaining beginner-simple to program in God
 | **Paid Fake Patients** | Up to `3` (hired by Clinic Worker) | Idle villagers near Waiting Area (`B21`). | `body_temperature_fahrenheit = 98.6`. **Hilarious AI Tell:** Coughs loudly ONLY while Clinic Worker is `< 5.0m` away; the moment Clinic Worker walks away, pulls out phone, stretches lazily, or munches *jhalmuri*! Panics and confesses if interviewed by Reporter! |
 | **Police Officer / District Auditor** | `2` (1 Checkpost Guard at `B22`, 1 Roaming Auditor) | Guard anchors **Police Checkpost (`B22`)** boom barrier across Main Brick Road; Roaming Auditor patrols `B22 -> B05 (Bridge) -> B06 (Depot) -> B14 (Haat Scale) -> B21 (Clinic Tent) -> B04 (Plaza)`. | Performs wheelbarrow/handcart/hamper inspections if target `heat > 25%` or on Surprise Audit Day; taste-tests Clinic syrup; weighs Depot/Haat scales; executes `10s` Audit Raid freezes when a worker files a verified **Unfair Cut / Tax Snitch** or Reporter pins an `80%+` Exposé; accepts calibrated bribes unless principled! |
 | **Depot Inventory Clerk** | `1` | Stationary behind Material Supply Depot counter (`B06`). | Unlocks legit steel/cement/brick pallets on sign-out (`E`); accepts `400–1,000 BDT` bribes to co-sign Ghost Challans and cover missing stock — refuses if `heat > 70%`! |
-| **Scrap Dealer & Riverboat Boatman** | `2` (`1` Yard Scale Boss + `1` Boat Captain) | Stationary at **Scrap Dealer Yard (`B09`)** & motorized wooden cargo barge docking every `90 seconds` on River Ichamati (`X=+82, Z=-34`). | Buys stolen steel (`1,200 BDT`), cement (`450 BDT`), tools (`700 BDT`), and stolen government antibiotics (`1,200–2,500 BDT`) for untraceable cash; sells black-market upgrades (Pneumatic Tires, Burner SIMs, Magnets, Telephoto Lens, Dye/Stamp Kits). Boatman flees downstream if Police sirens approach within `25m`! |
-| **Tea Stall Vendor & Ferry Boatman** | `2` | Village Tea Stall (`B17`) & Nadia Ferry Ghat (`B24`). | Tea Vendor sells `50–150 BDT` stamina tea/snacks & acts as Gossip Hub anchor. Ferry Boatman ferries any player (even with a wheelbarrow!) across River Ichamati between `(-56, -22)` and `(-52, -40)` in `6.0 seconds` for `50 BDT`, bypassing the Police Checkpost! |
+| **Scrap Dealer & Riverboat Boatman** | `2` (`1` Yard Scale Boss + `1` Boat Captain) | Stationary at **Scrap Dealer Yard (`B09`)** & motorized wooden cargo barge docking every `90 seconds` on Village River (`X=+82, Z=-34`). | Buys stolen steel (`1,200 BDT`), cement (`450 BDT`), tools (`700 BDT`), and stolen government antibiotics (`1,200–2,500 BDT`) for untraceable cash; sells black-market upgrades (Pneumatic Tires, Burner SIMs, Magnets, Telephoto Lens, Dye/Stamp Kits). Boatman flees downstream if Police sirens approach within `25m`! |
+| **Tea Stall Vendor & Ferry Boatman** | `2` | Village Tea Stall (`B17`) & Village Ferry Ghat (`B24`). | Tea Vendor sells `50–150 BDT` stamina tea/snacks & acts as Gossip Hub anchor. Ferry Boatman ferries any player (even with a wheelbarrow!) across Village River between `(-56, -22)` and `(-52, -40)` in `6.0 seconds` for `50 BDT`, bypassing the Police Checkpost! |
 
 ## 11.2 Opening Day Loaded Cargo Truck Bridge Test (`14:00 – 14:30`)
 At exactly `14:00` (`840.0 seconds`), the village siren sounds, all players are smoothly transitioned to spectator cameras overlooking **Village Bridge (`B05`)**, and an overloaded bright-yellow Bangladeshi cargo truck spawns on the South Approach (`X=-4, Z=+4`) driving North across sections `BR1 -> BR2 -> BR3 -> BR4 -> BR5`:
 - Compute `average_bridge_strength = (integrity_BR1 + integrity_BR2 + integrity_BR3 + integrity_BR4 + integrity_BR5) / 5.0`.
 - **Outcome 1 — Bridge Survives (`average_bridge_strength >= 60.0`):** Truck rumbles heroically across with minor comic suspension bounce; villagers wave Bangladesh flags and erupt in cheers! Both **Construction Worker** and **Politician (Chairman)** earn **`+15%` Reputation Bonus** added straight to their Hidden Stash!
-- **Outcome 2 — Biscuit Collapse (`average_bridge_strength < 60.0`):** As the truck reaches the first compromised bamboo/watered section (`BR2` or `BR3`), the plaster bursts into a huge comic grey dust cloud, bright green bamboo poles snap visibly outward like toothpicks, the concrete slab cracks in half, and the truck splashes harmlessly into River Ichamati with giant rubber ducks & floating melons! Both **Construction Worker** and **Chairman** suffer a **`-25%` Scandal Fine** deducted from their Hidden Stash!
+- **Outcome 2 — Biscuit Collapse (`average_bridge_strength < 60.0`):** As the truck reaches the first compromised bamboo/watered section (`BR2` or `BR3`), the plaster bursts into a huge comic grey dust cloud, bright green bamboo poles snap visibly outward like toothpicks, the concrete slab cracks in half, and the truck splashes harmlessly into Village River with giant rubber ducks & floating melons! Both **Construction Worker** and **Chairman** suffer a **`-25%` Scandal Fine** deducted from their Hidden Stash!
 
 ---
 
@@ -969,35 +969,35 @@ At exactly `14:00` (`840.0 seconds`), the village siren sounds, all players are 
 Every coordinate in Godot 4 (`1 unit = 1.0 meter`, `Y-up`, `-Z = North`, `+X = East`) maps 1:1 to our programmatic architectural blueprint — eliminating all spatial guesswork from the original AI concept map!
 
 ### Master Architectural Top-Down Blueprint (GTA Vice City Cartographic Style — True 90° Oriented Masterplan)
-![Master Architectural Top-Down Map](../maps/river_ichamati_master_architectural_map.png)
+![Master Architectural Top-Down Map](../maps/village_master_architectural_map.png)
 
 ### Original AI Concept Map, OpenCV 1:1 Trace Verification Overlay & GTA Vice City HUD Radar
-| Original Visual Concept Reference (`maps/river_ichamati_ai_concept_map.jpeg`) | OpenCV 1:1 Pixel-Traced Verification Overlay (`maps/river_ichamati_trace_overlay.png`) | Clean In-Game GTA Vice City Radar (`maps/river_ichamati_minimap_vice_city.png`) |
+| Original Visual Concept Reference (`maps/village_ai_concept_map.jpeg`) | OpenCV 1:1 Pixel-Traced Verification Overlay (`maps/village_trace_overlay.png`) | Clean In-Game GTA Vice City Radar (`maps/village_minimap_vice_city.png`) |
 | :---: | :---: | :---: |
-| ![AI Concept Map](../maps/river_ichamati_ai_concept_map.jpeg) | ![OpenCV Trace Overlay](../maps/river_ichamati_trace_overlay.png) | ![Vice City Minimap](../maps/river_ichamati_minimap_vice_city.png) |
+| ![AI Concept Map](../maps/village_ai_concept_map.jpeg) | ![OpenCV Trace Overlay](../maps/village_trace_overlay.png) | ![Vice City Minimap](../maps/village_minimap_vice_city.png) |
 
 ### Interactive & Machine-Readable Map Deliverables
-- **Interactive Offline Browser Map Viewer (with Live AI Map Opacity Slider!):** [`maps/river_ichamati_interactive_map.html`](../maps/river_ichamati_interactive_map.html) — Open in any browser to toggle Terrain/Forests/Water, Roads & Open Courtyard Plazas, Fences/Walls, Hero Trees, Oriented Buildings (`1–28` with front-facing arrows), Vespas/Props/Stashes, Metric Grid, and click any pin for exact Godot `(X, Z)` coordinates and facing compass direction!
-- **OpenCV 1:1 Verification Overlay:** [`maps/river_ichamati_trace_overlay.png`](../maps/river_ichamati_trace_overlay.png)
-- **Scalable Vector Blueprint:** [`maps/river_ichamati_master_architectural_map.svg`](../maps/river_ichamati_master_architectural_map.svg)
+- **Interactive Offline Browser Map Viewer (with Live AI Map Opacity Slider!):** [`maps/village_interactive_map.html`](../maps/village_interactive_map.html) — Open in any browser to toggle Terrain/Forests/Water, Roads & Open Courtyard Plazas, Fences/Walls, Hero Trees, Oriented Buildings (`1–28` with front-facing arrows), Vespas/Props/Stashes, Metric Grid, and click any pin for exact Godot `(X, Z)` coordinates and facing compass direction!
+- **OpenCV 1:1 Verification Overlay:** [`maps/village_trace_overlay.png`](../maps/village_trace_overlay.png)
+- **Scalable Vector Blueprint:** [`maps/village_master_architectural_map.svg`](../maps/village_master_architectural_map.svg)
 - **Exact Godot JSON Coordinate Loader:** [`maps/map_blueprint_coordinates.json`](../maps/map_blueprint_coordinates.json) — Godot world generator scripts parse this JSON directly to spawn every shoreline, road spline, courtyard plaza, fence collider, oriented building (with `rot` & `facing_direction`), tree, Vespa, Tube Well, and stash at exact 1:1 coordinates!
 
 ---
 
 ## 12.2 World Metric Specifications, Exact 90° Compound Orientations, All 6 Water Bodies & 16-Road Network
 
-- **Total Playable Village Area (True 90° Orthographic Site Plan — Both North & South Banks of River Ichamati):** **`380m (East–West: X = -190m to +190m)` × `230m (North–South: Z = -115m to +115m)`** (`8.74 hectares`).
+- **Total Playable Village Area (True 90° Orthographic Site Plan — Both North & South Banks of Village River):** **`380m (East–West: X = -190m to +190m)` × `230m (North–South: Z = -115m to +115m)`** (`8.74 hectares`).
 - **Mathematical Zero-Collision Guarantee (SAT Verified):**
   - **42 total oriented structures** (Pins `1–28`, including `5` individual central Haat canopies `B15T1–T5`, `5` South Homesteads `B25A–E`, `6` East Homesteads `B26A–F`, and the North Bank Boatman's Hut `B27`).
   - Minimum Building-to-Building clearance = **`≥ 3.5m`** for solid buildings (`3.48m` between central market tent aisles) — **`0` overlaps!**
   - Building-to-Road & Building-to-Water setbacks verified via Separating Axis Theorem (SAT) — **`0` road/water collisions** (`Bridge B05`, `Ferry Docks B24`, `Twin Scrap Jetties B09`, and `Welcome Gate Arch B04` intentionally span/dock cleanly).
   - Curated Landscape Trees = **`0` trees inside buildings, roads, or water**!
 - **Exact 90° Compound Architecture & Marked Front Facades (Yellow Porch Bar + Pink Directional Arrow):**
-  - **Village Haat (`-28°` local compound frame):** Crisp 4-sided courtyard where the entrance road (`R05`) & ferry road (`R06`) flare seamlessly into the central market square (`PL_HAAT`). `Secret Backroom Shed (B12)` & `Wholesaler's Main Stall (B11)` sit side-by-side with a gap along the NW edge (**Face SE**); `90°` perpendicular on the SW edge sit `Rice & Onion Warehouse (B13)` & `Fish & Vegetable Shop (B15B)` with a gap (**Face NE**); `90°` perpendicular across the plaza on the NE edge sit `Wholesaler's Station (B14A)` & `Weighing Station (B14B)` (**Face SW**); `90°` perpendicular on the SE edge sit `Bazaar Management Office (B16)` & `Village Tea Stall (B17)` straddling the gateway (**Face NW toward the market courtyard & River Ichamati**). Centered inside the plaza are **EXACTLY `3` tents (SW row: cyan, yellow, red) + `2` tents (NE row: blue, green) = `5` colorful canopies**.
-  - **Construction Base (North Bank, `-24°` local frame):** Access road (`R02`) flares seamlessly into the open central work yard (`PL_CONST`). `Material Supply Depot (B06)` along the NW tin fence (**Faces SE**) sits `90°` perpendicular to `Tool & Plastering Shed (B08)` along the NE fence (**Faces SW**) and `Scrap Dealer Yard (B09)` in the SE corner (**Faces SW** into the yard, with **Twin Timber Jetties** extending south through a real dock gate into River Ichamati). `Cement Mixers & Rebar Yard (B07)` anchors center-SW; `Bamboo Harvest Grove & Shed (B10)` sits outside the East tin fence (**Faces W**).
+  - **Village Haat (`-28°` local compound frame):** Crisp 4-sided courtyard where the entrance road (`R05`) & ferry road (`R06`) flare seamlessly into the central market square (`PL_HAAT`). `Secret Backroom Shed (B12)` & `Wholesaler's Main Stall (B11)` sit side-by-side with a gap along the NW edge (**Face SE**); `90°` perpendicular on the SW edge sit `Rice & Onion Warehouse (B13)` & `Fish & Vegetable Shop (B15B)` with a gap (**Face NE**); `90°` perpendicular across the plaza on the NE edge sit `Wholesaler's Station (B14A)` & `Weighing Station (B14B)` (**Face SW**); `90°` perpendicular on the SE edge sit `Bazaar Management Office (B16)` & `Village Tea Stall (B17)` straddling the gateway (**Face NW toward the market courtyard & Village River**). Centered inside the plaza are **EXACTLY `3` tents (SW row: cyan, yellow, red) + `2` tents (NE row: blue, green) = `5` colorful canopies**.
+  - **Construction Base (North Bank, `-24°` local frame):** Access road (`R02`) flares seamlessly into the open central work yard (`PL_CONST`). `Material Supply Depot (B06)` along the NW tin fence (**Faces SE**) sits `90°` perpendicular to `Tool & Plastering Shed (B08)` along the NE fence (**Faces SW**) and `Scrap Dealer Yard (B09)` in the SE corner (**Faces SW** into the yard, with **Twin Timber Jetties** extending south through a real dock gate into Village River). `Cement Mixers & Rebar Yard (B07)` anchors center-SW; `Bamboo Harvest Grove & Shed (B10)` sits outside the East tin fence (**Faces W**).
   - **Union Parishad Complex (South-Central, `-26°` local frame):** Enclosed by a red-brick wall (`F01A/B`) cleanly south-west of Main Brick Highway `R01`. Welcome Gate (`B04`) opens seamlessly into the flagpole plaza (`PL_UNION`). `Chairman's Office (B01)` along the NW wall (**Faces SE**) is `90°` perpendicular to `Govt Treasury Vault (B02)` along the NE wall (**Faces SW**) and the brick-walled `VIP Fish Pond (W05)` + `Pavilion (B03)` (**Faces NE**) along the SW wall.
-  - **Union Health Clinic (East Bank, `-26°` local frame):** Whitewashed wall (`F04A/B`) cleanly south of River Ichamati and north of `R10`. West Gate (`R11`) flares seamlessly into the Clinic open forecourt (`PL_CLINIC`). A true `90°` **L-Shaped `Clinic Main Building (B18)`** anchors the North corner (**Faces SE & SW**), `VIP Clinic Ward (B20)` sits along the East wing (**Faces SW**), `Medicine Storage Tent (B19)` sits along the West wall (**Faces NE**), and `Waiting Area, Syrup & Expense Board (B21)` sits along the SE wall (**Faces NW** toward Clinic Main).
-  - **South & East Village Homesteads (`B25A–E`, `B26A–F`) & North Bank (`B27`):** Authentic Bangladeshi *bari* clusters oriented at `90°` facing inward around shared central yards (`PL_SHOME`, `PL_EHOME`), plus `North Bank Boatman's Hut (B27)` (**Faces S** toward the North Ferry Dock & River Ichamati) alongside 3 NW terraced paddy fields (`P01`, `P02`, `P09`).
+  - **Union Health Clinic (East Bank, `-26°` local frame):** Whitewashed wall (`F04A/B`) cleanly south of Village River and north of `R10`. West Gate (`R11`) flares seamlessly into the Clinic open forecourt (`PL_CLINIC`). A true `90°` **L-Shaped `Clinic Main Building (B18)`** anchors the North corner (**Faces SE & SW**), `VIP Clinic Ward (B20)` sits along the East wing (**Faces SW**), `Medicine Storage Tent (B19)` sits along the West wall (**Faces NE**), and `Waiting Area, Syrup & Expense Board (B21)` sits along the SE wall (**Faces NW** toward Clinic Main).
+  - **South & East Village Homesteads (`B25A–E`, `B26A–F`) & North Bank (`B27`):** Authentic Bangladeshi *bari* clusters oriented at `90°` facing inward around shared central yards (`PL_SHOME`, `PL_EHOME`), plus `North Bank Boatman's Hut (B27)` (**Faces S** toward the North Ferry Dock & Village River) alongside 3 NW terraced paddy fields (`P01`, `P02`, `P09`).
 - **Seamless Road-to-Courtyard Plaza Flares:** Collector roads and all 6 courtyard plazas (`PL_HAAT`, `PL_CONST`, `PL_UNION`, `PL_CLINIC`, `PL_SHOME`, `PL_EHOME`) share unified dark road casings and identical surface fills so every road flares smoothly into its compound yard without squarish road end-caps or stray interior border lines.
 - **Tactical Reference Grid:** Columns **`A–H`** (`47.5m` per column) × Rows **`1–8`** (`28.75m` per row).
 - **GTA Vice City Cartographic Styling:** Inspired by Rockstar's official printed *Vice City Sights* poster map (retro pastel district parcels, luminous cerulean coastal water with pale yellow-sand beaches `#E8DFAC`, crisp pure-white black-outlined road network with seamlessly merged junctions & courtyard plazas, bold italic district banners) and official flat 2D Vice City in-game radar (neutral concrete-grey terrain, green woodland parks, white streets & yards, dark-slate architectural footprints, neon-pink radar border).
@@ -1006,7 +1006,7 @@ Every coordinate in Godot 4 (`1 unit = 1.0 meter`, `Y-up`, `-Z = North`, `+X = E
 ### All 6 OpenCV-Traced Water Bodies (`W01 – W06`) & 9 Agricultural Paddy Fields (`P01 – P09`)
 | ID | Name | Type & Elevation | Exact Map Location (Grid & Godot `X, Z`) | Architectural Bank & Shoreline Treatment |
 | :--- | :--- | :--- | :--- | :--- |
-| **`W01`** | **River Ichamati** | Navigable River (`Y = -2.2m`) | Enters West edge `(-160, -49..-32)` -> flows under angled Village Bridge `(-8, -21)` -> exits East edge `(+160, -33..-12)` | OpenCV-traced continuous curved shoreline with sandy mud banks, triple Vice City bathymetry depth contours, wooden jetties at Ferry Ghat (`B24`) & Scrap Yard (`B09`). |
+| **`W01`** | **Village River** | Navigable River (`Y = -2.2m`) | Enters West edge `(-160, -49..-32)` -> flows under angled Village Bridge `(-8, -21)` -> exits East edge `(+160, -33..-12)` | OpenCV-traced continuous curved shoreline with sandy mud banks, triple Vice City bathymetry depth contours, wooden jetties at Ferry Ghat (`B24`) & Scrap Yard (`B09`). |
 | **`W02`** | **NW Agricultural Pond** | Natural Oval Pond (`Y = -1.4m`) | Grid `C2/D2` · Center `(-38, -57)` | Earthen grass bank surrounded by paddies, Coconut palms & Bamboo clump, looped by NW Pond Road (`R03`). |
 | **`W03`** | **West Creek Pool** | Natural Creek Pond (`Y = -1.4m`) | Grid `A4/A5` · Center `(-151, -7)` | Far-west riverbank creek pool north of Secret Backroom Shed (`B12`) & West Haat Paddy (`P06`). |
 | **`W04`** | **SW Market Pond** | Natural Oval Pond (`Y = -1.4m`) | Grid `A6/A7` · Center `(-140, +45)` | Large village pond south-west of Rice & Onion Warehouse (`B13`), flanked by Route C stealth alley (`R15`). |
@@ -1038,14 +1038,14 @@ Every coordinate in Godot 4 (`1 unit = 1.0 meter`, `Y-up`, `-Z = North`, `+X = E
 
 ## 12.3 Complete Fence, Compound Wall & Line-of-Sight Specification (`F01 – F11`)
 
-Every single enclosure across Nadia Union is specified by exact **material, height, gameplay collision, and NPC Line-of-Sight (LOS) occlusion**:
+Every single enclosure across the village is specified by exact **material, height, gameplay collision, and NPC Line-of-Sight (LOS) occlusion**:
 
 | ID | Enclosure Name | Material & Visual Spec | Height | Blocks NPC LOS? | Gameplay & Stealth Function |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **`F01`** | **Union Parishad Compound Wall** | Weathered **Red-Brick Masonry Wall** with cream concrete pillar caps & brick coping | `1.8m` | **YES (Full Cover)** | Surrounds Chairman's Office, Treasury Vault & VIP Fish Pond; main entry via Welcome Gate (`B04`), plus low rear drainage gap for sneaky Reporter infiltration! |
 | **`F02`** | **Construction Depot Perimeter Fence** | Oxidized rusty **Corrugated Tin Sheets** bolted to timber posts | `2.0m` | **YES (Full Cover)** | Screens Material Supply Depot (`B06`) & Mixer Yard (`B07`) from road sightlines so workers & Wholesaler can dilute cement inside. |
 | **`F03`** | **Pryable Loose Tin Fence Panel** | Loose rusted tin sheet with protruding iron nails at `(X=+60..+67, Z=-88)` | `2.0m` | **YES (Until Pried)** | **Interactive Break-In Point!** Constructor/Wholesaler equips Crowbar (`Hold E`, 3-zone Tension QTE) to pry open silent stealth tunnel straight to Bamboo Grove (`B10`)! |
-| **`F04`** | **Scrap Dealer Yard Riverbank Fence** | **Timber Post & Split-Bamboo Rail Fence** | `1.3m` | Partial (Crouch hides) | Frames Scrap Dealer Yard (`B09`) facing River Ichamati while leaving wooden barge jetties open. |
+| **`F04`** | **Scrap Dealer Yard Riverbank Fence** | **Timber Post & Split-Bamboo Rail Fence** | `1.3m` | Partial (Crouch hides) | Frames Scrap Dealer Yard (`B09`) facing Village River while leaving wooden barge jetties open. |
 | **`F05`** | **Union Health Clinic Boundary Wall** | **Whitewashed Brick & Pillar Wall** (matching Clinic Main facade) | `1.5m` | **YES (Full Cover)** | Lines North & East clinic boundary along river & paddy fields; shields Clinic Worker's rear smuggler exit! |
 | **`F06`** | **Clinic South/West Wooden Picket Fence** | **Wooden Stake & Bamboo Picket Fence** | `1.2m` | No (Open view) | Defines Clinic Waiting Area forecourt while letting passersby see the Expense Board & Water-Syrup Tent (`B21`). |
 | **`F07`** | **Village Haat North Bamboo Fence** | **Woven Split-Bamboo Lattice Fence (*Bera*)** | `1.2m` | Partial (Crouch hides) | Borders back of Wholesaler's stalls & Secret Backroom Shed (`B12`) separating market from riverbank. |
@@ -1066,11 +1066,11 @@ Every single enclosure across Nadia Union is specified by exact **material, heig
 | `B02` | `2` | Govt Treasury Vault | সরকারী কোষাগার | `(+20.0, +56.6)` | `15.0 × 8.5 × 4.6m` | `+64°` (**Faces SW**) | Politician |
 | `B03` | `3` | VIP Fish Pond Pavilion | ভিআইপি মাছের পুকুর | `(-8.1, +88.1)` | `7.0 × 5.0 × 3.8m` | `-116°` (**Faces NE**) | Politician (`S01`) |
 | `B04` | `4` | Welcome Gate Arch & Plaza | স্বাগতম তোরণ ও নোটিশ বোর্ড | `(+21.5, +87.0)` | `9.5 × 4.0 × 5.2m` | `-26°` (**Faces SE**) | Shared Civic / Reporter |
-| `B05` | `5` | Village Bridge (5 Sections `BR1–BR5`) | নির্মাণাধীন নদীয়া কেন্দ্রীয় সেতু | `(-5.0, -26.0)` | `39.0 × 11.0 × 6.5m` | `-52°` (**Spans N–S**) | Constructor / All |
+| `B05` | `5` | Village Bridge (5 Sections `BR1–BR5`) | নির্মাণাধীন কেন্দ্রীয় গ্রাম সেতু | `(-5.0, -26.0)` | `39.0 × 11.0 × 6.5m` | `-52°` (**Spans N–S**) | Constructor / All |
 | `B06` | `6` | Material Supply Depot | উপাদান সরবরাহ ডিপো | `(+71.5, -83.7)` | `20.0 × 9.5 × 4.8m` | `-24°` (**Faces SE**) | Constructor / Wholesaler |
 | `B07` | `7` | Cement Mixers & Rebar Yard | সিমেন্ট মিক্সার ও রড ইয়ার্ড | `(+85.9, -56.2)` | `18.0 × 11.0 × 2.8m` | `-24°` (**Open Yard**) | Constructor |
 | `B08` | `8` | Tool & Plastering Shed | সরঞ্জাম ও প্লাস্টারিং শেড | `(+109.0, -92.7)` | `15.0 × 8.5 × 4.0m` | `+66°` (**Faces SW**) | Constructor / Wholesaler |
-| `B09` | `9` | Scrap Dealer Yard & Twin Jetties | নদীয়া ভাঙারি ইয়ার্ড | `(+118.6, -66.3)` | `13.0 × 8.5 × 4.2m` | `+66°` (**Faces SW**) | Wholesaler / Black Market |
+| `B09` | `9` | Scrap Dealer Yard & Twin Jetties | ভাঙারি ইয়ার্ড | `(+118.6, -66.3)` | `13.0 × 8.5 × 4.2m` | `+66°` (**Faces SW**) | Wholesaler / Black Market |
 | `B10` | `10` | Bamboo Harvest Grove & Shed | বাঁশ সংগ্রহ ও কাটিং শেড | `(+150.0, -74.0)` | `11.0 × 7.5 × 3.8m` | `+90°` (**Faces W**) | Constructor |
 | `B11` | `11` | Wholesaler's Main Stall | মেসার্স ভাই ভাই আড়ত | `(-110.2, +9.3)` | `22.0 × 9.0 × 4.5m` | `-28°` (**Faces SE**) | Wholesaler |
 | `B12` | `12` | Secret Backroom Shed | প্রবেশ নিষেধ | `(-131.3, +20.5)` | `11.0 × 7.5 × 3.8m` | `-28°` (**Faces SE**) | Wholesaler / Constructor |
@@ -1080,14 +1080,14 @@ Every single enclosure across Nadia Union is specified by exact **material, heig
 | `B15B` | `16` | Fish & Vegetable Shop | তাজা মাছ ও সবজি বাজার | `(-118.7, +59.2)` | `14.0 × 8.5 × 3.6m` | `-118°` (**Faces NE**) | Haat / Villagers |
 | `B15T1–T5` | `16` | Haat Central Canopies (`3+2` Tents) | হাট বাজার তাঁবু (`৩+২`) | `(-110.6,+27.6)` to `(-89.4,+33.4)` | `6.5 × 5.5 × 3.0m` ea | `-118° / +62°` (**Aisle**) | Haat / Villagers |
 | `B16` | `17` | Bazaar Management Office | হাট-বাজার পরিচালনা কমিটি | `(-97.7, +60.4)` | `12.0 × 7.5 × 4.0m` | `+152°` (**Faces NW**) | Chairman / Wholesaler |
-| `B17` | `18` | Village Tea Stall (Gossip Hub) | নদীয়া চা-স্টল | `(-68.5, +44.9)` | `11.0 × 7.5 × 3.5m` | `+152°` (**Faces NW**) | Shared Gossip (`S03`) |
-| `B18` | `19` | Clinic Main Building (L-Shaped) | নদীয়া ইউনিয়ন স্বাস্থ্য কেন্দ্র | `(+100.0, +11.8)` | `22.0 × 17.0 × 5.2m` | `-26°` (**Faces SE+SW**) | Clinic Worker |
+| `B17` | `18` | Village Tea Stall (Gossip Hub) | গ্রাম চা-স্টল | `(-68.5, +44.9)` | `11.0 × 7.5 × 3.5m` | `+152°` (**Faces NW**) | Shared Gossip (`S03`) |
+| `B18` | `19` | Clinic Main Building (L-Shaped) | গ্রাম ইউনিয়ন স্বাস্থ্য কেন্দ্র | `(+100.0, +11.8)` | `22.0 × 17.0 × 5.2m` | `-26°` (**Faces SE+SW**) | Clinic Worker |
 | `B19` | `20` | Medicine Storage Tent / Shed | ঔষধ সংরক্ষণ শেড | `(+86.5, +25.0)` | `10.0 × 7.0 × 3.8m` | `-116°` (**Faces NE**) | Clinic Worker |
 | `B20` | `21` | VIP Clinic Ward (Under Construction) | ভিআইপি ক্লিনিক ওয়ার্ড | `(+126.4, +11.1)` | `13.0 × 8.5 × 6.8m` | `+64°` (**Faces SW**) | Clinic Worker / Constructor |
 | `B21` | `22` | Waiting Area, Syrup & Expense Board | রোগী অপেক্ষা ও খরচের বোর্ড | `(+115.5, +32.0)` | `16.0 × 7.5 × 3.6m` | `+154°` (**Faces NW**) | Clinic Worker / Chairman |
 | `B22` | `23` | Police Checkpost & Audit Booth | পুলিশ চেকপোস্ট ও অডিট বুথ | `(+22.0, +12.0)` | `8.5 × 6.0 × 3.6m` | `+12°` (**Faces S**) | NPC Police / Snitch Booth |
 | `B23` | `24` | Reporter Press Tent | প্রেস ও গণমাধ্যম বুথ | `(+2.0, +10.0)` | `9.0 × 6.5 × 3.5m` | `0°` (**Faces S**) | News Reporter (`S05`) |
-| `B24` | `25` | Nadia Ferry Ghat (South & North Docks) | নদীয়া খেয়া ঘাট | `(-62.0, -23.0)` & `(-80.0, -52.0)` | `11.5 × 6.0 × 3.5m` | `+166°` (**Faces N**) | Shared River Transit |
+| `B24` | `25` | Village Ferry Ghat (South & North Docks) | খেয়া ঘাট | `(-62.0, -23.0)` & `(-80.0, -52.0)` | `11.5 × 6.0 × 3.5m` | `+166°` (**Faces N**) | Shared River Transit |
 | `B25A–E` | `26` | South Village Homesteads (`×5` Bari Lots) | দক্ষিণ পাড়া বাড়ি `১–৫` | `(-106,+80)` to `(-64,+106)` | `10.0 × 6.5 × 3.8m` ea | `90°` (**Inward Yard**) | Villagers / Worker `S02` |
 | `B26A–F` | `27` | East Village Homesteads (`×6` Bari Lots) | পূর্ব পাড়া বাড়ি `১–৬` | `(+105,+67)` to `(+138,+109)` | `10.0 × 6.5 × 3.8m` ea | `90°` (**Inward Yard**) | Villagers / Clinic `S04` |
 | `B27` | `28` | North Bank Boatman's Hut | উত্তর পাড় মাঝির ঘর | `(-104.0, -70.0)` | `8.5 × 6.0 × 3.6m` | `+10°` (**Faces S**) | Villagers / North Bank |
@@ -1101,7 +1101,7 @@ Every single enclosure across Nadia Union is specified by exact **material, heig
 | :--- | :--- | :--- | :--- | :--- |
 | **Mango Trees** | `assets/models_3d/vegetation/godot_ready/Mango_A.gltf` & `Mango_B.gltf` | `24` hero trees | Union Parishad courtyard, Village Tea Stall, Clinic lawn, Homestead yards, perimeter forests | Broad shady village canopies; trunks break NPC raycast LOS; dappled late-afternoon shadows. |
 | **Krishnachura (Flame Trees)** | `assets/models_3d/vegetation/godot_ready/Krishnachura_A/B/C.gltf` | `14` avenue trees | Flanking Main Brick Road (`R01`), Welcome Gate (`B04`), Checkpost verge, Bridge ramps, Haat road | Iconic vivid burnt-orange/crimson blossoms acting as navigation landmarks against the warm peach-rose sky! |
-| **Coconut Palms** | `assets/models_3d/vegetation/godot_ready/Coconut.gltf` | `33` palms | Strictly along dry North & South banks of River Ichamati (`W01`), Ferry Ghat (`B24`), VIP Pond (`W04`), Market Pond (`W03`), NW/SE Ponds (`W02`,`W05`) | Defines authentic Bengal riverine silhouette on the horizon! |
+| **Coconut Palms** | `assets/models_3d/vegetation/godot_ready/Coconut.gltf` | `33` palms | Strictly along dry North & South banks of Village River (`W01`), Ferry Ghat (`B24`), VIP Pond (`W04`), Market Pond (`W03`), NW/SE Ponds (`W02`,`W05`) | Defines authentic Bengal riverine silhouette on the horizon! |
 | **Betel Nut (*Supari*) Palms** | `assets/models_3d/vegetation/godot_ready/Betel.gltf` | `24` slim palms | Clustered in tight groves around South & East Homesteads (`B25–B26`), Secret Backroom alley (`B12`), Clinic east wall | Vertical slender trunks framing village backlanes & homestead yards. |
 | **Bamboo Harvest Groves** | `assets/models_3d/vegetation/source_packs/bamboo_pack_1`, `bamboo_pack_2_fbx`, `bamboo_pack_3_blend` | `15` dense NE clumps + `7` West/NW clumps | **Primary:** NE Bamboo Harvest Grove (`B10`, `X=+98..+142, Z=-86..-48`). **Secondary:** NW Pond bank & West Riverbank behind Haat | Harvestable illicit bridge rebar source (`B10`) + dense stealth cover for Reporter Route B stakeouts! |
 | **Roadside Grass Verges, Reeds, Ivy & Wildflowers** | `godot_ready/Verge1-3.gltf`, `source_packs/grass_pack_1`, `grass_pack_2_reeds`, `grass_patches_fbx`, `lowpoly_grass_glb`, `climbing_ivy_pack`, `wildflower_daisy_pack` | `MultiMeshInstance3D` scatter | Road shoulders (`R01–R04`), river/pond shoreline reeds (`W01–W05`), climbing ivy on old brick walls (`F01`, `F05`, `B05`), wildflower tufts near homesteads | Grounds buildings seamlessly into terrain; renders cleanly at `60 FPS` via Godot `MultiMeshInstance3D`! |
@@ -1134,10 +1134,10 @@ Every single one of the **64 original concept/turnaround images**, **1 Blender c
 | :---: | :---: | :---: | :---: |
 | ![Chairman Office](../assets/buildings_reference/union_parishad_complex/chairmans_office_concept.jpeg) | ![Chairman Office Turnaround](../assets/buildings_reference/union_parishad_complex/chairmans_office_turnaround.png) | ![Treasury Vault](../assets/buildings_reference/union_parishad_complex/govt_treasury_vault_concept.jpeg) | ![VIP Fish Pond](../assets/buildings_reference/union_parishad_complex/vip_fish_pond_concept.jpeg) |
 
-1. `chairmans_office_concept.jpeg` (`2688×1512`) — Full environment view of 2-story red-brick & cream-plaster Union Parishad HQ with arched colonnade veranda, balcony, Bangladesh flagpole, bicycles, sign `"ইউনিয়ন পরিষদ কার্যালয় — চেয়ারম্যান কার্যালয়, নদীয়া ইউনিয়ন"`.
+1. `chairmans_office_concept.jpeg` (`2688×1512`) — Full environment view of 2-story red-brick & cream-plaster Union Parishad HQ with arched colonnade veranda, balcony, Bangladesh flagpole, bicycles, sign `"ইউনিয়ন পরিষদ কার্যালয় — চেয়ারম্যান কার্যালয়, গ্রাম ইউনিয়ন"`.
 2. `chairmans_office_isolated.png` (`2688×1512`) — Clean studio-isolated model view of `B01` for exact Blender base geometry.
 3. `chairmans_office_turnaround.png` (`2688×1512`) — 6-view orthographic blueprint of `B01`.
-4. `govt_treasury_vault_concept.jpeg` (`2688×1512`) — Full environment view of single-story fortified red-brick Treasury Vault with green corrugated roof, heavy iron-barred vault door & guard stool, sign `"সরকারী কোষাগার — ট্রেজারি ভল্ট, নদীয়া ইউনিয়ন পরিষদ"`.
+4. `govt_treasury_vault_concept.jpeg` (`2688×1512`) — Full environment view of single-story fortified red-brick Treasury Vault with green corrugated roof, heavy iron-barred vault door & guard stool, sign `"সরকারী কোষাগার — ট্রেজারি ভল্ট, গ্রাম ইউনিয়ন পরিষদ"`.
 5. `govt_treasury_vault_isolated.png` (`2688×1512`) — Clean studio-isolated render of `B02`.
 6. `govt_treasury_vault_turnaround.png` (`2688×1512`) — 6-view orthographic blueprint of `B02`.
 7. `vip_fish_pond_concept.jpeg` (`2688×1512`) — Environment view of Chairman's red-brick bordered ornamental pond (`W04`) + covered timber/tin lakeside pavilion (`B03`) with sign `"ভিআইপি মাছের পুকুর — চেয়ারম্যান সাহেবের প্রাইভেট পুকুর"`, steps, rowboat, and sub-floor laundering vault location. *(Note: isolated & turnaround views pending — see Section 13.5!)*
@@ -1150,15 +1150,15 @@ Every single one of the **64 original concept/turnaround images**, **1 Blender c
 | :---: | :---: | :---: | :---: | :---: |
 | ![Village Bridge](../assets/buildings_reference/construction_zone/village_bridge_isolated.png) | ![Material Depot](../assets/buildings_reference/construction_zone/material_supply_depot_concept.jpeg) | ![Tool Shed](../assets/buildings_reference/construction_zone/tool_and_plastering_shed_concept.jpeg) | ![Scrap Yard](../assets/buildings_reference/construction_zone/scrap_dealer_yard_concept.jpeg) | ![Bamboo Shed](../assets/buildings_reference/construction_zone/bamboo_harvest_shed_isolated.png) |
 
-1. `village_bridge_isolated.png` (`2688×1512`) — Clean 3D model render of under-construction RCC bridge piers, protruding steel rebar rods, bamboo scaffolding, sign `"নির্মাণাধীন নদীয়া কেন্দ্রীয় সেতু — সেতু প্রকল্প, নদীয়া ইউনিয়ন"`.
+1. `village_bridge_isolated.png` (`2688×1512`) — Clean 3D model render of under-construction RCC bridge piers, protruding steel rebar rods, bamboo scaffolding, sign `"নির্মাণাধীন কেন্দ্রীয় গ্রাম সেতু — সেতু প্রকল্প, গ্রাম ইউনিয়ন"`.
 2. `village_bridge_turnaround.png` (`2688×1512`) — 6-view orthographic blueprint of `B05` (split into 5 modular Godot sections `BR1–BR5`!).
 3. `material_supply_depot_concept.jpeg` (`2688×1512`) — Environment concept of large corrugated tin warehouse on brick plinth with front steps, cement sacks, sign `"উপাদান সরবরাহ ডিপো"`.
 4. `material_supply_depot_isolated.png` (`2688×1512`) — Clean studio-isolated render of `B06` *(formerly misnamed `Construction\emptyVersion.png`)*.
 5. `tool_and_plastering_shed_concept.jpeg` (`2688×1512`) — Environment view of open-front tin & brick shed with sign `"সরঞ্জাম ও প্লাস্টারিং শেড"`, tool shelves, grey paint buckets, workbench, wheelbarrow.
 6. `tool_and_plastering_shed_isolated.png` (`2688×1512`) — Clean studio-isolated render of `B08`.
-7. `scrap_dealer_yard_concept.jpeg` (`2688×1512`) — Environment view of riverside open rusted-tin shed with sign `"নদীয়া ভাঙারি ইয়ার্ড — পুরাতন লোহা, রড ও ভাঙ্গারি ক্রয়-বিক্রয়"`, oil drums, scrap iron, workbench, docked riverboat.
+7. `scrap_dealer_yard_concept.jpeg` (`2688×1512`) — Environment view of riverside open rusted-tin shed with sign `"ভাঙারি ইয়ার্ড — পুরাতন লোহা, রড ও ভাঙ্গারি ক্রয়-বিক্রয়"`, oil drums, scrap iron, workbench, docked riverboat.
 8. `scrap_dealer_yard_isolated.png` (`2688×1512`) — Clean studio-isolated render of `B09`.
-9. `bamboo_harvest_shed_isolated.png` (`2688×1512`) — Clean studio-isolated render of open timber/tin rack shed `"বাঁশ সংগ্রহ ও কাটিং শেড — নদীয়া ইউনিয়ন"` with stacked green bamboo poles & sawhorse.
+9. `bamboo_harvest_shed_isolated.png` (`2688×1512`) — Clean studio-isolated render of open timber/tin rack shed `"বাঁশ সংগ্রহ ও কাটিং শেড — গ্রাম ইউনিয়ন"` with stacked green bamboo poles & sawhorse.
 10. `bamboo_harvest_shed_turnaround.png` (`2688×1512`) — 6-view orthographic blueprint of `B10`.
 
 ---
@@ -1186,13 +1186,13 @@ Every single one of the **64 original concept/turnaround images**, **1 Blender c
 | ![Clinic Main](../assets/buildings_reference/union_health_clinic/clinic_main_building_concept.jpeg) | ![VIP Ward](../assets/buildings_reference/union_health_clinic/vip_clinic_ward_concept.jpeg) | ![Waiting Area](../assets/buildings_reference/union_health_clinic/waiting_area_and_syrup_tent_concept.jpeg) | ![Police Checkpost](../assets/buildings_reference/village_landmarks/police_checkpost_isolated.png) | ![Ferry Ghat](../assets/buildings_reference/village_landmarks/ferry_ghat_concept.jpeg) | ![Homestead](../assets/buildings_reference/village_landmarks/village_homestead_isolated.png) |
 
 - **Union Health Clinic (`assets/buildings_reference/union_health_clinic/`):**
-  1. `clinic_main_building_concept.jpeg`, `clinic_main_building_isolated.png`, `clinic_main_building_turnaround.png` (`2688×1512`) — Complete trio for `"নদীয়া ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র"` (`B18`).
+  1. `clinic_main_building_concept.jpeg`, `clinic_main_building_isolated.png`, `clinic_main_building_turnaround.png` (`2688×1512`) — Complete trio for `"গ্রাম ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র"` (`B18`).
   2. `vip_clinic_ward_concept.jpeg`, `vip_clinic_ward_isolated.png`, `vip_clinic_ward_turnaround.png` (`2688×1512`) — Complete trio for under-construction 2-story brick & bamboo-scaffolded VIP Clinic Ward (`B20`).
   3. `waiting_area_and_syrup_tent_concept.jpeg`, `waiting_area_and_syrup_tent_isolated.png` (`2688×1512`) — Concept + isolated render of twin white tents (`B21`: `"রোগী অপেক্ষা এলাকা"`, `"নিবন্ধন ও টিকিট কাউন্টার"`, `"খাবার স্যালাইন ও সিরাপ পয়েন্ট"`, red syrup cooler jugs, and freestanding black **Clinic Expense Board**).
 - **Village Landmarks (`assets/buildings_reference/village_landmarks/`):**
   1. `police_checkpost_isolated.png`, `police_checkpost_turnaround.png` (`2688×1512`) — Clean model + 6-view turnaround of blue-and-white striped `"পুলিশ চেকপোস্ট ও অডিট বুথ"` (`B22`) with boom barrier & STOP sign.
   2. `reporter_press_booth_isolated.png`, `reporter_press_booth_turnaround.png` (`2688×1512`) — Clean model + 6-view turnaround of bamboo-pole canvas `"প্রেস ও গণমাধ্যম বুথ"` (`B23`) with desk, chairs, mics, tripod.
-  3. `ferry_ghat_concept.jpeg`, `ferry_ghat_isolated.png`, `ferry_ghat_turnaround.png` (`2688×1512`) — Complete trio for `"নদীয়া খেয়া ঘাট"` (`B24`) timber jetty, ticket booth, and traditional *nouka* ferry boat.
+  3. `ferry_ghat_concept.jpeg`, `ferry_ghat_isolated.png`, `ferry_ghat_turnaround.png` (`2688×1512`) — Complete trio for `"খেয়া ঘাট"` (`B24`) timber jetty, ticket booth, and traditional *nouka* ferry boat.
   4. `village_homestead_isolated.png`, `village_homestead_turnaround.png` (`2688×1512`) — Clean model + 6-view turnaround of standard rural corrugated-tin village house (`B25A–C`, `B26A–D`).
 - **Copied 3D Models & Login UI Art (`assets/models_3d/` & `assets/ui_login_reference/`):**
   - `assets/models_3d/vegetation/godot_ready/` (`46` files — Betel, Coconut, Krishnachura A/B/C, Mango A/B, Verge 1/2/3 + PBR `Maps/`)
@@ -1386,7 +1386,7 @@ flowchart TD
    - `6-Digit OTP Code` centered large-font input (`max_length = 6`, `y=390`)
    - `VERIFY & CREATE ACCOUNT` (Pink button, `y=476`)
    - `RESEND CODE` (Cyan button with 60-second countdown timer, `y=558`) + `BACK` (Violet button, `y=558`)
-   - On success: Shows celebratory toast *"Welcome to Nadia Union! Check your email for your welcome message."* and transitions cleanly to **Match Lobby**!
+   - On success: Shows celebratory toast *"Welcome to Village_Map_corruption! Check your email for your welcome message."* and transitions cleanly to **Match Lobby**!
 5. **Forgot Password & Reset Screens:**
    - Step 1: Enter `Registered Email Address` -> click `SEND RESET CODE` (`POST /api/auth/forgot-password-request`). Always responds neutrally (*"If that email is registered, a 6-digit reset code has been sent."*) so strangers cannot probe email lists.
    - Step 2: Enter `6-Digit Reset Code`, `New Password (10+ characters)`, `Confirm New Password` -> click `RESET PASSWORD` (`POST /api/auth/forgot-password-confirm`) -> invalidates old sessions, sends password-changed confirmation email, returns smoothly to Login screen!
@@ -1403,7 +1403,7 @@ flowchart TD
 - **Email Validation Rules:** Must match clean email pattern (`local@domain.tld`, no spaces, max `150` chars, valid domain format with a dot after `@`).
 - **Three Automated Email Templates Sent Automatically by Flask:**
   1. **Sign-Up OTP Email** — Subject: `Corruption Simulator — Your Verification Code (123456)` — Body displays the 6-digit code clearly and states it expires in 10 minutes.
-  2. **Welcome / Thank You Email (Sent Immediately After Account Creation!)** — Subject: `Welcome to Corruption Simulator — Thank You for Creating Your Account!` — Body explicitly thanks the user: *"Hello [Username], thank you for creating your Corruption Simulator account with this email ([user_email_address])! Your account is verified and ready to enter Nadia Union."*
+  2. **Welcome / Thank You Email (Sent Immediately After Account Creation!)** — Subject: `Welcome to Corruption Simulator — Thank You for Creating Your Account!` — Body explicitly thanks the user: *"Hello [Username], thank you for creating your Corruption Simulator account with this email ([user_email_address])! Your account is verified and ready to enter Village_Map_corruption."*
   3. **Password Reset OTP Email** — Subject: `Corruption Simulator — Password Reset Code` — Body displays the 6-digit reset code, 10-minute expiry notice, and warning to ignore if not requested.
 - **SMTP Configuration (Environment Variables — NEVER Hardcode Passwords in Git!):**
   - `SMTP_HOST` (e.g., `smtp.gmail.com`), `SMTP_PORT` (`587`), `SMTP_USERNAME` (sender Gmail / Mailtrap address), `SMTP_APP_PASSWORD` (Google App Password or Mailtrap password), `EMAIL_DEV_PRINT_FALLBACK` (`true` for offline classroom demos when campus Wi-Fi blocks port 587 — prints the full formatted email + OTP cleanly to the Flask terminal while still sending real SMTP whenever credentials are configured!).
@@ -1466,7 +1466,7 @@ def send_signup_otp_email(recipient_email_address, chosen_username, otp_code_tex
         "Your verification code for Corruption Simulator is: " + otp_code_text + "\n\n"
         "Please enter this 6-digit code inside the game to finish creating your account.\n"
         "This code will expire in 10 minutes.\n\n"
-        "- Nadia Union Support Team"
+        "- Village_Map_corruption Support Team"
     )
     return send_email_message(recipient_email_address, subject_line, body_text)
 
@@ -1478,8 +1478,8 @@ def send_account_created_welcome_email(recipient_email_address, chosen_username)
         "Hello " + chosen_username + ",\n\n"
         "Thank you for creating a Corruption Simulator account with this email ("
         + recipient_email_address + ")!\n\n"
-        "Your account is now verified and active. Sign in anytime to join Nadia Union.\n\n"
-        "- Nadia Union Support Team"
+        "Your account is now verified and active. Sign in anytime to join the village.\n\n"
+        "- Village_Map_corruption Support Team"
     )
     return send_email_message(recipient_email_address, subject_line, body_text)
 
@@ -1492,7 +1492,7 @@ def send_password_reset_otp_email(recipient_email_address, chosen_username, otp_
         "We received a request to reset your Corruption Simulator password.\n"
         "Your 6-digit password reset code is: " + otp_code_text + "\n\n"
         "This code expires in 10 minutes. If you did not request this, simply ignore this mail.\n\n"
-        "- Nadia Union Support Team"
+        "- Village_Map_corruption Support Team"
     )
     return send_email_message(recipient_email_address, subject_line, body_text)
 ```
@@ -1587,7 +1587,7 @@ CREATE TABLE TEAM (
 CREATE TABLE PROJECT (
     project_id   INT AUTO_INCREMENT PRIMARY KEY,
     project_type VARCHAR(60) NOT NULL,
-    map_name     VARCHAR(60) NOT NULL DEFAULT 'Nadia Union - River Ichamati',
+    map_name     VARCHAR(60) NOT NULL DEFAULT 'Village_Map_corruption',
     budget       BIGINT      NOT NULL
 );
 
@@ -1872,10 +1872,10 @@ The **Admin & Moderator Console** is a **standalone web application** served by 
 2. **Phase 2 — Godot 4 Login, OTP, Forgot Password & Lobby Scenes (`godot_client/`):**
    - Recreate the beloved tactile `Start` screen using `assets/ui_login_reference/` (`river.png`, animated cast, `LilitaOne.ttf`, `glint.gdshader`, `shine.gdshader`), wired cleanly to the new Flask OTP + Forgot Password endpoints.
    - Build the Match Lobby (`SOLO_5P`, `TEAM_5V5`, `Solo Practice`) with room codes and 5-seat roster.
-3. **Phase 3 — Nadia Union 320m×220m World Assembly & Dawson Oaks Look-Dev:**
-   - Parse `maps/map_blueprint_coordinates.json` to block out terrain, River Ichamati (`W01`), 4 Ponds (`W02–W05`), 7 Paddies, Roads (`R01–R09`), Fences/Walls (`F01–F11`), and all 26 building footprints (`B01–B26`).
+3. **Phase 3 — Village 320m×220m World Assembly & Dawson Oaks Look-Dev:**
+   - Parse `maps/map_blueprint_coordinates.json` to block out terrain, Village River (`W01`), 4 Ponds (`W02–W05`), 7 Paddies, Roads (`R01–R09`), Fences/Walls (`F01–F11`), and all 26 building footprints (`B01–B26`).
    - Scatter copied 3D Vegetation (`Mango`, `Krishnachura`, `Coconut`, `Betel`, `Bamboo`, `Verge`), Roadside Props (`CycleRickshaw`, `TubeWell`, `BlackBicycle`, `NoticeFrame`), and 4 drivable `vespa_scooter.gltf` vehicles.
-   - Apply the exact **Dawson Oaks `WorldEnvironment` + `DirectionalLight3D` + `dawson_oaks_grade.gdshader`** from Part XIV and drop `maps/river_ichamati_minimap_vice_city.png` into the HUD Minimap!
+   - Apply the exact **Dawson Oaks `WorldEnvironment` + `DirectionalLight3D` + `dawson_oaks_grade.gdshader`** from Part XIV and drop `maps/village_minimap_vice_city.png` into the HUD Minimap!
 4. **Phase 4 — Character Models, Shared Systems & 5 Role Kits:**
    - Model/export the remaining 4 rigged 3D character `.glb` meshes (`politician_chairman`, `wholesaler`, `clinic_worker`, `reporter` — all 5 character 2D turnaround reference sets are now complete in `assets/characters/`!) and building `.glb` meshes from the 64 organized reference sheets in `assets/buildings_reference/`.
    - Implement Shared Systems: Button Phone UI, Witness `100°` Vision Cone + `1.5s` Grace Timer + Tea Stall Gossip, Heat Tiers, `4s` Hidden Stash Banking, and Vespa Driving.

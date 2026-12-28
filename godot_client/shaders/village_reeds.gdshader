@@ -1,6 +1,6 @@
 // File: godot_client/shaders/village_reeds.gdshader
 // Purpose: Renders photo-scanned swaying Bangladeshi riverside reeds & wild Kashful plumes
-//          along River Ichamati & village pond shorelines using crisp alpha-scissor cutout,
+//          along Village River & village pond shorelines using crisp alpha-scissor cutout,
 //          normal mapping, darkened wet root bases, synchronized breeze sway & warm backlight.
 
 shader_type spatial;

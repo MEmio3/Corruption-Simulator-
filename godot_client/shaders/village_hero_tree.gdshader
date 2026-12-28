@@ -98,7 +98,7 @@ void vertex()
 	));
 	canopy_dome_normal_view = normalize(MODELVIEW_NORMAL_MATRIX * local_dome_normal);
 
-	// Smooth height-squared trunk & crown sway along unified Nadia Union breeze direction
+	// Smooth height-squared trunk & crown sway along unified Village_Map_corruption breeze direction
 	float wind_time = TIME * wind_speed;
 	float gust_wave = sin((wind_time * 1.55) + dot(world_position.xz, vec2(0.16, 0.13)));
 	float height_fraction = clamp(VERTEX.y / max(tree_height, 0.5), 0.0, 1.0);

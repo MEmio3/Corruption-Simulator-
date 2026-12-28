@@ -34,7 +34,7 @@ uniform float tree_height = 10.0;
 uniform float canopy_normal_softness = 0.42;
 uniform float canopy_center_height = 5.0;
 
-// Unified gentle afternoon village breeze matching our Nadia Union grass wind direction
+// Unified gentle afternoon village breeze matching our Village_Map_corruption grass wind direction
 uniform vec2 wind_flow = vec2(0.86, 0.51);
 
 varying float instance_tint_seed;

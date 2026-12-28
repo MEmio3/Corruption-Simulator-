@@ -1,7 +1,7 @@
 # File: godot_client/scripts/village_terrain_and_roads.gd
-# Purpose: Builds the sculpted 380m x 230m Nadia Union terrain mesh, crisscross red brick
+# Purpose: Builds the sculpted 380m x 230m Village_Map_corruption terrain mesh, crisscross red brick
 #          arterial road (with Godot 4 Deep POM), weathered concrete plazas, dirt collector
-#          roads, seamless market/compound courtyards, and wide animated River Ichamati + 5 ponds.
+#          roads, seamless market/compound courtyards, and wide animated Village River + 5 ponds.
 
 extends RefCounted
 class_name VillageTerrainAndRoads
@@ -432,7 +432,7 @@ func append_road_ribbon_to_surface(
 						var plaza_tuck : float = clamp((inside_d + 0.6) / 1.8, 0.0, 1.0)
 						extra_y = lerp(extra_y, -0.02, plaza_tuck)
 
-				# 3) Never poke jagged skirts out over the River Ichamati shoreline!
+				# 3) Never poke jagged skirts out over the Village River shoreline!
 				if skip_submerged_river == false and base_ground_y < (river_water_level_y + 0.32):
 					extra_y = min(extra_y, -0.05)
 
@@ -757,7 +757,7 @@ func build_roads_and_courtyards(parent_node : Node3D, map_blueprint : Dictionary
 	return roads_root
 
 
-# Build wide, high-resolution animated River Ichamati and all 5 village pond water surfaces
+# Build wide, high-resolution animated Village River and all 5 village pond water surfaces
 func build_water_surfaces(parent_node : Node3D, map_blueprint : Dictionary) -> Node3D:
 	var water_root : Node3D = Node3D.new()
 	water_root.name = "WaterBodies"
@@ -770,14 +770,14 @@ func build_water_surfaces(parent_node : Node3D, map_blueprint : Dictionary) -> N
 	water_material.set_shader_parameter("water_normal_texture_b", load_texture_resource("res://textures/map_generated/water_normal_b.png"))
 	water_material.set_shader_parameter("water_foam_noise_texture", load_texture_resource("res://textures/map_generated/water_foam_noise.png"))
 
-	# Wide high-resolution subdivided River Ichamati plane for smooth organic wave swells
+	# Wide high-resolution subdivided Village River plane for smooth organic wave swells
 	var river_plane_mesh : PlaneMesh = PlaneMesh.new()
 	river_plane_mesh.size = Vector2(382.0, 108.0)
 	river_plane_mesh.subdivide_width = 160
 	river_plane_mesh.subdivide_depth = 44
 
 	var river_mesh_instance : MeshInstance3D = MeshInstance3D.new()
-	river_mesh_instance.name = "RiverIchamatiWater"
+	river_mesh_instance.name = "VillageRiverWater"
 	river_mesh_instance.mesh = river_plane_mesh
 	river_mesh_instance.material_override = water_material
 	river_mesh_instance.position = Vector3(0.0, river_water_level_y, -38.0)

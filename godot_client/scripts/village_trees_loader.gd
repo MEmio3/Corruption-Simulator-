@@ -1,6 +1,6 @@
 # File: godot_client/scripts/village_trees_loader.gd
 # Purpose: Live @tool GPU-instanced loader for all 1,149 high-detail village trees, palms,
-#          banana plants, bamboo groves, and flowering shrubs across Nadia Union.
+#          banana plants, bamboo groves, and flowering shrubs across the village.
 #          Uses tight 38m x 38m centroid-centered spatial chunks with 3-tier hardware LOD
 #          switching (Hero AAA LOD0 close -> Mid LOD1 -> Lightweight Far LOD2),
 #          double-sided close/mid shadows, and gameplay trunk capsule collisions!
@@ -47,7 +47,7 @@ func _ready():
 # Read species catalog & tree placements JSON, then upload transforms directly to GPU MultiMeshes
 func load_and_populate_village_trees():
 	if FileAccess.file_exists(TREE_CATALOG_PATH) == false or FileAccess.file_exists(TREE_LAYOUT_PATH) == false:
-		push_warning("Missing village tree catalog or layout JSON; re-run bake_nadia_village_scene.gd.")
+		push_warning("Missing village tree catalog or layout JSON; re-run bake_village_map_scene.gd.")
 		return
 
 	var catalog_dict : Dictionary = read_json_dictionary(TREE_CATALOG_PATH)

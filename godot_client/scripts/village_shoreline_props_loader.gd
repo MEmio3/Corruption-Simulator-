@@ -1,6 +1,6 @@
 # File: godot_client/scripts/village_shoreline_props_loader.gd
 # Purpose: Live @tool GPU-instanced loader for all 1,033 clustered riverside reed/Kashful
-#          clumps and 723 sculpted wet & mossy riverbank boulders across River Ichamati
+#          clumps and 723 sculpted wet & mossy riverbank boulders across Village River
 #          and the 4 natural village ponds. Groups instances cleanly by spatial sectors!
 
 @tool

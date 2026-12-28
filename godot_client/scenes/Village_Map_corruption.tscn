@@ -196,7 +196,7 @@ shape = ExtResource("12_crj4q")
 
 [node name="WaterBodies" type="Node3D" parent="." unique_id=644344324]
 
-[node name="RiverIchamatiWater" type="MeshInstance3D" parent="WaterBodies" unique_id=398069120]
+[node name="VillageRiverWater" type="MeshInstance3D" parent="WaterBodies" unique_id=398069120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.72, -38)
 material_override = ExtResource("13_n61ru")
 cast_shadow = 0
@@ -525,7 +525,7 @@ pixel_size = 0.013
 billboard = 1
 modulate = Color(1, 0.9764706, 0.9019608, 1)
 outline_modulate = Color(0.09411765, 0.078431375, 0.1882353, 1)
-text = "#25 Nadia Ferry Ghat (South & North Docks)
+text = "#25 Village Ferry Ghat (South & North Docks)
 [Faces N | 12x6m]"
 font_size = 54
 outline_size = 14

@@ -12,7 +12,7 @@ This project is split cleanly by **module and file boundary** so both teammates 
 
 | Branch Name | Status / Purpose | Who Pushes Here |
 | :--- | :--- | :--- |
-| **`main`** | **Active Rebuild Branch** (Nadia Union Village Edition — Godot 4.7 + Flask + Raw MySQL 8). Always stays runnable. | Merged via Pull Request from feature branches |
+| **`main`** | **Active Rebuild Branch** (Village Edition — Godot 4.7 + Flask + Raw MySQL 8). Always stays runnable. | Merged via Pull Request from feature branches |
 | **`legacy-main-v1`** | Archived snapshot of the previous `main` version before the rebuild (preserved safely for reference). | **Read-only archive (do not delete)** |
 | **`feature-abrar`** | Previous branch from the old v1 version (preserved untouched for reference). | **Preserved archive (do not delete)** |
 | **`feature-maruf-game`** | Maruf's active branch for Godot 4.7 3D world, buildings, characters, gameplay, and Core Game/Match SQL. | **Maruf (`MEmio3`)** |
@@ -61,7 +61,7 @@ Read [`docs/coding_style_guide.md`](coding_style_guide.md) before writing code:
 
 ### Part A: 3D Graphics, Village World & Core Game (`godot_client/`, `assets/`, `maps/`)
 - [x] Master Documentation Bible + GTA Vice City architectural blueprints & minimaps
-- [x] `380m × 230m` Nadia Union 3D Map (`Village_Map_corruption.tscn`): POM roads/courtyards, River Ichamati + 5 ponds + shoreline reeds/boulders, 3-ring dense short grass, clean vine-free & fruit-free village forest, Dawson Oaks lighting & color grading
+- [x] `380m × 230m` Village_Map_corruption 3D Map (`Village_Map_corruption.tscn`): POM roads/courtyards, Village River + 5 ponds + shoreline reeds/boulders, 3-ring dense short grass, clean vine-free & fruit-free village forest, Dawson Oaks lighting & color grading
 - [x] **Building #1 (`Village Homestead` — Hybrid `9,668 tris`)** built in Blender & placed across all **11 residential pads** (`B25A–B25E` South Bari, `B26A–B26F` East Bari) with per-house rust variation & walkable veranda collisions
 - [ ] Remaining modular 3D buildings (`Village Tea Stall`, `Haat Canopies`, `Chairman's Office`, `Clinic`, `Police Checkpost`, `Reporter Tent`, `5-Section Village Bridge`, `Construction Base`)
 - [ ] Roadside props & drivable Vespa Scooter + all 5 playable 3D character models/animations

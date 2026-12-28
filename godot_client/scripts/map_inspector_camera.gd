@@ -1,5 +1,5 @@
 # File: godot_client/scripts/map_inspector_camera.gd
-# Purpose: Free-fly 3D camera controller for inspecting the Nadia Union terrain map,
+# Purpose: Free-fly 3D camera controller for inspecting the Village_Map_corruption terrain map,
 #          roads, POM depth, grass, lighting, and toggleable ground layout markers.
 
 extends Camera3D
@@ -36,7 +36,7 @@ var zone_viewpoint_presets : Array = [
 	{"zone_name": "Construction Base & Bamboo Grove", "camera_position": Vector3(68.0, 28.0, -30.0), "yaw_degrees": -24.0, "pitch_degrees": -32.0},
 	{"zone_name": "Union Parishad Paving & VIP Fish Pond", "camera_position": Vector3(30.0, 22.0, 106.0), "yaw_degrees": 32.0, "pitch_degrees": -34.0},
 	{"zone_name": "Union Health Clinic Forecourt", "camera_position": Vector3(84.0, 24.0, 56.0), "yaw_degrees": -28.0, "pitch_degrees": -34.0},
-	{"zone_name": "Wide River Ichamati & Reeds", "camera_position": Vector3(-48.0, 9.0, 2.0), "yaw_degrees": -54.0, "pitch_degrees": -18.0}
+	{"zone_name": "Wide Village River & Reeds", "camera_position": Vector3(-48.0, 9.0, 2.0), "yaw_degrees": -54.0, "pitch_degrees": -18.0}
 ]
 
 
