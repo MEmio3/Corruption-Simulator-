@@ -10,6 +10,9 @@
 #     Placed across all 11 residential pads: South Bari (B25A-B25E) & East Bari (B26A-B26F).
 #   - Building #2: B22 Police Checkpost & Audit Booth (Hybrid: 10,794 tris | 12-Layer Painted POM Walls
 #     + Real 72-Wave Curved Roof + 2K Bengali/English Signboard + Hinged Drop-Bar Gate & STOP Sign).
+#   - Building #3: B23 Reporter Press Booth (10,140 tris | Beveled Concrete Plinth + 14-Plank Timber Deck
+#     + Segmented Bamboo Frame & Jute Lashings + Double-Sided Backlit Canvas Canopy + 2K Press Banner).
+#     Together with B22, completes 100% of the Central Checkpoint district.
 
 @tool
 extends Node3D
@@ -28,11 +31,15 @@ const HOMESTEAD_TEXTURE_FOLDER : String = "res://textures/buildings/village_home
 const CHECKPOST_MODEL_PATH : String = "res://models/buildings/police_checkpost/police_checkpost.glb"
 const CHECKPOST_TEXTURE_FOLDER : String = "res://textures/buildings/police_checkpost/"
 
+const PRESS_BOOTH_MODEL_PATH : String = "res://models/buildings/reporter_press_booth/reporter_press_booth.glb"
+const PRESS_BOOTH_TEXTURE_FOLDER : String = "res://textures/buildings/reporter_press_booth/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
 const CHECKPOST_TIN_POM_SHADER_PATH : String = "res://shaders/checkpost_painted_tin_pom.gdshader"
 const CHECKPOST_TIN_CURVED_POM_SHADER_PATH : String = "res://shaders/checkpost_painted_tin_curved_plus_pom.gdshader"
+const PRESS_BOOTH_CANVAS_SHADER_PATH : String = "res://shaders/pressbooth_woven_canvas.gdshader"
 const WEATHERED_CONCRETE_SHADER_PATH : String = "res://shaders/village_weathered_concrete.gdshader"
 
 # Blueprint IDs for all 11 residential Village Homesteads across South Bari and East Bari
@@ -41,13 +48,16 @@ const VILLAGE_HOMESTEAD_PAD_IDS : Array = [
 	"B26A", "B26B", "B26C", "B26D", "B26E", "B26F"
 ]
 const POLICE_CHECKPOST_PAD_ID : String = "B22"
+const REPORTER_PRESS_BOOTH_PAD_ID : String = "B23"
 
 var cached_terrain_heights : PackedFloat32Array = PackedFloat32Array()
 var homestead_material_library : Dictionary = {}
 var checkpost_material_library : Dictionary = {}
+var press_booth_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
+var cached_press_booth_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in both the Godot Editor and live gameplay
@@ -56,6 +66,7 @@ func _ready():
 	load_terrain_height_grid()
 	build_homestead_material_library()
 	build_police_checkpost_material_library()
+	build_reporter_press_booth_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -129,6 +140,15 @@ func load_checkpost_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+# Safely load a Reporter Press Booth PBR texture map
+func load_press_booth_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = PRESS_BOOTH_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing press booth texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -137,6 +157,8 @@ func load_building_model_scenes():
 		cached_homestead_curved_scene = load(HOMESTEAD_CURVED_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(CHECKPOST_MODEL_PATH):
 		cached_checkpost_scene = load(CHECKPOST_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(PRESS_BOOTH_MODEL_PATH):
+		cached_press_booth_scene = load(PRESS_BOOTH_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -521,6 +543,8 @@ func populate_all_completed_buildings():
 			spawn_hybrid_village_homestead(homestead_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == POLICE_CHECKPOST_PAD_ID:
 			spawn_police_checkpost(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == REPORTER_PRESS_BOOTH_PAD_ID:
+			spawn_reporter_press_booth(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -790,3 +814,212 @@ func attach_police_checkpost_gameplay_collisions(checkpost_root : Node3D, checkp
 		arm_collision_body.name = "BarrierArmCollision"
 		barrier_arm_node.add_child(arm_collision_body)
 		add_box_collider(arm_collision_body, "BarrierPoleCollider", Vector3(4.24, 0.16, 0.14), Vector3(-1.26, 0.0, 0.0))
+
+
+# Build calibrated PBR and backlit woven canvas materials for Building #3 (B23 Reporter Press Booth)
+func build_reporter_press_booth_material_library():
+	press_booth_material_library.clear()
+
+	# 1. Weathered Grey-Stone Poured Concrete Foundation Plinth (reusing shared concrete maps)
+	var plinth_concrete_material : StandardMaterial3D = StandardMaterial3D.new()
+	plinth_concrete_material.albedo_texture = load_homestead_texture("concrete_floor_albedo.png")
+	plinth_concrete_material.albedo_color = Color(0.84, 0.82, 0.79, 1.0)
+	plinth_concrete_material.roughness = 1.0
+	plinth_concrete_material.roughness_texture = load_homestead_texture("concrete_floor_roughness.png")
+	plinth_concrete_material.normal_enabled = true
+	plinth_concrete_material.normal_texture = load_homestead_texture("concrete_floor_normal_gl.png")
+	plinth_concrete_material.normal_scale = 0.95
+	plinth_concrete_material.heightmap_enabled = true
+	plinth_concrete_material.heightmap_texture = load_homestead_texture("concrete_floor_height.png")
+	plinth_concrete_material.heightmap_scale = 1.4
+	plinth_concrete_material.heightmap_flip_texture = true
+	plinth_concrete_material.uv1_scale = Vector3(0.75, 0.75, 1.0)
+	press_booth_material_library["Mat_PressBooth_Concrete"] = plinth_concrete_material
+
+	# 2. Raised 14-Plank Hardwood Deck (uv1_scale MUST stay 1,1,1 because UVs target single board slots 0..7)
+	var deck_wood_material : StandardMaterial3D = StandardMaterial3D.new()
+	deck_wood_material.albedo_texture = load_homestead_texture("wood_planks_albedo.png")
+	deck_wood_material.albedo_color = Color(0.68, 0.64, 0.58, 1.0)
+	deck_wood_material.roughness = 1.0
+	deck_wood_material.roughness_texture = load_homestead_texture("wood_planks_roughness.png")
+	deck_wood_material.normal_enabled = true
+	deck_wood_material.normal_texture = load_homestead_texture("wood_planks_normal_gl.png")
+	deck_wood_material.normal_scale = 0.90
+	deck_wood_material.heightmap_enabled = true
+	deck_wood_material.heightmap_texture = load_homestead_texture("wood_planks_height.png")
+	deck_wood_material.heightmap_scale = 1.1
+	deck_wood_material.heightmap_flip_texture = true
+	deck_wood_material.uv1_scale = Vector3(1.0, 1.0, 1.0)
+	press_booth_material_library["Mat_PressBooth_Deck_Wood"] = deck_wood_material
+
+	# 3. Recessed Dark Shadowed Sub-Joist Bed Beneath Plank Gaps
+	var sub_wood_material : StandardMaterial3D = StandardMaterial3D.new()
+	sub_wood_material.albedo_color = Color(0.08, 0.065, 0.052, 1.0)
+	sub_wood_material.roughness = 0.96
+	press_booth_material_library["Mat_PressBooth_Sub_Wood"] = sub_wood_material
+
+	# 4. Aged Metallic Corner Grommet Eyelets
+	var grommet_iron_material : StandardMaterial3D = StandardMaterial3D.new()
+	grommet_iron_material.albedo_texture = load_homestead_texture("homestead_forged_iron_albedo.png")
+	grommet_iron_material.metallic = 1.0
+	grommet_iron_material.metallic_texture = load_homestead_texture("homestead_forged_iron_metallic.png")
+	grommet_iron_material.roughness = 1.0
+	grommet_iron_material.roughness_texture = load_homestead_texture("homestead_forged_iron_roughness.png")
+	grommet_iron_material.normal_enabled = true
+	grommet_iron_material.normal_texture = load_homestead_texture("homestead_forged_iron_normal_gl.png")
+	grommet_iron_material.normal_scale = 0.85
+	press_booth_material_library["Mat_PressBooth_Iron"] = grommet_iron_material
+
+	# 5. Matured Golden Bangladeshi Borak Bamboo Posts, Eave Beams, Braces & Hip Rafters
+	var bamboo_material : StandardMaterial3D = StandardMaterial3D.new()
+	bamboo_material.albedo_texture = load_press_booth_texture("pressbooth_bamboo_albedo.png")
+	bamboo_material.roughness = 1.0
+	bamboo_material.roughness_texture = load_press_booth_texture("pressbooth_bamboo_roughness.png")
+	bamboo_material.normal_enabled = true
+	bamboo_material.normal_texture = load_press_booth_texture("pressbooth_bamboo_normal_gl.png")
+	bamboo_material.normal_scale = 0.92
+	bamboo_material.heightmap_enabled = true
+	bamboo_material.heightmap_texture = load_press_booth_texture("pressbooth_bamboo_height.png")
+	bamboo_material.heightmap_scale = 1.0
+	bamboo_material.heightmap_flip_texture = true
+	press_booth_material_library["Mat_PressBooth_Bamboo"] = bamboo_material
+
+	# 6. 3-Ply Twisted Jute Rope Lashings & Banner Guy-Ropes
+	var jute_rope_material : StandardMaterial3D = StandardMaterial3D.new()
+	jute_rope_material.albedo_texture = load_press_booth_texture("pressbooth_jute_rope_albedo.png")
+	jute_rope_material.roughness = 1.0
+	jute_rope_material.roughness_texture = load_press_booth_texture("pressbooth_jute_rope_roughness.png")
+	jute_rope_material.normal_enabled = true
+	jute_rope_material.normal_texture = load_press_booth_texture("pressbooth_jute_rope_normal_gl.png")
+	jute_rope_material.normal_scale = 1.05
+	jute_rope_material.heightmap_enabled = true
+	jute_rope_material.heightmap_texture = load_press_booth_texture("pressbooth_jute_rope_height.png")
+	jute_rope_material.heightmap_scale = 1.4
+	jute_rope_material.heightmap_flip_texture = true
+	press_booth_material_library["Mat_PressBooth_Jute_Rope"] = jute_rope_material
+
+	# 7. Double-Sided Backlit Heavy Woven Cotton Pyramid Canvas Canopy
+	var canvas_canopy_material : ShaderMaterial = ShaderMaterial.new()
+	canvas_canopy_material.shader = load(PRESS_BOOTH_CANVAS_SHADER_PATH)
+	canvas_canopy_material.set_shader_parameter("canvas_albedo_texture", load_press_booth_texture("pressbooth_canvas_albedo.png"))
+	canvas_canopy_material.set_shader_parameter("canvas_roughness_texture", load_press_booth_texture("pressbooth_canvas_roughness.png"))
+	canvas_canopy_material.set_shader_parameter("canvas_normal_texture", load_press_booth_texture("pressbooth_canvas_normal_gl.png"))
+	canvas_canopy_material.set_shader_parameter("canvas_normal_strength", 0.36)
+	canvas_canopy_material.set_shader_parameter("subsurface_warm_transmit", 0.22)
+	press_booth_material_library["Mat_PressBooth_Canvas"] = canvas_canopy_material
+
+	# 8. Double-Sided 2K Bengali/English Cloth Press Banner (zero village name)
+	var press_banner_material : StandardMaterial3D = StandardMaterial3D.new()
+	press_banner_material.albedo_texture = load_press_booth_texture("pressbooth_banner_albedo.png")
+	press_banner_material.roughness = 1.0
+	press_banner_material.roughness_texture = load_press_booth_texture("pressbooth_banner_roughness.png")
+	press_banner_material.normal_enabled = true
+	press_banner_material.normal_texture = load_press_booth_texture("pressbooth_banner_normal_gl.png")
+	press_banner_material.normal_scale = 0.40
+	press_booth_material_library["Mat_PressBooth_Banner"] = press_banner_material
+
+
+# Instantiate Building #3 (B23 Reporter Press Booth) on its exact Central Checkpoint pad
+func spawn_reporter_press_booth(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_press_booth_scene == null:
+		push_warning("Reporter Press Booth GLB not loaded: " + PRESS_BOOTH_MODEL_PATH)
+		return
+
+	# Ground on the lowest corner across the 4.8m x 4.4m plinth footprint so the 8cm skirt never floats
+	var center_ground_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var sample_ne : float = sample_terrain_height_at_world_xz(world_x + 2.4, world_z - 2.2)
+	var sample_nw : float = sample_terrain_height_at_world_xz(world_x - 2.4, world_z - 2.2)
+	var sample_se : float = sample_terrain_height_at_world_xz(world_x + 2.4, world_z + 2.2)
+	var sample_sw : float = sample_terrain_height_at_world_xz(world_x - 2.4, world_z + 2.2)
+	var grounded_elevation_y : float = min(
+		center_ground_y,
+		min(min(sample_ne, sample_nw), min(sample_se, sample_sw))
+	) + 0.02
+
+	var press_booth_root : Node3D = Node3D.new()
+	press_booth_root.name = "ReporterPressBooth_" + building_id
+	press_booth_root.position = Vector3(world_x, grounded_elevation_y, world_z)
+	press_booth_root.rotation = Vector3(0.0, deg_to_rad(godot_yaw_degrees), 0.0)
+	parent_folder.add_child(press_booth_root)
+
+	var press_booth_model : Node = cached_press_booth_scene.instantiate()
+	press_booth_root.add_child(press_booth_model)
+	apply_press_booth_materials_recursively(press_booth_model)
+
+	# Build walkable plinth/deck platform & corner bamboo post collisions during runtime
+	if Engine.is_editor_hint() == false:
+		attach_press_booth_gameplay_collisions(press_booth_root)
+
+
+# Assign calibrated Reporter Press Booth materials recursively across all 8 meshes
+func apply_press_booth_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var uses_thin_canvas : bool = false
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_press_booth_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+				if slot_material_name.begins_with("Mat_PressBooth_Canvas"):
+					uses_thin_canvas = true
+
+			# Thin woven canopy casts double-sided shadows for rich interior shade on the wooden deck
+			if uses_thin_canvas == true:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+			else:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_press_booth_materials_recursively(child_node)
+
+
+# Match Press Booth glTF material names cleanly even if Blender appends numeric suffixes
+func find_matching_press_booth_material(slot_material_name : String) -> Material:
+	if press_booth_material_library.has(slot_material_name):
+		return press_booth_material_library[slot_material_name]
+
+	for known_material_name in press_booth_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return press_booth_material_library[known_material_name]
+
+	return null
+
+
+# Add walkable concrete plinth, raised timber deck, and 4 bamboo corner post collisions
+func attach_press_booth_gameplay_collisions(press_booth_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "PressBoothStaticCollision"
+	press_booth_root.add_child(collision_body)
+
+	# 1. Walkable concrete foundation plinth (4.80m x 0.16m x 4.40m) & raised wooden deck (4.38m x 0.096m x 3.98m)
+	add_box_collider(collision_body, "ConcretePlinthCollider", Vector3(4.80, 0.16, 4.40), Vector3(0.0, 0.08, 0.0))
+	add_box_collider(collision_body, "TimberDeckCollider", Vector3(4.38, 0.096, 3.98), Vector3(0.0, 0.208, 0.0))
+
+	# 2. Four corner Borak bamboo structural posts (leaving all 4 sides open & walkable!)
+	var corner_post_coords : Array = [
+		Vector2(-2.04, -1.84),
+		Vector2(2.04, -1.84),
+		Vector2(-2.04, 1.84),
+		Vector2(2.04, 1.84)
+	]
+	for post_index in range(corner_post_coords.size()):
+		var post_xz : Vector2 = corner_post_coords[post_index]
+		add_box_collider(
+			collision_body,
+			"BambooCornerPostCollider_" + str(post_index + 1),
+			Vector3(0.14, 2.60, 0.14),
+			Vector3(post_xz.x, 1.55, post_xz.y)
+		)
