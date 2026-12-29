@@ -28,6 +28,11 @@
 #     King-Post Roof Trusses + Double-Sided V3 Hybrid POM Walls & Rounded 6-Segment Asymmetric Scalloped Roof
 #     + Weathered Bengali Signboard + Heavy Workbench, Rolled-Rim Wire-Bail Buckets, Open Tool Chest,
 #     Approved 50kg Cement Bag Pallet, Sand-Sifting Screen, 5 London-Pattern Plastering Trowels & 2 Hand Saws).
+#   - Building #8: B07 Cement Mixers & Rebar Yard (65,054 unique / 103,016 instanced tris | Walkable Concrete
+#     Mixing Apron + Twin Brick Sand & Khoa Aggregate Bunkers with Organic Spills + Open Timber Rebar Shelter,
+#     Monopitch Scalloped Corrugated Roof, Bending Workbench, Rebar Racks & Column Cages + Bengali Signboard
+#     + 2x Instanced 10/7 CFT Diesel Concrete Mixers + 200L Cobalt Water Drums + Approved 50kg Cement Pallet
+#     + Standalone Contractor Wheelbarrow, Satin Galvanized Buckets, Pressed Mortar Pans & Carbon-Steel Shovels).
 
 @tool
 extends Node3D
@@ -63,6 +68,11 @@ const TOOL_SHED_MODEL_PATH : String = "res://models/buildings/tool_and_plasterin
 const TOOL_SHED_TEXTURE_FOLDER : String = "res://textures/buildings/tool_and_plastering_shed/"
 const WORKSHOP_TOOLS_TEXTURE_FOLDER : String = "res://textures/props/workshop_tools/"
 
+const MIXER_YARD_MODEL_PATH : String = "res://models/buildings/cement_mixers_and_rebar_yard/cement_mixers_and_rebar_yard.glb"
+const MIXER_YARD_TEXTURE_FOLDER : String = "res://textures/buildings/cement_mixers_and_rebar_yard/"
+const CONCRETE_MIXER_TEXTURE_FOLDER : String = "res://textures/props/concrete_mixer/"
+const CONSTRUCTION_PROPS_TEXTURE_FOLDER : String = "res://textures/props/construction_yard_props/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -83,6 +93,7 @@ const REPORTER_PRESS_BOOTH_PAD_ID : String = "B23"
 const VILLAGE_FERRY_GHAT_PAD_ID : String = "B24"
 const VILLAGE_BRIDGE_PAD_ID : String = "B05"
 const MATERIAL_DEPOT_PAD_ID : String = "B06"
+const MIXER_YARD_PAD_ID : String = "B07"
 const TOOL_SHED_PAD_ID : String = "B08"
 
 var cached_terrain_heights : PackedFloat32Array = PackedFloat32Array()
@@ -93,6 +104,7 @@ var ferry_ghat_material_library : Dictionary = {}
 var village_bridge_material_library : Dictionary = {}
 var material_depot_material_library : Dictionary = {}
 var tool_shed_material_library : Dictionary = {}
+var mixer_yard_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -101,6 +113,7 @@ var cached_ferry_ghat_scene : PackedScene = null
 var cached_village_bridge_scene : PackedScene = null
 var cached_material_depot_scene : PackedScene = null
 var cached_tool_shed_scene : PackedScene = null
+var cached_mixer_yard_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in both the Godot Editor and live gameplay
@@ -114,6 +127,7 @@ func _ready():
 	build_village_bridge_material_library()
 	build_material_depot_material_library()
 	build_tool_shed_material_library()
+	build_mixer_yard_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -250,6 +264,33 @@ func load_workshop_tool_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+# Safely load a Cement Mixers & Rebar Yard (B07) PBR texture map
+func load_mixer_yard_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = MIXER_YARD_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing mixer yard texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
+# Safely load a standalone Diesel Concrete Mixer PBR texture map
+func load_concrete_mixer_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = CONCRETE_MIXER_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing concrete mixer texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
+# Safely load a standalone Construction Yard Prop PBR texture map (korai, bucket, shovel, wheelbarrow, hardwood)
+func load_construction_prop_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = CONSTRUCTION_PROPS_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing construction prop texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -268,6 +309,8 @@ func load_building_model_scenes():
 		cached_material_depot_scene = load(MATERIAL_DEPOT_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(TOOL_SHED_MODEL_PATH):
 		cached_tool_shed_scene = load(TOOL_SHED_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(MIXER_YARD_MODEL_PATH):
+		cached_mixer_yard_scene = load(MIXER_YARD_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -661,6 +704,8 @@ func populate_all_completed_buildings():
 			spawn_village_bridge(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == MATERIAL_DEPOT_PAD_ID:
 			spawn_material_supply_depot(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == MIXER_YARD_PAD_ID:
+			spawn_cement_mixers_and_rebar_yard(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == TOOL_SHED_PAD_ID:
 			spawn_tool_and_plastering_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
@@ -2374,3 +2419,297 @@ func attach_tool_shed_gameplay_collisions(shed_root : Node3D):
 	add_box_collider(collision_body, "ShedCementPalletCollider", Vector3(1.44, 0.52, 1.00), Vector3(-5.52, 0.52, 2.35))
 	add_box_collider(collision_body, "ShedSandSifterCollider", Vector3(1.00, 1.54, 0.76), Vector3(2.78, 1.03, 2.98))
 	add_box_collider(collision_body, "ShedMortarTroughCollider", Vector3(1.35, 0.24, 0.75), Vector3(0.72, 0.38, 2.25))
+
+
+# Helper to assemble a clean StandardMaterial3D from a folder + prefix for Building #8 (B07)
+func make_standard_pbr_material(
+	loader_fn : Callable,
+	prefix : String,
+	has_metallic : bool = false,
+	normal_strength : float = 0.80,
+	has_height : bool = false,
+	height_scale : float = 0.90,
+	repeat_uv : bool = true,
+	albedo_tint : Color = Color(1.0, 1.0, 1.0, 1.0)
+) -> StandardMaterial3D:
+	var mat : StandardMaterial3D = StandardMaterial3D.new()
+	mat.albedo_texture = loader_fn.call(prefix + "_albedo.png")
+	mat.albedo_color = albedo_tint
+	mat.roughness = 1.0
+	mat.roughness_texture = loader_fn.call(prefix + "_roughness.png")
+	if has_metallic:
+		mat.metallic = 1.0
+		mat.metallic_texture = loader_fn.call(prefix + "_metallic.png")
+	else:
+		mat.metallic = 0.0
+	mat.normal_enabled = true
+	mat.normal_texture = loader_fn.call(prefix + "_normal_gl.png")
+	mat.normal_scale = normal_strength
+	if has_height:
+		mat.heightmap_enabled = true
+		mat.heightmap_texture = loader_fn.call(prefix + "_height.png")
+		mat.heightmap_scale = height_scale
+		mat.heightmap_flip_texture = true
+	mat.texture_repeat = repeat_uv
+	return mat
+
+
+# Build all 29 calibrated PBR & Hybrid Roof materials for Building #8 (B07 Cement Mixers & Rebar Yard)
+func build_mixer_yard_material_library():
+	mixer_yard_material_library.clear()
+
+	var rusty_albedo_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_albedo.png")
+	var rusty_roughness_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_roughness.png")
+	var rusty_normal_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_normal_gl.png")
+	var rusty_height_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_height.png")
+
+	# 1-5. Apron concrete, coping, exposed brick bunkers, Sylhet river sand & fractured brick khoa heaps
+	mixer_yard_material_library["Mat_Yard_Concrete_Apron"] = make_standard_pbr_material(
+		Callable(self, "load_village_bridge_texture"), "bridge_deck", false, 0.88, true, 0.90, true, Color(0.89, 0.86, 0.81, 1.0)
+	)
+	mixer_yard_material_library["Mat_Yard_Concrete_Coping"] = make_standard_pbr_material(
+		Callable(self, "load_village_bridge_texture"), "bridge_deck", false, 0.82, false, 0.0, true, Color(0.75, 0.74, 0.71, 1.0)
+	)
+	mixer_yard_material_library["Mat_Yard_Red_Brick"] = make_standard_pbr_material(
+		Callable(self, "load_homestead_texture"), "red_brick", false, 1.05, true, 1.30, true, Color(0.86, 0.78, 0.72, 1.0)
+	)
+	mixer_yard_material_library["Mat_Yard_River_Sand"] = make_standard_pbr_material(
+		Callable(self, "load_mixer_yard_texture"), "yard_river_sand", false, 0.95, true, 1.10, true
+	)
+	mixer_yard_material_library["Mat_Yard_Brick_Khoa"] = make_standard_pbr_material(
+		Callable(self, "load_mixer_yard_texture"), "yard_brick_khoa", false, 1.15, true, 1.45, true
+	)
+
+	# 6-9. Shelter structural timber, workbench/pallet timber, hot-rolled structural M.S. steel & ribbed rebar
+	mixer_yard_material_library["Mat_Yard_Timber_Frame"] = make_standard_pbr_material(
+		Callable(self, "load_homestead_texture"), "wood_shutter", false, 0.92, false, 0.0, true, Color(0.56, 0.49, 0.42, 1.0)
+	)
+	mixer_yard_material_library["Mat_Yard_Bench_Wood"] = make_standard_pbr_material(
+		Callable(self, "load_homestead_texture"), "wood_shutter", false, 0.85, false, 0.0, true, Color(0.72, 0.62, 0.50, 1.0)
+	)
+	mixer_yard_material_library["Mat_Yard_Forged_Iron"] = make_standard_pbr_material(
+		Callable(self, "load_mixer_yard_texture"), "yard_structural_steel", true, 0.75, false, 0.0, true
+	)
+	mixer_yard_material_library["Mat_Yard_Ribbed_Rebar"] = make_standard_pbr_material(
+		Callable(self, "load_village_bridge_texture"), "bridge_rebar", true, 1.05, false, 0.0, true
+	)
+
+	# 10-11. Double-sided V3 Hybrid Rounded 6-Segment Scalloped Monopitch Roof + smooth side gable flashings
+	var yard_roof_material : ShaderMaterial = ShaderMaterial.new()
+	yard_roof_material.shader = load(TIN_CURVED_PLUS_POM_SHADER_PATH)
+	yard_roof_material.set_shader_parameter("rusty_sheet_albedo_texture", rusty_albedo_texture)
+	yard_roof_material.set_shader_parameter("rusty_sheet_roughness_texture", rusty_roughness_texture)
+	yard_roof_material.set_shader_parameter("rusty_sheet_normal_texture", rusty_normal_texture)
+	yard_roof_material.set_shader_parameter("rusty_sheet_height_texture", rusty_height_texture)
+	yard_roof_material.set_shader_parameter("wave_pitch_meters", 0.0762)
+	yard_roof_material.set_shader_parameter("residual_wave_pom_depth", 0.0)
+	yard_roof_material.set_shader_parameter("analytical_slope_boost", 0.0)
+	yard_roof_material.set_shader_parameter("micro_rust_pom_depth", 0.0045)
+	yard_roof_material.set_shader_parameter("texture_uv_scale", 0.38)
+	yard_roof_material.set_shader_parameter("micro_normal_strength", 0.62)
+	yard_roof_material.set_shader_parameter("rust_coverage_amount", 0.64)
+	yard_roof_material.set_shader_parameter("rust_warm_color", Vector3(0.42, 0.19, 0.085))
+	yard_roof_material.set_shader_parameter("instance_rust_variation", 1.18)
+	yard_roof_material.set_shader_parameter("enable_galvanized_backface", true)
+	yard_roof_material.set_shader_parameter("backface_zinc_color", Vector3(0.38, 0.40, 0.42))
+	mixer_yard_material_library["Mat_Yard_Roof_Tin_Hybrid"] = yard_roof_material
+
+	var yard_flashing_material : ShaderMaterial = ShaderMaterial.new()
+	yard_flashing_material.shader = load(TIN_CURVED_SHADER_PATH)
+	yard_flashing_material.set_shader_parameter("rusty_sheet_albedo_texture", rusty_albedo_texture)
+	yard_flashing_material.set_shader_parameter("rusty_sheet_roughness_texture", rusty_roughness_texture)
+	yard_flashing_material.set_shader_parameter("rusty_sheet_normal_texture", rusty_normal_texture)
+	yard_flashing_material.set_shader_parameter("enable_wave_trough_ao", false)
+	yard_flashing_material.set_shader_parameter("texture_uv_scale", 0.58)
+	yard_flashing_material.set_shader_parameter("micro_normal_strength", 0.48)
+	yard_flashing_material.set_shader_parameter("rust_coverage_amount", 0.38)
+	yard_flashing_material.set_shader_parameter("instance_rust_variation", 1.0)
+	mixer_yard_material_library["Mat_Yard_Tin_Flashing"] = yard_flashing_material
+
+	# 12-16. Bengali signboard (clamped UV), 200L blue water drums, clear water, machined zinc hardware & 50kg cement bags
+	mixer_yard_material_library["Mat_Yard_Signboard"] = make_standard_pbr_material(
+		Callable(self, "load_mixer_yard_texture"), "yard_signboard", false, 0.72, true, 0.55, false
+	)
+	mixer_yard_material_library["Mat_Yard_Water_Drum"] = make_standard_pbr_material(
+		Callable(self, "load_mixer_yard_texture"), "yard_water_drum", true, 0.82, false, 0.0, true
+	)
+	var drum_water_mat : StandardMaterial3D = StandardMaterial3D.new()
+	drum_water_mat.albedo_color = Color(0.045, 0.085, 0.095, 1.0)
+	drum_water_mat.roughness = 0.08
+	drum_water_mat.metallic = 0.0
+	mixer_yard_material_library["Mat_Yard_Drum_Water"] = drum_water_mat
+
+	mixer_yard_material_library["Mat_Yard_Zinc_Hardware"] = make_standard_pbr_material(
+		Callable(self, "load_mixer_yard_texture"), "yard_zinc_hardware", true, 0.55, false, 0.0, true
+	)
+	mixer_yard_material_library["Mat_Yard_Cement_Bag"] = make_standard_pbr_material(
+		Callable(self, "load_cement_bag_prop_texture"), "cement_bag_50kg", false, 0.92, true, 0.65, true
+	)
+
+	# 17-23. All 7 Dedicated Photorealistic Diesel Concrete Mixer PBR Materials
+	mixer_yard_material_library["Mat_Mixer_Yellow_Paint"] = make_standard_pbr_material(
+		Callable(self, "load_concrete_mixer_texture"), "mixer_yellow_paint", true, 0.90, false, 0.0, true
+	)
+	mixer_yard_material_library["Mat_Mixer_Red_Accent"] = make_standard_pbr_material(
+		Callable(self, "load_concrete_mixer_texture"), "mixer_red_paint", true, 0.80, false, 0.0, true
+	)
+	mixer_yard_material_library["Mat_Mixer_Cast_Iron"] = make_standard_pbr_material(
+		Callable(self, "load_concrete_mixer_texture"), "mixer_cast_iron", true, 0.82, false, 0.0, true
+	)
+	mixer_yard_material_library["Mat_Mixer_Tire_Rubber"] = make_standard_pbr_material(
+		Callable(self, "load_concrete_mixer_texture"), "mixer_tire_rubber", false, 0.95, false, 0.0, true
+	)
+	mixer_yard_material_library["Mat_Mixer_Cement_Crust"] = make_standard_pbr_material(
+		Callable(self, "load_concrete_mixer_texture"), "mixer_cement_crust", false, 1.15, false, 0.0, true
+	)
+	var mixer_brass_mat : StandardMaterial3D = StandardMaterial3D.new()
+	mixer_brass_mat.albedo_color = Color(0.76, 0.56, 0.22, 1.0)
+	mixer_brass_mat.metallic = 0.90
+	mixer_brass_mat.roughness = 0.30
+	mixer_yard_material_library["Mat_Mixer_Brass_Detail"] = mixer_brass_mat
+
+	var mixer_cavity_mat : StandardMaterial3D = StandardMaterial3D.new()
+	mixer_cavity_mat.albedo_color = Color(0.018, 0.018, 0.020, 1.0)
+	mixer_cavity_mat.roughness = 0.94
+	mixer_cavity_mat.metallic = 0.0
+	mixer_yard_material_library["Mat_Mixer_Dark_Cavity"] = mixer_cavity_mat
+
+	# 24-29. All 6 Dedicated Standalone Construction Yard Prop PBR Materials (Korai, Bucket, Wood, Shovel, Wheelbarrow)
+	mixer_yard_material_library["Mat_Korai_Mortar_Pan"] = make_standard_pbr_material(
+		Callable(self, "load_construction_prop_texture"), "korai_mortar_pan", true, 0.65, false, 0.0, false
+	)
+	mixer_yard_material_library["Mat_Bucket_Galvanized_Steel"] = make_standard_pbr_material(
+		Callable(self, "load_construction_prop_texture"), "bucket_galv_zinc", true, 0.55, false, 0.0, true
+	)
+	mixer_yard_material_library["Mat_Hardwood_Tool_Handle"] = make_standard_pbr_material(
+		Callable(self, "load_construction_prop_texture"), "wood_tool_handle", false, 0.75, false, 0.0, true
+	)
+	mixer_yard_material_library["Mat_Shovel_Worn_Steel"] = make_standard_pbr_material(
+		Callable(self, "load_construction_prop_texture"), "shovel_worn_steel", true, 0.60, false, 0.0, false
+	)
+	mixer_yard_material_library["Mat_Wheelbarrow_Tray_Steel"] = make_standard_pbr_material(
+		Callable(self, "load_construction_prop_texture"), "wheelbarrow_tray_steel", true, 0.65, false, 0.0, true
+	)
+	mixer_yard_material_library["Mat_Wheelbarrow_Tire_Rubber"] = make_standard_pbr_material(
+		Callable(self, "load_construction_prop_texture"), "wheelbarrow_tire_rubber", false, 0.75, false, 0.0, true
+	)
+
+
+# Instantiate Building #8 (B07 Cement Mixers & Rebar Yard) in the Construction Base facing Southeast
+func spawn_cement_mixers_and_rebar_yard(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_mixer_yard_scene == null:
+		push_warning("Cement Mixers & Rebar Yard GLB not loaded: " + MIXER_YARD_MODEL_PATH)
+		return
+
+	# Ground on the lowest corner across the 17.2m x 10.4m concrete apron so its -24cm skirt never floats!
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+	var cos_yaw : float = cos(yaw_radians)
+	var sin_yaw : float = sin(yaw_radians)
+	var lowest_pad_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var sample_offsets : Array = [
+		Vector2(-8.6, -5.2), Vector2(8.6, -5.2),
+		Vector2(-8.6, 5.2), Vector2(8.6, 5.2),
+		Vector2(0.0, 5.2), Vector2(0.0, -5.2)
+	]
+	for local_offset in sample_offsets:
+		var rotated_x : float = world_x + local_offset.x * cos_yaw + local_offset.y * sin_yaw
+		var rotated_z : float = world_z - local_offset.x * sin_yaw + local_offset.y * cos_yaw
+		var corner_y : float = sample_terrain_height_at_world_xz(rotated_x, rotated_z)
+		lowest_pad_y = min(lowest_pad_y, corner_y)
+	var grounded_yard_y : float = lowest_pad_y + 0.03
+
+	var yard_root : Node3D = Node3D.new()
+	yard_root.name = "CementMixersAndRebarYard_" + building_id
+	yard_root.position = Vector3(world_x, grounded_yard_y, world_z)
+	yard_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(yard_root)
+
+	var yard_model : Node = cached_mixer_yard_scene.instantiate()
+	yard_root.add_child(yard_model)
+	apply_mixer_yard_materials_recursively(yard_model)
+
+	# Build walkable apron floor, brick bunkers, shelter columns, rebar racks, mixers, drums & pallet collisions
+	if Engine.is_editor_hint() == false:
+		attach_mixer_yard_gameplay_collisions(yard_root)
+
+
+# Assign calibrated Cement Mixers & Rebar Yard materials cleanly across all 19 mesh instances
+func apply_mixer_yard_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var uses_thin_tin_sheet : bool = false
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_mixer_yard_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+				if slot_material_name.contains("Tin") or slot_material_name.contains("Flashing"):
+					uses_thin_tin_sheet = true
+
+			if uses_thin_tin_sheet == true:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+			else:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_mixer_yard_materials_recursively(child_node)
+
+
+# Match B07 glTF material names cleanly even if Blender appends numeric suffixes
+func find_matching_mixer_yard_material(slot_material_name : String) -> Material:
+	if mixer_yard_material_library.has(slot_material_name):
+		return mixer_yard_material_library[slot_material_name]
+
+	for known_material_name in mixer_yard_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return mixer_yard_material_library[known_material_name]
+
+	return null
+
+
+# Add walkable concrete mixing apron, brick aggregate bunkers, shelter posts, racks, mixers, drums & pallet collisions
+# Note Blender -> Godot Y-up axis mapping: Blender (X, Y, Z) -> Godot (X, Z, -Y)
+func attach_mixer_yard_gameplay_collisions(yard_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "MixerYardStaticCollision"
+	yard_root.add_child(collision_body)
+
+	# 1. Walkable concrete mixing apron slab (17.20m x 0.38m x 10.40m -> top flush at Y=+0.14m!)
+	add_box_collider(collision_body, "YardApronSlabCollider", Vector3(17.20, 0.38, 10.40), Vector3(0.0, -0.05, 0.0))
+
+	# 2. Twin 3-sided exposed brick bunkers & sand/khoa aggregate mounds (Blender X=-8.32..-0.88, Y=+1.08..+4.92 -> Godot Z=-4.92..-1.08)
+	add_box_collider(collision_body, "YardAggregateBunkersCollider", Vector3(7.46, 1.06, 3.86), Vector3(-4.60, 0.67, -3.00))
+
+	# 3. Six Rebar Shelter hardwood posts (X=+0.60, +4.20, +7.80; Godot Z=-0.85, -4.65)
+	for post_x in [0.60, 4.20, 7.80]:
+		for post_z in [-0.85, -4.65]:
+			add_box_collider(
+				collision_body,
+				"YardShelterPostCollider_" + str(int(post_x * 10)) + "_" + str(int(abs(post_z) * 10)),
+				Vector3(0.28, 3.10, 0.28),
+				Vector3(post_x, 1.69, post_z)
+			)
+
+	# 4. Rebar bending workbench, A-frame rebar racks & pre-tied column rebar cages under the shelter
+	add_box_collider(collision_body, "YardBendingWorkbenchCollider", Vector3(2.55, 0.92, 0.98), Vector3(2.55, 0.60, -3.28))
+	add_box_collider(collision_body, "YardRebarRacksCollider", Vector3(3.65, 1.92, 1.35), Vector3(5.90, 1.10, -3.45))
+	add_box_collider(collision_body, "YardRebarCagesCollider", Vector3(2.50, 0.56, 1.05), Vector3(2.40, 0.42, -1.70))
+
+	# 5. Two Diesel Concrete Mixers, 200L Blue Water Drums, Cement Bag Pallet & Contractor Wheelbarrow
+	add_box_collider(collision_body, "YardConcreteMixer01Collider", Vector3(1.65, 1.60, 2.35), Vector3(-4.55, 0.94, 2.55))
+	add_box_collider(collision_body, "YardConcreteMixer02Collider", Vector3(1.65, 1.60, 2.35), Vector3(5.45, 0.94, 2.15))
+	add_box_collider(collision_body, "YardWaterDrumsCollider", Vector3(0.75, 0.90, 1.45), Vector3(-7.42, 0.59, 2.06))
+	add_box_collider(collision_body, "YardCementPalletCollider", Vector3(1.44, 0.42, 1.00), Vector3(-0.35, 0.35, 0.65))
+	add_box_collider(collision_body, "YardWheelbarrowCollider", Vector3(1.45, 0.66, 0.72), Vector3(-1.65, 0.47, 2.92))
