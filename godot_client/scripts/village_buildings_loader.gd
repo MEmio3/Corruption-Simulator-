@@ -19,6 +19,10 @@
 #   - Building #5: B05 Village Bridge — 5-Section Mega Project (40,820 tris | 4 Hammerhead River Piers
 #     + 5 Discrete Modular Precast T-Girder Spans & Sloped Approach Ramps BR1-BR5 + Active Timber
 #     Shuttering Formwork & 4-Tier Hollow-End Bamboo Scaffolding + Ribbed Rebar Cages + Bengali Signage).
+#   - Building #6: B06 Material Supply Depot (45,228 tris | Exposed Red-Brick Loading Dock & 3-Step Concrete
+#     Stairs + Full Walkable Interior Timber Stud Grid & 7 King-Post Roof Trusses + Double-Sided V3 Hybrid
+#     POM Walls & Rounded 6-Segment Scalloped Corrugated Roofs + Overhead Rail Twin Sliding Barn Doors
+#     + Weathered Bengali Signboard + 5-Bag Interlocking 50kg Cement Bag Pallets & Interior Storage Racks).
 
 @tool
 extends Node3D
@@ -46,6 +50,10 @@ const FERRY_GHAT_TEXTURE_FOLDER : String = "res://textures/buildings/ferry_ghat/
 const VILLAGE_BRIDGE_MODEL_PATH : String = "res://models/buildings/village_bridge/village_bridge.glb"
 const VILLAGE_BRIDGE_TEXTURE_FOLDER : String = "res://textures/buildings/village_bridge/"
 
+const MATERIAL_DEPOT_MODEL_PATH : String = "res://models/buildings/material_supply_depot/material_supply_depot.glb"
+const MATERIAL_DEPOT_TEXTURE_FOLDER : String = "res://textures/buildings/material_supply_depot/"
+const CEMENT_BAG_PROP_TEXTURE_FOLDER : String = "res://textures/props/cement_bag_50kg/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -65,6 +73,7 @@ const POLICE_CHECKPOST_PAD_ID : String = "B22"
 const REPORTER_PRESS_BOOTH_PAD_ID : String = "B23"
 const VILLAGE_FERRY_GHAT_PAD_ID : String = "B24"
 const VILLAGE_BRIDGE_PAD_ID : String = "B05"
+const MATERIAL_DEPOT_PAD_ID : String = "B06"
 
 var cached_terrain_heights : PackedFloat32Array = PackedFloat32Array()
 var homestead_material_library : Dictionary = {}
@@ -72,12 +81,14 @@ var checkpost_material_library : Dictionary = {}
 var press_booth_material_library : Dictionary = {}
 var ferry_ghat_material_library : Dictionary = {}
 var village_bridge_material_library : Dictionary = {}
+var material_depot_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
 var cached_press_booth_scene : PackedScene = null
 var cached_ferry_ghat_scene : PackedScene = null
 var cached_village_bridge_scene : PackedScene = null
+var cached_material_depot_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in both the Godot Editor and live gameplay
@@ -89,6 +100,7 @@ func _ready():
 	build_reporter_press_booth_material_library()
 	build_ferry_ghat_material_library()
 	build_village_bridge_material_library()
+	build_material_depot_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -189,6 +201,24 @@ func load_village_bridge_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+# Safely load a Material Supply Depot PBR texture map
+func load_material_depot_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = MATERIAL_DEPOT_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing material depot texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
+# Safely load a standalone 50kg Cement Bag prop PBR texture map
+func load_cement_bag_prop_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = CEMENT_BAG_PROP_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing cement bag prop texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -203,6 +233,8 @@ func load_building_model_scenes():
 		cached_ferry_ghat_scene = load(FERRY_GHAT_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(VILLAGE_BRIDGE_MODEL_PATH):
 		cached_village_bridge_scene = load(VILLAGE_BRIDGE_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(MATERIAL_DEPOT_MODEL_PATH):
+		cached_material_depot_scene = load(MATERIAL_DEPOT_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -594,6 +626,8 @@ func populate_all_completed_buildings():
 			spawn_village_ferry_ghat(landmarks_folder, building_id, world_x, world_z, blueprint_rotation_degrees)
 		elif building_id == VILLAGE_BRIDGE_PAD_ID:
 			spawn_village_bridge(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == MATERIAL_DEPOT_PAD_ID:
+			spawn_material_supply_depot(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -1634,3 +1668,330 @@ func attach_village_bridge_gameplay_collisions(bridge_root : Node3D):
 	# 5. Four Solid Concrete River Pier Shafts below deck (prevents boats/swimmers clipping through concrete!)
 	for pier_x in [-15.5, -5.5, 5.5, 15.5]:
 		add_box_collider(collision_body, "BridgePierCollider_" + str(int(abs(pier_x))), Vector3(2.20, 4.50, 8.60), Vector3(pier_x, -0.70, 0.0))
+
+
+# Build calibrated V3 Hybrid tin, masonry, timber, signboard & 50kg cement bag materials for Building #6 (B06)
+func build_material_depot_material_library():
+	material_depot_material_library.clear()
+
+	var rusty_albedo_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_albedo.png")
+	var rusty_roughness_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_roughness.png")
+	var rusty_normal_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_normal_gl.png")
+	var rusty_height_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_height.png")
+
+	# 1. Exposed Red-Clay Brick Front Loading-Dock Wall
+	var depot_brick_material : StandardMaterial3D = StandardMaterial3D.new()
+	depot_brick_material.albedo_texture = load_homestead_texture("red_brick_albedo.png")
+	depot_brick_material.albedo_color = Color(0.86, 0.78, 0.72, 1.0)
+	depot_brick_material.roughness = 1.0
+	depot_brick_material.roughness_texture = load_homestead_texture("red_brick_roughness.png")
+	depot_brick_material.normal_enabled = true
+	depot_brick_material.normal_texture = load_homestead_texture("red_brick_normal_gl.png")
+	depot_brick_material.normal_scale = 1.05
+	depot_brick_material.heightmap_enabled = true
+	depot_brick_material.heightmap_texture = load_homestead_texture("red_brick_height.png")
+	depot_brick_material.heightmap_scale = 1.35
+	depot_brick_material.heightmap_flip_texture = true
+	material_depot_material_library["Mat_Depot_Brick_Plinth"] = depot_brick_material
+
+	# 2. Weathered Poured Concrete Floor Slab, Overhanging Dock Lip, Steps & Column Pedestals
+	var depot_concrete_material : StandardMaterial3D = StandardMaterial3D.new()
+	depot_concrete_material.albedo_texture = load_village_bridge_texture("bridge_deck_albedo.png")
+	depot_concrete_material.albedo_color = Color(0.94, 0.90, 0.84, 1.0)
+	depot_concrete_material.roughness = 1.0
+	depot_concrete_material.roughness_texture = load_village_bridge_texture("bridge_deck_roughness.png")
+	depot_concrete_material.normal_enabled = true
+	depot_concrete_material.normal_texture = load_village_bridge_texture("bridge_deck_normal_gl.png")
+	depot_concrete_material.normal_scale = 0.88
+	depot_concrete_material.heightmap_enabled = true
+	depot_concrete_material.heightmap_texture = load_village_bridge_texture("bridge_deck_height.png")
+	depot_concrete_material.heightmap_scale = 0.95
+	depot_concrete_material.heightmap_flip_texture = true
+	material_depot_material_library["Mat_Depot_Concrete_Floor"] = depot_concrete_material
+
+	# 3. Cool Weathered Portland-Grey Cement-Plastered Side & Rear Foundation Wall
+	var depot_plaster_material : StandardMaterial3D = StandardMaterial3D.new()
+	depot_plaster_material.albedo_texture = load_village_bridge_texture("bridge_deck_albedo.png")
+	depot_plaster_material.albedo_color = Color(0.64, 0.65, 0.63, 1.0)
+	depot_plaster_material.roughness = 1.0
+	depot_plaster_material.roughness_texture = load_village_bridge_texture("bridge_deck_roughness.png")
+	depot_plaster_material.normal_enabled = true
+	depot_plaster_material.normal_texture = load_village_bridge_texture("bridge_deck_normal_gl.png")
+	depot_plaster_material.normal_scale = 0.92
+	material_depot_material_library["Mat_Depot_Foundation_Plaster"] = depot_plaster_material
+
+	# 4. Dark Weathered Structural Hardwood (veranda columns, interior stud grid, roof trusses, racks, door frames)
+	var depot_timber_material : StandardMaterial3D = StandardMaterial3D.new()
+	depot_timber_material.albedo_texture = load_homestead_texture("wood_shutter_albedo.png")
+	depot_timber_material.albedo_color = Color(0.58, 0.50, 0.42, 1.0)
+	depot_timber_material.roughness = 1.0
+	depot_timber_material.roughness_texture = load_homestead_texture("wood_shutter_roughness.png")
+	depot_timber_material.normal_enabled = true
+	depot_timber_material.normal_texture = load_homestead_texture("wood_shutter_normal_gl.png")
+	depot_timber_material.normal_scale = 0.92
+	material_depot_material_library["Mat_Depot_Timber_Frame"] = depot_timber_material
+
+	# 5. Raw Sawn Cargo Crate & Loading Pallet Hardwood
+	var depot_crate_material : StandardMaterial3D = StandardMaterial3D.new()
+	depot_crate_material.albedo_texture = load_homestead_texture("wood_shutter_albedo.png")
+	depot_crate_material.albedo_color = Color(0.74, 0.65, 0.53, 1.0)
+	depot_crate_material.roughness = 1.0
+	depot_crate_material.roughness_texture = load_homestead_texture("wood_shutter_roughness.png")
+	depot_crate_material.normal_enabled = true
+	depot_crate_material.normal_texture = load_homestead_texture("wood_shutter_normal_gl.png")
+	depot_crate_material.normal_scale = 0.85
+	material_depot_material_library["Mat_Depot_Crate_Wood"] = depot_crate_material
+
+	# 6. Forged Iron Column Anchor Shoes, Window Grille Bars, Overhead Door Track, Rollers & Sign Stanchions
+	var depot_iron_material : StandardMaterial3D = StandardMaterial3D.new()
+	depot_iron_material.albedo_texture = load_homestead_texture("homestead_forged_iron_albedo.png")
+	depot_iron_material.metallic = 1.0
+	depot_iron_material.metallic_texture = load_homestead_texture("homestead_forged_iron_metallic.png")
+	depot_iron_material.roughness = 1.0
+	depot_iron_material.roughness_texture = load_homestead_texture("homestead_forged_iron_roughness.png")
+	depot_iron_material.normal_enabled = true
+	depot_iron_material.normal_texture = load_homestead_texture("homestead_forged_iron_normal_gl.png")
+	depot_iron_material.normal_scale = 0.85
+	material_depot_material_library["Mat_Depot_Forged_Iron"] = depot_iron_material
+
+	# 7. V3 Hybrid POM Corrugated Tin Walls (12-layer sinusoidal POM outside + dull galvanized zinc inside!)
+	var depot_wall_pom_material : ShaderMaterial = ShaderMaterial.new()
+	depot_wall_pom_material.shader = load(TIN_POM_SHADER_PATH)
+	depot_wall_pom_material.set_shader_parameter("rusty_sheet_albedo_texture", rusty_albedo_texture)
+	depot_wall_pom_material.set_shader_parameter("rusty_sheet_roughness_texture", rusty_roughness_texture)
+	depot_wall_pom_material.set_shader_parameter("rusty_sheet_normal_texture", rusty_normal_texture)
+	depot_wall_pom_material.set_shader_parameter("wave_pitch_meters", 0.0762)
+	depot_wall_pom_material.set_shader_parameter("wave_depth_meters", 0.017)
+	depot_wall_pom_material.set_shader_parameter("texture_uv_scale", 0.58)
+	depot_wall_pom_material.set_shader_parameter("micro_normal_strength", 0.50)
+	depot_wall_pom_material.set_shader_parameter("rust_coverage_amount", 0.44)
+	depot_wall_pom_material.set_shader_parameter("instance_rust_variation", 1.0)
+	depot_wall_pom_material.set_shader_parameter("enable_galvanized_backface", true)
+	depot_wall_pom_material.set_shader_parameter("backface_zinc_color", Vector3(0.32, 0.34, 0.36))
+	material_depot_material_library["Mat_Depot_Wall_Tin_POM"] = depot_wall_pom_material
+
+	# 8. V3 Hybrid Real 6-Segment Rounded Scalloped Corrugated Roofs (+ 6-layer micro-rust heightmap POM + zinc underside!)
+	var depot_roof_material : ShaderMaterial = ShaderMaterial.new()
+	depot_roof_material.shader = load(TIN_CURVED_PLUS_POM_SHADER_PATH)
+	depot_roof_material.set_shader_parameter("rusty_sheet_albedo_texture", rusty_albedo_texture)
+	depot_roof_material.set_shader_parameter("rusty_sheet_roughness_texture", rusty_roughness_texture)
+	depot_roof_material.set_shader_parameter("rusty_sheet_normal_texture", rusty_normal_texture)
+	depot_roof_material.set_shader_parameter("rusty_sheet_height_texture", rusty_height_texture)
+	depot_roof_material.set_shader_parameter("wave_pitch_meters", 0.0762)
+	depot_roof_material.set_shader_parameter("residual_wave_pom_depth", 0.0)
+	depot_roof_material.set_shader_parameter("analytical_slope_boost", 0.0)
+	depot_roof_material.set_shader_parameter("micro_rust_pom_depth", 0.0045)
+	depot_roof_material.set_shader_parameter("texture_uv_scale", 0.38)
+	depot_roof_material.set_shader_parameter("micro_normal_strength", 0.62)
+	depot_roof_material.set_shader_parameter("rust_coverage_amount", 0.64)
+	depot_roof_material.set_shader_parameter("rust_warm_color", Vector3(0.42, 0.19, 0.085))
+	depot_roof_material.set_shader_parameter("instance_rust_variation", 1.25)
+	depot_roof_material.set_shader_parameter("enable_galvanized_backface", true)
+	depot_roof_material.set_shader_parameter("backface_zinc_color", Vector3(0.38, 0.40, 0.42))
+	material_depot_material_library["Mat_Depot_Roof_Tin_Hybrid"] = depot_roof_material
+
+	# 9. Smooth Rounded Kona Tin Corner Flashings & Signboard Tin Backplate
+	var depot_corner_flashing_material : ShaderMaterial = ShaderMaterial.new()
+	depot_corner_flashing_material.shader = load(TIN_CURVED_SHADER_PATH)
+	depot_corner_flashing_material.set_shader_parameter("rusty_sheet_albedo_texture", rusty_albedo_texture)
+	depot_corner_flashing_material.set_shader_parameter("rusty_sheet_roughness_texture", rusty_roughness_texture)
+	depot_corner_flashing_material.set_shader_parameter("rusty_sheet_normal_texture", rusty_normal_texture)
+	depot_corner_flashing_material.set_shader_parameter("enable_wave_trough_ao", false)
+	depot_corner_flashing_material.set_shader_parameter("texture_uv_scale", 0.58)
+	depot_corner_flashing_material.set_shader_parameter("micro_normal_strength", 0.48)
+	depot_corner_flashing_material.set_shader_parameter("rust_coverage_amount", 0.38)
+	depot_corner_flashing_material.set_shader_parameter("instance_rust_variation", 1.0)
+	material_depot_material_library["Mat_Depot_Tin_Flashing"] = depot_corner_flashing_material
+
+	# 10. Rolled Moatka Roof Ridge Cap & Folded Veranda Wall Apron Flashing
+	var depot_ridge_flashing_material : ShaderMaterial = ShaderMaterial.new()
+	depot_ridge_flashing_material.shader = load(TIN_CURVED_SHADER_PATH)
+	depot_ridge_flashing_material.set_shader_parameter("rusty_sheet_albedo_texture", rusty_albedo_texture)
+	depot_ridge_flashing_material.set_shader_parameter("rusty_sheet_roughness_texture", rusty_roughness_texture)
+	depot_ridge_flashing_material.set_shader_parameter("rusty_sheet_normal_texture", rusty_normal_texture)
+	depot_ridge_flashing_material.set_shader_parameter("enable_wave_trough_ao", false)
+	depot_ridge_flashing_material.set_shader_parameter("texture_uv_scale", 0.45)
+	depot_ridge_flashing_material.set_shader_parameter("micro_normal_strength", 0.55)
+	depot_ridge_flashing_material.set_shader_parameter("rust_coverage_amount", 0.54)
+	depot_ridge_flashing_material.set_shader_parameter("instance_rust_variation", 1.1)
+	material_depot_material_library["Mat_Depot_Roof_Ridge_Flashing"] = depot_ridge_flashing_material
+
+	# 11. Heavy Flat Weathered Galvanized/Rusty Steel Sliding Barn Door Panels
+	var depot_door_steel_material : StandardMaterial3D = StandardMaterial3D.new()
+	depot_door_steel_material.albedo_texture = rusty_albedo_texture
+	depot_door_steel_material.albedo_color = Color(0.76, 0.72, 0.68, 1.0)
+	depot_door_steel_material.metallic = 0.36
+	depot_door_steel_material.roughness = 1.0
+	depot_door_steel_material.roughness_texture = rusty_roughness_texture
+	depot_door_steel_material.normal_enabled = true
+	depot_door_steel_material.normal_texture = rusty_normal_texture
+	depot_door_steel_material.normal_scale = 0.65
+	depot_door_steel_material.uv1_scale = Vector3(0.60, 0.60, 1.0)
+	material_depot_material_library["Mat_Depot_Door_Steel"] = depot_door_steel_material
+
+	# 12. Weathered Bengali Depot Signboard ("উপাদান সরবরাহ ডিপো / সরকারি নির্মাণ ভান্ডার — ইউনিয়ন পরিষদ")
+	var depot_signboard_material : StandardMaterial3D = StandardMaterial3D.new()
+	depot_signboard_material.albedo_texture = load_material_depot_texture("depot_signboard_albedo.png")
+	depot_signboard_material.roughness = 1.0
+	depot_signboard_material.roughness_texture = load_material_depot_texture("depot_signboard_roughness.png")
+	depot_signboard_material.normal_enabled = true
+	depot_signboard_material.normal_texture = load_material_depot_texture("depot_signboard_normal_gl.png")
+	depot_signboard_material.normal_scale = 0.72
+	depot_signboard_material.heightmap_enabled = true
+	depot_signboard_material.heightmap_texture = load_material_depot_texture("depot_signboard_height.png")
+	depot_signboard_material.heightmap_scale = 0.55
+	depot_signboard_material.heightmap_flip_texture = true
+	material_depot_material_library["Mat_Depot_Signboard"] = depot_signboard_material
+
+	# 13. Approved Standalone 50kg Portland Cement Bags (1024x1024 upright Bengali + woven dusty PBR!)
+	var depot_cement_bag_material : StandardMaterial3D = StandardMaterial3D.new()
+	depot_cement_bag_material.albedo_texture = load_cement_bag_prop_texture("cement_bag_50kg_albedo.png")
+	depot_cement_bag_material.roughness = 1.0
+	depot_cement_bag_material.roughness_texture = load_cement_bag_prop_texture("cement_bag_50kg_roughness.png")
+	depot_cement_bag_material.normal_enabled = true
+	depot_cement_bag_material.normal_texture = load_cement_bag_prop_texture("cement_bag_50kg_normal_gl.png")
+	depot_cement_bag_material.normal_scale = 0.92
+	depot_cement_bag_material.heightmap_enabled = true
+	depot_cement_bag_material.heightmap_texture = load_cement_bag_prop_texture("cement_bag_50kg_height.png")
+	depot_cement_bag_material.heightmap_scale = 0.65
+	depot_cement_bag_material.heightmap_flip_texture = true
+	material_depot_material_library["Mat_Depot_Cement_Bag"] = depot_cement_bag_material
+
+
+# Instantiate Building #6 (B06 Material Supply Depot) in the Construction Base facing Southeast
+func spawn_material_supply_depot(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_material_depot_scene == null:
+		push_warning("Material Supply Depot GLB not loaded: " + MATERIAL_DEPOT_MODEL_PATH)
+		return
+
+	# Ground on the lowest corner across the 18.5m x 8.9m plinth & front loading steps so -22cm skirt never floats!
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+	var cos_yaw : float = cos(yaw_radians)
+	var sin_yaw : float = sin(yaw_radians)
+	var lowest_pad_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var sample_offsets : Array = [
+		Vector2(-9.2, -4.4), Vector2(9.2, -4.4),
+		Vector2(-9.2, 4.4), Vector2(9.2, 4.4),
+		Vector2(0.0, 5.6), Vector2(-3.1, 5.6), Vector2(3.1, 5.6)
+	]
+	for local_offset in sample_offsets:
+		var rotated_x : float = world_x + local_offset.x * cos_yaw + local_offset.y * sin_yaw
+		var rotated_z : float = world_z - local_offset.x * sin_yaw + local_offset.y * cos_yaw
+		var corner_y : float = sample_terrain_height_at_world_xz(rotated_x, rotated_z)
+		lowest_pad_y = min(lowest_pad_y, corner_y)
+	var grounded_depot_y : float = lowest_pad_y + 0.04
+
+	var depot_root : Node3D = Node3D.new()
+	depot_root.name = "MaterialSupplyDepot_" + building_id
+	depot_root.position = Vector3(world_x, grounded_depot_y, world_z)
+	depot_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(depot_root)
+
+	var depot_model : Node = cached_material_depot_scene.instantiate()
+	depot_root.add_child(depot_model)
+	apply_material_depot_materials_recursively(depot_model)
+
+	# Build walkable stairs, raised loading dock, open interior floor, walls, racks, pallets & sliding door colliders
+	if Engine.is_editor_hint() == false:
+		attach_material_depot_gameplay_collisions(depot_root, depot_model)
+
+
+# Assign calibrated Material Supply Depot Hybrid POM / Curved / PBR materials across all 17 meshes
+func apply_material_depot_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var uses_thin_tin_sheet : bool = false
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_material_depot_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+				if slot_material_name.contains("Tin") or slot_material_name.contains("Flashing"):
+					uses_thin_tin_sheet = true
+
+			# Thin single-sided corrugated tin walls & roofs cast double-sided shadows to prevent light leaks
+			if uses_thin_tin_sheet == true:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+			else:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_material_depot_materials_recursively(child_node)
+
+
+# Match Material Supply Depot glTF material names cleanly even if Blender appends numeric suffixes
+func find_matching_material_depot_material(slot_material_name : String) -> Material:
+	if material_depot_material_library.has(slot_material_name):
+		return material_depot_material_library[slot_material_name]
+
+	for known_material_name in material_depot_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return material_depot_material_library[known_material_name]
+
+	return null
+
+
+# Add walkable loading stairs, full raised concrete veranda & interior floor, open doorway walls, and prop colliders
+# Note Blender -> Godot Y-up axis mapping: Blender (X, Y, Z) -> Godot (X, Z, -Y)
+func attach_material_depot_gameplay_collisions(depot_root : Node3D, depot_model : Node):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "MaterialDepotStaticCollision"
+	depot_root.add_child(collision_body)
+
+	# 1. Full walkable raised concrete plinth & interior warehouse floor slab (18.48m x 0.78m x 8.88m)
+	add_box_collider(collision_body, "DepotPlinthSlabCollider", Vector3(18.48, 0.78, 8.88), Vector3(0.0, 0.39, 0.0))
+
+	# 2. Three walkable concrete front loading stairs (6.20m wide, Blender Y=-4.44..-5.64 -> Godot Z=+4.44..+5.64)
+	add_box_collider(collision_body, "DepotLoadingStep1Collider", Vector3(6.20, 0.26, 0.42), Vector3(0.0, 0.13, 5.44))
+	add_box_collider(collision_body, "DepotLoadingStep2Collider", Vector3(6.20, 0.52, 0.42), Vector3(0.0, 0.26, 5.04))
+	add_box_collider(collision_body, "DepotLoadingStep3Collider", Vector3(6.20, 0.78, 0.42), Vector3(0.0, 0.39, 4.64))
+
+	# 3. Four structural hardwood veranda columns (Blender Y=-4.16 -> Godot Z=+4.16)
+	for post_index in range(4):
+		var col_x : float = [-8.65, -2.90, 2.90, 8.65][post_index]
+		add_box_collider(
+			collision_body,
+			"DepotVerandaPostCollider_" + str(post_index + 1),
+			Vector3(0.22, 2.50, 0.22),
+			Vector3(col_x, 2.03, 4.16)
+		)
+
+	# 4. Warehouse perimeter corrugated walls (keeping central 4.48m double doorway at X=-2.24..+2.24 OPEN!)
+	# Rear wall (Blender Y=+4.38 -> Godot Z=-4.38)
+	add_box_collider(collision_body, "DepotRearWallCollider", Vector3(18.40, 3.30, 0.16), Vector3(0.0, 2.43, -4.38))
+	# Left & right gable walls (Blender X=±9.16, Y=-2.20..+4.38 -> Godot Z=-4.38..+2.20, center Z=-1.09)
+	add_box_collider(collision_body, "DepotLeftWallCollider", Vector3(0.16, 3.30, 6.62), Vector3(-9.16, 2.43, -1.09))
+	add_box_collider(collision_body, "DepotRightWallCollider", Vector3(0.16, 3.30, 6.62), Vector3(9.16, 2.43, -1.09))
+	# Front left & right wings flanking the 4.48m doorway (Blender Y=-2.20 -> Godot Z=+2.20)
+	add_box_collider(collision_body, "DepotFrontLeftWallCollider", Vector3(6.92, 3.30, 0.16), Vector3(-5.70, 2.43, 2.20))
+	add_box_collider(collision_body, "DepotFrontRightWallCollider", Vector3(6.92, 3.30, 0.16), Vector3(5.70, 2.43, 2.20))
+
+	# 5. Loading dock stacked 50kg cement bag pallets (Blender Y=-3.32 -> Godot Z=+3.32)
+	add_box_collider(collision_body, "DepotLeftPalletCollider", Vector3(1.44, 0.66, 1.20), Vector3(-6.35, 1.11, 3.32))
+	add_box_collider(collision_body, "DepotRightPalletCollider", Vector3(1.44, 0.54, 1.20), Vector3(6.55, 1.05, 3.32))
+
+	# 6. Interior storage rack, stacked wooden crates & interior cement pallet (front warehouse aisle stays wide open!)
+	add_box_collider(collision_body, "DepotRearRackCollider", Vector3(3.96, 3.10, 0.96), Vector3(2.22, 2.33, -3.66))
+	add_box_collider(collision_body, "DepotLeftCrateStackCollider", Vector3(2.40, 1.92, 1.95), Vector3(-2.02, 1.74, -3.12))
+	add_box_collider(collision_body, "DepotInteriorPalletCollider", Vector3(1.44, 0.42, 1.20), Vector3(1.35, 0.99, -1.78))
+
+	# 7. Movable sliding barn door colliders attached directly to Depot_Door_Left & Depot_Door_Right nodes!
+	for door_name in ["Depot_Door_Left", "Depot_Door_Right"]:
+		var door_node : Node = depot_model.find_child(door_name, true, false)
+		if door_node != null:
+			var door_body : StaticBody3D = StaticBody3D.new()
+			door_body.name = door_name + "_Collision"
+			door_node.add_child(door_body)
+			add_box_collider(door_body, door_name + "_Box", Vector3(2.34, 2.68, 0.08), Vector3(0.0, 1.34, 0.0))

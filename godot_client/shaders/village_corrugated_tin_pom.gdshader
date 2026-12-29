@@ -27,6 +27,8 @@ uniform float zinc_metallic_value : hint_range(0.0, 1.0) = 0.56;
 uniform float rust_metallic_value : hint_range(0.0, 1.0) = 0.06;
 uniform float rust_roughness_value : hint_range(0.0, 1.0) = 0.90;
 uniform float instance_rust_variation : hint_range(0.0, 1.0) = 0.0;
+uniform bool enable_galvanized_backface = false;
+uniform vec3 backface_zinc_color : source_color = vec3(0.34, 0.36, 0.38);
 
 varying vec3 local_surface_position;
 varying vec3 world_origin_offset;
@@ -168,6 +170,11 @@ void fragment() {
 	ALBEDO = weathered_albedo * trough_albedo_shade;
 	METALLIC = mix(zinc_metallic_value, rust_metallic_value, rust_mask);
 	ROUGHNESS = clamp(mix(sheet_base_roughness * 0.80 + 0.16, rust_roughness_value, rust_mask), 0.26, 0.96);
+	if (enable_galvanized_backface && !FRONT_FACING) {
+		ALBEDO = backface_zinc_color * mix(0.84, 1.04, medium_weathered_wash) * trough_albedo_shade;
+		METALLIC = 0.52;
+		ROUGHNESS = clamp(sheet_base_roughness * 0.55 + 0.34, 0.42, 0.82);
+	}
 	AO = wave_trough_ao;
 	AO_LIGHT_AFFECT = 0.62;
 	NORMAL_MAP = combined_tangent_normal * 0.5 + 0.5;
