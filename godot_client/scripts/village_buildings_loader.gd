@@ -16,6 +16,9 @@
 #   - Building #4: B24 Village Ferry Ghat (32,844 tris | Deep River Pilings + 71 Beveled Hardwood Planks
 #     + Sloped Shore Ramp + Hollow-End Bamboo Railings & Mooring Poles + Ticket Cabin & Waiting Benches
 #     + V3 Hybrid Corrugated Tin Gable Roof + Bengali "খেয়া ঘাট" Signboard, Fare Board & Nautical Props).
+#   - Building #5: B05 Village Bridge — 5-Section Mega Project (40,820 tris | 4 Hammerhead River Piers
+#     + 5 Discrete Modular Precast T-Girder Spans & Sloped Approach Ramps BR1-BR5 + Active Timber
+#     Shuttering Formwork & 4-Tier Hollow-End Bamboo Scaffolding + Ribbed Rebar Cages + Bengali Signage).
 
 @tool
 extends Node3D
@@ -40,6 +43,9 @@ const PRESS_BOOTH_TEXTURE_FOLDER : String = "res://textures/buildings/reporter_p
 const FERRY_GHAT_MODEL_PATH : String = "res://models/buildings/ferry_ghat/ferry_ghat.glb"
 const FERRY_GHAT_TEXTURE_FOLDER : String = "res://textures/buildings/ferry_ghat/"
 
+const VILLAGE_BRIDGE_MODEL_PATH : String = "res://models/buildings/village_bridge/village_bridge.glb"
+const VILLAGE_BRIDGE_TEXTURE_FOLDER : String = "res://textures/buildings/village_bridge/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -47,6 +53,7 @@ const CHECKPOST_TIN_POM_SHADER_PATH : String = "res://shaders/checkpost_painted_
 const CHECKPOST_TIN_CURVED_POM_SHADER_PATH : String = "res://shaders/checkpost_painted_tin_curved_plus_pom.gdshader"
 const PRESS_BOOTH_CANVAS_SHADER_PATH : String = "res://shaders/pressbooth_woven_canvas.gdshader"
 const GHAT_WET_TIMBER_SHADER_PATH : String = "res://shaders/ghat_wet_timber.gdshader"
+const BRIDGE_WET_CONCRETE_SHADER_PATH : String = "res://shaders/bridge_wet_concrete.gdshader"
 const WEATHERED_CONCRETE_SHADER_PATH : String = "res://shaders/village_weathered_concrete.gdshader"
 
 # Blueprint IDs for all 11 residential Village Homesteads across South Bari and East Bari
@@ -57,17 +64,20 @@ const VILLAGE_HOMESTEAD_PAD_IDS : Array = [
 const POLICE_CHECKPOST_PAD_ID : String = "B22"
 const REPORTER_PRESS_BOOTH_PAD_ID : String = "B23"
 const VILLAGE_FERRY_GHAT_PAD_ID : String = "B24"
+const VILLAGE_BRIDGE_PAD_ID : String = "B05"
 
 var cached_terrain_heights : PackedFloat32Array = PackedFloat32Array()
 var homestead_material_library : Dictionary = {}
 var checkpost_material_library : Dictionary = {}
 var press_booth_material_library : Dictionary = {}
 var ferry_ghat_material_library : Dictionary = {}
+var village_bridge_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
 var cached_press_booth_scene : PackedScene = null
 var cached_ferry_ghat_scene : PackedScene = null
+var cached_village_bridge_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in both the Godot Editor and live gameplay
@@ -78,6 +88,7 @@ func _ready():
 	build_police_checkpost_material_library()
 	build_reporter_press_booth_material_library()
 	build_ferry_ghat_material_library()
+	build_village_bridge_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -169,6 +180,15 @@ func load_ferry_ghat_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+# Safely load a Village Bridge PBR texture map
+func load_village_bridge_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = VILLAGE_BRIDGE_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing village bridge texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -181,6 +201,8 @@ func load_building_model_scenes():
 		cached_press_booth_scene = load(PRESS_BOOTH_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(FERRY_GHAT_MODEL_PATH):
 		cached_ferry_ghat_scene = load(FERRY_GHAT_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(VILLAGE_BRIDGE_MODEL_PATH):
+		cached_village_bridge_scene = load(VILLAGE_BRIDGE_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -570,6 +592,8 @@ func populate_all_completed_buildings():
 		elif building_id == VILLAGE_FERRY_GHAT_PAD_ID:
 			var blueprint_rotation_degrees : float = float(building_entry.get("rot", 166.0))
 			spawn_village_ferry_ghat(landmarks_folder, building_id, world_x, world_z, blueprint_rotation_degrees)
+		elif building_id == VILLAGE_BRIDGE_PAD_ID:
+			spawn_village_bridge(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -1362,3 +1386,251 @@ func attach_ferry_ghat_gameplay_collisions(ghat_root : Node3D):
 	add_box_collider(collision_body, "LeftPierRailFarCollider", Vector3(1.70, 1.05, 0.18), Vector3(8.48, 1.10, -1.32))
 	add_box_collider(collision_body, "WaitingFrontGuardrailCollider", Vector3(0.18, 1.05, 2.70), Vector3(0.02, 1.10, -2.56))
 	add_box_collider(collision_body, "WaitingOuterGuardrailCollider", Vector3(1.90, 1.05, 0.18), Vector3(0.95, 1.10, -3.90))
+
+
+# Build calibrated wet-waterline concrete, rebar, signage & prop materials for Building #5 (B05 Village Bridge)
+func build_village_bridge_material_library():
+	village_bridge_material_library.clear()
+
+	# 1. Board-Formed Structural Pier, Abutment & T-Girder Concrete (world-Y wet river-waterline darkening!)
+	var pier_concrete_material : ShaderMaterial = ShaderMaterial.new()
+	pier_concrete_material.shader = load(BRIDGE_WET_CONCRETE_SHADER_PATH)
+	pier_concrete_material.set_shader_parameter("concrete_albedo_texture", load_village_bridge_texture("bridge_concrete_albedo.png"))
+	pier_concrete_material.set_shader_parameter("concrete_roughness_texture", load_village_bridge_texture("bridge_concrete_roughness.png"))
+	pier_concrete_material.set_shader_parameter("concrete_normal_texture", load_village_bridge_texture("bridge_concrete_normal_gl.png"))
+	pier_concrete_material.set_shader_parameter("river_water_level_y", -0.72)
+	pier_concrete_material.set_shader_parameter("splash_band_height", 0.72)
+	pier_concrete_material.set_shader_parameter("normal_strength", 0.90)
+	village_bridge_material_library["Mat_Bridge_Concrete_Pier"] = pier_concrete_material
+
+	# 2. Dark Elastomeric Neoprene Bridge Bearing Pads
+	var bearing_pad_material : StandardMaterial3D = StandardMaterial3D.new()
+	bearing_pad_material.albedo_color = Color(0.075, 0.075, 0.078, 1.0)
+	bearing_pad_material.roughness = 0.78
+	village_bridge_material_library["Mat_Bridge_Bearing_Pad"] = bearing_pad_material
+
+	# 3. Broom-Finished Concrete Roadway Deck & Raised Wheel-Guard Curbs
+	var roadway_deck_material : StandardMaterial3D = StandardMaterial3D.new()
+	roadway_deck_material.albedo_texture = load_village_bridge_texture("bridge_deck_albedo.png")
+	roadway_deck_material.roughness = 1.0
+	roadway_deck_material.roughness_texture = load_village_bridge_texture("bridge_deck_roughness.png")
+	roadway_deck_material.normal_enabled = true
+	roadway_deck_material.normal_texture = load_village_bridge_texture("bridge_deck_normal_gl.png")
+	roadway_deck_material.normal_scale = 0.85
+	roadway_deck_material.heightmap_enabled = true
+	roadway_deck_material.heightmap_texture = load_village_bridge_texture("bridge_deck_height.png")
+	roadway_deck_material.heightmap_scale = 0.90
+	roadway_deck_material.heightmap_flip_texture = true
+	village_bridge_material_library["Mat_Bridge_Roadway_Deck"] = roadway_deck_material
+
+	# 4. Weathered Dark Steel Armored Expansion Joints, Formwork Ties & Tool Chest Hardware
+	var bridge_steel_material : StandardMaterial3D = StandardMaterial3D.new()
+	bridge_steel_material.albedo_texture = load_homestead_texture("homestead_forged_iron_albedo.png")
+	bridge_steel_material.metallic = 1.0
+	bridge_steel_material.metallic_texture = load_homestead_texture("homestead_forged_iron_metallic.png")
+	bridge_steel_material.roughness = 1.0
+	bridge_steel_material.roughness_texture = load_homestead_texture("homestead_forged_iron_roughness.png")
+	bridge_steel_material.normal_enabled = true
+	bridge_steel_material.normal_texture = load_homestead_texture("homestead_forged_iron_normal_gl.png")
+	bridge_steel_material.normal_scale = 0.85
+	village_bridge_material_library["Mat_Bridge_Expansion_Steel"] = bridge_steel_material
+
+	# 5. Rusted Ribbed Deformed Steel Rebar Cages & Starter Dowels
+	var bridge_rebar_material : StandardMaterial3D = StandardMaterial3D.new()
+	bridge_rebar_material.albedo_texture = load_village_bridge_texture("bridge_rebar_albedo.png")
+	bridge_rebar_material.metallic = 1.0
+	bridge_rebar_material.metallic_texture = load_village_bridge_texture("bridge_rebar_metallic.png")
+	bridge_rebar_material.roughness = 1.0
+	bridge_rebar_material.roughness_texture = load_village_bridge_texture("bridge_rebar_roughness.png")
+	bridge_rebar_material.normal_enabled = true
+	bridge_rebar_material.normal_texture = load_village_bridge_texture("bridge_rebar_normal_gl.png")
+	bridge_rebar_material.normal_scale = 1.05
+	village_bridge_material_library["Mat_Bridge_Rusted_Rebar"] = bridge_rebar_material
+
+	# 6. Dusty Cement-Splashed Timber Shuttering Planks, Tool Chest & Lumber Stack (single-board slots 0..7)
+	var shuttering_wood_material : StandardMaterial3D = StandardMaterial3D.new()
+	shuttering_wood_material.albedo_texture = load_homestead_texture("wood_planks_albedo.png")
+	shuttering_wood_material.albedo_color = Color(0.74, 0.65, 0.54, 1.0)
+	shuttering_wood_material.roughness = 1.0
+	shuttering_wood_material.roughness_texture = load_homestead_texture("wood_planks_roughness.png")
+	shuttering_wood_material.normal_enabled = true
+	shuttering_wood_material.normal_texture = load_homestead_texture("wood_planks_normal_gl.png")
+	shuttering_wood_material.normal_scale = 0.90
+	shuttering_wood_material.uv1_scale = Vector3(1.0, 1.0, 1.0)
+	village_bridge_material_library["Mat_Bridge_Shuttering_Wood"] = shuttering_wood_material
+
+	# 7. Golden Segmented Borak Bamboo Scaffolding & Bridge Safety Guardrails
+	var bridge_bamboo_material : StandardMaterial3D = StandardMaterial3D.new()
+	bridge_bamboo_material.albedo_texture = load_press_booth_texture("pressbooth_bamboo_albedo.png")
+	bridge_bamboo_material.albedo_color = Color(0.90, 0.85, 0.76, 1.0)
+	bridge_bamboo_material.roughness = 1.0
+	bridge_bamboo_material.roughness_texture = load_press_booth_texture("pressbooth_bamboo_roughness.png")
+	bridge_bamboo_material.normal_enabled = true
+	bridge_bamboo_material.normal_texture = load_press_booth_texture("pressbooth_bamboo_normal_gl.png")
+	bridge_bamboo_material.normal_scale = 0.90
+	village_bridge_material_library["Mat_Bridge_Bamboo"] = bridge_bamboo_material
+
+	# 8. Matte Dark Recessed Interior Cavity of Hollow Saw-Cut Bamboo Ends
+	var bridge_bamboo_hollow_material : StandardMaterial3D = StandardMaterial3D.new()
+	bridge_bamboo_hollow_material.albedo_color = Color(0.016, 0.013, 0.009, 1.0)
+	bridge_bamboo_hollow_material.roughness = 0.97
+	bridge_bamboo_hollow_material.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+	village_bridge_material_library["Mat_Bridge_Bamboo_Hollow"] = bridge_bamboo_hollow_material
+
+	# 9. Twisted Jute Rope Lashings tying Bamboo Scaffolding & Guardrail Joints
+	var bridge_rope_material : StandardMaterial3D = StandardMaterial3D.new()
+	bridge_rope_material.albedo_texture = load_press_booth_texture("pressbooth_jute_rope_albedo.png")
+	bridge_rope_material.albedo_color = Color(0.85, 0.78, 0.69, 1.0)
+	bridge_rope_material.roughness = 1.0
+	bridge_rope_material.roughness_texture = load_press_booth_texture("pressbooth_jute_rope_roughness.png")
+	bridge_rope_material.normal_enabled = true
+	bridge_rope_material.normal_texture = load_press_booth_texture("pressbooth_jute_rope_normal_gl.png")
+	bridge_rope_material.normal_scale = 1.05
+	village_bridge_material_library["Mat_Bridge_Jute_Rope"] = bridge_rope_material
+
+	# 10. Main Bengali Construction Project Signboard ("নির্মাণাধীন কেন্দ্রীয় গ্রাম সেতু", zero village name)
+	var sign_main_material : StandardMaterial3D = StandardMaterial3D.new()
+	sign_main_material.albedo_texture = load_village_bridge_texture("bridge_sign_main_albedo.png")
+	sign_main_material.roughness = 1.0
+	sign_main_material.roughness_texture = load_village_bridge_texture("bridge_sign_main_roughness.png")
+	sign_main_material.normal_enabled = true
+	sign_main_material.normal_texture = load_village_bridge_texture("bridge_sign_main_normal_gl.png")
+	sign_main_material.normal_scale = 0.85
+	village_bridge_material_library["Mat_Bridge_Sign_Main"] = sign_main_material
+
+	# 11. Red-Bordered "প্রবেশ নিষেধ" Construction Safety Sign
+	var sign_warn_material : StandardMaterial3D = StandardMaterial3D.new()
+	sign_warn_material.albedo_texture = load_village_bridge_texture("bridge_sign_warn_albedo.png")
+	sign_warn_material.roughness = 1.0
+	sign_warn_material.roughness_texture = load_village_bridge_texture("bridge_sign_warn_roughness.png")
+	sign_warn_material.normal_enabled = true
+	sign_warn_material.normal_texture = load_village_bridge_texture("bridge_sign_warn_normal_gl.png")
+	sign_warn_material.normal_scale = 0.70
+	village_bridge_material_library["Mat_Bridge_Sign_Warn"] = sign_warn_material
+
+	# 12. 50kg Woven Portland Cement Sacks ("পোর্টল্যান্ড সিমেন্ট / ৫০ কেজি")
+	var cement_bag_material : StandardMaterial3D = StandardMaterial3D.new()
+	cement_bag_material.albedo_texture = load_village_bridge_texture("bridge_cement_bag_albedo.png")
+	cement_bag_material.roughness = 1.0
+	cement_bag_material.roughness_texture = load_village_bridge_texture("bridge_cement_bag_roughness.png")
+	cement_bag_material.normal_enabled = true
+	cement_bag_material.normal_texture = load_village_bridge_texture("bridge_cement_bag_normal_gl.png")
+	cement_bag_material.normal_scale = 0.90
+	village_bridge_material_library["Mat_Bridge_Cement_Bag"] = cement_bag_material
+
+	# 13. Galvanized Steel Mortar Bucket
+	var bucket_material : StandardMaterial3D = StandardMaterial3D.new()
+	bucket_material.albedo_texture = load_checkpost_texture("checkpost_roof_underside_albedo.png")
+	bucket_material.roughness = 1.0
+	bucket_material.roughness_texture = load_checkpost_texture("checkpost_roof_underside_roughness.png")
+	bucket_material.metallic = 0.62
+	village_bridge_material_library["Mat_Bridge_Galv_Bucket"] = bucket_material
+
+
+# Instantiate Building #5 (B05 Village Bridge) spanning the river cleanly between both ends of Road R01
+func spawn_village_bridge(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_village_bridge_scene == null:
+		push_warning("Village Bridge GLB not loaded: " + VILLAGE_BRIDGE_MODEL_PATH)
+		return
+
+	# Ground smoothly to both R01 brick arterial approach banks (local X = ±28.0m) so ramp lips sit flush on road crown!
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+	var cos_yaw : float = cos(yaw_radians)
+	var sin_yaw : float = sin(yaw_radians)
+	var south_toe_y : float = sample_terrain_height_at_world_xz(world_x - 28.0 * cos_yaw, world_z + 28.0 * sin_yaw)
+	var north_toe_y : float = sample_terrain_height_at_world_xz(world_x + 28.0 * cos_yaw, world_z - 28.0 * sin_yaw)
+	var grounded_bridge_y : float = max(south_toe_y, north_toe_y) + 0.015
+
+	var bridge_root : Node3D = Node3D.new()
+	bridge_root.name = "VillageBridge_" + building_id
+	bridge_root.position = Vector3(world_x, grounded_bridge_y, world_z)
+	bridge_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(bridge_root)
+
+	var bridge_model : Node = cached_village_bridge_scene.instantiate()
+	bridge_root.add_child(bridge_model)
+	apply_village_bridge_materials_recursively(bridge_model)
+
+	# Build drivable/walkable approach ramps, 3 elevated river spans, side guardrails & pier collisions at runtime
+	if Engine.is_editor_hint() == false:
+		attach_village_bridge_gameplay_collisions(bridge_root)
+
+
+# Assign calibrated wet-concrete, rebar, bamboo, signage & prop materials across all 14 bridge meshes
+func apply_village_bridge_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_village_bridge_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_village_bridge_materials_recursively(child_node)
+
+
+# Match Village Bridge glTF material names cleanly even if Blender appends numeric suffixes
+func find_matching_village_bridge_material(slot_material_name : String) -> Material:
+	if village_bridge_material_library.has(slot_material_name):
+		return village_bridge_material_library[slot_material_name]
+
+	for known_material_name in village_bridge_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return village_bridge_material_library[known_material_name]
+
+	return null
+
+
+# Add drivable sloped approach ramps, elevated central roadway spans, guardrails, and pier/abutment collisions
+func attach_village_bridge_gameplay_collisions(bridge_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "VillageBridgeStaticCollision"
+	bridge_root.add_child(collision_body)
+
+	# 1. Sloped South Approach Ramp (BR1: X=-28.05..-15.52, climbing +11.79 deg around Godot +Z axis!)
+	var ramp_angle_rad : float = atan2(2.650 - 0.035, 28.05 - 15.52)
+	var ramp_length : float = sqrt(pow(28.05 - 15.52, 2.0) + pow(2.650 - 0.035, 2.0))
+
+	var south_ramp_shape : BoxShape3D = BoxShape3D.new()
+	south_ramp_shape.size = Vector3(ramp_length + 0.16, 0.28, 9.28)
+	var south_ramp_collider : CollisionShape3D = CollisionShape3D.new()
+	south_ramp_collider.name = "BR1_SouthRampCollider"
+	south_ramp_collider.shape = south_ramp_shape
+	south_ramp_collider.position = Vector3(-21.785, 1.205, 0.0)
+	south_ramp_collider.rotation = Vector3(0.0, 0.0, ramp_angle_rad)
+	collision_body.add_child(south_ramp_collider)
+
+	# 2. Sloped North Approach Ramp (BR5: X=+15.52..+28.05, descending -11.79 deg around Godot +Z axis!)
+	var north_ramp_shape : BoxShape3D = BoxShape3D.new()
+	north_ramp_shape.size = Vector3(ramp_length + 0.16, 0.28, 9.28)
+	var north_ramp_collider : CollisionShape3D = CollisionShape3D.new()
+	north_ramp_collider.name = "BR5_NorthRampCollider"
+	north_ramp_collider.shape = north_ramp_shape
+	north_ramp_collider.position = Vector3(21.785, 1.205, 0.0)
+	north_ramp_collider.rotation = Vector3(0.0, 0.0, -ramp_angle_rad)
+	collision_body.add_child(north_ramp_collider)
+
+	# 3. Main Elevated 3-Span River Roadway Deck (BR2 + BR3 + BR4: X=-15.52..+15.52, Y_top=2.65m)
+	add_box_collider(collision_body, "ElevatedBridgeDeckCollider", Vector3(31.08, 0.30, 9.28), Vector3(0.0, 2.50, 0.0))
+
+	# 4. Left & Right Elevated Side Curbs + Bamboo Guardrails (keep Vespa & pedestrians safely on bridge!)
+	add_box_collider(collision_body, "SouthSideGuardrailCollider", Vector3(31.10, 1.35, 0.56), Vector3(0.0, 3.32, 4.38))
+	add_box_collider(collision_body, "NorthSideGuardrailCollider", Vector3(31.10, 1.35, 0.56), Vector3(0.0, 3.32, -4.38))
+
+	# 5. Four Solid Concrete River Pier Shafts below deck (prevents boats/swimmers clipping through concrete!)
+	for pier_x in [-15.5, -5.5, 5.5, 15.5]:
+		add_box_collider(collision_body, "BridgePierCollider_" + str(int(abs(pier_x))), Vector3(2.20, 4.50, 8.60), Vector3(pier_x, -0.70, 0.0))
