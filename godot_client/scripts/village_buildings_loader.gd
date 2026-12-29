@@ -33,6 +33,12 @@
 #     Monopitch Scalloped Corrugated Roof, Bending Workbench, Rebar Racks & Column Cages + Bengali Signboard
 #     + 2x Instanced 10/7 CFT Diesel Concrete Mixers + 200L Cobalt Water Drums + Approved 50kg Cement Pallet
 #     + Standalone Contractor Wheelbarrow, Satin Galvanized Buckets, Pressed Mortar Pans & Carbon-Steel Shovels).
+#   - Building #9: B09 Scrap Dealer Yard & Twin Jetties (132,873 unique / 173,041 instanced tris | Oil-Stained
+#     Voronoi-Cracked Concrete Yard Apron + 3 Exposed Red-Brick Sorting Bays + Open Weigh-In Shed w/ Salvaged
+#     6-Segment Scalloped Corrugated Roof, Barred Shutter Window, Privacy Fence & Bengali Signboard + Twin
+#     Parallel Timber River Jetties over Deep Water w/ Wet Pilings, Hollow-End Borak Bamboo & Tire Fenders
+#     + Standalone Open Bengali Tally Ledger & Fountain Pen, Hammered Steel Cashbox w/ Brass Padlock,
+#     300kg Cast-Iron Platform Weighing Scale, 3 Salvaged Scrap Metal/Drum/Copper Clusters & Contraband Cargo).
 
 @tool
 extends Node3D
@@ -73,6 +79,10 @@ const MIXER_YARD_TEXTURE_FOLDER : String = "res://textures/buildings/cement_mixe
 const CONCRETE_MIXER_TEXTURE_FOLDER : String = "res://textures/props/concrete_mixer/"
 const CONSTRUCTION_PROPS_TEXTURE_FOLDER : String = "res://textures/props/construction_yard_props/"
 
+const SCRAP_YARD_MODEL_PATH : String = "res://models/buildings/scrap_dealer_yard/scrap_dealer_yard.glb"
+const SCRAP_YARD_TEXTURE_FOLDER : String = "res://textures/buildings/scrap_dealer_yard/"
+const SCRAP_PROPS_TEXTURE_FOLDER : String = "res://textures/props/scrap_yard_props/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -95,6 +105,7 @@ const VILLAGE_BRIDGE_PAD_ID : String = "B05"
 const MATERIAL_DEPOT_PAD_ID : String = "B06"
 const MIXER_YARD_PAD_ID : String = "B07"
 const TOOL_SHED_PAD_ID : String = "B08"
+const SCRAP_YARD_PAD_ID : String = "B09"
 
 var cached_terrain_heights : PackedFloat32Array = PackedFloat32Array()
 var homestead_material_library : Dictionary = {}
@@ -105,6 +116,7 @@ var village_bridge_material_library : Dictionary = {}
 var material_depot_material_library : Dictionary = {}
 var tool_shed_material_library : Dictionary = {}
 var mixer_yard_material_library : Dictionary = {}
+var scrap_yard_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -114,6 +126,7 @@ var cached_village_bridge_scene : PackedScene = null
 var cached_material_depot_scene : PackedScene = null
 var cached_tool_shed_scene : PackedScene = null
 var cached_mixer_yard_scene : PackedScene = null
+var cached_scrap_yard_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in both the Godot Editor and live gameplay
@@ -128,6 +141,7 @@ func _ready():
 	build_material_depot_material_library()
 	build_tool_shed_material_library()
 	build_mixer_yard_material_library()
+	build_scrap_yard_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -291,6 +305,24 @@ func load_construction_prop_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+# Safely load a Scrap Dealer Yard (B09) PBR texture map
+func load_scrap_yard_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = SCRAP_YARD_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing scrap yard texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
+# Safely load a standalone Scrap Yard Hero Prop PBR texture map (ledger, cashbox, scale, scrap clusters)
+func load_scrap_prop_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = SCRAP_PROPS_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing scrap prop texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -311,6 +343,8 @@ func load_building_model_scenes():
 		cached_tool_shed_scene = load(TOOL_SHED_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(MIXER_YARD_MODEL_PATH):
 		cached_mixer_yard_scene = load(MIXER_YARD_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(SCRAP_YARD_MODEL_PATH):
+		cached_scrap_yard_scene = load(SCRAP_YARD_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -708,6 +742,8 @@ func populate_all_completed_buildings():
 			spawn_cement_mixers_and_rebar_yard(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == TOOL_SHED_PAD_ID:
 			spawn_tool_and_plastering_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == SCRAP_YARD_PAD_ID:
+			spawn_scrap_dealer_yard(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -2713,3 +2749,335 @@ func attach_mixer_yard_gameplay_collisions(yard_root : Node3D):
 	add_box_collider(collision_body, "YardWaterDrumsCollider", Vector3(0.75, 0.90, 1.45), Vector3(-7.42, 0.59, 2.06))
 	add_box_collider(collision_body, "YardCementPalletCollider", Vector3(1.44, 0.42, 1.00), Vector3(-0.35, 0.35, 0.65))
 	add_box_collider(collision_body, "YardWheelbarrowCollider", Vector3(1.45, 0.66, 0.72), Vector3(-1.65, 0.47, 2.92))
+
+
+# Helper to build a simple calibrated non-textured solid StandardMaterial3D
+func make_solid_standard_material(
+	base_color : Color,
+	metallic_val : float = 0.0,
+	roughness_val : float = 0.50,
+	use_clearcoat : bool = false,
+	disable_specular : bool = false
+) -> StandardMaterial3D:
+	var mat : StandardMaterial3D = StandardMaterial3D.new()
+	mat.albedo_color = base_color
+	mat.metallic = metallic_val
+	mat.roughness = roughness_val
+	if use_clearcoat:
+		mat.clearcoat_enabled = true
+		mat.clearcoat = 0.85
+		mat.clearcoat_roughness = 0.08
+	if disable_specular:
+		mat.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+	return mat
+
+
+# Build all 53 calibrated PBR & Wet-Timber Shader materials for Building #9 (B09 Scrap Dealer Yard & Twin Jetties)
+func build_scrap_yard_material_library():
+	scrap_yard_material_library.clear()
+
+	# 1-12. Yard Apron, Coping, Brick Bays, Weigh-In Shed Timber, Salvaged Roof/Wall Tin, Counter & Bengali Signboard
+	scrap_yard_material_library["Mat_ScrapYard_Apron_Concrete"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_yard_texture"), "scrap_yard_apron", false, 0.88, true, 0.85, true
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Concrete_Coping"] = make_standard_pbr_material(
+		Callable(self, "load_village_bridge_texture"), "bridge_deck", false, 0.85, false, 0.0, true, Color(0.74, 0.72, 0.68, 1.0)
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Red_Brick"] = make_standard_pbr_material(
+		Callable(self, "load_homestead_texture"), "red_brick", false, 1.05, true, 1.30, true, Color(0.80, 0.72, 0.66, 1.0)
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Timber_Frame"] = make_standard_pbr_material(
+		Callable(self, "load_homestead_texture"), "wood_shutter", false, 0.92, false, 0.0, true, Color(0.48, 0.40, 0.33, 1.0)
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Counter_Wood"] = make_standard_pbr_material(
+		Callable(self, "load_homestead_texture"), "wood_planks", false, 0.82, false, 0.0, true, Color(0.68, 0.56, 0.44, 1.0)
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Structural_Steel"] = make_standard_pbr_material(
+		Callable(self, "load_mixer_yard_texture"), "yard_structural_steel", true, 0.72, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Zinc_Hardware"] = make_standard_pbr_material(
+		Callable(self, "load_mixer_yard_texture"), "yard_zinc_hardware", true, 0.52, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Roof_Tin_Top"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_yard_texture"), "scrap_yard_roof_tin", true, 0.78, true, 0.55, true
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Roof_Tin_Under"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_yard_texture"), "scrap_yard_roof_under", true, 0.55, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Tin_Wall"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_yard_texture"), "scrap_yard_tin_wall", true, 1.05, true, 0.95, true
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Signboard"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_yard_texture"), "scrap_yard_signboard", false, 0.68, true, 0.50, false
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Brass_Accent"] = make_solid_standard_material(
+		Color(0.64, 0.46, 0.16, 1.0), 0.88, 0.36
+	)
+
+	# 13-18. Twin River Jetties (World-Y Wet Waterline Pilings Shader, Single-Board Deck Planks, Hollow Bamboo, Jute & Tires)
+	var jetty_wet_pilings : ShaderMaterial = ShaderMaterial.new()
+	jetty_wet_pilings.shader = load(GHAT_WET_TIMBER_SHADER_PATH)
+	jetty_wet_pilings.set_shader_parameter("timber_albedo_texture", load_homestead_texture("wood_shutter_albedo.png"))
+	jetty_wet_pilings.set_shader_parameter("timber_roughness_texture", load_homestead_texture("wood_shutter_roughness.png"))
+	jetty_wet_pilings.set_shader_parameter("timber_normal_texture", load_homestead_texture("wood_shutter_normal_gl.png"))
+	jetty_wet_pilings.set_shader_parameter("river_water_level_y", -0.72)
+	jetty_wet_pilings.set_shader_parameter("splash_band_height", 0.58)
+	jetty_wet_pilings.set_shader_parameter("normal_strength", 0.95)
+	scrap_yard_material_library["Mat_ScrapYard_Jetty_Pilings"] = jetty_wet_pilings
+
+	var jetty_deck_mat : StandardMaterial3D = make_standard_pbr_material(
+		Callable(self, "load_homestead_texture"), "wood_planks", false, 0.92, true, 0.95, true, Color(0.62, 0.54, 0.46, 1.0)
+	)
+	jetty_deck_mat.uv1_scale = Vector3(1.0, 1.0, 1.0)
+	scrap_yard_material_library["Mat_ScrapYard_Jetty_Deck"] = jetty_deck_mat
+
+	scrap_yard_material_library["Mat_ScrapYard_Bamboo"] = make_standard_pbr_material(
+		Callable(self, "load_press_booth_texture"), "pressbooth_bamboo", false, 0.90, false, 0.0, true, Color(0.88, 0.84, 0.75, 1.0)
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Bamboo_Hollow"] = make_solid_standard_material(
+		Color(0.015, 0.012, 0.009, 1.0), 0.0, 0.96, false, true
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Jute_Rope"] = make_standard_pbr_material(
+		Callable(self, "load_press_booth_texture"), "pressbooth_jute_rope", false, 1.05, false, 0.0, true, Color(0.86, 0.79, 0.70, 1.0)
+	)
+	scrap_yard_material_library["Mat_ScrapYard_Tire_Fender"] = make_standard_pbr_material(
+		Callable(self, "load_ferry_ghat_texture"), "ghat_rubber_tire", false, 1.15, false, 0.0, true, Color(1.15, 1.15, 1.15, 1.0)
+	)
+
+	# 19-27. Standalone Prop 1: Open Bengali Tally Ledger Book ("হিসাব খাতা") & Vintage Fountain Pen
+	scrap_yard_material_library["Mat_Ledger_Pages_Spread"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "ledger_pages_spread", false, 0.65, false, 0.0, false
+	)
+	scrap_yard_material_library["Mat_Ledger_Page_Edges"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "ledger_page_edges", false, 1.05, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Ledger_Cloth_Cover"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "ledger_cloth_cover", false, 0.95, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Ledger_Corner_Leather"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "ledger_corner_leather", false, 0.90, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Ledger_Endpaper"] = make_solid_standard_material(Color(0.76, 0.69, 0.54, 1.0), 0.0, 0.88)
+	scrap_yard_material_library["Mat_Ledger_Satin_Ribbon"] = make_solid_standard_material(Color(0.28, 0.018, 0.022, 1.0), 0.0, 0.34)
+	scrap_yard_material_library["Mat_Pen_Celluloid"] = make_solid_standard_material(Color(0.14, 0.025, 0.022, 1.0), 0.0, 0.16, true)
+	scrap_yard_material_library["Mat_Pen_Ebonite"] = make_solid_standard_material(Color(0.032, 0.030, 0.032, 1.0), 0.0, 0.42)
+	scrap_yard_material_library["Mat_Pen_Gold_Brass"] = make_solid_standard_material(Color(0.82, 0.61, 0.22, 1.0), 0.94, 0.22)
+
+	# 28-31. Standalone Prop 2: Weathered Hammered-Enamel Pressed-Steel Cashbox & Hanging Brass Padlock
+	scrap_yard_material_library["Mat_Cashbox_Hammered_Enamel"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "cashbox_enamel", true, 0.80, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Cashbox_Aged_Brass"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "cashbox_brass", true, 0.68, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Cashbox_Satin_Chrome"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "cashbox_chrome", true, 0.55, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Cashbox_Bakelite_Rubber"] = make_solid_standard_material(Color(0.045, 0.043, 0.042, 1.0), 0.0, 0.58)
+
+	# 32-35. Standalone Prop 3: South Asian 300kg Cast-Iron Mechanical Platform Weighing Scale
+	scrap_yard_material_library["Mat_Scale_Foundry_Blue"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "scale_foundry_blue", true, 0.85, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Scale_Checker_Plate"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "scale_checker_plate", true, 1.15, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Scale_Cast_Weights"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "scale_cast_weights", true, 0.90, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Scale_Brass_Graduations"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "scale_brass_graduations", true, 0.85, false, 0.0, false
+	)
+
+	# 36-42. Standalone Prop 4: 3 Modular Salvaged Scrap Metal, Oil Drum & Copper Wire Clusters
+	scrap_yard_material_library["Mat_Scrap_Oxidized_Steel"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "scrap_oxidized_steel", true, 1.05, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Scrap_Drum_Red"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "scrap_drum_red", true, 0.90, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Scrap_Drum_Ochre"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "scrap_drum_ochre", true, 0.90, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Scrap_Copper_Wire"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_prop_texture"), "scrap_copper_wire", true, 1.15, false, 0.0, true, Color(0.58, 0.56, 0.54, 1.0)
+	)
+	scrap_yard_material_library["Mat_Scrap_Weathered_GI"] = make_standard_pbr_material(
+		Callable(self, "load_scrap_yard_texture"), "scrap_yard_roof_tin", true, 0.75, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Scrap_Ribbed_Rebar"] = make_standard_pbr_material(
+		Callable(self, "load_village_bridge_texture"), "bridge_rebar", true, 1.05, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Scrap_Spool_Wood"] = make_standard_pbr_material(
+		Callable(self, "load_homestead_texture"), "wood_shutter", false, 0.90, false, 0.0, true, Color(0.62, 0.54, 0.44, 1.0)
+	)
+
+	# 43-53. Reusable Approved Construction Base Props (50kg Cement Bags/Pallets, GI Buckets & Wheelbarrow)
+	scrap_yard_material_library["Mat_CementBag_50kg"] = make_standard_pbr_material(
+		Callable(self, "load_cement_bag_prop_texture"), "cement_bag_50kg", false, 0.92, true, 0.65, true
+	)
+	scrap_yard_material_library["Mat_Pallet_Timber"] = make_standard_pbr_material(
+		Callable(self, "load_homestead_texture"), "wood_shutter", false, 0.85, false, 0.0, true, Color(0.70, 0.60, 0.48, 1.0)
+	)
+	scrap_yard_material_library["Mat_Bucket_Galvanized_Steel"] = make_standard_pbr_material(
+		Callable(self, "load_construction_prop_texture"), "bucket_galv_zinc", true, 0.55, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Bucket_Bail_Steel"] = make_standard_pbr_material(
+		Callable(self, "load_mixer_yard_texture"), "yard_zinc_hardware", true, 0.55, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Hardwood_Tool_Handle"] = make_standard_pbr_material(
+		Callable(self, "load_construction_prop_texture"), "wood_tool_handle", false, 0.75, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Wheelbarrow_Tray_Steel"] = make_standard_pbr_material(
+		Callable(self, "load_construction_prop_texture"), "wheelbarrow_tray_steel", true, 0.65, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Wheelbarrow_Tire_Rubber"] = make_standard_pbr_material(
+		Callable(self, "load_construction_prop_texture"), "wheelbarrow_tire_rubber", false, 0.75, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Wheelbarrow_Frame_Steel"] = make_standard_pbr_material(
+		Callable(self, "load_mixer_yard_texture"), "yard_structural_steel", true, 0.72, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Wheelbarrow_Zinc_Hardware"] = make_standard_pbr_material(
+		Callable(self, "load_mixer_yard_texture"), "yard_zinc_hardware", true, 0.55, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Wheelbarrow_Rim_Red"] = make_standard_pbr_material(
+		Callable(self, "load_concrete_mixer_texture"), "mixer_red_paint", true, 0.80, false, 0.0, true
+	)
+	scrap_yard_material_library["Mat_Wheelbarrow_Valve_Brass"] = make_solid_standard_material(
+		Color(0.76, 0.56, 0.22, 1.0), 0.90, 0.30
+	)
+
+
+# Instantiate Building #9 (B09 Scrap Dealer Yard & Twin Jetties) cleanly grounded on dry yard pad
+# so its Twin River Jetties project along +X directly through the 18m fence gap over deep river water!
+func spawn_scrap_dealer_yard(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_scrap_yard_scene == null:
+		push_warning("Scrap Dealer Yard GLB not loaded: " + SCRAP_YARD_MODEL_PATH)
+		return
+
+	# Ground ONLY across the main dry 12.6m x 8.1m yard pad (never sampling the submerged riverbed under the jetties!)
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+	var cos_yaw : float = cos(yaw_radians)
+	var sin_yaw : float = sin(yaw_radians)
+	var lowest_pad_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var pad_offsets : Array = [
+		Vector2(-6.3, -4.05), Vector2(6.3, -4.05),
+		Vector2(-6.3, 4.05), Vector2(6.3, 4.05)
+	]
+	for local_offset in pad_offsets:
+		var rx : float = world_x + local_offset.x * cos_yaw + local_offset.y * sin_yaw
+		var rz : float = world_z - local_offset.x * sin_yaw + local_offset.y * cos_yaw
+		lowest_pad_y = min(lowest_pad_y, sample_terrain_height_at_world_xz(rx, rz))
+	var grounded_yard_y : float = lowest_pad_y + 0.02
+
+	var yard_root : Node3D = Node3D.new()
+	yard_root.name = "ScrapDealerYard_" + building_id
+	yard_root.position = Vector3(world_x, grounded_yard_y, world_z)
+	yard_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(yard_root)
+
+	var yard_model : Node = cached_scrap_yard_scene.instantiate()
+	yard_root.add_child(yard_model)
+	apply_scrap_yard_materials_recursively(yard_model)
+
+	# Build walkable yard apron, shed, sorting bays & Twin River Jetties ramp/pier gameplay collisions
+	if Engine.is_editor_hint() == false:
+		attach_scrap_yard_gameplay_collisions(yard_root)
+
+
+# Assign all 53 calibrated Scrap Dealer Yard & Twin Jetties materials cleanly across all 28 mesh instances
+func apply_scrap_yard_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var uses_thin_sheet : bool = false
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_scrap_yard_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+				else:
+					push_warning("B09 ScrapYard missing material override for slot: " + slot_material_name)
+				if slot_material_name.contains("Tin") or slot_material_name.contains("Roof"):
+					uses_thin_sheet = true
+
+			if uses_thin_sheet == true:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+			else:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_scrap_yard_materials_recursively(child_node)
+
+
+# Match B09 glTF material names cleanly even if Blender appends numeric suffixes
+func find_matching_scrap_yard_material(slot_material_name : String) -> Material:
+	if scrap_yard_material_library.has(slot_material_name):
+		return scrap_yard_material_library[slot_material_name]
+
+	for known_material_name in scrap_yard_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return scrap_yard_material_library[known_material_name]
+
+	return null
+
+
+# Add walkable concrete yard apron, brick bays, weigh-in shed, props & Twin Timber River Jetties collisions
+# Note Blender -> Godot Y-up axis mapping: Blender (X, Y, Z) -> Godot (X, Z, -Y)
+func attach_scrap_yard_gameplay_collisions(yard_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "ScrapYardStaticCollision"
+	yard_root.add_child(collision_body)
+
+	# 1. Main Walkable Concrete Yard Apron Slab (12.60m x 0.36m x 8.10m -> top flush at Y=+0.12m!)
+	add_box_collider(collision_body, "ScrapYardApronCollider", Vector3(12.60, 0.36, 8.10), Vector3(0.0, -0.06, 0.0))
+
+	# 2. Weigh-In Shed Rear Wall, Left Wall & 3 Front Hardwood Columns
+	add_box_collider(collision_body, "ShedRearWallCollider", Vector3(6.20, 2.75, 0.32), Vector3(-2.95, 1.50, -3.76))
+	add_box_collider(collision_body, "ShedLeftWallCollider", Vector3(0.32, 3.00, 4.45), Vector3(-5.92, 1.62, -1.62))
+	for post_x in [-5.92, -2.95, 0.02]:
+		add_box_collider(collision_body, "ShedFrontPost_" + str(int(abs(post_x) * 100)), Vector3(0.30, 3.15, 0.30), Vector3(post_x, 1.70, 0.68))
+
+	# 3. Weigh-In Office Counter Desk, Platform Scale, 3 Red-Brick Sorting Bays, Wheelbarrow & Cement Pallet
+	add_box_collider(collision_body, "ShedOfficeDeskCollider", Vector3(1.80, 0.96, 0.84), Vector3(-4.55, 0.60, -2.56))
+	add_box_collider(collision_body, "ShedPlatformScaleCollider", Vector3(0.70, 1.15, 0.90), Vector3(-1.55, 0.70, -1.82))
+	add_box_collider(collision_body, "ScrapSortingBaysCollider", Vector3(5.70, 1.18, 2.75), Vector3(3.25, 0.71, -2.53))
+	add_box_collider(collision_body, "SortingBaysFenceCollider", Vector3(5.70, 1.25, 0.20), Vector3(3.25, 1.78, -3.82))
+	add_box_collider(collision_body, "YardWheelbarrowCollider", Vector3(1.42, 0.66, 0.72), Vector3(3.65, 0.45, 1.65))
+	add_box_collider(collision_body, "YardCementPalletCollider", Vector3(1.44, 0.46, 1.00), Vector3(4.88, 0.35, 2.75))
+
+	# 4. Twin Timber River Jetties Walkable Approach Ramp, Shared Head Landing & Parallel Finger Piers!
+	# Sloped shore approach ramp (X = +15.85..+17.65, Y = -0.02..+0.52m, Godot Z = -2.58..+2.58 -> tilt +16.7 deg around Z!)
+	var ramp_shape_node : CollisionShape3D = CollisionShape3D.new()
+	ramp_shape_node.name = "JettyApproachRampCollider"
+	var ramp_box : BoxShape3D = BoxShape3D.new()
+	ramp_box.size = Vector3(1.92, 0.16, 5.20)
+	ramp_shape_node.shape = ramp_box
+	ramp_shape_node.position = Vector3(16.75, 0.18, 0.0)
+	ramp_shape_node.rotation = Vector3(0.0, 0.0, deg_to_rad(16.7))
+	collision_body.add_child(ramp_shape_node)
+
+	# Shared Head-Landing Deck (X = +17.65..+20.15, Godot Z = -3.45..+3.45 -> deck top Y=+0.52m)
+	add_box_collider(collision_body, "JettyHeadLandingCollider", Vector3(2.50, 0.24, 6.90), Vector3(18.90, 0.40, 0.0))
+	# South Finger Pier (Blender Y = -3.45..-1.45 -> Godot Z = +1.45..+3.45)
+	add_box_collider(collision_body, "JettySouthPierCollider", Vector3(9.65, 0.24, 2.00), Vector3(24.98, 0.40, 2.45))
+	# North Finger Pier (Blender Y = +1.45..+3.45 -> Godot Z = -3.45..-1.45)
+	add_box_collider(collision_body, "JettyNorthPierCollider", Vector3(9.65, 0.24, 2.00), Vector3(24.98, 0.40, -2.45))
+
+	# Outer Bamboo Safety Handrails & Jetty Cargo Colliders (keeping central berth & walkways open!)
+	add_box_collider(collision_body, "JettySouthRailCollider", Vector3(7.00, 1.00, 0.16), Vector3(21.30, 1.02, 3.40))
+	add_box_collider(collision_body, "JettyNorthRailCollider", Vector3(7.00, 1.00, 0.16), Vector3(21.30, 1.02, -3.40))
+	add_box_collider(collision_body, "JettyCementPalletCollider", Vector3(1.44, 0.46, 1.00), Vector3(18.92, 0.75, -2.28))
+	add_box_collider(collision_body, "JettyCopperCargoCollider", Vector3(1.05, 0.44, 1.05), Vector3(26.35, 0.74, -2.48))
+	add_box_collider(collision_body, "JettyWheelbarrowCollider", Vector3(1.42, 0.66, 0.72), Vector3(24.90, 0.85, 2.44))
