@@ -23,6 +23,11 @@
 #     Stairs + Full Walkable Interior Timber Stud Grid & 7 King-Post Roof Trusses + Double-Sided V3 Hybrid
 #     POM Walls & Rounded 6-Segment Scalloped Corrugated Roofs + Overhead Rail Twin Sliding Barn Doors
 #     + Weathered Bengali Signboard + 5-Bag Interlocking 50kg Cement Bag Pallets & Interior Storage Racks).
+#   - Building #7: B08 Tool & Plastering Shed (27,636 tris | Walkable Concrete Workshop Slab & Exposed
+#     Red-Brick Dwarf Walls with Concrete Coping + Hand-Hewn Front Columns, Y-Knee Braces & 6 Asymmetric
+#     King-Post Roof Trusses + Double-Sided V3 Hybrid POM Walls & Rounded 6-Segment Asymmetric Scalloped Roof
+#     + Weathered Bengali Signboard + Heavy Workbench, Rolled-Rim Wire-Bail Buckets, Open Tool Chest,
+#     Approved 50kg Cement Bag Pallet, Sand-Sifting Screen, 5 London-Pattern Plastering Trowels & 2 Hand Saws).
 
 @tool
 extends Node3D
@@ -54,6 +59,10 @@ const MATERIAL_DEPOT_MODEL_PATH : String = "res://models/buildings/material_supp
 const MATERIAL_DEPOT_TEXTURE_FOLDER : String = "res://textures/buildings/material_supply_depot/"
 const CEMENT_BAG_PROP_TEXTURE_FOLDER : String = "res://textures/props/cement_bag_50kg/"
 
+const TOOL_SHED_MODEL_PATH : String = "res://models/buildings/tool_and_plastering_shed/tool_and_plastering_shed.glb"
+const TOOL_SHED_TEXTURE_FOLDER : String = "res://textures/buildings/tool_and_plastering_shed/"
+const WORKSHOP_TOOLS_TEXTURE_FOLDER : String = "res://textures/props/workshop_tools/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -74,6 +83,7 @@ const REPORTER_PRESS_BOOTH_PAD_ID : String = "B23"
 const VILLAGE_FERRY_GHAT_PAD_ID : String = "B24"
 const VILLAGE_BRIDGE_PAD_ID : String = "B05"
 const MATERIAL_DEPOT_PAD_ID : String = "B06"
+const TOOL_SHED_PAD_ID : String = "B08"
 
 var cached_terrain_heights : PackedFloat32Array = PackedFloat32Array()
 var homestead_material_library : Dictionary = {}
@@ -82,6 +92,7 @@ var press_booth_material_library : Dictionary = {}
 var ferry_ghat_material_library : Dictionary = {}
 var village_bridge_material_library : Dictionary = {}
 var material_depot_material_library : Dictionary = {}
+var tool_shed_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -89,6 +100,7 @@ var cached_press_booth_scene : PackedScene = null
 var cached_ferry_ghat_scene : PackedScene = null
 var cached_village_bridge_scene : PackedScene = null
 var cached_material_depot_scene : PackedScene = null
+var cached_tool_shed_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in both the Godot Editor and live gameplay
@@ -101,6 +113,7 @@ func _ready():
 	build_ferry_ghat_material_library()
 	build_village_bridge_material_library()
 	build_material_depot_material_library()
+	build_tool_shed_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -219,6 +232,24 @@ func load_cement_bag_prop_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+# Safely load a Tool & Plastering Shed PBR texture map
+func load_tool_shed_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = TOOL_SHED_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing tool shed texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
+# Safely load a standalone Workshop Tools PBR texture map (honey-amber handles & brushed steel blades)
+func load_workshop_tool_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = WORKSHOP_TOOLS_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing workshop tool texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -235,6 +266,8 @@ func load_building_model_scenes():
 		cached_village_bridge_scene = load(VILLAGE_BRIDGE_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(MATERIAL_DEPOT_MODEL_PATH):
 		cached_material_depot_scene = load(MATERIAL_DEPOT_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(TOOL_SHED_MODEL_PATH):
+		cached_tool_shed_scene = load(TOOL_SHED_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -628,6 +661,8 @@ func populate_all_completed_buildings():
 			spawn_village_bridge(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == MATERIAL_DEPOT_PAD_ID:
 			spawn_material_supply_depot(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == TOOL_SHED_PAD_ID:
+			spawn_tool_and_plastering_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -1995,3 +2030,347 @@ func attach_material_depot_gameplay_collisions(depot_root : Node3D, depot_model 
 			door_body.name = door_name + "_Collision"
 			door_node.add_child(door_body)
 			add_box_collider(door_body, door_name + "_Box", Vector3(2.34, 2.68, 0.08), Vector3(0.0, 1.34, 0.0))
+
+
+# Build calibrated V3 Hybrid tin, masonry, timber, signboard & high-contrast workshop tool materials for Building #7 (B08)
+func build_tool_shed_material_library():
+	tool_shed_material_library.clear()
+
+	var rusty_albedo_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_albedo.png")
+	var rusty_roughness_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_roughness.png")
+	var rusty_normal_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_normal_gl.png")
+	var rusty_height_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_height.png")
+
+	# 1. Weathered Poured Concrete Workshop Slab & Column Pedestals
+	var shed_slab_material : StandardMaterial3D = StandardMaterial3D.new()
+	shed_slab_material.albedo_texture = load_village_bridge_texture("bridge_deck_albedo.png")
+	shed_slab_material.albedo_color = Color(0.90, 0.87, 0.82, 1.0)
+	shed_slab_material.roughness = 1.0
+	shed_slab_material.roughness_texture = load_village_bridge_texture("bridge_deck_roughness.png")
+	shed_slab_material.normal_enabled = true
+	shed_slab_material.normal_texture = load_village_bridge_texture("bridge_deck_normal_gl.png")
+	shed_slab_material.normal_scale = 0.88
+	shed_slab_material.heightmap_enabled = true
+	shed_slab_material.heightmap_texture = load_village_bridge_texture("bridge_deck_height.png")
+	shed_slab_material.heightmap_scale = 0.90
+	shed_slab_material.heightmap_flip_texture = true
+	tool_shed_material_library["Mat_Shed_Concrete_Slab"] = shed_slab_material
+
+	# 2. Exposed Red-Clay Brick Dwarf Walls
+	var shed_brick_material : StandardMaterial3D = StandardMaterial3D.new()
+	shed_brick_material.albedo_texture = load_homestead_texture("red_brick_albedo.png")
+	shed_brick_material.albedo_color = Color(0.86, 0.78, 0.72, 1.0)
+	shed_brick_material.roughness = 1.0
+	shed_brick_material.roughness_texture = load_homestead_texture("red_brick_roughness.png")
+	shed_brick_material.normal_enabled = true
+	shed_brick_material.normal_texture = load_homestead_texture("red_brick_normal_gl.png")
+	shed_brick_material.normal_scale = 1.05
+	shed_brick_material.heightmap_enabled = true
+	shed_brick_material.heightmap_texture = load_homestead_texture("red_brick_height.png")
+	shed_brick_material.heightmap_scale = 1.30
+	shed_brick_material.heightmap_flip_texture = true
+	tool_shed_material_library["Mat_Shed_Red_Brick"] = shed_brick_material
+
+	# 3. Cool Weathered Portland-Grey Beveled Concrete Dwarf-Wall Coping Sill
+	var shed_coping_material : StandardMaterial3D = StandardMaterial3D.new()
+	shed_coping_material.albedo_texture = load_village_bridge_texture("bridge_deck_albedo.png")
+	shed_coping_material.albedo_color = Color(0.74, 0.73, 0.70, 1.0)
+	shed_coping_material.roughness = 1.0
+	shed_coping_material.roughness_texture = load_village_bridge_texture("bridge_deck_roughness.png")
+	shed_coping_material.normal_enabled = true
+	shed_coping_material.normal_texture = load_village_bridge_texture("bridge_deck_normal_gl.png")
+	shed_coping_material.normal_scale = 0.85
+	tool_shed_material_library["Mat_Shed_Concrete_Coping"] = shed_coping_material
+
+	# 4. Dark Weathered Structural Hardwood (front columns, Y-braces, studs, peg rail & trusses)
+	var shed_timber_material : StandardMaterial3D = StandardMaterial3D.new()
+	shed_timber_material.albedo_texture = load_homestead_texture("wood_shutter_albedo.png")
+	shed_timber_material.albedo_color = Color(0.56, 0.49, 0.42, 1.0)
+	shed_timber_material.roughness = 1.0
+	shed_timber_material.roughness_texture = load_homestead_texture("wood_shutter_roughness.png")
+	shed_timber_material.normal_enabled = true
+	shed_timber_material.normal_texture = load_homestead_texture("wood_shutter_normal_gl.png")
+	shed_timber_material.normal_scale = 0.92
+	tool_shed_material_library["Mat_Shed_Timber_Frame"] = shed_timber_material
+
+	# 5. Forged Iron Column Collars, Signboard Stanchions, Tool Chest Straps & Bucket Wire Bails
+	var shed_iron_material : StandardMaterial3D = StandardMaterial3D.new()
+	shed_iron_material.albedo_texture = load_homestead_texture("homestead_forged_iron_albedo.png")
+	shed_iron_material.metallic = 1.0
+	shed_iron_material.metallic_texture = load_homestead_texture("homestead_forged_iron_metallic.png")
+	shed_iron_material.roughness = 1.0
+	shed_iron_material.roughness_texture = load_homestead_texture("homestead_forged_iron_roughness.png")
+	shed_iron_material.normal_enabled = true
+	shed_iron_material.normal_texture = load_homestead_texture("homestead_forged_iron_normal_gl.png")
+	shed_iron_material.normal_scale = 0.85
+	tool_shed_material_library["Mat_Shed_Forged_Iron"] = shed_iron_material
+
+	# 6. Double-Sided V3 Hybrid POM Corrugated Tin Walls (12-layer sinusoidal POM outside + dull zinc inside!)
+	var shed_wall_pom_material : ShaderMaterial = ShaderMaterial.new()
+	shed_wall_pom_material.shader = load(TIN_POM_SHADER_PATH)
+	shed_wall_pom_material.set_shader_parameter("rusty_sheet_albedo_texture", rusty_albedo_texture)
+	shed_wall_pom_material.set_shader_parameter("rusty_sheet_roughness_texture", rusty_roughness_texture)
+	shed_wall_pom_material.set_shader_parameter("rusty_sheet_normal_texture", rusty_normal_texture)
+	shed_wall_pom_material.set_shader_parameter("wave_pitch_meters", 0.0762)
+	shed_wall_pom_material.set_shader_parameter("wave_depth_meters", 0.017)
+	shed_wall_pom_material.set_shader_parameter("texture_uv_scale", 0.58)
+	shed_wall_pom_material.set_shader_parameter("micro_normal_strength", 0.50)
+	shed_wall_pom_material.set_shader_parameter("rust_coverage_amount", 0.42)
+	shed_wall_pom_material.set_shader_parameter("instance_rust_variation", 1.05)
+	shed_wall_pom_material.set_shader_parameter("enable_galvanized_backface", true)
+	shed_wall_pom_material.set_shader_parameter("backface_zinc_color", Vector3(0.32, 0.34, 0.36))
+	tool_shed_material_library["Mat_Shed_Wall_Tin_POM"] = shed_wall_pom_material
+
+	# 7. Double-Sided V3 Hybrid Real 6-Segment Rounded Scalloped Asymmetric Roof (+ micro-rust POM + zinc underside!)
+	var shed_roof_material : ShaderMaterial = ShaderMaterial.new()
+	shed_roof_material.shader = load(TIN_CURVED_PLUS_POM_SHADER_PATH)
+	shed_roof_material.set_shader_parameter("rusty_sheet_albedo_texture", rusty_albedo_texture)
+	shed_roof_material.set_shader_parameter("rusty_sheet_roughness_texture", rusty_roughness_texture)
+	shed_roof_material.set_shader_parameter("rusty_sheet_normal_texture", rusty_normal_texture)
+	shed_roof_material.set_shader_parameter("rusty_sheet_height_texture", rusty_height_texture)
+	shed_roof_material.set_shader_parameter("wave_pitch_meters", 0.0762)
+	shed_roof_material.set_shader_parameter("residual_wave_pom_depth", 0.0)
+	shed_roof_material.set_shader_parameter("analytical_slope_boost", 0.0)
+	shed_roof_material.set_shader_parameter("micro_rust_pom_depth", 0.0045)
+	shed_roof_material.set_shader_parameter("texture_uv_scale", 0.38)
+	shed_roof_material.set_shader_parameter("micro_normal_strength", 0.62)
+	shed_roof_material.set_shader_parameter("rust_coverage_amount", 0.66)
+	shed_roof_material.set_shader_parameter("rust_warm_color", Vector3(0.42, 0.19, 0.085))
+	shed_roof_material.set_shader_parameter("instance_rust_variation", 1.25)
+	shed_roof_material.set_shader_parameter("enable_galvanized_backface", true)
+	shed_roof_material.set_shader_parameter("backface_zinc_color", Vector3(0.38, 0.40, 0.42))
+	tool_shed_material_library["Mat_Shed_Roof_Tin_Hybrid"] = shed_roof_material
+
+	# 8. Smooth Rounded Kona Tin Corner Flashings, J-Trims & Signboard Tin Backplate
+	var shed_corner_flashing_material : ShaderMaterial = ShaderMaterial.new()
+	shed_corner_flashing_material.shader = load(TIN_CURVED_SHADER_PATH)
+	shed_corner_flashing_material.set_shader_parameter("rusty_sheet_albedo_texture", rusty_albedo_texture)
+	shed_corner_flashing_material.set_shader_parameter("rusty_sheet_roughness_texture", rusty_roughness_texture)
+	shed_corner_flashing_material.set_shader_parameter("rusty_sheet_normal_texture", rusty_normal_texture)
+	shed_corner_flashing_material.set_shader_parameter("enable_wave_trough_ao", false)
+	shed_corner_flashing_material.set_shader_parameter("texture_uv_scale", 0.58)
+	shed_corner_flashing_material.set_shader_parameter("micro_normal_strength", 0.48)
+	shed_corner_flashing_material.set_shader_parameter("rust_coverage_amount", 0.38)
+	shed_corner_flashing_material.set_shader_parameter("instance_rust_variation", 1.0)
+	tool_shed_material_library["Mat_Shed_Tin_Flashing"] = shed_corner_flashing_material
+
+	# 9. Smooth Rolled Asymmetric Moatka Roof Ridge Cap
+	var shed_ridge_flashing_material : ShaderMaterial = ShaderMaterial.new()
+	shed_ridge_flashing_material.shader = load(TIN_CURVED_SHADER_PATH)
+	shed_ridge_flashing_material.set_shader_parameter("rusty_sheet_albedo_texture", rusty_albedo_texture)
+	shed_ridge_flashing_material.set_shader_parameter("rusty_sheet_roughness_texture", rusty_roughness_texture)
+	shed_ridge_flashing_material.set_shader_parameter("rusty_sheet_normal_texture", rusty_normal_texture)
+	shed_ridge_flashing_material.set_shader_parameter("enable_wave_trough_ao", false)
+	shed_ridge_flashing_material.set_shader_parameter("texture_uv_scale", 0.45)
+	shed_ridge_flashing_material.set_shader_parameter("micro_normal_strength", 0.55)
+	shed_ridge_flashing_material.set_shader_parameter("rust_coverage_amount", 0.56)
+	shed_ridge_flashing_material.set_shader_parameter("instance_rust_variation", 1.15)
+	tool_shed_material_library["Mat_Shed_Roof_Ridge_Flashing"] = shed_ridge_flashing_material
+
+	# 10. Weathered Bengali Shed Signboard ("সরঞ্জাম ও প্লাস্টারিং শেড / নির্মাণ ও রক্ষণাবেক্ষণ শাখা — ইউনিয়ন পরিষদ")
+	var shed_signboard_material : StandardMaterial3D = StandardMaterial3D.new()
+	shed_signboard_material.albedo_texture = load_tool_shed_texture("shed_signboard_albedo.png")
+	shed_signboard_material.roughness = 1.0
+	shed_signboard_material.roughness_texture = load_tool_shed_texture("shed_signboard_roughness.png")
+	shed_signboard_material.normal_enabled = true
+	shed_signboard_material.normal_texture = load_tool_shed_texture("shed_signboard_normal_gl.png")
+	shed_signboard_material.normal_scale = 0.72
+	shed_signboard_material.heightmap_enabled = true
+	shed_signboard_material.heightmap_texture = load_tool_shed_texture("shed_signboard_height.png")
+	shed_signboard_material.heightmap_scale = 0.55
+	shed_signboard_material.heightmap_flip_texture = true
+	tool_shed_material_library["Mat_Shed_Signboard"] = shed_signboard_material
+
+	# 11. Approved Standalone 50kg Portland Cement Bags
+	var shed_cement_bag_material : StandardMaterial3D = StandardMaterial3D.new()
+	shed_cement_bag_material.albedo_texture = load_cement_bag_prop_texture("cement_bag_50kg_albedo.png")
+	shed_cement_bag_material.roughness = 1.0
+	shed_cement_bag_material.roughness_texture = load_cement_bag_prop_texture("cement_bag_50kg_roughness.png")
+	shed_cement_bag_material.normal_enabled = true
+	shed_cement_bag_material.normal_texture = load_cement_bag_prop_texture("cement_bag_50kg_normal_gl.png")
+	shed_cement_bag_material.normal_scale = 0.92
+	shed_cement_bag_material.heightmap_enabled = true
+	shed_cement_bag_material.heightmap_texture = load_cement_bag_prop_texture("cement_bag_50kg_height.png")
+	shed_cement_bag_material.heightmap_scale = 0.65
+	shed_cement_bag_material.heightmap_flip_texture = true
+	tool_shed_material_library["Mat_Shed_Cement_Bag"] = shed_cement_bag_material
+
+	# 12. Warm Worn Workbench, Tool Chest, Pallet, Trough & Sifter Frame Hardwood
+	var shed_bench_wood_material : StandardMaterial3D = StandardMaterial3D.new()
+	shed_bench_wood_material.albedo_texture = load_homestead_texture("wood_shutter_albedo.png")
+	shed_bench_wood_material.albedo_color = Color(0.72, 0.62, 0.50, 1.0)
+	shed_bench_wood_material.roughness = 1.0
+	shed_bench_wood_material.roughness_texture = load_homestead_texture("wood_shutter_roughness.png")
+	shed_bench_wood_material.normal_enabled = true
+	shed_bench_wood_material.normal_texture = load_homestead_texture("wood_shutter_normal_gl.png")
+	shed_bench_wood_material.normal_scale = 0.85
+	tool_shed_material_library["Mat_Shed_Bench_Wood"] = shed_bench_wood_material
+
+	# 13. Brushed Galvanized Steel Buckets, Korai Mortar Pan & Sand Sifter Wire Rods
+	var shed_galv_steel_material : StandardMaterial3D = StandardMaterial3D.new()
+	shed_galv_steel_material.albedo_texture = load_checkpost_texture("checkpost_roof_underside_albedo.png")
+	shed_galv_steel_material.albedo_color = Color(0.92, 0.93, 0.94, 1.0)
+	shed_galv_steel_material.metallic = 0.55
+	shed_galv_steel_material.roughness = 0.48
+	shed_galv_steel_material.roughness_texture = load_checkpost_texture("checkpost_roof_underside_roughness.png")
+	tool_shed_material_library["Mat_Shed_Galv_Steel"] = shed_galv_steel_material
+
+	# 14. Twisted Jute / Hemp Coiled Mason Rope
+	var shed_rope_material : StandardMaterial3D = StandardMaterial3D.new()
+	shed_rope_material.albedo_texture = load_press_booth_texture("pressbooth_jute_rope_albedo.png")
+	shed_rope_material.roughness = 1.0
+	shed_rope_material.roughness_texture = load_press_booth_texture("pressbooth_jute_rope_roughness.png")
+	shed_rope_material.normal_enabled = true
+	shed_rope_material.normal_texture = load_press_booth_texture("pressbooth_jute_rope_normal_gl.png")
+	shed_rope_material.normal_scale = 1.0
+	tool_shed_material_library["Mat_Shed_Jute_Rope"] = shed_rope_material
+
+	# 15. Dedicated High-Contrast Satin-Varnished Honey-Amber Beechwood Tool Handles (pops off dark beams!)
+	var tool_handle_material : StandardMaterial3D = StandardMaterial3D.new()
+	tool_handle_material.albedo_texture = load_workshop_tool_texture("tool_handle_wood_albedo.png")
+	tool_handle_material.roughness = 1.0
+	tool_handle_material.roughness_texture = load_workshop_tool_texture("tool_handle_wood_roughness.png")
+	tool_handle_material.normal_enabled = true
+	tool_handle_material.normal_texture = load_workshop_tool_texture("tool_handle_wood_normal_gl.png")
+	tool_handle_material.normal_scale = 0.72
+	tool_handle_material.clearcoat_enabled = true
+	tool_handle_material.clearcoat = 0.28
+	tool_handle_material.clearcoat_roughness = 0.26
+	tool_shed_material_library["Mat_Tool_Handle_Wood"] = tool_handle_material
+
+	# 16. Brushed Tempered High-Carbon Tool Steel (London Trowel & Skew-Back Hand Saw Blades!)
+	var tool_steel_material : StandardMaterial3D = StandardMaterial3D.new()
+	tool_steel_material.albedo_texture = load_workshop_tool_texture("tool_steel_blade_albedo.png")
+	tool_steel_material.metallic = 1.0
+	tool_steel_material.metallic_texture = load_workshop_tool_texture("tool_steel_blade_metallic.png")
+	tool_steel_material.roughness = 1.0
+	tool_steel_material.roughness_texture = load_workshop_tool_texture("tool_steel_blade_roughness.png")
+	tool_steel_material.normal_enabled = true
+	tool_steel_material.normal_texture = load_workshop_tool_texture("tool_steel_blade_normal_gl.png")
+	tool_steel_material.normal_scale = 0.75
+	tool_shed_material_library["Mat_Tool_Steel_Blade"] = tool_steel_material
+
+	# 17. Turned Aged Brass Tool Ferrules, Butt Caps & Split-Nut Saw Bolts
+	var tool_brass_material : StandardMaterial3D = StandardMaterial3D.new()
+	tool_brass_material.albedo_color = Color(0.80, 0.60, 0.24, 1.0)
+	tool_brass_material.metallic = 0.92
+	tool_brass_material.roughness = 0.28
+	tool_shed_material_library["Mat_Tool_Brass_Hardware"] = tool_brass_material
+
+
+# Instantiate Building #7 (B08 Tool & Plastering Shed) in the Construction Base facing Southwest
+func spawn_tool_and_plastering_shed(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_tool_shed_scene == null:
+		push_warning("Tool & Plastering Shed GLB not loaded: " + TOOL_SHED_MODEL_PATH)
+		return
+
+	# Ground on the lowest corner across the 13.8m x 7.6m concrete slab so its -22cm skirt never floats!
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+	var cos_yaw : float = cos(yaw_radians)
+	var sin_yaw : float = sin(yaw_radians)
+	var lowest_pad_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var sample_offsets : Array = [
+		Vector2(-6.9, -3.8), Vector2(6.9, -3.8),
+		Vector2(-6.9, 3.8), Vector2(6.9, 3.8),
+		Vector2(0.0, 3.8), Vector2(0.0, -3.8)
+	]
+	for local_offset in sample_offsets:
+		var rotated_x : float = world_x + local_offset.x * cos_yaw + local_offset.y * sin_yaw
+		var rotated_z : float = world_z - local_offset.x * sin_yaw + local_offset.y * cos_yaw
+		var corner_y : float = sample_terrain_height_at_world_xz(rotated_x, rotated_z)
+		lowest_pad_y = min(lowest_pad_y, corner_y)
+	var grounded_shed_y : float = lowest_pad_y + 0.03
+
+	var shed_root : Node3D = Node3D.new()
+	shed_root.name = "ToolAndPlasteringShed_" + building_id
+	shed_root.position = Vector3(world_x, grounded_shed_y, world_z)
+	shed_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(shed_root)
+
+	var shed_model : Node = cached_tool_shed_scene.instantiate()
+	shed_root.add_child(shed_model)
+	apply_tool_shed_materials_recursively(shed_model)
+
+	# Build walkable workshop slab, open-bay perimeter walls, front columns & interior prop collisions
+	if Engine.is_editor_hint() == false:
+		attach_tool_shed_gameplay_collisions(shed_root)
+
+
+# Assign calibrated Tool & Plastering Shed Hybrid POM / Curved / PBR materials across all 13 meshes
+func apply_tool_shed_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var uses_thin_tin_sheet : bool = false
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_tool_shed_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+				if slot_material_name.contains("Tin") or slot_material_name.contains("Flashing"):
+					uses_thin_tin_sheet = true
+
+			if uses_thin_tin_sheet == true:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+			else:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_tool_shed_materials_recursively(child_node)
+
+
+# Match Tool & Plastering Shed glTF material names cleanly even if Blender appends numeric suffixes
+func find_matching_tool_shed_material(slot_material_name : String) -> Material:
+	if tool_shed_material_library.has(slot_material_name):
+		return tool_shed_material_library[slot_material_name]
+
+	for known_material_name in tool_shed_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return tool_shed_material_library[known_material_name]
+
+	return null
+
+
+# Add walkable concrete floor slab, open-bay dwarf & full perimeter walls, front columns & interior prop collisions
+# Note Blender -> Godot Y-up axis mapping: Blender (X, Y, Z) -> Godot (X, Z, -Y)
+func attach_tool_shed_gameplay_collisions(shed_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "ToolShedStaticCollision"
+	shed_root.add_child(collision_body)
+
+	# 1. Walkable concrete workshop floor slab (13.80m x 0.26m x 7.60m)
+	add_box_collider(collision_body, "ShedConcreteSlabCollider", Vector3(13.80, 0.26, 7.60), Vector3(0.0, 0.13, 0.0))
+
+	# 2. Rear full wall & right full gable wall (Blender Y=+3.53 -> Godot Z=-3.53)
+	add_box_collider(collision_body, "ShedRearWallCollider", Vector3(13.48, 2.92, 0.28), Vector3(0.0, 1.72, -3.53))
+	add_box_collider(collision_body, "ShedRightWallCollider", Vector3(0.28, 2.92, 7.26), Vector3(6.63, 1.72, 0.0))
+
+	# 3. Left gable wall: rear full enclosed bay + front-left daylight window dwarf wall
+	add_box_collider(collision_body, "ShedLeftRearWallCollider", Vector3(0.28, 2.92, 5.24), Vector3(-6.63, 1.72, -0.94))
+	add_box_collider(collision_body, "ShedLeftFrontDwarfWallCollider", Vector3(0.28, 1.00, 1.80), Vector3(-6.63, 0.76, 2.54))
+
+	# 4. Front right walls: open window dwarf wall + right-front enclosed bay (keeping huge 8.28m front portal OPEN!)
+	add_box_collider(collision_body, "ShedFrontWindowDwarfWallCollider", Vector3(2.12, 1.00, 0.28), Vector3(2.80, 0.76, 3.53))
+	add_box_collider(collision_body, "ShedFrontRightWallCollider", Vector3(2.82, 2.92, 0.28), Vector3(5.24, 1.72, 3.53))
+
+	# 5. Two exposed front hardwood columns
+	add_box_collider(collision_body, "ShedFrontLeftPostCollider", Vector3(0.24, 2.92, 0.24), Vector3(-6.63, 1.72, 3.53))
+	add_box_collider(collision_body, "ShedFrontCenterPostCollider", Vector3(0.24, 2.92, 0.24), Vector3(1.65, 1.72, 3.53))
+
+	# 6. Interior workshop furniture & props (leaving broad workshop aisle cleanly walkable!)
+	add_box_collider(collision_body, "ShedWorkbenchCollider", Vector3(2.42, 0.88, 0.88), Vector3(-3.65, 0.70, -2.35))
+	add_box_collider(collision_body, "ShedToolChestCollider", Vector3(1.14, 0.96, 0.58), Vector3(-1.15, 0.74, -2.68))
+	add_box_collider(collision_body, "ShedCementPalletCollider", Vector3(1.44, 0.52, 1.00), Vector3(-5.52, 0.52, 2.35))
+	add_box_collider(collision_body, "ShedSandSifterCollider", Vector3(1.00, 1.54, 0.76), Vector3(2.78, 1.03, 2.98))
+	add_box_collider(collision_body, "ShedMortarTroughCollider", Vector3(1.35, 0.24, 0.75), Vector3(0.72, 0.38, 2.25))
