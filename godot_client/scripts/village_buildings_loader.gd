@@ -8,6 +8,8 @@
 # Completed Buildings:
 #   - Building #1: Village Homestead (Hybrid: 9,668 tris | 12-Layer POM Walls + Real Curved Scalloped Roof)
 #     Placed across all 11 residential pads: South Bari (B25A-B25E) & East Bari (B26A-B26F).
+#   - Building #2: B22 Police Checkpost & Audit Booth (Hybrid: 10,794 tris | 12-Layer Painted POM Walls
+#     + Real 72-Wave Curved Roof + 2K Bengali/English Signboard + Hinged Drop-Bar Gate & STOP Sign).
 
 @tool
 extends Node3D
@@ -23,9 +25,14 @@ const HOMESTEAD_POM_MODEL_PATH : String = "res://models/buildings/village_homest
 const HOMESTEAD_CURVED_MODEL_PATH : String = "res://models/buildings/village_homestead/village_homestead_curved.glb"
 const HOMESTEAD_TEXTURE_FOLDER : String = "res://textures/buildings/village_homestead/"
 
+const CHECKPOST_MODEL_PATH : String = "res://models/buildings/police_checkpost/police_checkpost.glb"
+const CHECKPOST_TEXTURE_FOLDER : String = "res://textures/buildings/police_checkpost/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
+const CHECKPOST_TIN_POM_SHADER_PATH : String = "res://shaders/checkpost_painted_tin_pom.gdshader"
+const CHECKPOST_TIN_CURVED_POM_SHADER_PATH : String = "res://shaders/checkpost_painted_tin_curved_plus_pom.gdshader"
 const WEATHERED_CONCRETE_SHADER_PATH : String = "res://shaders/village_weathered_concrete.gdshader"
 
 # Blueprint IDs for all 11 residential Village Homesteads across South Bari and East Bari
@@ -33,11 +40,14 @@ const VILLAGE_HOMESTEAD_PAD_IDS : Array = [
 	"B25A", "B25B", "B25C", "B25D", "B25E",
 	"B26A", "B26B", "B26C", "B26D", "B26E", "B26F"
 ]
+const POLICE_CHECKPOST_PAD_ID : String = "B22"
 
 var cached_terrain_heights : PackedFloat32Array = PackedFloat32Array()
 var homestead_material_library : Dictionary = {}
+var checkpost_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
+var cached_checkpost_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in both the Godot Editor and live gameplay
@@ -45,6 +55,7 @@ func _ready():
 	clear_existing_building_children()
 	load_terrain_height_grid()
 	build_homestead_material_library()
+	build_police_checkpost_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -109,12 +120,23 @@ func load_homestead_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+# Safely load a Police Checkpost PBR texture map
+func load_checkpost_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = CHECKPOST_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing checkpost texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
 		cached_homestead_pom_scene = load(HOMESTEAD_POM_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(HOMESTEAD_CURVED_MODEL_PATH):
 		cached_homestead_curved_scene = load(HOMESTEAD_CURVED_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(CHECKPOST_MODEL_PATH):
+		cached_checkpost_scene = load(CHECKPOST_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -284,6 +306,185 @@ func build_homestead_material_library():
 	homestead_material_library["Mat_Homestead_Interior_Dark"] = interior_dark_material
 
 
+# Build calibrated Hybrid Police Checkpost (B22) PBR materials and 12-layer POM / Curved+POM tin shaders
+func build_police_checkpost_material_library():
+	checkpost_material_library.clear()
+
+	# 1. Police Blue/White Striped Outer Concrete Curb (with deep parallax surface pitting)
+	var curb_striped_material : StandardMaterial3D = StandardMaterial3D.new()
+	curb_striped_material.albedo_texture = load_checkpost_texture("checkpost_curb_striped_albedo.png")
+	curb_striped_material.roughness = 1.0
+	curb_striped_material.roughness_texture = load_checkpost_texture("checkpost_curb_striped_roughness.png")
+	curb_striped_material.normal_enabled = true
+	curb_striped_material.normal_texture = load_checkpost_texture("checkpost_curb_striped_normal_gl.png")
+	curb_striped_material.normal_scale = 0.95
+	curb_striped_material.heightmap_enabled = true
+	curb_striped_material.heightmap_texture = load_checkpost_texture("checkpost_curb_striped_height.png")
+	curb_striped_material.heightmap_scale = 1.6
+	curb_striped_material.heightmap_deep_parallax = true
+	curb_striped_material.heightmap_min_layers = 4
+	curb_striped_material.heightmap_max_layers = 10
+	curb_striped_material.heightmap_flip_texture = true
+	checkpost_material_library["Mat_Checkpost_Curb_Striped"] = curb_striped_material
+
+	# 2. Weathered Grey-Stone Concrete Floor Slab & Front Entry Step
+	var checkpost_concrete_material : ShaderMaterial = ShaderMaterial.new()
+	checkpost_concrete_material.shader = load(WEATHERED_CONCRETE_SHADER_PATH)
+	checkpost_concrete_material.set_shader_parameter("concrete_albedo_texture", load_homestead_texture("concrete_floor_albedo.png"))
+	checkpost_concrete_material.set_shader_parameter("concrete_roughness_texture", load_homestead_texture("concrete_floor_roughness.png"))
+	checkpost_concrete_material.set_shader_parameter("concrete_normal_texture", load_homestead_texture("concrete_floor_normal_gl.png"))
+	checkpost_concrete_material.set_shader_parameter("texture_uv_scale", 0.55)
+	checkpost_concrete_material.set_shader_parameter("normal_strength", 0.90)
+	checkpost_material_library["Mat_Checkpost_Concrete"] = checkpost_concrete_material
+
+	# 3. Structural Medium-Dark Weathered Village Hardwood Posts, Beams, Rafters & Signboard Frame
+	var checkpost_timber_material : StandardMaterial3D = StandardMaterial3D.new()
+	checkpost_timber_material.albedo_texture = load_homestead_texture("wood_planks_albedo.png")
+	checkpost_timber_material.albedo_color = Color(0.60, 0.57, 0.53, 1.0)
+	checkpost_timber_material.roughness = 1.0
+	checkpost_timber_material.roughness_texture = load_homestead_texture("wood_planks_roughness.png")
+	checkpost_timber_material.normal_enabled = true
+	checkpost_timber_material.normal_texture = load_homestead_texture("wood_planks_normal_gl.png")
+	checkpost_timber_material.normal_scale = 0.88
+	checkpost_timber_material.heightmap_enabled = true
+	checkpost_timber_material.heightmap_texture = load_homestead_texture("wood_planks_height.png")
+	checkpost_timber_material.heightmap_scale = 1.2
+	checkpost_timber_material.heightmap_flip_texture = true
+	checkpost_timber_material.uv1_scale = Vector3(0.55, 0.72, 1.0)
+	checkpost_material_library["Mat_Checkpost_Timber"] = checkpost_timber_material
+
+	# 4. Hybrid Exterior Walls: 12-Layer Analytical Sinusoidal POM over 2K Police Blue/White Striped Tin
+	var tin_ext_pom_material : ShaderMaterial = ShaderMaterial.new()
+	tin_ext_pom_material.shader = load(CHECKPOST_TIN_POM_SHADER_PATH)
+	tin_ext_pom_material.set_shader_parameter("tin_albedo_texture", load_checkpost_texture("checkpost_tin_ext_albedo.png"))
+	tin_ext_pom_material.set_shader_parameter("tin_roughness_texture", load_checkpost_texture("checkpost_tin_ext_roughness.png"))
+	tin_ext_pom_material.set_shader_parameter("tin_metallic_texture", load_checkpost_texture("checkpost_tin_ext_metallic.png"))
+	tin_ext_pom_material.set_shader_parameter("tin_micro_normal_texture", load_checkpost_texture("checkpost_tin_ext_micro_normal_gl.png"))
+	tin_ext_pom_material.set_shader_parameter("uv_width_meters", 2.4384)
+	tin_ext_pom_material.set_shader_parameter("wave_pitch_meters", 0.0762)
+	tin_ext_pom_material.set_shader_parameter("wave_depth_meters", 0.018)
+	tin_ext_pom_material.set_shader_parameter("micro_normal_strength", 0.72)
+	checkpost_material_library["Mat_Checkpost_Tin_Exterior"] = tin_ext_pom_material
+
+	# 5. Hybrid Interior Walls: 12-Layer Analytical Sinusoidal POM over Blue Dado & Raw Galvanized Zinc
+	var tin_int_pom_material : ShaderMaterial = ShaderMaterial.new()
+	tin_int_pom_material.shader = load(CHECKPOST_TIN_POM_SHADER_PATH)
+	tin_int_pom_material.set_shader_parameter("tin_albedo_texture", load_checkpost_texture("checkpost_tin_int_albedo.png"))
+	tin_int_pom_material.set_shader_parameter("tin_roughness_texture", load_checkpost_texture("checkpost_tin_int_roughness.png"))
+	tin_int_pom_material.set_shader_parameter("tin_metallic_texture", load_checkpost_texture("checkpost_tin_int_metallic.png"))
+	tin_int_pom_material.set_shader_parameter("tin_micro_normal_texture", load_checkpost_texture("checkpost_tin_ext_micro_normal_gl.png"))
+	tin_int_pom_material.set_shader_parameter("uv_width_meters", 2.4384)
+	tin_int_pom_material.set_shader_parameter("wave_pitch_meters", 0.0762)
+	tin_int_pom_material.set_shader_parameter("wave_depth_meters", 0.018)
+	tin_int_pom_material.set_shader_parameter("micro_normal_strength", 0.68)
+	checkpost_material_library["Mat_Checkpost_Tin_Interior"] = tin_int_pom_material
+
+	# 6. Smooth Bent Curved Kona Tin Corner Flashings & Folded Jamb Trims (wave-free smooth metal)
+	var kona_corner_material : StandardMaterial3D = StandardMaterial3D.new()
+	kona_corner_material.albedo_texture = load_checkpost_texture("checkpost_tin_ext_albedo.png")
+	kona_corner_material.roughness = 1.0
+	kona_corner_material.roughness_texture = load_checkpost_texture("checkpost_tin_ext_roughness.png")
+	kona_corner_material.metallic = 1.0
+	kona_corner_material.metallic_texture = load_checkpost_texture("checkpost_tin_ext_metallic.png")
+	kona_corner_material.normal_enabled = true
+	kona_corner_material.normal_texture = load_checkpost_texture("checkpost_tin_ext_micro_normal_gl.png")
+	kona_corner_material.normal_scale = 0.85
+	checkpost_material_library["Mat_Checkpost_Kona_Corner"] = kona_corner_material
+
+	# 7. Hybrid Roof: Real 72-Wave Curved Tin + 36.6-Deg Curvature & Rust-Pitting POM + Galvanized Underside
+	var roof_curved_pom_material : ShaderMaterial = ShaderMaterial.new()
+	roof_curved_pom_material.shader = load(CHECKPOST_TIN_CURVED_POM_SHADER_PATH)
+	roof_curved_pom_material.set_shader_parameter("roof_top_albedo_texture", load_checkpost_texture("checkpost_roof_tin_albedo.png"))
+	roof_curved_pom_material.set_shader_parameter("roof_top_roughness_texture", load_checkpost_texture("checkpost_roof_tin_roughness.png"))
+	roof_curved_pom_material.set_shader_parameter("roof_top_metallic_texture", load_checkpost_texture("checkpost_roof_tin_metallic.png"))
+	roof_curved_pom_material.set_shader_parameter("roof_micro_normal_texture", load_checkpost_texture("checkpost_roof_tin_micro_normal_gl.png"))
+	roof_curved_pom_material.set_shader_parameter("roof_height_texture", load_checkpost_texture("checkpost_roof_tin_height.png"))
+	roof_curved_pom_material.set_shader_parameter("roof_underside_albedo_texture", load_checkpost_texture("checkpost_roof_underside_albedo.png"))
+	roof_curved_pom_material.set_shader_parameter("roof_underside_roughness_texture", load_checkpost_texture("checkpost_roof_underside_roughness.png"))
+	roof_curved_pom_material.set_shader_parameter("uv_width_meters", 5.4864)
+	roof_curved_pom_material.set_shader_parameter("wave_pitch_meters", 0.0762)
+	roof_curved_pom_material.set_shader_parameter("analytical_slope_boost", 0.52)
+	roof_curved_pom_material.set_shader_parameter("micro_rust_pom_depth", 0.0045)
+	roof_curved_pom_material.set_shader_parameter("micro_normal_strength", 0.65)
+	checkpost_material_library["Mat_Checkpost_Roof_Tin"] = roof_curved_pom_material
+
+	# 8. Smooth Curved Moatka Ridge Cap Flashing
+	var roof_ridge_material : StandardMaterial3D = StandardMaterial3D.new()
+	roof_ridge_material.albedo_texture = load_checkpost_texture("checkpost_roof_tin_albedo.png")
+	roof_ridge_material.albedo_color = Color(0.80, 0.80, 0.82, 1.0)
+	roof_ridge_material.roughness = 1.0
+	roof_ridge_material.roughness_texture = load_checkpost_texture("checkpost_roof_tin_roughness.png")
+	roof_ridge_material.metallic = 1.0
+	roof_ridge_material.metallic_texture = load_checkpost_texture("checkpost_roof_tin_metallic.png")
+	roof_ridge_material.normal_enabled = true
+	roof_ridge_material.normal_texture = load_checkpost_texture("checkpost_roof_tin_micro_normal_gl.png")
+	roof_ridge_material.normal_scale = 0.80
+	checkpost_material_library["Mat_Checkpost_Roof_Ridge"] = roof_ridge_material
+
+	# 9. Crisp 2K Weathered Bengali/English Police Checkpost Signboard Plate
+	var signboard_face_material : StandardMaterial3D = StandardMaterial3D.new()
+	signboard_face_material.albedo_texture = load_checkpost_texture("checkpost_signboard_albedo.png")
+	signboard_face_material.roughness = 1.0
+	signboard_face_material.roughness_texture = load_checkpost_texture("checkpost_signboard_roughness.png")
+	signboard_face_material.metallic = 1.0
+	signboard_face_material.metallic_texture = load_checkpost_texture("checkpost_signboard_metallic.png")
+	signboard_face_material.normal_enabled = true
+	signboard_face_material.normal_texture = load_checkpost_texture("checkpost_signboard_normal_gl.png")
+	signboard_face_material.normal_scale = 0.85
+	checkpost_material_library["Mat_Checkpost_Signboard_Face"] = signboard_face_material
+
+	# 10. Hammered Dark Forged-Iron Roof Brackets, Pivot Axle, Counterweight Bands & Pipe Clamps
+	var checkpost_iron_material : StandardMaterial3D = StandardMaterial3D.new()
+	checkpost_iron_material.albedo_texture = load_homestead_texture("homestead_forged_iron_albedo.png")
+	checkpost_iron_material.albedo_color = Color(0.72, 0.72, 0.72, 1.0)
+	checkpost_iron_material.metallic = 1.0
+	checkpost_iron_material.metallic_texture = load_homestead_texture("homestead_forged_iron_metallic.png")
+	checkpost_iron_material.roughness = 1.0
+	checkpost_iron_material.roughness_texture = load_homestead_texture("homestead_forged_iron_roughness.png")
+	checkpost_iron_material.normal_enabled = true
+	checkpost_iron_material.normal_texture = load_homestead_texture("homestead_forged_iron_normal_gl.png")
+	checkpost_iron_material.normal_scale = 0.90
+	checkpost_iron_material.uv1_scale = Vector3(2.5, 2.5, 2.5)
+	checkpost_material_library["Mat_Checkpost_Forged_Iron"] = checkpost_iron_material
+
+	# 11. Police Blue/White Striped Painted Barrier Posts & Cylindrical Drop-Bar Pole
+	var barrier_wood_material : StandardMaterial3D = StandardMaterial3D.new()
+	barrier_wood_material.albedo_texture = load_checkpost_texture("checkpost_barrier_wood_albedo.png")
+	barrier_wood_material.roughness = 1.0
+	barrier_wood_material.roughness_texture = load_checkpost_texture("checkpost_barrier_wood_roughness.png")
+	barrier_wood_material.normal_enabled = true
+	barrier_wood_material.normal_texture = load_checkpost_texture("checkpost_barrier_wood_normal_gl.png")
+	barrier_wood_material.normal_scale = 0.90
+	barrier_wood_material.heightmap_enabled = true
+	barrier_wood_material.heightmap_texture = load_checkpost_texture("checkpost_barrier_wood_height.png")
+	barrier_wood_material.heightmap_scale = 1.2
+	barrier_wood_material.heightmap_flip_texture = true
+	checkpost_material_library["Mat_Checkpost_Barrier_Wood"] = barrier_wood_material
+
+	# 12. Circular Pressed Tin "থামুন / STOP" Front Face
+	var stop_front_material : StandardMaterial3D = StandardMaterial3D.new()
+	stop_front_material.albedo_texture = load_checkpost_texture("checkpost_stop_sign_albedo.png")
+	stop_front_material.roughness = 1.0
+	stop_front_material.roughness_texture = load_checkpost_texture("checkpost_stop_sign_roughness.png")
+	stop_front_material.metallic = 1.0
+	stop_front_material.metallic_texture = load_checkpost_texture("checkpost_stop_sign_metallic.png")
+	stop_front_material.normal_enabled = true
+	stop_front_material.normal_texture = load_checkpost_texture("checkpost_stop_sign_normal_gl.png")
+	stop_front_material.normal_scale = 0.85
+	checkpost_material_library["Mat_Checkpost_Stop_Sign_Face"] = stop_front_material
+
+	# 13. Circular Pressed Tin STOP Disc Galvanized Rear Face & Rolled Rim Bead
+	var stop_back_material : StandardMaterial3D = StandardMaterial3D.new()
+	stop_back_material.albedo_texture = load_checkpost_texture("checkpost_roof_underside_albedo.png")
+	stop_back_material.roughness = 1.0
+	stop_back_material.roughness_texture = load_checkpost_texture("checkpost_roof_underside_roughness.png")
+	stop_back_material.metallic = 0.52
+	stop_back_material.normal_enabled = true
+	stop_back_material.normal_texture = load_checkpost_texture("checkpost_roof_tin_micro_normal_gl.png")
+	stop_back_material.normal_scale = 0.65
+	checkpost_material_library["Mat_Checkpost_Stop_Sign_Back"] = stop_back_material
+
+
 # Read map_blueprint_coordinates.json and spawn all completed building types onto their exact pads
 func populate_all_completed_buildings():
 	if FileAccess.file_exists(BLUEPRINT_COORDINATES_PATH) == false:
@@ -305,14 +506,21 @@ func populate_all_completed_buildings():
 	homestead_folder.name = "VillageHomesteads_Hybrid"
 	add_child(homestead_folder)
 
+	var landmarks_folder : Node3D = Node3D.new()
+	landmarks_folder.name = "VillageLandmarks_Hybrid"
+	add_child(landmarks_folder)
+
 	for building_entry in building_entries:
 		var building_id : String = String(building_entry.get("id", ""))
+		var world_x : float = float(building_entry.get("x", 0.0))
+		var world_z : float = float(building_entry.get("z", 0.0))
+		# Blueprint rotation convention converts directly to Godot Y-yaw via negation
+		var godot_yaw_degrees : float = -float(building_entry.get("rot", 0.0))
+
 		if VILLAGE_HOMESTEAD_PAD_IDS.has(building_id):
-			var world_x : float = float(building_entry.get("x", 0.0))
-			var world_z : float = float(building_entry.get("z", 0.0))
-			# Blueprint rotation convention converts directly to Godot Y-yaw via negation
-			var godot_yaw_degrees : float = -float(building_entry.get("rot", 0.0))
 			spawn_hybrid_village_homestead(homestead_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == POLICE_CHECKPOST_PAD_ID:
+			spawn_police_checkpost(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -458,3 +666,127 @@ func add_box_collider(
 	collision_shape.shape = box_shape
 	collision_shape.position = local_center
 	static_body.add_child(collision_shape)
+
+
+# Instantiate Building #2 (B22 Police Checkpost & Audit Booth) on its exact Central Checkpoint pad
+func spawn_police_checkpost(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_checkpost_scene == null:
+		push_warning("Police Checkpost GLB not loaded: " + CHECKPOST_MODEL_PATH)
+		return
+
+	# Ground on the lowest corner across the curb & barrier footprint so the 7cm skirt & posts never float
+	var center_ground_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var sample_ne : float = sample_terrain_height_at_world_xz(world_x + 2.7, world_z - 2.3)
+	var sample_nw : float = sample_terrain_height_at_world_xz(world_x - 2.7, world_z - 2.3)
+	var sample_se : float = sample_terrain_height_at_world_xz(world_x + 2.7, world_z + 2.3)
+	var sample_sw : float = sample_terrain_height_at_world_xz(world_x - 2.7, world_z + 2.3)
+	var grounded_elevation_y : float = min(
+		center_ground_y,
+		min(min(sample_ne, sample_nw), min(sample_se, sample_sw))
+	) + 0.02
+
+	var checkpost_root : Node3D = Node3D.new()
+	checkpost_root.name = "PoliceCheckpost_" + building_id
+	checkpost_root.position = Vector3(world_x, grounded_elevation_y, world_z)
+	checkpost_root.rotation = Vector3(0.0, deg_to_rad(godot_yaw_degrees), 0.0)
+	parent_folder.add_child(checkpost_root)
+
+	var checkpost_model : Node = cached_checkpost_scene.instantiate()
+	checkpost_root.add_child(checkpost_model)
+	apply_checkpost_materials_recursively(checkpost_model)
+
+	# Build walkable floor/step/wall collisions and movable barrier arm collider during runtime
+	if Engine.is_editor_hint() == false:
+		attach_police_checkpost_gameplay_collisions(checkpost_root, checkpost_model)
+
+
+# Assign calibrated Police Checkpost Hybrid POM / Curved+POM / PBR materials recursively
+func apply_checkpost_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var uses_thin_roof_sheet : bool = false
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_checkpost_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+				if slot_material_name.begins_with("Mat_Checkpost_Roof_Tin"):
+					uses_thin_roof_sheet = true
+
+			# Thin curved roof tin casts double-sided shadows to prevent sunlight leaking into booth
+			if uses_thin_roof_sheet == true:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+			else:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_checkpost_materials_recursively(child_node)
+
+
+# Match Checkpost glTF material names cleanly even if Blender appends numeric suffixes
+func find_matching_checkpost_material(slot_material_name : String) -> Material:
+	if checkpost_material_library.has(slot_material_name):
+		return checkpost_material_library[slot_material_name]
+
+	for known_material_name in checkpost_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return checkpost_material_library[known_material_name]
+
+	return null
+
+
+# Add walkable floor/step collisions, open-doorway perimeter walls, and hinged barrier arm collider
+func attach_police_checkpost_gameplay_collisions(checkpost_root : Node3D, checkpost_model : Node):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "CheckpostStaticCollision"
+	checkpost_root.add_child(collision_body)
+
+	# 1. Outer striped curb step & walkable raised interior concrete slab (Blender -Y -> Godot +Z)
+	add_box_collider(collision_body, "OuterCurbCollider", Vector3(5.40, 0.15, 3.80), Vector3(0.0, 0.075, 0.0))
+	add_box_collider(collision_body, "InteriorSlabCollider", Vector3(4.92, 0.175, 3.32), Vector3(0.0, 0.235, 0.0))
+	add_box_collider(collision_body, "FrontEntryStepCollider", Vector3(1.76, 0.175, 0.44), Vector3(0.30, 0.088, 1.86))
+
+	# 2. Rear full wall & rear solid side walls
+	add_box_collider(collision_body, "RearWallCollider", Vector3(4.76, 2.35, 0.14), Vector3(0.0, 1.49, -1.56))
+	add_box_collider(collision_body, "LeftRearWallCollider", Vector3(0.14, 2.35, 1.56), Vector3(-2.36, 1.49, -0.78))
+	add_box_collider(collision_body, "RightRearWallCollider", Vector3(0.14, 2.35, 1.56), Vector3(2.36, 1.49, -0.78))
+
+	# 3. Waist-high half-walls (keeping side windows & front center doorway open!)
+	add_box_collider(collision_body, "LeftFrontHalfWallCollider", Vector3(0.14, 0.96, 1.56), Vector3(-2.36, 0.80, 0.78))
+	add_box_collider(collision_body, "RightFrontHalfWallCollider", Vector3(0.14, 0.96, 1.56), Vector3(2.36, 0.80, 0.78))
+	add_box_collider(collision_body, "FrontLeftHalfWallCollider", Vector3(1.82, 0.96, 0.14), Vector3(-1.45, 0.80, 1.56))
+	add_box_collider(collision_body, "FrontRightHalfWallCollider", Vector3(1.22, 0.96, 0.14), Vector3(1.75, 0.80, 1.56))
+
+	# 4. Front 4 structural hardwood posts & roadside drop-bar twin cradle posts
+	var front_post_x_list : Array = [-2.30, -0.56, 1.16, 2.30]
+	for post_index in range(front_post_x_list.size()):
+		var post_x : float = float(front_post_x_list[post_index])
+		add_box_collider(
+			collision_body,
+			"FrontTimberPostCollider_" + str(post_index + 1),
+			Vector3(0.14, 2.30, 0.14),
+			Vector3(post_x, 1.47, 1.50)
+		)
+
+	add_box_collider(collision_body, "BarrierLeftCradleCollider", Vector3(0.14, 1.15, 0.34), Vector3(-1.26, 0.56, 2.18))
+	add_box_collider(collision_body, "BarrierRightPivotCollider", Vector3(0.14, 1.20, 0.34), Vector3(1.76, 0.59, 2.18))
+
+	# 5. Attach pole collider directly to Checkpost_Barrier_Arm so raising the arm clears the doorway!
+	var barrier_arm_node : Node = checkpost_model.find_child("Checkpost_Barrier_Arm", true, false)
+	if barrier_arm_node != null:
+		var arm_collision_body : StaticBody3D = StaticBody3D.new()
+		arm_collision_body.name = "BarrierArmCollision"
+		barrier_arm_node.add_child(arm_collision_body)
+		add_box_collider(arm_collision_body, "BarrierPoleCollider", Vector3(4.24, 0.16, 0.14), Vector3(-1.26, 0.0, 0.0))
