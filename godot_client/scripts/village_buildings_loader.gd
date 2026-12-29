@@ -13,6 +13,9 @@
 #   - Building #3: B23 Reporter Press Booth (10,140 tris | Beveled Concrete Plinth + 14-Plank Timber Deck
 #     + Segmented Bamboo Frame & Jute Lashings + Double-Sided Backlit Canvas Canopy + 2K Press Banner).
 #     Together with B22, completes 100% of the Central Checkpoint district.
+#   - Building #4: B24 Village Ferry Ghat (32,844 tris | Deep River Pilings + 71 Beveled Hardwood Planks
+#     + Sloped Shore Ramp + Hollow-End Bamboo Railings & Mooring Poles + Ticket Cabin & Waiting Benches
+#     + V3 Hybrid Corrugated Tin Gable Roof + Bengali "খেয়া ঘাট" Signboard, Fare Board & Nautical Props).
 
 @tool
 extends Node3D
@@ -34,12 +37,16 @@ const CHECKPOST_TEXTURE_FOLDER : String = "res://textures/buildings/police_check
 const PRESS_BOOTH_MODEL_PATH : String = "res://models/buildings/reporter_press_booth/reporter_press_booth.glb"
 const PRESS_BOOTH_TEXTURE_FOLDER : String = "res://textures/buildings/reporter_press_booth/"
 
+const FERRY_GHAT_MODEL_PATH : String = "res://models/buildings/ferry_ghat/ferry_ghat.glb"
+const FERRY_GHAT_TEXTURE_FOLDER : String = "res://textures/buildings/ferry_ghat/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
 const CHECKPOST_TIN_POM_SHADER_PATH : String = "res://shaders/checkpost_painted_tin_pom.gdshader"
 const CHECKPOST_TIN_CURVED_POM_SHADER_PATH : String = "res://shaders/checkpost_painted_tin_curved_plus_pom.gdshader"
 const PRESS_BOOTH_CANVAS_SHADER_PATH : String = "res://shaders/pressbooth_woven_canvas.gdshader"
+const GHAT_WET_TIMBER_SHADER_PATH : String = "res://shaders/ghat_wet_timber.gdshader"
 const WEATHERED_CONCRETE_SHADER_PATH : String = "res://shaders/village_weathered_concrete.gdshader"
 
 # Blueprint IDs for all 11 residential Village Homesteads across South Bari and East Bari
@@ -49,15 +56,18 @@ const VILLAGE_HOMESTEAD_PAD_IDS : Array = [
 ]
 const POLICE_CHECKPOST_PAD_ID : String = "B22"
 const REPORTER_PRESS_BOOTH_PAD_ID : String = "B23"
+const VILLAGE_FERRY_GHAT_PAD_ID : String = "B24"
 
 var cached_terrain_heights : PackedFloat32Array = PackedFloat32Array()
 var homestead_material_library : Dictionary = {}
 var checkpost_material_library : Dictionary = {}
 var press_booth_material_library : Dictionary = {}
+var ferry_ghat_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
 var cached_press_booth_scene : PackedScene = null
+var cached_ferry_ghat_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in both the Godot Editor and live gameplay
@@ -67,6 +77,7 @@ func _ready():
 	build_homestead_material_library()
 	build_police_checkpost_material_library()
 	build_reporter_press_booth_material_library()
+	build_ferry_ghat_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -149,6 +160,15 @@ func load_press_booth_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+# Safely load a Village Ferry Ghat PBR texture map
+func load_ferry_ghat_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = FERRY_GHAT_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing ferry ghat texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -159,6 +179,8 @@ func load_building_model_scenes():
 		cached_checkpost_scene = load(CHECKPOST_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(PRESS_BOOTH_MODEL_PATH):
 		cached_press_booth_scene = load(PRESS_BOOTH_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(FERRY_GHAT_MODEL_PATH):
+		cached_ferry_ghat_scene = load(FERRY_GHAT_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -545,6 +567,9 @@ func populate_all_completed_buildings():
 			spawn_police_checkpost(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == REPORTER_PRESS_BOOTH_PAD_ID:
 			spawn_reporter_press_booth(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == VILLAGE_FERRY_GHAT_PAD_ID:
+			var blueprint_rotation_degrees : float = float(building_entry.get("rot", 166.0))
+			spawn_village_ferry_ghat(landmarks_folder, building_id, world_x, world_z, blueprint_rotation_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -1023,3 +1048,317 @@ func attach_press_booth_gameplay_collisions(press_booth_root : Node3D):
 			Vector3(0.14, 2.60, 0.14),
 			Vector3(post_xz.x, 1.55, post_xz.y)
 		)
+
+
+# Build calibrated PBR, wet-waterline timber, and V3 Hybrid roof materials for Building #4 (B24 Ferry Ghat)
+func build_ferry_ghat_material_library():
+	ferry_ghat_material_library.clear()
+
+	# 1. Weathered Hardwood Pier & Ramp Planks (uv1_scale MUST stay 1,1,1 for single-board slots 0..7)
+	var ghat_deck_material : StandardMaterial3D = StandardMaterial3D.new()
+	ghat_deck_material.albedo_texture = load_homestead_texture("wood_planks_albedo.png")
+	ghat_deck_material.albedo_color = Color(0.64, 0.57, 0.49, 1.0)
+	ghat_deck_material.roughness = 1.0
+	ghat_deck_material.roughness_texture = load_homestead_texture("wood_planks_roughness.png")
+	ghat_deck_material.normal_enabled = true
+	ghat_deck_material.normal_texture = load_homestead_texture("wood_planks_normal_gl.png")
+	ghat_deck_material.normal_scale = 0.92
+	ghat_deck_material.heightmap_enabled = true
+	ghat_deck_material.heightmap_texture = load_homestead_texture("wood_planks_height.png")
+	ghat_deck_material.heightmap_scale = 1.0
+	ghat_deck_material.heightmap_flip_texture = true
+	ghat_deck_material.uv1_scale = Vector3(1.0, 1.0, 1.0)
+	ferry_ghat_material_library["Mat_Ghat_Deck_Planks"] = ghat_deck_material
+
+	# 2. Sun-Baked Vertical Ticket Cabin Planks (single-board slots 0..7)
+	var ghat_cabin_material : StandardMaterial3D = StandardMaterial3D.new()
+	ghat_cabin_material.albedo_texture = load_homestead_texture("wood_planks_albedo.png")
+	ghat_cabin_material.albedo_color = Color(0.72, 0.62, 0.50, 1.0)
+	ghat_cabin_material.roughness = 1.0
+	ghat_cabin_material.roughness_texture = load_homestead_texture("wood_planks_roughness.png")
+	ghat_cabin_material.normal_enabled = true
+	ghat_cabin_material.normal_texture = load_homestead_texture("wood_planks_normal_gl.png")
+	ghat_cabin_material.normal_scale = 0.90
+	ghat_cabin_material.uv1_scale = Vector3(1.0, 1.0, 1.0)
+	ferry_ghat_material_library["Mat_Ghat_Cabin_Planks"] = ghat_cabin_material
+
+	# 3. Structural Pilings, Subframe, Bollards & Shelter Columns (world-Y wet river-waterline darkening!)
+	var ghat_timber_material : ShaderMaterial = ShaderMaterial.new()
+	ghat_timber_material.shader = load(GHAT_WET_TIMBER_SHADER_PATH)
+	ghat_timber_material.set_shader_parameter("timber_albedo_texture", load_homestead_texture("wood_shutter_albedo.png"))
+	ghat_timber_material.set_shader_parameter("timber_roughness_texture", load_homestead_texture("wood_shutter_roughness.png"))
+	ghat_timber_material.set_shader_parameter("timber_normal_texture", load_homestead_texture("wood_shutter_normal_gl.png"))
+	ghat_timber_material.set_shader_parameter("river_water_level_y", -0.72)
+	ghat_timber_material.set_shader_parameter("splash_band_height", 0.58)
+	ghat_timber_material.set_shader_parameter("normal_strength", 0.95)
+	ferry_ghat_material_library["Mat_Ghat_Timber_Pilings"] = ghat_timber_material
+
+	# 4. Golden Segmented Borak Bamboo Rails & Tall Mooring Poles
+	var ghat_bamboo_material : StandardMaterial3D = StandardMaterial3D.new()
+	ghat_bamboo_material.albedo_texture = load_press_booth_texture("pressbooth_bamboo_albedo.png")
+	ghat_bamboo_material.albedo_color = Color(0.90, 0.86, 0.78, 1.0)
+	ghat_bamboo_material.roughness = 1.0
+	ghat_bamboo_material.roughness_texture = load_press_booth_texture("pressbooth_bamboo_roughness.png")
+	ghat_bamboo_material.normal_enabled = true
+	ghat_bamboo_material.normal_texture = load_press_booth_texture("pressbooth_bamboo_normal_gl.png")
+	ghat_bamboo_material.normal_scale = 0.90
+	ferry_ghat_material_library["Mat_Ghat_Bamboo"] = ghat_bamboo_material
+
+	# 5. Recessed Dark Interior Cavity of Hollow Saw-Cut Bamboo Ends
+	var ghat_bamboo_hollow_material : StandardMaterial3D = StandardMaterial3D.new()
+	ghat_bamboo_hollow_material.albedo_color = Color(0.018, 0.014, 0.010, 1.0)
+	ghat_bamboo_hollow_material.roughness = 0.96
+	ghat_bamboo_hollow_material.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+	ferry_ghat_material_library["Mat_Ghat_Bamboo_Hollow"] = ghat_bamboo_hollow_material
+
+	# 6. Twisted Jute Rope Lashings, Bollard Coils, Grab-Lines & Deck Rope Piles
+	var ghat_rope_material : StandardMaterial3D = StandardMaterial3D.new()
+	ghat_rope_material.albedo_texture = load_press_booth_texture("pressbooth_jute_rope_albedo.png")
+	ghat_rope_material.albedo_color = Color(0.86, 0.80, 0.72, 1.0)
+	ghat_rope_material.roughness = 1.0
+	ghat_rope_material.roughness_texture = load_press_booth_texture("pressbooth_jute_rope_roughness.png")
+	ghat_rope_material.normal_enabled = true
+	ghat_rope_material.normal_texture = load_press_booth_texture("pressbooth_jute_rope_normal_gl.png")
+	ghat_rope_material.normal_scale = 1.05
+	ferry_ghat_material_library["Mat_Ghat_Jute_Rope"] = ghat_rope_material
+
+	# 7. Forged Iron Carriage Bolts, Door Strap Hinges, Barrel Latch & Barred Window Grilles
+	var ghat_iron_material : StandardMaterial3D = StandardMaterial3D.new()
+	ghat_iron_material.albedo_texture = load_homestead_texture("homestead_forged_iron_albedo.png")
+	ghat_iron_material.metallic = 1.0
+	ghat_iron_material.metallic_texture = load_homestead_texture("homestead_forged_iron_metallic.png")
+	ghat_iron_material.roughness = 1.0
+	ghat_iron_material.roughness_texture = load_homestead_texture("homestead_forged_iron_roughness.png")
+	ghat_iron_material.normal_enabled = true
+	ghat_iron_material.normal_texture = load_homestead_texture("homestead_forged_iron_normal_gl.png")
+	ghat_iron_material.normal_scale = 0.85
+	ferry_ghat_material_library["Mat_Ghat_Forged_Iron"] = ghat_iron_material
+
+	# 8. Shadowed Dark Ticket Booth Interior Backing Box (double-sided so recessed cavity never back-culls)
+	var ghat_interior_material : StandardMaterial3D = StandardMaterial3D.new()
+	ghat_interior_material.albedo_color = Color(0.032, 0.025, 0.019, 1.0)
+	ghat_interior_material.roughness = 0.96
+	ghat_interior_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	ferry_ghat_material_library["Mat_Ghat_Cabin_Interior"] = ghat_interior_material
+
+	# 9. Burgundy Cloth Ticket Register Ledger on Serving Counter Sill
+	var ghat_book_material : StandardMaterial3D = StandardMaterial3D.new()
+	ghat_book_material.albedo_color = Color(0.20, 0.032, 0.028, 1.0)
+	ghat_book_material.roughness = 0.90
+	ferry_ghat_material_library["Mat_Ghat_Register_Book"] = ghat_book_material
+
+	# 10-12. V3 Hybrid Rusty Corrugated Tin Roof, Rolled Ridge Flashing & POM Gable Triangles
+	var rusty_albedo_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_albedo.png")
+	var rusty_roughness_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_roughness.png")
+	var rusty_normal_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_normal_gl.png")
+	var rusty_height_texture : Texture2D = load_homestead_texture("rusty_metal_sheet_height.png")
+
+	var ghat_roof_curved_material : ShaderMaterial = ShaderMaterial.new()
+	ghat_roof_curved_material.shader = load(TIN_CURVED_PLUS_POM_SHADER_PATH)
+	ghat_roof_curved_material.set_shader_parameter("rusty_sheet_albedo_texture", rusty_albedo_texture)
+	ghat_roof_curved_material.set_shader_parameter("rusty_sheet_roughness_texture", rusty_roughness_texture)
+	ghat_roof_curved_material.set_shader_parameter("rusty_sheet_normal_texture", rusty_normal_texture)
+	ghat_roof_curved_material.set_shader_parameter("rusty_sheet_height_texture", rusty_height_texture)
+	ghat_roof_curved_material.set_shader_parameter("wave_pitch_meters", 0.0762)
+	ghat_roof_curved_material.set_shader_parameter("residual_wave_pom_depth", 0.0075)
+	ghat_roof_curved_material.set_shader_parameter("micro_rust_pom_depth", 0.0045)
+	ghat_roof_curved_material.set_shader_parameter("analytical_slope_boost", 0.56)
+	ghat_roof_curved_material.set_shader_parameter("texture_uv_scale", 0.65)
+	ghat_roof_curved_material.set_shader_parameter("micro_normal_strength", 0.58)
+	ghat_roof_curved_material.set_shader_parameter("instance_rust_variation", 1.15)
+	ferry_ghat_material_library["Mat_Ghat_Roof_Tin_Curved"] = ghat_roof_curved_material
+
+	var ghat_ridge_material : ShaderMaterial = ShaderMaterial.new()
+	ghat_ridge_material.shader = load(TIN_CURVED_SHADER_PATH)
+	ghat_ridge_material.set_shader_parameter("rusty_sheet_albedo_texture", rusty_albedo_texture)
+	ghat_ridge_material.set_shader_parameter("rusty_sheet_roughness_texture", rusty_roughness_texture)
+	ghat_ridge_material.set_shader_parameter("rusty_sheet_normal_texture", rusty_normal_texture)
+	ghat_ridge_material.set_shader_parameter("enable_wave_trough_ao", false)
+	ghat_ridge_material.set_shader_parameter("texture_uv_scale", 0.65)
+	ghat_ridge_material.set_shader_parameter("micro_normal_strength", 0.45)
+	ghat_ridge_material.set_shader_parameter("instance_rust_variation", 1.05)
+	ferry_ghat_material_library["Mat_Ghat_Roof_Ridge_Flashing"] = ghat_ridge_material
+
+	var ghat_gable_pom_material : ShaderMaterial = ShaderMaterial.new()
+	ghat_gable_pom_material.shader = load(TIN_POM_SHADER_PATH)
+	ghat_gable_pom_material.set_shader_parameter("rusty_sheet_albedo_texture", rusty_albedo_texture)
+	ghat_gable_pom_material.set_shader_parameter("rusty_sheet_roughness_texture", rusty_roughness_texture)
+	ghat_gable_pom_material.set_shader_parameter("rusty_sheet_normal_texture", rusty_normal_texture)
+	ghat_gable_pom_material.set_shader_parameter("wave_pitch_meters", 0.0762)
+	ghat_gable_pom_material.set_shader_parameter("wave_depth_meters", 0.018)
+	ghat_gable_pom_material.set_shader_parameter("texture_uv_scale", 0.65)
+	ghat_gable_pom_material.set_shader_parameter("micro_normal_strength", 0.45)
+	ghat_gable_pom_material.set_shader_parameter("instance_rust_variation", 1.10)
+	ferry_ghat_material_library["Mat_Ghat_Gable_Tin_POM"] = ghat_gable_pom_material
+
+	# 13. Roof-Mounted Bengali "খেয়া ঘাট / নৌকা পারাপার ও টিকিট কাউন্টার" Painted Signboard (zero village name)
+	var ghat_sign_material : StandardMaterial3D = StandardMaterial3D.new()
+	ghat_sign_material.albedo_texture = load_ferry_ghat_texture("ghat_signboard_albedo.png")
+	ghat_sign_material.roughness = 1.0
+	ghat_sign_material.roughness_texture = load_ferry_ghat_texture("ghat_signboard_roughness.png")
+	ghat_sign_material.normal_enabled = true
+	ghat_sign_material.normal_texture = load_ferry_ghat_texture("ghat_signboard_normal_gl.png")
+	ghat_sign_material.normal_scale = 0.80
+	ferry_ghat_material_library["Mat_Ghat_Signboard_Main"] = ghat_sign_material
+
+	# 14. Hanging "ভাড়া তালিকা" Bengali Fare Rate Plaque
+	var ghat_fare_material : StandardMaterial3D = StandardMaterial3D.new()
+	ghat_fare_material.albedo_texture = load_ferry_ghat_texture("ghat_fareboard_albedo.png")
+	ghat_fare_material.roughness = 1.0
+	ghat_fare_material.roughness_texture = load_ferry_ghat_texture("ghat_fareboard_roughness.png")
+	ghat_fare_material.normal_enabled = true
+	ghat_fare_material.normal_texture = load_ferry_ghat_texture("ghat_fareboard_normal_gl.png")
+	ghat_fare_material.normal_scale = 0.75
+	ferry_ghat_material_library["Mat_Ghat_Fare_Board"] = ghat_fare_material
+
+	# 15. Weathered Orange & White Canvas Marine Lifebuoy Rings
+	var ghat_buoy_material : StandardMaterial3D = StandardMaterial3D.new()
+	ghat_buoy_material.albedo_texture = load_ferry_ghat_texture("ghat_lifebuoy_albedo.png")
+	ghat_buoy_material.roughness = 1.0
+	ghat_buoy_material.roughness_texture = load_ferry_ghat_texture("ghat_lifebuoy_roughness.png")
+	ghat_buoy_material.normal_enabled = true
+	ghat_buoy_material.normal_texture = load_ferry_ghat_texture("ghat_lifebuoy_normal_gl.png")
+	ghat_buoy_material.normal_scale = 0.95
+	ferry_ghat_material_library["Mat_Ghat_Lifebuoy"] = ghat_buoy_material
+
+	# 16. River-Silt Weathered Black Rubber Car-Tire Boat Fenders
+	var ghat_tire_material : StandardMaterial3D = StandardMaterial3D.new()
+	ghat_tire_material.albedo_texture = load_ferry_ghat_texture("ghat_rubber_tire_albedo.png")
+	ghat_tire_material.roughness = 1.0
+	ghat_tire_material.roughness_texture = load_ferry_ghat_texture("ghat_rubber_tire_roughness.png")
+	ghat_tire_material.normal_enabled = true
+	ghat_tire_material.normal_texture = load_ferry_ghat_texture("ghat_rubber_tire_normal_gl.png")
+	ghat_tire_material.normal_scale = 1.10
+	ferry_ghat_material_library["Mat_Ghat_Rubber_Tire"] = ghat_tire_material
+
+
+# Instantiate Building #4 (B24 Village Ferry Ghat) perpendicular into the river right off Road R06
+func spawn_village_ferry_ghat(
+	parent_folder : Node3D,
+	building_id : String,
+	blueprint_world_x : float,
+	blueprint_world_z : float,
+	blueprint_rotation_degrees : float
+):
+	if cached_ferry_ghat_scene == null:
+		push_warning("Village Ferry Ghat GLB not loaded: " + FERRY_GHAT_MODEL_PATH)
+		return
+
+	# Blueprint rot=166 aligns with the 14-deg shoreline; pier (+X) juts perpendicular into river at yaw = rot - 90 = +76 deg!
+	var ghat_yaw_degrees : float = blueprint_rotation_degrees - 90.0
+	var ghat_yaw_radians : float = deg_to_rad(ghat_yaw_degrees)
+	var cos_yaw : float = cos(ghat_yaw_radians)
+	var sin_yaw : float = sin(ghat_yaw_radians)
+
+	# Shift local origin (ramp hinge X=0) back toward dry shoreline so ramp toe (-2.45m) lands cleanly on dry bank
+	# right beside Road R06 while mid-pier (+4.6m) passes through B24 (-62, -23) and pier tip (+9.2m) enters deep water!
+	var origin_world_x : float = blueprint_world_x - 2.20
+	var origin_world_z : float = blueprint_world_z + 4.20
+
+	# Ground origin Y strictly on the lowest corner across the shore ramp toe (local X=-2.45, Z=-1.1..+1.1)
+	var toe_left_x : float = origin_world_x + (-2.45) * cos_yaw + (-1.10) * sin_yaw
+	var toe_left_z : float = origin_world_z - (-2.45) * sin_yaw + (-1.10) * cos_yaw
+	var toe_center_x : float = origin_world_x + (-2.45) * cos_yaw
+	var toe_center_z : float = origin_world_z - (-2.45) * sin_yaw
+	var toe_right_x : float = origin_world_x + (-2.45) * cos_yaw + (1.10) * sin_yaw
+	var toe_right_z : float = origin_world_z - (-2.45) * sin_yaw + (1.10) * cos_yaw
+
+	var grounded_origin_y : float = min(
+		sample_terrain_height_at_world_xz(toe_center_x, toe_center_z),
+		min(
+			sample_terrain_height_at_world_xz(toe_left_x, toe_left_z),
+			sample_terrain_height_at_world_xz(toe_right_x, toe_right_z)
+		)
+	) - 0.02
+
+	var ghat_root : Node3D = Node3D.new()
+	ghat_root.name = "VillageFerryGhat_" + building_id
+	ghat_root.position = Vector3(origin_world_x, grounded_origin_y, origin_world_z)
+	ghat_root.rotation = Vector3(0.0, ghat_yaw_radians, 0.0)
+	parent_folder.add_child(ghat_root)
+
+	var ghat_model : Node = cached_ferry_ghat_scene.instantiate()
+	ghat_root.add_child(ghat_model)
+	apply_ferry_ghat_materials_recursively(ghat_model)
+
+	# Build smooth walkable ramp, L-shaped jetty deck, cabin, bench, and guardrail collisions at runtime
+	if Engine.is_editor_hint() == false:
+		attach_ferry_ghat_gameplay_collisions(ghat_root)
+
+
+# Assign calibrated Ferry Ghat Hybrid tin, wet-waterline timber, and PBR materials across all 17 meshes
+func apply_ferry_ghat_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var uses_thin_roof_sheet : bool = false
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_ferry_ghat_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+				if slot_material_name.begins_with("Mat_Ghat_Roof") or slot_material_name.begins_with("Mat_Ghat_Gable"):
+					uses_thin_roof_sheet = true
+
+			if uses_thin_roof_sheet == true:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+			else:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_ferry_ghat_materials_recursively(child_node)
+
+
+# Match Ferry Ghat glTF material names cleanly even if Blender appends numeric suffixes
+func find_matching_ferry_ghat_material(slot_material_name : String) -> Material:
+	if ferry_ghat_material_library.has(slot_material_name):
+		return ferry_ghat_material_library[slot_material_name]
+
+	for known_material_name in ferry_ghat_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return ferry_ghat_material_library[known_material_name]
+
+	return null
+
+
+# Add walkable shore ramp, elevated L-deck, ticket cabin, waiting bench, and guardrail collisions
+func attach_ferry_ghat_gameplay_collisions(ghat_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "FerryGhatStaticCollision"
+	ghat_root.add_child(collision_body)
+
+	# Note: glTF Y-up maps Blender (X, Y, Z) -> Godot (X, Z, -Y)
+	# 1. Sloped shore entry ramp (X=-2.45..0.00, sloping +12.76 deg around Godot Z axis!)
+	var ramp_shape : BoxShape3D = BoxShape3D.new()
+	ramp_shape.size = Vector3(2.55, 0.08, 2.42)
+	var ramp_collider : CollisionShape3D = CollisionShape3D.new()
+	ramp_collider.name = "ShoreRampDeckCollider"
+	ramp_collider.shape = ramp_shape
+	ramp_collider.position = Vector3(-1.225, 0.265, 0.0)
+	ramp_collider.rotation = Vector3(0.0, 0.0, deg_to_rad(12.76))
+	collision_body.add_child(ramp_collider)
+
+	# 2. Main elevated pier walkway deck (X=0.00..9.36, Y_top=0.58, Z=-1.20..+1.20)
+	add_box_collider(collision_body, "MainPierDeckCollider", Vector3(9.38, 0.10, 2.42), Vector3(4.69, 0.53, 0.0))
+
+	# 3. Covered waiting shelter side wing deck (X=0.00..4.68, Blender Y=+1.20..+3.85 -> Godot Z=-3.85..-1.20)
+	add_box_collider(collision_body, "ShelterWingDeckCollider", Vector3(4.68, 0.10, 2.66), Vector3(2.34, 0.53, -2.53))
+
+	# 4. Enclosed Ticket Booth Cabin body (X=2.14..4.32, Godot Z=-3.66..-1.60, Y=0.58..2.88)
+	add_box_collider(collision_body, "TicketCabinCollider", Vector3(2.18, 2.30, 2.08), Vector3(3.23, 1.73, -2.63))
+
+	# 5. Two passenger waiting benches inside the open shelter bay
+	add_box_collider(collision_body, "BackWaitingBenchCollider", Vector3(1.58, 0.90, 0.52), Vector3(1.16, 1.03, -3.24))
+	add_box_collider(collision_body, "FrontWaitingBenchCollider", Vector3(0.52, 0.90, 1.36), Vector3(0.62, 1.03, -2.22))
+
+	# 6. Water-facing continuous right guardrail (Godot Z=+1.32) & left pier rail segments (keeping boat gap open!)
+	add_box_collider(collision_body, "RightPierGuardrailCollider", Vector3(9.35, 1.05, 0.18), Vector3(4.68, 1.10, 1.32))
+	add_box_collider(collision_body, "LeftPierRailNearCollider", Vector3(1.70, 1.05, 0.18), Vector3(5.40, 1.10, -1.32))
+	add_box_collider(collision_body, "LeftPierRailFarCollider", Vector3(1.70, 1.05, 0.18), Vector3(8.48, 1.10, -1.32))
+	add_box_collider(collision_body, "WaitingFrontGuardrailCollider", Vector3(0.18, 1.05, 2.70), Vector3(0.02, 1.10, -2.56))
+	add_box_collider(collision_body, "WaitingOuterGuardrailCollider", Vector3(1.90, 1.05, 0.18), Vector3(0.95, 1.10, -3.90))
