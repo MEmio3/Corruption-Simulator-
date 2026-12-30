@@ -86,10 +86,19 @@
 #     36,721 instanced faces | L-Shaped Bangladeshi Rural Govt Health Center matching exact l_clinic footprint on PL_CLINIC
 #     + Sun-Bleached Mint-Cream Plaster & Seafoam-Teal Hospital Dado + Walkable Terrazzo L-Veranda, Front 3-Step Stairs,
 #     East Dispensary Stairs & Gentle 7-Deg Concrete Wheelchair Ramp w/ Teal Steel Handrails + Molded uPVC Plastic Hospital
-#     Doors & 11 Outward-Opening Ward Windows + Spider-Man 3D Interior Mapping Parallax Shader (clinic_interior_mapping.gdshader)
-#     projecting a full stocked Pharmacy Backroom & Hospital Ward Room onto single 2-triangle quads! + Standalone 16-Spoke
-#     Chrome Hospital Wheelchair, Sal-Wood Waiting Benches, Satirical Doctor Duty Roster, Twin Ribbed Blue Rooftop Water
-#     Tanks w/ uPVC Plumbing Manifold, Galvanized Roof Ladder & Forecourt Emergency Directional Signpost).
+#     Doors & 11 Outward-Opening Ward Windows + True Per-Pixel Ray-Box Spider-Man 3D Interior Mapping Shader
+#     (clinic_interior_mapping.gdshader) projecting a full stocked Pharmacy Backroom & Hospital Ward Room onto single
+#     2-triangle quads! + Standalone 16-Spoke Chrome Hospital Wheelchair, Sal-Wood Waiting Benches, Satirical Doctor Duty
+#     Roster, Twin Ribbed Blue Rooftop Water Tanks w/ uPVC Plumbing Manifold, Galvanized Roof Ladder & Forecourt Signpost).
+#   - Building #16: B19 Medicine Storage Tent / Shed ("ঔষধ সংরক্ষণ শেড" | 18,424 faces | Hybrid Rural Govt Relief Tent &
+#     Corrugated Galvalume Overshed grounded flush on PL_CLINIC +0.095m w/ buried -32cm skirt + Walkable Anti-Slip Trolley
+#     Ramp, 2-Step Side Stairs & Open-Front Receiving Bay + 5 Welded Hospital-Teal Tubular Portal Trusses, Rolled-Up Canvas
+#     Entry Drapes, Taut Relief Canvas Side Curtains w/ Nylon Guy-Ropes & 6-Segment Rounded Scalloped Corrugated Roof
+#     + Locked Inner Cold-Storage Vault Partition w/ Molded uPVC Padlocked Double Door & Twin Recessed Steel-Grilled
+#     Inspection Windows driven by Calibrated Per-Pixel Ray-Box Spider-Man 3D Interior Mapping (clinic_interior_mapping.gdshader)
+#     + Standalone Slatted Hardwood Pallet w/ Govt & Expired Medicine Cartons + Open Amber Syrup Box, WHO/EPI Blue Vaccine
+#     Cold-Box w/ Hot-Zone Dial Thermometer, Medical Oxygen Cylinder in Safety Stand, Loaded Slotted-Steel Medicine Rack,
+#     Red Tubular Sack Hand-Truck Trolley, Storekeeper Tally Desk w/ Open Bengali Stock Register & Satirical Ledger Board).
 
 @tool
 extends Node3D
@@ -155,6 +164,9 @@ const HEALTH_CLINIC_MAIN_MODEL_PATH : String = "res://models/buildings/health_cl
 const HEALTH_CLINIC_MAIN_TEXTURE_FOLDER : String = "res://textures/buildings/health_clinic_main/"
 const CLINIC_INTERIOR_MAPPING_SHADER_PATH : String = "res://shaders/clinic_interior_mapping.gdshader"
 
+const MEDICINE_STORAGE_SHED_MODEL_PATH : String = "res://models/buildings/medicine_storage_shed/medicine_storage_shed.glb"
+const MEDICINE_STORAGE_SHED_TEXTURE_FOLDER : String = "res://textures/buildings/medicine_storage_shed/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -184,6 +196,7 @@ const GOVT_TREASURY_VAULT_PAD_ID : String = "B02"
 const VIP_FISH_POND_PAVILION_PAD_ID : String = "B03"
 const WELCOME_GATE_ARCH_PAD_ID : String = "B04"
 const HEALTH_CLINIC_MAIN_PAD_ID : String = "B18"
+const MEDICINE_STORAGE_SHED_PAD_ID : String = "B19"
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -210,6 +223,7 @@ var govt_treasury_vault_material_library : Dictionary = {}
 var vip_fish_pond_pavilion_material_library : Dictionary = {}
 var welcome_gate_arch_material_library : Dictionary = {}
 var health_clinic_main_material_library : Dictionary = {}
+var medicine_storage_shed_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -226,6 +240,7 @@ var cached_govt_treasury_vault_scene : PackedScene = null
 var cached_vip_fish_pond_pavilion_scene : PackedScene = null
 var cached_welcome_gate_arch_scene : PackedScene = null
 var cached_health_clinic_main_scene : PackedScene = null
+var cached_medicine_storage_shed_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -254,6 +269,7 @@ func rebuild_all_buildings():
 	build_vip_fish_pond_pavilion_material_library()
 	build_welcome_gate_arch_material_library()
 	build_health_clinic_main_material_library()
+	build_medicine_storage_shed_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -505,6 +521,14 @@ func load_health_clinic_main_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+func load_medicine_storage_shed_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = MEDICINE_STORAGE_SHED_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing medicine storage shed texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -539,6 +563,8 @@ func load_building_model_scenes():
 		cached_welcome_gate_arch_scene = load(WELCOME_GATE_ARCH_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(HEALTH_CLINIC_MAIN_MODEL_PATH):
 		cached_health_clinic_main_scene = load(HEALTH_CLINIC_MAIN_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(MEDICINE_STORAGE_SHED_MODEL_PATH):
+		cached_medicine_storage_shed_scene = load(MEDICINE_STORAGE_SHED_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -950,6 +976,8 @@ func populate_all_completed_buildings():
 			spawn_welcome_gate_arch(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == HEALTH_CLINIC_MAIN_PAD_ID:
 			spawn_health_clinic_main(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == MEDICINE_STORAGE_SHED_PAD_ID:
+			spawn_medicine_storage_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -4608,19 +4636,23 @@ func attach_welcome_gate_arch_gameplay_collisions(gate_root : Node3D):
 #               ("গ্রাম ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র")
 # ==============================================================================
 
-# Helper to build a Spider-Man style 3D Interior Mapping ShaderMaterial for inaccessible clinic rooms!
+# Helper to build a True Spider-Man 3D Interior Mapping ShaderMaterial for inaccessible rooms!
 func make_b18_interior_mapping_material(
 	room_texture : Texture2D,
 	virtual_depth : float,
 	brightness : float,
 	emission_glow : float,
-	glass_reflection : float
+	glass_reflection : float,
+	back_wall_rect : Vector4 = Vector4(0.28, 0.28, 0.72, 0.72),
+	window_aspect : float = 1.0
 ) -> Material:
 	if ResourceLoader.exists(CLINIC_INTERIOR_MAPPING_SHADER_PATH) and room_texture != null:
 		var interior_mat : ShaderMaterial = ShaderMaterial.new()
 		interior_mat.shader = load(CLINIC_INTERIOR_MAPPING_SHADER_PATH) as Shader
 		interior_mat.set_shader_parameter("interior_room_texture", room_texture)
+		interior_mat.set_shader_parameter("back_wall_rect", back_wall_rect)
 		interior_mat.set_shader_parameter("room_depth", virtual_depth)
+		interior_mat.set_shader_parameter("window_aspect", window_aspect)
 		interior_mat.set_shader_parameter("interior_brightness", brightness)
 		interior_mat.set_shader_parameter("interior_emission", emission_glow)
 		interior_mat.set_shader_parameter("glass_reflection_strength", glass_reflection)
@@ -4674,12 +4706,14 @@ func build_health_clinic_main_material_library():
 		load_b01, "b01_civic_brick", 0.0, 1.10, false, 0.0, false, true, Color(0.92, 0.90, 0.88, 1.0)
 	)
 
-	# 11-12. SPIDER-MAN 3D INTERIOR MAPPING SHADERS (2-triangle virtual 3D Pharmacy & Hospital Ward Rooms!)
+	# 11-12. TRUE SPIDER-MAN 3D INTERIOR MAPPING SHADERS (Calibrated Pinhole Ray-Box 3D Rooms!)
 	health_clinic_main_material_library["Mat_B18_Dispensary_InteriorParallax"] = make_b18_interior_mapping_material(
-		load_b18.call("b18_interior_pharmacy_albedo.png"), 0.85, 0.96, 0.32, 0.04
+		load_b18.call("b18_interior_pharmacy_albedo.png"), 1.75, 1.04, 0.42, 0.06,
+		Vector4(0.28, 0.28, 0.72, 0.72), 1.55
 	)
 	health_clinic_main_material_library["Mat_B18_Ward_InteriorParallax"] = make_b18_interior_mapping_material(
-		load_b18.call("b18_interior_ward_albedo.png"), 1.25, 0.92, 0.28, 0.26
+		load_b18.call("b18_interior_ward_albedo.png"), 1.95, 1.00, 0.36, 0.26,
+		Vector4(0.25, 0.25, 0.75, 0.72), 1.15
 	)
 
 	# 13-17. 5 Crisp DirectWrite Bengali Clinic Signboards, Emergency Transom, Roster Board & Forecourt Signpost
@@ -4901,3 +4935,240 @@ func attach_health_clinic_main_gameplay_collisions(clinic_root : Node3D):
 	# 8. L-Shaped Overhead Roof Slab Cap over Verandas
 	add_box_collider(collision_body, "B18_RoofCap_MainVeranda", Vector3(17.50, 1.05, 2.80), Vector3(-2.60, 4.65, -1.60))
 	add_box_collider(collision_body, "B18_RoofCap_EastVeranda", Vector3(2.80, 1.05, 10.60), Vector3(4.65, 4.65, 4.40))
+
+
+# ==============================================================================
+# BUILDING #16: B19 MEDICINE STORAGE TENT / SHED ("ঔষধ সংরক্ষণ শেড")
+# ==============================================================================
+func build_medicine_storage_shed_material_library():
+	medicine_storage_shed_material_library.clear()
+
+	var load_b18 : Callable = Callable(self, "load_health_clinic_main_texture")
+	var load_b19 : Callable = Callable(self, "load_medicine_storage_shed_texture")
+
+	# 1-7. Concrete Apron, Shared B18 Mint Plaster & Teal Dado, Relief Tent Canvas, Corrugated Tin & Pallet Wood
+	medicine_storage_shed_material_library["Mat_B19_Concrete_Slab"] = make_b01_pbr_material(
+		load_b19, "b19_concrete_slab", 0.0, 1.05, false, 0.0, false, true
+	)
+	medicine_storage_shed_material_library["Mat_B19_Mint_DwarfPlaster"] = make_b01_pbr_material(
+		load_b18, "b18_mint_plaster", 0.0, 0.90, false, 0.0, false, true
+	)
+	medicine_storage_shed_material_library["Mat_B19_Teal_Dado"] = make_b01_pbr_material(
+		load_b18, "b18_teal_dado", 0.0, 0.90, false, 0.0, false, true
+	)
+	var canvas_mat : StandardMaterial3D = make_b01_pbr_material(
+		load_b19, "b19_tent_canvas", 0.0, 0.95, false, 0.0, false, true
+	)
+	canvas_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	medicine_storage_shed_material_library["Mat_B19_Relief_CanvasTent"] = canvas_mat
+	var olive_trim : StandardMaterial3D = make_b01_pbr_material(
+		load_b19, "b19_tent_canvas", 0.0, 0.85, false, 0.0, false, true, Color(0.45, 0.59, 0.52, 1.0)
+	)
+	medicine_storage_shed_material_library["Mat_B19_Canvas_OliveTrim"] = olive_trim
+	medicine_storage_shed_material_library["Mat_B19_Corrugated_RoofTin"] = make_b01_pbr_material(
+		load_b19, "b19_corrugated_roof", 0.56, 0.85, false, 0.0, false, true
+	)
+	medicine_storage_shed_material_library["Mat_B19_Pallet_Wood"] = make_b01_pbr_material(
+		load_b19, "b19_pallet_wood", 0.0, 0.95, false, 0.0, false, true
+	)
+
+	# 8-11. Molded Satin uPVC Doors/Windows & WHO Vaccine Cold-Box Polymer (sharing B18 uPVC maps — zero extra VRAM!)
+	medicine_storage_shed_material_library["Mat_B19_uPVC_WhiteFrame"] = make_b01_pbr_material(
+		load_b18, "b18_upvc_plastic", 0.0, 0.65, false, 0.0, false, true, Color(0.98, 0.99, 0.98, 1.0), 0.42, 0.16
+	)
+	medicine_storage_shed_material_library["Mat_B19_uPVC_TealDoor"] = make_b01_pbr_material(
+		load_b18, "b18_upvc_plastic", 0.0, 0.75, false, 0.0, false, true, Color(0.145, 0.495, 0.525, 1.0), 0.38, 0.18
+	)
+	medicine_storage_shed_material_library["Mat_B19_ColdBox_BluePlastic"] = make_b01_pbr_material(
+		load_b18, "b18_upvc_plastic", 0.0, 0.60, false, 0.0, false, true, Color(0.11, 0.40, 0.76, 1.0), 0.36, 0.18
+	)
+	medicine_storage_shed_material_library["Mat_B19_ColdBox_WhiteLid"] = make_b01_pbr_material(
+		load_b18, "b18_upvc_plastic", 0.0, 0.55, false, 0.0, false, true, Color(0.95, 0.97, 0.98, 1.0), 0.40, 0.16
+	)
+
+	# 12-18. Medicine Cartons, Bengali Fascia Sign, Satirical Stock Ledger Board, Door Warning, Cold-Box Decal & Open Register
+	medicine_storage_shed_material_library["Mat_B19_Carton_GovtMeds"] = make_b01_pbr_material(
+		load_b19, "b19_carton_govt", 0.0, 0.75, false, 0.0, false, false
+	)
+	medicine_storage_shed_material_library["Mat_B19_Carton_KraftPlain"] = make_b01_pbr_material(
+		load_b19, "b19_kraft_cardboard", 0.0, 0.80, false, 0.0, false, true
+	)
+	medicine_storage_shed_material_library["Mat_B19_Carton_Expired"] = make_b01_pbr_material(
+		load_b19, "b19_carton_expired", 0.0, 0.65, false, 0.0, false, false
+	)
+	medicine_storage_shed_material_library["Mat_B19_ColdBox_Decal"] = make_b01_pbr_material(
+		load_b19, "b19_coldbox_decal", 0.02, 0.45, false, 0.0, false, false
+	)
+	medicine_storage_shed_material_library["Mat_B19_Sign_Fascia"] = make_b01_pbr_material(
+		load_b19, "b19_sign_fascia", 0.05, 0.65, false, 0.0, false, false
+	)
+	medicine_storage_shed_material_library["Mat_B19_Stock_LedgerBoard"] = make_b01_pbr_material(
+		load_b19, "b19_stock_ledger_board", 0.03, 0.55, false, 0.0, false, false
+	)
+	medicine_storage_shed_material_library["Mat_B19_Door_WarningSign"] = make_b01_pbr_material(
+		load_b19, "b19_door_warning", 0.05, 0.55, false, 0.0, false, false
+	)
+	medicine_storage_shed_material_library["Mat_B19_Register_OpenPage"] = make_b01_pbr_material(
+		load_b19, "b19_register_page", 0.0, 0.40, false, 0.0, false, false
+	)
+
+	# 19. TRUE SPIDER-MAN 3D INTERIOR MAPPING SHADER for Twin Locked Cold-Store Windows (2-triangle virtual 3D vault!)
+	medicine_storage_shed_material_library["Mat_B19_Interior_ColdStore"] = make_b18_interior_mapping_material(
+		load_b19.call("b19_interior_coldstore_albedo.png"), 1.85, 1.08, 0.46, 0.14,
+		Vector4(0.29, 0.27, 0.71, 0.71), 1.42
+	)
+
+	# 20-35. Portal Steel, Galvanized Z-Purlins, Rack Slate Steel, Oxygen Tank, Hand-Truck, Bottles, Brass & Tube Lights
+	var teal_portal : StandardMaterial3D = make_solid_standard_material(Color(0.13, 0.41, 0.44, 1.0), 0.58, 0.40)
+	teal_portal.clearcoat_enabled = true
+	teal_portal.clearcoat = 0.20
+	medicine_storage_shed_material_library["Mat_B19_Steel_TealPortal"] = teal_portal
+	medicine_storage_shed_material_library["Mat_B19_Galvanized_Steel"] = make_solid_standard_material(
+		Color(0.64, 0.67, 0.69, 1.0), 0.82, 0.38
+	)
+	medicine_storage_shed_material_library["Mat_B19_Rack_SlateSteel"] = make_solid_standard_material(
+		Color(0.27, 0.32, 0.35, 1.0), 0.68, 0.44
+	)
+	var oxy_green : StandardMaterial3D = make_solid_standard_material(Color(0.11, 0.45, 0.33, 1.0), 0.52, 0.30)
+	oxy_green.clearcoat_enabled = true
+	oxy_green.clearcoat = 0.32
+	medicine_storage_shed_material_library["Mat_B19_Oxygen_TankGreen"] = oxy_green
+	medicine_storage_shed_material_library["Mat_B19_Hazard_YellowStripe"] = make_solid_standard_material(
+		Color(0.86, 0.68, 0.14, 1.0), 0.0, 0.76
+	)
+	medicine_storage_shed_material_library["Mat_B19_Brass_Hardware"] = make_solid_standard_material(
+		Color(0.79, 0.61, 0.24, 1.0), 0.88, 0.30
+	)
+	medicine_storage_shed_material_library["Mat_B19_Chrome_Stainless"] = make_solid_standard_material(
+		Color(0.82, 0.85, 0.87, 1.0), 0.92, 0.22
+	)
+	medicine_storage_shed_material_library["Mat_B19_Dark_Rubber"] = make_solid_standard_material(
+		Color(0.07, 0.07, 0.075, 1.0), 0.0, 0.86
+	)
+	medicine_storage_shed_material_library["Mat_B19_Medical_Crimson"] = make_solid_standard_material(
+		Color(0.72, 0.10, 0.12, 1.0), 0.05, 0.38
+	)
+	var amber_mat : StandardMaterial3D = make_solid_standard_material(Color(0.56, 0.25, 0.04, 1.0), 0.05, 0.14)
+	amber_mat.clearcoat_enabled = true
+	amber_mat.clearcoat = 0.65
+	medicine_storage_shed_material_library["Mat_B19_Amber_SyrupBottle"] = amber_mat
+	var saline_mat : StandardMaterial3D = make_solid_standard_material(Color(0.87, 0.94, 0.97, 1.0), 0.0, 0.20)
+	saline_mat.clearcoat_enabled = true
+	saline_mat.clearcoat = 0.45
+	medicine_storage_shed_material_library["Mat_B19_Saline_Translucent"] = saline_mat
+	medicine_storage_shed_material_library["Mat_B19_Rope_Nylon"] = make_solid_standard_material(
+		Color(0.76, 0.68, 0.50, 1.0), 0.0, 0.86
+	)
+	var red_truck : StandardMaterial3D = make_solid_standard_material(Color(0.68, 0.16, 0.14, 1.0), 0.58, 0.38)
+	red_truck.clearcoat_enabled = true
+	red_truck.clearcoat = 0.24
+	medicine_storage_shed_material_library["Mat_B19_HandTruck_RedSteel"] = red_truck
+	medicine_storage_shed_material_library["Mat_B19_Desk_Laminate"] = make_solid_standard_material(
+		Color(0.73, 0.67, 0.56, 1.0), 0.0, 0.42
+	)
+	var tube_mat : StandardMaterial3D = StandardMaterial3D.new()
+	tube_mat.albedo_color = Color(0.96, 0.99, 1.0, 1.0)
+	tube_mat.roughness = 0.18
+	tube_mat.emission_enabled = true
+	tube_mat.emission = Color(0.90, 0.98, 1.0, 1.0)
+	tube_mat.emission_energy_multiplier = 3.6
+	medicine_storage_shed_material_library["Mat_B19_TubeLight_Glow"] = tube_mat
+
+
+# Instantiate Building #16 (B19 Medicine Storage Tent / Shed) flush on PL_CLINIC (+0.095m), -32cm skirt seals rear grass!
+func spawn_medicine_storage_shed(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_medicine_storage_shed_scene == null:
+		push_warning("Medicine Storage Shed GLB not loaded: " + MEDICINE_STORAGE_SHED_MODEL_PATH)
+		return
+
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var grounded_shed_y : float = center_terrain_y + 0.095
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var shed_root : Node3D = Node3D.new()
+	shed_root.name = "MedicineStorageShed_" + building_id
+	shed_root.position = Vector3(world_x, grounded_shed_y, world_z)
+	shed_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(shed_root)
+
+	var shed_model : Node = cached_medicine_storage_shed_scene.instantiate()
+	shed_root.add_child(shed_model)
+	apply_medicine_storage_shed_materials_recursively(shed_model)
+
+	# 2 Soft shadowless fluorescent tube OmniLight3Ds lighting the walkable open receiving bay (zero shadow cost!)
+	for light_spec in [
+		["B19_BayLight_Left", Vector3(-1.75, 2.38, 0.65)],
+		["B19_BayLight_Right", Vector3(1.75, 2.38, 0.65)],
+	]:
+		var tube_omni : OmniLight3D = OmniLight3D.new()
+		tube_omni.name = light_spec[0]
+		tube_omni.position = light_spec[1]
+		tube_omni.light_color = Color(0.91, 0.97, 1.0, 1.0)
+		tube_omni.light_energy = 1.05
+		tube_omni.omni_range = 6.5
+		tube_omni.omni_attenuation = 1.45
+		tube_omni.shadow_enabled = false
+		shed_root.add_child(tube_omni)
+
+	if Engine.is_editor_hint() == false:
+		attach_medicine_storage_shed_gameplay_collisions(shed_root)
+
+
+func apply_medicine_storage_shed_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			for surface_index in range(mesh_resource.get_surface_count()):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				if medicine_storage_shed_material_library.has(slot_material_name):
+					mesh_instance.set_surface_override_material(surface_index, medicine_storage_shed_material_library[slot_material_name])
+				else:
+					push_warning("B19 MedicineStorageShed missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_medicine_storage_shed_materials_recursively(child_node)
+
+
+# Walkable gameplay collisions for B19: front trolley ramp, side steps, open receiving bay floor, locked cold-store vault & props
+func attach_medicine_storage_shed_gameplay_collisions(shed_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "MedicineStorageShed_StaticCollision"
+	shed_root.add_child(collision_body)
+
+	# 1. Main Walkable Concrete Shed Floor Slab (top strictly at local Y = +0.26m!)
+	add_box_collider(collision_body, "B19_ConcreteSlab_Floor", Vector3(9.80, 0.26, 5.74), Vector3(0.0, 0.13, -0.49))
+
+	# 2. Walkable Gently Sloped Front Trolley Ramp (Godot X=-2.28..+1.96, Z=+2.38..+3.46, rises toward -Z!)
+	add_tilted_ramp_collider(collision_body, "B19_FrontTrolley_Ramp", Vector3(4.24, 0.12, 1.16), Vector3(-0.16, 0.10, 2.92), -13.5)
+
+	# 3. Walkable Right-Side 2-Step Concrete Stairs Ramp (Godot X=+2.60..+4.45, Z=+2.38..+3.02)
+	add_tilted_ramp_collider(collision_body, "B19_RightEntryStairs_Ramp", Vector3(1.85, 0.12, 0.72), Vector3(3.525, 0.10, 2.70), -21.5)
+
+	# 4. Left & Right Dwarf + Canvas Enclosure Walls (front opening Z=+2.15 stays 100% OPEN to walk inside!)
+	add_box_collider(collision_body, "B19_Wall_Left", Vector3(0.28, 3.00, 5.45), Vector3(-4.68, 1.76, -0.48))
+	add_box_collider(collision_body, "B19_Wall_Right", Vector3(0.28, 3.00, 5.45), Vector3(4.68, 1.76, -0.48))
+
+	# 5. Solid Locked Inner Cold-Storage Vault Partition & Rear Storehouse Core (Godot Z=-3.28..-0.95)
+	add_box_collider(collision_body, "B19_LockedColdStore_VaultCore", Vector3(9.45, 3.40, 2.35), Vector3(0.0, 1.96, -2.12))
+
+	# 6. Walk-Around Interior Storytelling Props (leaving wide central walkway right up to door & windows!)
+	add_box_collider(collision_body, "B19_SteelRack_Left", Vector3(0.62, 2.15, 1.84), Vector3(-4.18, 1.33, 0.58))
+	add_box_collider(collision_body, "B19_MedicinePallet_FrontLeft", Vector3(1.24, 1.15, 1.04), Vector3(-2.55, 0.83, 1.20))
+	add_box_collider(collision_body, "B19_HandTruck_RampEdge", Vector3(0.62, 1.24, 0.68), Vector3(-0.98, 0.88, 1.78))
+	add_box_collider(collision_body, "B19_VaccineColdBox_Right", Vector3(0.84, 0.88, 0.62), Vector3(1.92, 0.70, -0.22))
+	add_box_collider(collision_body, "B19_OxygenCylinder_Solid", Vector3(0.42, 1.40, 0.42), Vector3(1.16, 0.96, -0.56))
+	add_box_collider(collision_body, "B19_StorekeeperDesk_AndStool", Vector3(1.32, 0.96, 1.12), Vector3(3.25, 0.74, 1.24))
+
+	# 7. Overhead Corrugated Roof Cap
+	add_box_collider(collision_body, "B19_CorrugatedRoof_Cap", Vector3(10.0, 0.95, 6.40), Vector3(0.0, 3.25, -0.35))
