@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/bengal_village_sky.gdshader" id="1_skysh"]
+
+[resource]
+shader = ExtResource("1_skysh")
+shader_parameter/sky_top_color = Color(0.16, 0.45, 0.8, 1)
+shader_parameter/sky_mid_color = Color(0.45, 0.72, 0.92, 1)
+shader_parameter/sky_horizon_color = Color(0.92, 0.89, 0.81, 1)
+shader_parameter/ground_horizon_color = Color(0.56, 0.62, 0.48, 1)
+shader_parameter/ground_bottom_color = Color(0.24, 0.3, 0.21, 1)
+shader_parameter/sun_disc_color = Color(1, 0.97, 0.86, 1)
+shader_parameter/sun_glow_color = Color(1, 0.84, 0.58, 1)
+shader_parameter/cloud_lit_color = Color(1, 0.98, 0.94, 1)
+shader_parameter/cloud_shadow_color = Color(0.6, 0.7, 0.82, 1)
+shader_parameter/cloud_coverage = 0.46
+shader_parameter/cloud_speed = 0.008
+shader_parameter/cloud_softness = 0.24

@@ -20,6 +20,8 @@
 [ext_resource type="Script" uid="uid://dh6nyj2kkiljl" path="res://scripts/map_inspector_camera.gd" id="18_85eyd"]
 [ext_resource type="Script" path="res://scripts/village_buildings_loader.gd" id="19_vbldg"]
 [ext_resource type="Script" path="res://scripts/first_person_test_controller.gd" id="20_fpctl"]
+[ext_resource type="Material" path="res://materials/bengal_village_sky_material.tres" id="21_bsky"]
+[ext_resource type="Script" path="res://scripts/village_horizon_vista_loader.gd" id="22_hvst"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_am4tt"]
 sky_top_color = Color(0.60784316, 0.4862745, 0.42352942, 1)
@@ -31,38 +33,48 @@ sun_angle_max = 28.0
 sun_curve = 0.14
 
 [sub_resource type="Sky" id="Sky_povad"]
-sky_material = SubResource("ProceduralSkyMaterial_am4tt")
+sky_material = ExtResource("21_bsky")
 
 [sub_resource type="Environment" id="Environment_07crn"]
 background_mode = 2
 sky = SubResource("Sky_povad")
 ambient_light_source = 3
-ambient_light_color = Color(0.76862746, 0.62352943, 0.5294118, 1)
-ambient_light_sky_contribution = 0.72
-ambient_light_energy = 0.65
+ambient_light_color = Color(0.78431374, 0.8392157, 0.87058824, 1)
+ambient_light_sky_contribution = 0.78
+ambient_light_energy = 0.66
 tonemap_mode = 3
-tonemap_exposure = 1.05
+tonemap_exposure = 1.04
 tonemap_white = 6.0
 ssao_enabled = true
-ssao_radius = 1.4
-ssao_intensity = 1.1
+ssao_radius = 1.15
+ssao_intensity = 1.35
+ssao_power = 1.45
 glow_enabled = true
-glow_intensity = 0.42
-glow_strength = 0.85
-glow_bloom = 0.14
+glow_intensity = 0.35
+glow_strength = 0.75
+glow_bloom = 0.1
 glow_blend_mode = 2
-glow_hdr_threshold = 0.92
+glow_hdr_threshold = 0.96
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.83137256, 0.6509804, 0.5803922, 1)
-fog_sun_scatter = 0.35
-fog_density = 0.0065
-fog_depth_begin = 42.0
-fog_depth_end = 260.0
+fog_light_color = Color(0.8, 0.8784314, 0.9254902, 1)
+fog_sun_scatter = 0.36
+fog_density = 0.0018
+fog_sky_affect = 0.04
+fog_depth_begin = 135.0
+fog_depth_end = 980.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0026
+volumetric_fog_albedo = Color(0.89411765, 0.93333334, 0.9490196, 1)
+volumetric_fog_anisotropy = 0.64
+volumetric_fog_length = 210.0
+volumetric_fog_detail_spread = 2.4
+volumetric_fog_ambient_inject = 0.35
+volumetric_fog_sky_affect = 0.0
 adjustment_enabled = true
 adjustment_brightness = 1.02
-adjustment_contrast = 0.96
-adjustment_saturation = 0.88
+adjustment_contrast = 1.04
+adjustment_saturation = 1.06
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_c63sr"]
 size = Vector2(382, 108)
@@ -241,6 +253,9 @@ script = ExtResource("15_xw18a")
 
 [node name="VillageBuildings" type="Node3D" parent="."]
 script = ExtResource("19_vbldg")
+
+[node name="VillageHorizonVista" type="Node3D" parent="."]
+script = ExtResource("22_hvst")
 
 [node name="GroundLayoutMarkers" type="Node3D" parent="." unique_id=1081374411]
 
@@ -703,13 +718,16 @@ script = ExtResource("17_6yigu")
 sun_directional_light_path = NodePath("../DawsonOaksSunLight")
 world_environment_path = NodePath("../DawsonOaksWorldEnvironment")
 grading_overlay_rect_path = NodePath("../DawsonOaksGradingLayer/DawsonOaksColorGradeRect")
+grass_field_path = NodePath("../RealisticVillageGrassField")
+horizon_vista_path = NodePath("../VillageHorizonVista")
+hud_layer_path = NodePath("../InspectorHudLayer")
 
 [node name="MapInspectorCamera" type="Camera3D" parent="." unique_id=2004164839]
 transform = Transform3D(1, 0, 0, 0, 0.76604444, 0.6427876, 0, -0.6427876, 0.76604444, 0, 92, 118)
 current = false
 fov = 56.0
 near = 0.15
-far = 900.0
+far = 2400.0
 script = ExtResource("18_85eyd")
 lighting_controller_path = NodePath("../VillageLightingController")
 ground_markers_root_path = NodePath("../GroundLayoutMarkers")

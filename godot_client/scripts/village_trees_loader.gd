@@ -21,17 +21,17 @@ const CHUNK_DEPTH_Z : float = 57.5
 const CHUNK_COLS : int = 6
 const CHUNK_ROWS : int = 4
 
-# 3-Tier hardware visibility distances (generous crisp close-up range, lightweight far silhouettes!)
-const HERO_LOD0_END_DISTANCE : float = 72.0
-const MID_LOD1_BEGIN_DISTANCE : float = 67.0
-const MID_LOD1_END_DISTANCE : float = 148.0
-const FAR_LOD2_BEGIN_DISTANCE : float = 142.0
-const FAR_LOD2_END_DISTANCE : float = 395.0
+# Low-end optimized 3-tier hardware visibility distances (crisp Hero LOD0 up close, fast LOD1/LOD2 beyond 20m!)
+const HERO_LOD0_END_DISTANCE : float = 20.0
+const MID_LOD1_BEGIN_DISTANCE : float = 17.0
+const MID_LOD1_END_DISTANCE : float = 60.0
+const FAR_LOD2_BEGIN_DISTANCE : float = 55.0
+const FAR_LOD2_END_DISTANCE : float = 240.0
 
 # Understory shrub & banana distance limits
-const BUSH_LOD0_END_DISTANCE : float = 52.0
-const BUSH_LOD1_BEGIN_DISTANCE : float = 47.0
-const BUSH_LOD1_END_DISTANCE : float = 128.0
+const BUSH_LOD0_END_DISTANCE : float = 22.0
+const BUSH_LOD1_BEGIN_DISTANCE : float = 19.0
+const BUSH_LOD1_END_DISTANCE : float = 65.0
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -248,49 +248,49 @@ func configure_lod_visibility_and_shadows(
 			if lod_index == 0:
 				instance_node.visibility_range_begin = 0.0
 				instance_node.visibility_range_end = BUSH_LOD0_END_DISTANCE
-				instance_node.visibility_range_end_margin = 4.0
-				instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+				instance_node.visibility_range_end_margin = 3.0
+				instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 			else:
 				instance_node.visibility_range_begin = BUSH_LOD1_BEGIN_DISTANCE
-				instance_node.visibility_range_begin_margin = 4.0
+				instance_node.visibility_range_begin_margin = 3.0
 				instance_node.visibility_range_end = BUSH_LOD1_END_DISTANCE
 				instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		else:
 			instance_node.visibility_range_end = BUSH_LOD1_END_DISTANCE
-			instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+			instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		return
 
 	if total_lod_count >= 3:
 		if lod_index == 0:
 			instance_node.visibility_range_begin = 0.0
 			instance_node.visibility_range_end = HERO_LOD0_END_DISTANCE
-			instance_node.visibility_range_end_margin = 4.0
-			instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+			instance_node.visibility_range_end_margin = 3.5
+			instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		elif lod_index == 1:
 			instance_node.visibility_range_begin = MID_LOD1_BEGIN_DISTANCE
-			instance_node.visibility_range_begin_margin = 4.0
+			instance_node.visibility_range_begin_margin = 3.5
 			instance_node.visibility_range_end = MID_LOD1_END_DISTANCE
-			instance_node.visibility_range_end_margin = 5.0
-			instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+			instance_node.visibility_range_end_margin = 4.5
+			instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		else:
 			instance_node.visibility_range_begin = FAR_LOD2_BEGIN_DISTANCE
-			instance_node.visibility_range_begin_margin = 5.0
+			instance_node.visibility_range_begin_margin = 4.5
 			instance_node.visibility_range_end = FAR_LOD2_END_DISTANCE
 			instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	elif total_lod_count == 2:
 		if lod_index == 0:
 			instance_node.visibility_range_begin = 0.0
 			instance_node.visibility_range_end = HERO_LOD0_END_DISTANCE
-			instance_node.visibility_range_end_margin = 4.0
-			instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+			instance_node.visibility_range_end_margin = 3.5
+			instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		else:
 			instance_node.visibility_range_begin = MID_LOD1_BEGIN_DISTANCE
-			instance_node.visibility_range_begin_margin = 4.0
+			instance_node.visibility_range_begin_margin = 3.5
 			instance_node.visibility_range_end = FAR_LOD2_END_DISTANCE
 			instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	else:
 		instance_node.visibility_range_end = FAR_LOD2_END_DISTANCE
-		instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+		instance_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 
 # Ensure multi-surface hero tree materials always have valid imported PNG textures bound

@@ -106,6 +106,18 @@ func _unhandled_input(input_event : InputEvent):
 		if key_event.keycode == KEY_V and first_person_player_node != null and first_person_player_node.has_method("set_controller_active"):
 			set_inspector_active(false)
 			first_person_player_node.set_controller_active(true, true)
+		elif key_event.keycode == KEY_F3 and lighting_controller_node != null and lighting_controller_node.has_method("cycle_quality_tier"):
+			lighting_controller_node.cycle_quality_tier()
+		elif key_event.keycode == KEY_F11 or (key_event.keycode == KEY_ENTER and key_event.alt_pressed):
+			var cur_mode : DisplayServer.WindowMode = DisplayServer.window_get_mode()
+			if cur_mode == DisplayServer.WINDOW_MODE_FULLSCREEN or cur_mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			else:
+				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		elif key_event.keycode == KEY_H:
+			if status_banner_label != null and status_banner_label.get_parent() is Control:
+				var panel : Control = status_banner_label.get_parent() as Control
+				panel.visible = not panel.visible
 		elif key_event.keycode == KEY_M:
 			toggle_ground_layout_markers()
 		elif key_event.keycode == KEY_G:

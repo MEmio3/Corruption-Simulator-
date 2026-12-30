@@ -4,9 +4,9 @@
 
 [resource]
 shader = ExtResource("1_xk35w")
-shader_parameter/grading_blend_strength = 1.0
-shader_parameter/shadow_lift_color = Vector3(0.048, 0.024, 0.034)
-shader_parameter/midtone_rose_tint = Vector3(1.032, 0.975, 0.942)
-shader_parameter/highlight_peach_tint = Vector3(1.048, 0.984, 0.905)
-shader_parameter/film_grain_strength = 0.017
-shader_parameter/vignette_strength = 0.18
+shader_parameter/grading_blend_strength = 0.45
+shader_parameter/shadow_lift_color = Vector3(0.012, 0.012, 0.018)
+shader_parameter/midtone_rose_tint = Vector3(1.012, 1.004, 0.986)
+shader_parameter/highlight_peach_tint = Vector3(1.028, 1.008, 0.962)
+shader_parameter/film_grain_strength = 0.0
+shader_parameter/vignette_strength = 0.08

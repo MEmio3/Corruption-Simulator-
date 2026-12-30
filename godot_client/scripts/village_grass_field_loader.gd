@@ -14,19 +14,19 @@ const TERRAIN_METADATA_JSON_PATH : String = "res://data/terrain_metadata.json"
 const GRASS_MASK_TEXTURE_PATH : String = "res://textures/map_generated/grass_mask.png"
 const TREE_TALL_GRASS_MASK_PATH : String = "res://textures/map_generated/tree_tall_grass_mask.png"
 
-# Ring 0 (Hero Silky Plush Close Carpet): 4x4 tiles of 7.2m x 7.2m = 28.8m x 28.8m (30x30 tufts/tile = 17.4 tufts/m^2!)
+# Ring 0 (Hero Lush Close Carpet): 4x4 tiles of 7.2m x 7.2m (low-end optimized: 14x14 tufts/tile!)
 const RING_0_TILE_SIZE : float = 7.2
-const RING_0_GRID_PER_TILE : int = 30
+const RING_0_GRID_PER_TILE : int = 14
 const RING_0_TILES_PER_AXIS : int = 4
 
-# Ring 1 (Dense Mid-Near Carpet): 4x4 tiles of 18.0m x 18.0m = 72m x 72m (38x38 tufts/tile)
+# Ring 1 (Mid-Near Meadow Carpet): 4x4 tiles of 18.0m x 18.0m (16x16 tufts/tile)
 const RING_1_TILE_SIZE : float = 18.0
-const RING_1_GRID_PER_TILE : int = 38
+const RING_1_GRID_PER_TILE : int = 16
 const RING_1_TILES_PER_AXIS : int = 4
 
-# Ring 2 (Seamless Far Meadow Carpet): 4x4 tiles of 42.0m x 42.0m = 168m x 168m (38x38 tufts/tile)
+# Ring 2 (Far Meadow Carpet): 4x4 tiles of 42.0m x 42.0m (12x12 tufts/tile)
 const RING_2_TILE_SIZE : float = 42.0
-const RING_2_GRID_PER_TILE : int = 38
+const RING_2_GRID_PER_TILE : int = 12
 const RING_2_TILES_PER_AXIS : int = 4
 
 @export var preview_in_editor : bool = false:
@@ -65,6 +65,12 @@ func clear_existing_grass_children():
 		for child_idx in range(get_child_count() - 1, -1, -1):
 			var stale_child : Node = get_child(child_idx)
 			stale_child.queue_free()
+
+
+# Low-end device optimization hook called by VillageLightingController [F3]
+func set_low_end_grass_mode(low_end : bool):
+	if ring_containers.size() > 0 and ring_containers[0] != null and is_instance_valid(ring_containers[0]):
+		ring_containers[0].visible = not low_end
 
 
 # Track whichever 3D camera is active (Editor viewport camera OR live F5 game camera)
@@ -119,8 +125,8 @@ func update_grass_rings_for_camera(active_camera : Camera3D):
 		var altitude_blend : float = clamp((camera_position.y - 4.5) / 10.0, 0.0, 1.0)
 		final_focus_xz = forward_focus_xz.lerp(Vector2(ground_hit.x, ground_hit.z), altitude_blend)
 
-	final_focus_xz.x = clamp(final_focus_xz.x, -165.0, 165.0)
-	final_focus_xz.y = clamp(final_focus_xz.y, -92.0, 92.0)
+	final_focus_xz.x = clamp(final_focus_xz.x, -184.0, 184.0)
+	final_focus_xz.y = clamp(final_focus_xz.y, -109.0, 109.0)
 
 	for ring_idx in range(3):
 		var mat_item : ShaderMaterial = ring_materials[ring_idx]
@@ -212,11 +218,12 @@ func create_lattice_tile_multimesh(tuft_mesh : Mesh, grid_count : int, cell_spac
 	tile_multimesh.instance_count = grid_count * grid_count
 
 	var instance_idx : int = 0
+	var tuft_basis : Basis = Basis.from_scale(Vector3(1.28, 1.06, 1.28))
 	for row_z in range(grid_count):
 		var local_z : float = (float(row_z) + 0.5) * cell_spacing
 		for col_x in range(grid_count):
 			var local_x : float = (float(col_x) + 0.5) * cell_spacing
-			tile_multimesh.set_instance_transform(instance_idx, Transform3D(Basis.IDENTITY, Vector3(local_x, 0.0, local_z)))
+			tile_multimesh.set_instance_transform(instance_idx, Transform3D(tuft_basis, Vector3(local_x, 0.0, local_z)))
 			instance_idx = instance_idx + 1
 
 	return tile_multimesh

@@ -122,10 +122,12 @@ var idle_water_ripple_cooldown : float = 0.0
 
 # Saved dry-air Environment fog settings for clean underwater restore
 var has_saved_air_fog : bool = false
-var saved_fog_color : Color = Color(0.83, 0.65, 0.58)
-var saved_fog_density : float = 0.0065
-var saved_fog_begin : float = 42.0
-var saved_fog_end : float = 260.0
+var saved_fog_color : Color = Color(0.80, 0.88, 0.93)
+var saved_fog_density : float = 0.0018
+var saved_fog_begin : float = 135.0
+var saved_fog_end : float = 980.0
+var saved_fog_sky_affect : float = 0.04
+var saved_vol_fog_enabled : bool = true
 
 # Curated first-person walking spawn points (verified dry ground facing each landmark!)
 var walk_spawn_presets : Array = [
@@ -202,7 +204,7 @@ func build_invisible_player_rig():
 	fp_camera.name = "FirstPersonCamera"
 	fp_camera.fov = BASE_FOV
 	fp_camera.near = 0.08
-	fp_camera.far = 900.0
+	fp_camera.far = 2400.0
 	head_pivot.add_child(fp_camera)
 
 
@@ -410,6 +412,14 @@ func _unhandled_input(input_event : InputEvent):
 			else:
 				Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 				is_mouse_captured = true
+		elif ke.keycode == KEY_F3:
+			if lighting_controller_node != null and lighting_controller_node.has_method("cycle_quality_tier"):
+				lighting_controller_node.cycle_quality_tier()
+				has_saved_air_fog = false
+		elif ke.keycode == KEY_F11 or (ke.keycode == KEY_ENTER and ke.alt_pressed):
+			toggle_fullscreen_mode()
+		elif ke.keycode == KEY_H:
+			toggle_hud_visibility()
 		elif ke.keycode == KEY_V:
 			switch_to_fly_overview_camera()
 		elif ke.keycode == KEY_TAB:
@@ -650,9 +660,13 @@ func process_ground_and_wading_physics(delta : float, input_vec : Vector2, want_
 	was_on_floor = is_on_floor()
 
 
-# Probe and smoothly step onto stair risers (B01 stairs, B03 ghat steps, B06 dock, B24 ferry ramp)
+# Probe and smoothly step onto genuine vertical stair/ghat risers (ignores gentle ground slopes!)
 func try_step_up_stair(motion_xz : Vector3):
-	if not test_move(global_transform, motion_xz):
+	var wall_col : KinematicCollision3D = KinematicCollision3D.new()
+	if not test_move(global_transform, motion_xz, wall_col):
+		return
+	# Only step up if hitting a steep riser face (normal.y < 0.45), not a gentle hill slope
+	if wall_col.get_normal().y > 0.45:
 		return
 
 	var up_transform : Transform3D = global_transform
@@ -669,8 +683,8 @@ func try_step_up_stair(motion_xz : Vector3):
 	if test_move(up_transform, Vector3(0.0, -STEP_MAX_HEIGHT - 0.04, 0.0), down_col):
 		if down_col.get_normal().y >= STEP_MIN_NORMAL_Y:
 			var step_rise : float = STEP_MAX_HEIGHT - down_col.get_travel().length()
-			if step_rise > 0.015 and step_rise <= STEP_MAX_HEIGHT + 0.02:
-				global_position.y += step_rise + 0.01
+			if step_rise > 0.03 and step_rise <= STEP_MAX_HEIGHT + 0.02:
+				global_position.y += step_rise + 0.008
 
 
 # Buoyant deep-water swimming, surface treading, diving (Ctrl/C), and shore-exit hop (Space)
@@ -762,36 +776,35 @@ func update_head_bob_and_camera_feel(delta : float, input_vec : Vector2, want_sp
 		target_bob.x = cos(gait_phase * 0.5) * 0.036 * (0.35 + swim_t * 0.65)
 		target_roll += cos(gait_phase * 0.5) * deg_to_rad(1.8) * (0.35 + swim_t * 0.65)
 		target_pitch_bob = sin(gait_phase) * deg_to_rad(0.9)
+	# Smooth natural human figure-8 walk & sprint gait cycle (weighty, never jittery!)
 	elif is_on_floor() and horiz_speed > 0.25:
-		# Natural human figure-8 walk & sprint gait cycle
 		var speed_ratio : float = clamp(horiz_speed / WALK_SPEED, 0.0, 2.0)
 		var is_running : bool = want_sprint and horiz_speed > 4.6 and not is_crouching
-		var stride_freq : float = lerp(6.8, 10.6, clamp(speed_ratio, 0.0, 1.0))
+		var stride_freq : float = lerp(6.2, 9.2, clamp(speed_ratio, 0.0, 1.0))
 		if is_running:
-			stride_freq = lerp(10.6, 13.8, clamp((horiz_speed - WALK_SPEED) / (SPRINT_SPEED - WALK_SPEED), 0.0, 1.0))
+			stride_freq = lerp(9.2, 12.2, clamp((horiz_speed - WALK_SPEED) / (SPRINT_SPEED - WALK_SPEED), 0.0, 1.0))
 		if is_wading:
-			stride_freq *= 0.80
+			stride_freq *= 0.78
 
 		gait_phase += delta * stride_freq
-		var vert_amp : float = 0.046 if not is_running else 0.082
-		var lat_amp : float = 0.024 if not is_running else 0.045
-		var roll_amp_deg : float = 0.55 if not is_running else 1.25
+		var vert_amp : float = 0.036 if not is_running else 0.064
+		var lat_amp : float = 0.018 if not is_running else 0.032
+		var roll_amp_deg : float = 0.38 if not is_running else 0.85
 		if is_crouching:
-			vert_amp = 0.024
-			lat_amp = 0.015
-			roll_amp_deg = 0.35
+			vert_amp = 0.018
+			lat_amp = 0.012
+			roll_amp_deg = 0.25
 		elif is_wading:
 			vert_amp *= 0.82
-			lat_amp *= 1.18
+			lat_amp *= 1.12
 
 		var motion_weight : float = clamp(horiz_speed / 2.2, 0.0, 1.0)
-		# Crisp natural heel-strike wave: vertical bounces twice per full left+right stride
 		var step_wave : float = sin(gait_phase)
 		var vert_cycle : float = -abs(step_wave) + 0.52
 		target_bob.y = vert_cycle * vert_amp * motion_weight
 		target_bob.x = cos(gait_phase) * lat_amp * motion_weight
 		target_roll += cos(gait_phase) * deg_to_rad(roll_amp_deg) * motion_weight
-		target_pitch_bob = vert_cycle * deg_to_rad(0.45 if not is_running else 0.95) * motion_weight
+		target_pitch_bob = vert_cycle * deg_to_rad(0.32 if not is_running else 0.65) * motion_weight
 
 		# Trigger footfall splash & GPU water ripple on every step while wading!
 		if is_wading and ((prev_step_sine >= 0.0 and step_wave < 0.0) or (prev_step_sine <= 0.0 and step_wave > 0.0)):
@@ -1027,11 +1040,15 @@ func apply_underwater_environment_fog():
 		saved_fog_density = env.fog_density
 		saved_fog_begin = env.fog_depth_begin
 		saved_fog_end = env.fog_depth_end
+		saved_fog_sky_affect = env.fog_sky_affect
+		saved_vol_fog_enabled = env.volumetric_fog_enabled
 		has_saved_air_fog = true
 	env.fog_light_color = Color(0.08, 0.38, 0.42)
 	env.fog_density = 0.065
 	env.fog_depth_begin = 0.4
 	env.fog_depth_end = 16.5
+	env.fog_sky_affect = 0.65
+	env.volumetric_fog_enabled = false
 
 
 func restore_air_environment_fog():
@@ -1043,11 +1060,55 @@ func restore_air_environment_fog():
 		env.fog_density = saved_fog_density
 		env.fog_depth_begin = saved_fog_begin
 		env.fog_depth_end = saved_fog_end
+		env.fog_sky_affect = saved_fog_sky_affect
+		env.volumetric_fog_enabled = saved_vol_fog_enabled
 
 
 func _process(_delta : float):
 	if is_active_mode:
 		update_hud_banner()
+
+
+func toggle_fullscreen_mode():
+	var cur_mode : DisplayServer.WindowMode = DisplayServer.window_get_mode()
+	if cur_mode == DisplayServer.WINDOW_MODE_FULLSCREEN or cur_mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+
+func toggle_hud_visibility():
+	if status_banner_label != null and status_banner_label.get_parent() is Control:
+		var panel : Control = status_banner_label.get_parent() as Control
+		panel.visible = not panel.visible
+
+
+func get_live_village_area_name() -> String:
+	var x : float = global_position.x
+	var z : float = global_position.z
+	if active_water_name == "W05_Water" or (x > -16.0 and x < 16.0 and z > 69.0 and z < 98.0):
+		return "VIP Fish Pond & B03 Pavilion"
+	if x > -34.0 and x < 42.0 and z > 36.0 and z < 104.0:
+		return "Union Parishad Compound (B01/B02)"
+	if x > 44.0 and x < 166.0 and z > -112.0 and z < -30.0:
+		return "Construction Base (B06-B10)"
+	if x > -84.0 and x < -42.0 and z > -52.0 and z < -6.0:
+		return "B24 Village Ferry Ghat"
+	if x > -28.0 and x < 18.0 and z > -58.0 and z < -2.0:
+		return "B05 Village Bridge & River"
+	if z > -64.0 and z < -12.0:
+		return "Wide Village River"
+	if x > -16.0 and x < 36.0 and z > -6.0 and z < 32.0:
+		return "Central Checkpoint (B22/B23)"
+	if x > -154.0 and x < -42.0 and z > -8.0 and z < 66.0:
+		return "Village Haat Market Plaza"
+	if x > 70.0 and x < 146.0 and z > -12.0 and z < 52.0:
+		return "Union Health Clinic Compound"
+	if x > -130.0 and x < -46.0 and z >= 66.0:
+		return "South Bari Homesteads"
+	if x > 92.0 and x < 168.0 and z >= 52.0:
+		return "East Bari Homesteads"
+	return "Village Countryside Road"
 
 
 func update_hud_banner():
@@ -1071,11 +1132,11 @@ func update_hud_banner():
 	elif horiz_speed < 0.15:
 		state_text = "IDLE"
 
-	var spot_name : String = walk_spawn_presets[current_walk_preset_index]["name"]
-	var cursor_hint : String = "Esc: Free Cursor" if is_mouse_captured else "Left-Click: Look"
+	var spot_name : String = get_live_village_area_name()
+	var cursor_hint : String = "Esc: Cursor" if is_mouse_captured else "Click: Look"
 	status_banner_label.text = (
-		"First-Person Test Run  |  State: %s  |  Zone: %s  |  X=%.1fm  Y=%.2fm  Z=%.1fm\n"
+		"First-Person Walk  |  %s  |  Area: %s  |  X=%.1fm  Y=%.2fm  Z=%.1fm\n"
 		% [state_text, spot_name, global_position.x, global_position.y, global_position.z]
-		+ "[WASD] Move  |  [Shift] Run  |  [Space] Jump / Swim Up  |  [Ctrl/C] Crouch / Dive  |  [Tab] Next Spot  |  [V] Fly Cam  |  [1/2/3] Sun  |  [M] Labels  |  [%s]"
+		+ "[WASD] Move | [Shift] Run | [Space] Jump/Swim | [Ctrl/C] Dive | [Tab] Teleport | [V] Fly | [F3] Quality | [F11] Fullscreen | [1/2/3] Sky | [%s]"
 		% [cursor_hint]
 	)

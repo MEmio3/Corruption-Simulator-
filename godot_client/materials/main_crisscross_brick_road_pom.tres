@@ -7,20 +7,20 @@
 [ext_resource type="Texture2D" uid="uid://mb85l8n37kce" path="res://textures/polyhaven/herringbone_brick_03/roughness.png" id="5_eoh38"]
 
 [resource]
-albedo_color = Color(1.06, 0.92, 0.84, 1)
+albedo_color = Color(1.04, 0.92, 0.84, 1)
 albedo_texture = ExtResource("1_h1rb0")
 roughness = 0.9
 roughness_texture = ExtResource("5_eoh38")
 normal_enabled = true
-normal_scale = 1.4
+normal_scale = 0.95
 normal_texture = ExtResource("4_fwqww")
 ao_enabled = true
-ao_light_affect = 0.55
+ao_light_affect = 0.45
 ao_texture = ExtResource("2_wjbxe")
 heightmap_enabled = true
-heightmap_scale = 3.2
+heightmap_scale = 1.25
 heightmap_deep_parallax = true
-heightmap_min_layers = 16
-heightmap_max_layers = 32
+heightmap_min_layers = 4
+heightmap_max_layers = 8
 heightmap_texture = ExtResource("3_m33x2")
 texture_filter = 5
