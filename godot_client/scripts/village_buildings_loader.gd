@@ -90,7 +90,7 @@
 #     (clinic_interior_mapping.gdshader) projecting a full stocked Pharmacy Backroom & Hospital Ward Room onto single
 #     2-triangle quads! + Standalone 16-Spoke Chrome Hospital Wheelchair, Sal-Wood Waiting Benches, Satirical Doctor Duty
 #     Roster, Twin Ribbed Blue Rooftop Water Tanks w/ uPVC Plumbing Manifold, Galvanized Roof Ladder & Forecourt Signpost).
-#   - Building #16: B19 Medicine Storage Tent / Shed ("ঔষধ সংরক্ষণ শেড" | 18,424 faces | Hybrid Rural Govt Relief Tent &
+#   - Building #16: B19 Medicine Storage Tent / Shed ("ঔষধ সংরক্ষণ শেড" | 18,250 faces | Hybrid Rural Govt Relief Tent &
 #     Corrugated Galvalume Overshed grounded flush on PL_CLINIC +0.095m w/ buried -32cm skirt + Walkable Anti-Slip Trolley
 #     Ramp, 2-Step Side Stairs & Open-Front Receiving Bay + 5 Welded Hospital-Teal Tubular Portal Trusses, Rolled-Up Canvas
 #     Entry Drapes, Taut Relief Canvas Side Curtains w/ Nylon Guy-Ropes & 6-Segment Rounded Scalloped Corrugated Roof
@@ -99,6 +99,14 @@
 #     + Standalone Slatted Hardwood Pallet w/ Govt & Expired Medicine Cartons + Open Amber Syrup Box, WHO/EPI Blue Vaccine
 #     Cold-Box w/ Hot-Zone Dial Thermometer, Medical Oxygen Cylinder in Safety Stand, Loaded Slotted-Steel Medicine Rack,
 #     Red Tubular Sack Hand-Truck Trolley, Storekeeper Tally Desk w/ Open Bengali Stock Register & Satirical Ledger Board).
+#   - Building #17: B20 VIP Clinic Ward (Under Construction) ("ভিআইপি ক্লিনিক ওয়ার্ড" | Two-Story Bangladeshi Rural Govt
+#     RCC Construction Site grounded flush on PL_CLINIC +0.095m w/ buried -32cm skirt + Raw Shuttered RCC Columns & Slabs
+#     w/ Deep Parallax POM Concrete, Half-Plastered Exposed Red-Brick Walls, Stepped 2nd-Floor Brick Infill, Clamped Timber
+#     Shuttering Formwork, Protruding Rusted Rebar Starter Rods & 3-Tier Borak Bamboo Scaffolding + Walkable Front Stairs,
+#     Open VIP Ground Room & 16-Step Raw-Concrete Staircase climbing to the Open 2nd-Floor Work Deck + Ultra-Low-Poly
+#     203-Face UV+Normal+POM Imported Split-AC Outdoor Units & Italian VIP Marble Crates + Satirical 2.5 Crore Taka PWD
+#     Project Tender Board & Danger Barricade + Smart Zero-VRAM Reuse of Approved Galvanized Buckets, Mortar Korai Pans,
+#     Contractor Wheelbarrow, Shovel & 20-Bag 50kg Cement Pallet!).
 
 @tool
 extends Node3D
@@ -167,6 +175,9 @@ const CLINIC_INTERIOR_MAPPING_SHADER_PATH : String = "res://shaders/clinic_inter
 const MEDICINE_STORAGE_SHED_MODEL_PATH : String = "res://models/buildings/medicine_storage_shed/medicine_storage_shed.glb"
 const MEDICINE_STORAGE_SHED_TEXTURE_FOLDER : String = "res://textures/buildings/medicine_storage_shed/"
 
+const VIP_CLINIC_WARD_MODEL_PATH : String = "res://models/buildings/vip_clinic_ward/vip_clinic_ward.glb"
+const VIP_CLINIC_WARD_TEXTURE_FOLDER : String = "res://textures/buildings/vip_clinic_ward/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -197,6 +208,7 @@ const VIP_FISH_POND_PAVILION_PAD_ID : String = "B03"
 const WELCOME_GATE_ARCH_PAD_ID : String = "B04"
 const HEALTH_CLINIC_MAIN_PAD_ID : String = "B18"
 const MEDICINE_STORAGE_SHED_PAD_ID : String = "B19"
+const VIP_CLINIC_WARD_PAD_ID : String = "B20"
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -224,6 +236,7 @@ var vip_fish_pond_pavilion_material_library : Dictionary = {}
 var welcome_gate_arch_material_library : Dictionary = {}
 var health_clinic_main_material_library : Dictionary = {}
 var medicine_storage_shed_material_library : Dictionary = {}
+var vip_clinic_ward_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -241,6 +254,7 @@ var cached_vip_fish_pond_pavilion_scene : PackedScene = null
 var cached_welcome_gate_arch_scene : PackedScene = null
 var cached_health_clinic_main_scene : PackedScene = null
 var cached_medicine_storage_shed_scene : PackedScene = null
+var cached_vip_clinic_ward_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -270,6 +284,7 @@ func rebuild_all_buildings():
 	build_welcome_gate_arch_material_library()
 	build_health_clinic_main_material_library()
 	build_medicine_storage_shed_material_library()
+	build_vip_clinic_ward_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -529,6 +544,14 @@ func load_medicine_storage_shed_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+func load_vip_clinic_ward_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = VIP_CLINIC_WARD_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing VIP clinic ward texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -565,6 +588,8 @@ func load_building_model_scenes():
 		cached_health_clinic_main_scene = load(HEALTH_CLINIC_MAIN_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(MEDICINE_STORAGE_SHED_MODEL_PATH):
 		cached_medicine_storage_shed_scene = load(MEDICINE_STORAGE_SHED_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(VIP_CLINIC_WARD_MODEL_PATH):
+		cached_vip_clinic_ward_scene = load(VIP_CLINIC_WARD_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -978,6 +1003,8 @@ func populate_all_completed_buildings():
 			spawn_health_clinic_main(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == MEDICINE_STORAGE_SHED_PAD_ID:
 			spawn_medicine_storage_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == VIP_CLINIC_WARD_PAD_ID:
+			spawn_vip_clinic_ward(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -5172,3 +5199,200 @@ func attach_medicine_storage_shed_gameplay_collisions(shed_root : Node3D):
 
 	# 7. Overhead Corrugated Roof Cap
 	add_box_collider(collision_body, "B19_CorrugatedRoof_Cap", Vector3(10.0, 0.95, 6.40), Vector3(0.0, 3.25, -0.35))
+
+
+# ==============================================================================
+# BUILDING #17: B20 VIP CLINIC WARD (UNDER CONSTRUCTION) ("ভিআইপি ক্লিনিক ওয়ার্ড")
+# ==============================================================================
+func build_vip_clinic_ward_material_library():
+	vip_clinic_ward_material_library.clear()
+
+	var load_b01 : Callable = Callable(self, "load_chairmans_office_texture")
+	var load_b10p : Callable = Callable(self, "load_bamboo_prop_texture")
+	var load_b18 : Callable = Callable(self, "load_health_clinic_main_texture")
+	var load_b19 : Callable = Callable(self, "load_medicine_storage_shed_texture")
+	var load_b20 : Callable = Callable(self, "load_vip_clinic_ward_texture")
+
+	# 1-3. Deep Parallax POM Raw Shuttered RCC Concrete, Shared B01 Red Brick & Low-Poly UV+Normal+POM Split-AC Front!
+	vip_clinic_ward_material_library["Mat_B20_Raw_RCC_Concrete"] = make_b01_pbr_material(
+		load_b20, "b20_raw_rcc_concrete", 0.0, 1.05, true, 1.8, true, true
+	)
+	vip_clinic_ward_material_library["Mat_B20_Exposed_RedBrick"] = make_b01_pbr_material(
+		load_b01, "b01_civic_brick", 0.0, 1.15, true, 2.2, true, true, Color(0.95, 0.91, 0.89, 1.0)
+	)
+	vip_clinic_ward_material_library["Mat_B20_AC_Front_POM"] = make_b01_pbr_material(
+		load_b20, "b20_ac_front", 0.16, 1.15, true, 5.2, true, false, Color(1.0, 1.0, 1.0, 1.0), 0.25, 0.20
+	)
+
+	# 4-9. Shared Zero-VRAM Clinic Plaster/Dado/uPVC, B10 Seasoned Bamboo/Jute Rope & B19 Crate Wood
+	vip_clinic_ward_material_library["Mat_B20_Fresh_CementPlaster"] = make_b01_pbr_material(
+		load_b18, "b18_mint_plaster", 0.0, 0.95, false, 0.0, false, true, Color(0.93, 0.94, 0.92, 1.0)
+	)
+	vip_clinic_ward_material_library["Mat_B20_Teal_HospitalDado"] = make_b01_pbr_material(
+		load_b18, "b18_teal_dado", 0.0, 0.85, false, 0.0, false, true
+	)
+	vip_clinic_ward_material_library["Mat_B20_uPVC_WhiteWindow"] = make_b01_pbr_material(
+		load_b18, "b18_upvc_plastic", 0.0, 0.65, false, 0.0, false, true, Color(0.98, 0.99, 0.98, 1.0), 0.40, 0.16
+	)
+	vip_clinic_ward_material_library["Mat_B20_Bamboo_Scaffold"] = make_standard_pbr_material(
+		load_b10p, "bamboo_seasoned_gold", false, 0.90, false, 0.0, true
+	)
+	vip_clinic_ward_material_library["Mat_B20_Coir_RopeLashing"] = make_standard_pbr_material(
+		load_b10p, "sawhorse_jute_coil", false, 0.85, false, 0.0, true
+	)
+	vip_clinic_ward_material_library["Mat_B20_Pallet_CrateWood"] = make_b01_pbr_material(
+		load_b19, "b19_pallet_wood", 0.0, 0.90, false, 0.0, false, true
+	)
+
+	# 10-14. Bespoke B20 Shuttering Planks, Glossy Italian VIP Marble & 3 Crisp Bengali Construction Signs
+	vip_clinic_ward_material_library["Mat_B20_Shuttering_Timber"] = make_b01_pbr_material(
+		load_b20, "b20_shuttering_wood", 0.0, 1.00, false, 0.0, false, true
+	)
+	vip_clinic_ward_material_library["Mat_B20_VIP_MarbleSlab"] = make_b01_pbr_material(
+		load_b20, "b20_vip_marble", 0.0, 0.35, false, 0.0, false, true, Color(1.0, 1.0, 1.0, 1.0), 0.65, 0.10
+	)
+	vip_clinic_ward_material_library["Mat_B20_Tender_SignBoard"] = make_b01_pbr_material(
+		load_b20, "b20_tender_board", 0.04, 0.55, false, 0.0, false, false
+	)
+	vip_clinic_ward_material_library["Mat_B20_Danger_Barricade"] = make_b01_pbr_material(
+		load_b20, "b20_danger_barricade", 0.0, 0.65, false, 0.0, false, false
+	)
+	vip_clinic_ward_material_library["Mat_B20_VIP_CrateStencil"] = make_b01_pbr_material(
+		load_b20, "b20_vip_crate_stencil", 0.0, 0.65, false, 0.0, false, false
+	)
+
+	# 15-26. Rusted Rebar, Hardware, AC Cabinet Shell, Safety Cones, Glass & Reused Prop Solid Metal Accents
+	vip_clinic_ward_material_library["Mat_B20_Rusted_RebarSteel"] = make_solid_standard_material(Color(0.42, 0.25, 0.18, 1.0), 0.72, 0.58)
+	vip_clinic_ward_material_library["Mat_B20_Steel_TealSignFrame"] = make_solid_standard_material(Color(0.12, 0.38, 0.42, 1.0), 0.58, 0.40)
+	vip_clinic_ward_material_library["Mat_B20_Galvanized_Bucket"] = make_solid_standard_material(Color(0.66, 0.69, 0.71, 1.0), 0.82, 0.36)
+	vip_clinic_ward_material_library["Mat_B20_CastIron_Pulley"] = make_solid_standard_material(Color(0.20, 0.22, 0.24, 1.0), 0.78, 0.46)
+	var ac_shell : StandardMaterial3D = make_solid_standard_material(Color(0.91, 0.92, 0.90, 1.0), 0.24, 0.26)
+	ac_shell.clearcoat_enabled = true
+	ac_shell.clearcoat = 0.25
+	vip_clinic_ward_material_library["Mat_B20_AC_WhiteCabinet"] = ac_shell
+	vip_clinic_ward_material_library["Mat_B20_Copper_ACPipe"] = make_solid_standard_material(Color(0.80, 0.46, 0.28, 1.0), 0.92, 0.26)
+	vip_clinic_ward_material_library["Mat_B20_Safety_ConeOrange"] = make_solid_standard_material(Color(0.92, 0.30, 0.05, 1.0), 0.0, 0.36)
+	vip_clinic_ward_material_library["Mat_B20_Reflective_White"] = make_solid_standard_material(Color(0.96, 0.97, 0.96, 1.0), 0.05, 0.22)
+	vip_clinic_ward_material_library["Mat_B20_Dark_Rubber"] = make_solid_standard_material(Color(0.07, 0.07, 0.075, 1.0), 0.0, 0.86)
+	vip_clinic_ward_material_library["Mat_B20_Electric_ConduitOrange"] = make_solid_standard_material(Color(0.88, 0.42, 0.08, 1.0), 0.0, 0.38)
+	var win_glass : StandardMaterial3D = StandardMaterial3D.new()
+	win_glass.albedo_color = Color(0.76, 0.89, 0.92, 0.24)
+	win_glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	win_glass.roughness = 0.06
+	win_glass.metallic_specular = 0.65
+	vip_clinic_ward_material_library["Mat_B20_Glass_WindowPane"] = win_glass
+
+	# Reused repo prop solid hardware sub-materials (zero duplicate textures!)
+	vip_clinic_ward_material_library["Mat_Bucket_Bail_Steel"] = make_solid_standard_material(Color(0.68, 0.70, 0.72, 1.0), 0.86, 0.34)
+	vip_clinic_ward_material_library["Mat_Shovel_Forged_Metal"] = make_solid_standard_material(Color(0.32, 0.34, 0.36, 1.0), 0.82, 0.46)
+	vip_clinic_ward_material_library["Mat_Shovel_Steel_Rivets"] = make_solid_standard_material(Color(0.60, 0.62, 0.64, 1.0), 0.85, 0.36)
+	vip_clinic_ward_material_library["Mat_Wheelbarrow_Frame_Steel"] = make_solid_standard_material(Color(0.24, 0.26, 0.28, 1.0), 0.76, 0.46)
+	vip_clinic_ward_material_library["Mat_Wheelbarrow_Rim_Red"] = make_solid_standard_material(Color(0.66, 0.14, 0.12, 1.0), 0.55, 0.36)
+	vip_clinic_ward_material_library["Mat_Wheelbarrow_Valve_Brass"] = make_solid_standard_material(Color(0.78, 0.60, 0.24, 1.0), 0.88, 0.32)
+	vip_clinic_ward_material_library["Mat_Wheelbarrow_Zinc_Hardware"] = make_solid_standard_material(Color(0.72, 0.74, 0.76, 1.0), 0.85, 0.34)
+
+
+# Instantiate Building #17 (B20 VIP Clinic Ward Under Construction) flush on PL_CLINIC (+0.095m), -32cm skirt seals rear grass!
+func spawn_vip_clinic_ward(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_vip_clinic_ward_scene == null:
+		push_warning("VIP Clinic Ward GLB not loaded: " + VIP_CLINIC_WARD_MODEL_PATH)
+		return
+
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var grounded_ward_y : float = center_terrain_y + 0.095
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var ward_root : Node3D = Node3D.new()
+	ward_root.name = "VIPClinicWard_" + building_id
+	ward_root.position = Vector3(world_x, grounded_ward_y, world_z)
+	ward_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(ward_root)
+
+	var ward_model : Node = cached_vip_clinic_ward_scene.instantiate()
+	ward_root.add_child(ward_model)
+	apply_vip_clinic_ward_materials_recursively(ward_model)
+
+	if Engine.is_editor_hint() == false:
+		attach_vip_clinic_ward_gameplay_collisions(ward_root)
+
+
+func apply_vip_clinic_ward_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			for surface_index in range(mesh_resource.get_surface_count()):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_mat : Material = find_matching_vip_clinic_ward_material(slot_material_name)
+				if matched_mat != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_mat)
+				else:
+					push_warning("B20 VIPClinicWard missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_vip_clinic_ward_materials_recursively(child_node)
+
+
+func find_matching_vip_clinic_ward_material(slot_material_name : String) -> Material:
+	if vip_clinic_ward_material_library.has(slot_material_name):
+		return vip_clinic_ward_material_library[slot_material_name]
+	# Smart Zero-VRAM reuse of approved Construction Yard & Cement Bag PBR materials!
+	if mixer_yard_material_library.has(slot_material_name):
+		return mixer_yard_material_library[slot_material_name]
+	if scrap_yard_material_library.has(slot_material_name):
+		return scrap_yard_material_library[slot_material_name]
+	return null
+
+
+# Walkable 2-story construction site collisions: front stairs, ground veranda, open VIP room, 16-step staircase & 2nd floor deck!
+func attach_vip_clinic_ward_gameplay_collisions(ward_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "VIPClinicWard_StaticCollision"
+	ward_root.add_child(collision_body)
+
+	# 1. Ground Floor RCC Slab (top strictly at local Y = +0.42m!)
+	add_box_collider(collision_body, "B20_GroundSlab_Floor", Vector3(12.10, 0.42, 6.78), Vector3(0.0, 0.21, -0.59))
+
+	# 2. Walkable Front 3-Step Concrete Stairs & Plank Ramp (Godot X=-1.65..+1.65, Z=+2.80..+3.72, rises toward -Z!)
+	add_tilted_ramp_collider(collision_body, "B20_FrontStairs_Ramp", Vector3(3.30, 0.12, 1.12), Vector3(0.0, 0.19, 3.26), -22.5)
+
+	# 3. Walkable 16-Step Raw-Concrete Staircase climbing Ground (Y=0.42) -> 2nd Floor (Y=3.62) at X=+4.85!
+	add_tilted_ramp_collider(collision_body, "B20_Staircase_ToFloor2", Vector3(1.36, 0.14, 4.75), Vector3(4.85, 1.98, -1.80), -42.5)
+
+	# 4. Walkable 2nd-Floor Open RCC Work Deck (with clean stairwell cutout X=+4.08..+5.60, Z=-3.58..-0.05!)
+	add_box_collider(collision_body, "B20_Floor2Slab_MainLeft", Vector3(10.13, 0.22, 6.78), Vector3(-0.985, 3.51, -0.59))
+	add_box_collider(collision_body, "B20_Floor2Slab_RightFront", Vector3(1.97, 0.22, 2.85), Vector3(5.065, 3.51, 1.375))
+	add_box_collider(collision_body, "B20_Floor2Slab_RightRear", Vector3(1.97, 0.22, 0.40), Vector3(5.065, 3.51, -3.78))
+
+	# 5. Ground Floor VIP Room Walls (leaving Center Doorway X=-0.88..+0.88 & Staircase X=+4.05..+5.65 OPEN!)
+	add_box_collider(collision_body, "B20_GF_WallFrontLeft", Vector3(4.80, 3.00, 0.24), Vector3(-3.26, 1.92, 0.35))
+	add_box_collider(collision_body, "B20_GF_WallFrontRight", Vector3(3.18, 3.00, 0.24), Vector3(2.46, 1.92, 0.35))
+	add_box_collider(collision_body, "B20_GF_WallLeft", Vector3(0.24, 3.00, 4.15), Vector3(-5.75, 1.92, -1.70))
+	add_box_collider(collision_body, "B20_GF_WallRight", Vector3(0.24, 3.00, 4.15), Vector3(5.75, 1.92, -1.70))
+	add_box_collider(collision_body, "B20_GF_WallRear", Vector3(11.60, 3.00, 0.24), Vector3(0.0, 1.92, -3.75))
+
+	# 6. 2nd-Floor Stepped Perimeter Red-Brick Infill Walls (keep player safely on 2nd-floor deck!)
+	add_box_collider(collision_body, "B20_F2_WallRear", Vector3(11.50, 1.45, 0.24), Vector3(0.0, 4.35, -3.75))
+	add_box_collider(collision_body, "B20_F2_WallLeft", Vector3(0.24, 1.35, 5.10), Vector3(-5.75, 4.30, -1.10))
+	add_box_collider(collision_body, "B20_F2_WallRight", Vector3(0.24, 1.15, 3.50), Vector3(5.75, 4.20, -1.90))
+	add_box_collider(collision_body, "B20_F2_FrontBalconyLeft", Vector3(3.60, 0.85, 0.24), Vector3(-3.84, 4.05, 2.55))
+
+	# 7. Front Bamboo Scaffolding Towers & Key Site Props (leaving center stairs, indoor room & staircase clear!)
+	add_box_collider(collision_body, "B20_Scaffold_FrontLeft", Vector3(4.25, 5.85, 0.72), Vector3(-4.12, 2.92, 3.04))
+	add_box_collider(collision_body, "B20_Scaffold_FrontRight", Vector3(4.25, 5.85, 0.72), Vector3(4.12, 2.92, 3.04))
+	add_box_collider(collision_body, "B20_TenderBoard_Solid", Vector3(2.38, 2.45, 0.52), Vector3(-5.05, 1.22, 3.86))
+	add_box_collider(collision_body, "B20_DangerBarricade_Solid", Vector3(2.30, 0.98, 0.52), Vector3(4.55, 0.49, 3.76))
+	add_box_collider(collision_body, "B20_BrickStack_Solid", Vector3(1.26, 0.92, 0.96), Vector3(2.35, 0.46, 3.55))
+	add_box_collider(collision_body, "B20_VIP_AC_AndMarble_Left", Vector3(3.65, 0.94, 0.65), Vector3(-3.55, 0.89, 1.48))
+	add_box_collider(collision_body, "B20_Wheelbarrow_Veranda", Vector3(1.45, 0.72, 0.72), Vector3(3.00, 0.78, 1.58))
+	add_box_collider(collision_body, "B20_CementPallet_Indoor", Vector3(1.45, 0.72, 1.22), Vector3(-3.40, 0.78, -1.65))
