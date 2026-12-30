@@ -62,6 +62,17 @@
 #     Diesel Backup Generator (3 Analog Gauges, Finned Alternator/Engine, Exhaust Stack) Inside Padlocked 3D
 #     Diamond Wire-Mesh Cage + Standalone Floodlight, Glowing Caged Bulkhead Lamp & 4-Wall 3D Concertina Razor Wire
 #     + Crisp Weathered Bengali Signboard & Restricted Area Warning Plaque).
+#   - Building #13: B03 VIP Fish Pond Pavilion ("ভিআইপি মৎস্য পুকুর" | 142,096 unique / 151,352 instanced tris |
+#     Open Colonial Exposed 2K Red-Brick & Hardwood Waterfront Pavilion perched directly on W05 VIP Fish Pond
+#     (exact world Y=0.0m, W05_Water=-0.45m) + 6 Wide Monumental Concrete Ghat Steps dipping into mossy waterline
+#     with Sloped Brick Cheek Walls & Twin Forged-Iron Mooring Bollards + Visible Open King-Post Timber Roof Truss,
+#     14 Curved Knee-Braces & Double-Sided 6-Segment Scalloped Weathered Rusty-Galvanized Dutch-Gable Tin Roof
+#     + Standalone Traditional Coal-Tarred Clinker Wooden Dinghy Boat ("নৌকা") w/ Curved Ribs, Dry Bilge Floorboards,
+#     Carved Paddle ("বৈঠা"), Coiled Bow Rope & Draped 3D Bollard Mooring Line + Standalone Lashed Borak Bamboo
+#     Feeding Jetty Dock ("বাঁশের মাচা") w/ Mossy Underwater Pilings + Standalone Colonial Teak Armchair, Tea Table
+#     w/ Brass Tray & Porcelain Tea Service, 3-Seater Settee Bench & 4 GPU-Instanced Terracotta Tropical Planters
+#     + Standalone Openwork Split-Bamboo Fish Traps ("পলো" & "চাই") & Bamboo Cast-Net Drying Rack ("ঝাঁকি জাল")
+#     + Weathered DirectWrite Bengali Fascia Signboard & Left Pillar Warning Plaque).
 
 @tool
 extends Node3D
@@ -117,6 +128,9 @@ const UNION_PARISHAD_PROPS_TEXTURE_FOLDER : String = "res://textures/props/union
 const GOVT_TREASURY_VAULT_MODEL_PATH : String = "res://models/buildings/govt_treasury_vault/govt_treasury_vault.glb"
 const GOVT_TREASURY_VAULT_TEXTURE_FOLDER : String = "res://textures/buildings/govt_treasury_vault/"
 
+const VIP_FISH_POND_PAVILION_MODEL_PATH : String = "res://models/buildings/vip_fish_pond_pavilion/vip_fish_pond_pavilion.glb"
+const VIP_FISH_POND_PAVILION_TEXTURE_FOLDER : String = "res://textures/buildings/vip_fish_pond_pavilion/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -143,6 +157,7 @@ const SCRAP_YARD_PAD_ID : String = "B09"
 const BAMBOO_SHED_PAD_ID : String = "B10"
 const CHAIRMANS_OFFICE_PAD_ID : String = "B01"
 const GOVT_TREASURY_VAULT_PAD_ID : String = "B02"
+const VIP_FISH_POND_PAVILION_PAD_ID : String = "B03"
 
 var cached_terrain_heights : PackedFloat32Array = PackedFloat32Array()
 var homestead_material_library : Dictionary = {}
@@ -157,6 +172,7 @@ var scrap_yard_material_library : Dictionary = {}
 var bamboo_shed_material_library : Dictionary = {}
 var chairmans_office_material_library : Dictionary = {}
 var govt_treasury_vault_material_library : Dictionary = {}
+var vip_fish_pond_pavilion_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -170,6 +186,7 @@ var cached_scrap_yard_scene : PackedScene = null
 var cached_bamboo_shed_scene : PackedScene = null
 var cached_chairmans_office_scene : PackedScene = null
 var cached_govt_treasury_vault_scene : PackedScene = null
+var cached_vip_fish_pond_pavilion_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in both the Godot Editor and live gameplay
@@ -188,6 +205,7 @@ func _ready():
 	build_bamboo_shed_material_library()
 	build_chairmans_office_material_library()
 	build_govt_treasury_vault_material_library()
+	build_vip_fish_pond_pavilion_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -414,6 +432,15 @@ func load_govt_treasury_vault_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+# Safely load a VIP Fish Pond Pavilion (B03) bespoke PBR texture map
+func load_vip_fish_pond_pavilion_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = VIP_FISH_POND_PAVILION_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing vip fish pond pavilion texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -442,6 +469,8 @@ func load_building_model_scenes():
 		cached_chairmans_office_scene = load(CHAIRMANS_OFFICE_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(GOVT_TREASURY_VAULT_MODEL_PATH):
 		cached_govt_treasury_vault_scene = load(GOVT_TREASURY_VAULT_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(VIP_FISH_POND_PAVILION_MODEL_PATH):
+		cached_vip_fish_pond_pavilion_scene = load(VIP_FISH_POND_PAVILION_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -847,6 +876,8 @@ func populate_all_completed_buildings():
 			spawn_chairmans_office(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == GOVT_TREASURY_VAULT_PAD_ID:
 			spawn_govt_treasury_vault(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == VIP_FISH_POND_PAVILION_PAD_ID:
+			spawn_vip_fish_pond_pavilion(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -3957,3 +3988,293 @@ func attach_govt_treasury_vault_gameplay_collisions(vault_root : Node3D):
 
 	# 4. Weathered Green Tin Dutch-Gable Roof Cap
 	add_box_collider(collision_body, "B02_Roof_Cap", Vector3(14.60, 2.00, 8.64), Vector3(0.0, 4.55, 0.0))
+
+
+# Build all 32 calibrated PBR materials for Building #13 (B03 VIP Fish Pond Pavilion - "ভিআইপি মৎস্য পুকুর")
+# Shares 5 heavy 2K Union Parishad masonry/teak/iron texture sets directly with B01 & B02 for zero duplicate VRAM!
+func build_vip_fish_pond_pavilion_material_library():
+	vip_fish_pond_pavilion_material_library.clear()
+
+	var load_b01 : Callable = Callable(self, "load_chairmans_office_texture")
+	var load_b02 : Callable = Callable(self, "load_govt_treasury_vault_texture")
+	var load_b03 : Callable = Callable(self, "load_vip_fish_pond_pavilion_texture")
+
+	# 1-6. Shared Union Parishad 2K Masonry, Coping, Pavilion Timber & Forged Iron (zero VRAM duplication!)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Pavilion_Brick"] = make_b01_pbr_material(
+		load_b01, "b01_civic_brick", 0.0, 1.15, true, 1.30, true, true, Color(0.95, 0.92, 0.89, 1.0)
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Ghat_Concrete"] = make_b01_pbr_material(
+		load_b01, "b01_plinth_concrete", 0.0, 0.92, false, 0.0, false, true
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Coping_Plaster"] = make_b01_pbr_material(
+		load_b01, "b01_weathered_plaster", 0.0, 0.80, false, 0.0, false, true, Color(0.96, 0.95, 0.93, 1.0)
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Pavilion_Timber"] = make_b01_pbr_material(
+		load_b01, "b01_civic_teak_wood", 0.0, 0.95, true, 0.90, false, true, Color(0.84, 0.81, 0.78, 1.0), 0.10, 0.34
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Dark_Truss_Timber"] = make_b01_pbr_material(
+		load_b01, "b01_civic_teak_wood", 0.0, 0.95, false, 0.0, false, true, Color(0.58, 0.56, 0.53, 1.0), 0.08, 0.38
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Forged_Mooring_Iron"] = make_b02_metallic_pbr_material(
+		load_b02, "b02_forged_chain", 0.95, Color(0.96, 0.96, 0.98, 1.0)
+	)
+
+	# 7-9. Damp Mossy Waterline Concrete & Bespoke 2K Weathered Rusty-Galvanized Dutch-Gable Roof Tin
+	vip_fish_pond_pavilion_material_library["Mat_B03_Wet_Ghat_Concrete"] = make_b01_pbr_material(
+		load_b03, "b03_wet_concrete", 0.0, 1.10, false, 0.0, false, true, Color(0.95, 0.96, 0.94, 1.0), 0.18, 0.28
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Rusty_Roof_Tin"] = make_b02_metallic_pbr_material(
+		load_b03, "b03_rusty_roof_tin", 1.05, Color(1.0, 1.0, 1.0, 1.0)
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Roof_Underside"] = make_b02_metallic_pbr_material(
+		load_b03, "b03_roof_under", 0.85, Color(0.92, 0.92, 0.93, 1.0)
+	)
+
+	# 10-14. Standalone Traditional Coal-Tarred Clinker Wooden Dinghy Boat ("নৌকা") & Braided Jute Rope
+	vip_fish_pond_pavilion_material_library["Mat_B03_Dinghy_Wood"] = make_b01_pbr_material(
+		load_b03, "b03_boat_wood", 0.0, 1.05, false, 0.0, false, true, Color(0.98, 0.98, 0.98, 1.0)
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Dinghy_Rib_Timber"] = make_b01_pbr_material(
+		load_b03, "b03_boat_wood", 0.0, 1.00, false, 0.0, false, true, Color(0.76, 0.75, 0.73, 1.0)
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Dinghy_Paddle_Wood"] = make_b01_pbr_material(
+		load_b03, "b03_boat_wood", 0.0, 0.90, false, 0.0, false, true, Color(1.18, 1.11, 0.96, 1.0), 0.18, 0.26
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Dinghy_Tarred_Hull"] = make_b01_pbr_material(
+		load_b03, "b03_boat_tarred_hull", 0.0, 1.05, false, 0.0, false, true, Color(1.0, 1.0, 1.0, 1.0), 0.22, 0.26
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Jute_Rope"] = make_b01_pbr_material(
+		load_b03, "b03_jute_rope", 0.0, 1.25, false, 0.0, false, true, Color(0.98, 0.97, 0.95, 1.0)
+	)
+
+	# 15-17. Standalone Lashed Borak Bamboo Fish-Feeding Jetty Dock ("বাঁশের মাচা")
+	vip_fish_pond_pavilion_material_library["Mat_B03_Aged_Bamboo"] = make_b01_pbr_material(
+		load_b03, "b03_aged_bamboo", 0.0, 1.10, false, 0.0, false, true, Color(1.0, 1.0, 1.0, 1.0)
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Seasoned_Bamboo_Dk"] = make_b01_pbr_material(
+		load_b03, "b03_aged_bamboo", 0.0, 1.05, false, 0.0, false, true, Color(0.80, 0.78, 0.75, 1.0)
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Wet_Pond_Bamboo"] = make_b01_pbr_material(
+		load_b03, "b03_wet_bamboo", 0.0, 1.15, false, 0.0, false, true, Color(0.78, 0.80, 0.74, 1.0), 0.10, 0.28
+	)
+
+	# 18-27. Standalone Colonial Teak Lounge Furniture, Brass Tea Service & Potted Terracotta Tropical Plants
+	vip_fish_pond_pavilion_material_library["Mat_B03_Teak_Furniture"] = make_b01_pbr_material(
+		load_b03, "b03_teak_furniture", 0.0, 0.95, false, 0.0, false, true, Color(1.0, 1.0, 1.0, 1.0), 0.14, 0.28
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Teak_Furniture_Dk"] = make_b01_pbr_material(
+		load_b03, "b03_teak_furniture", 0.0, 0.95, false, 0.0, false, true, Color(0.78, 0.77, 0.74, 1.0), 0.12, 0.30
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Aged_Brass"] = make_b02_metallic_pbr_material(
+		load_b03, "b03_aged_brass", 0.85, Color(1.0, 0.99, 0.96, 1.0)
+	)
+	var porcelain_mat : StandardMaterial3D = make_solid_standard_material(Color(0.86, 0.82, 0.74, 1.0), 0.0, 0.16)
+	porcelain_mat.clearcoat_enabled = true
+	porcelain_mat.clearcoat = 0.75
+	porcelain_mat.clearcoat_roughness = 0.10
+	vip_fish_pond_pavilion_material_library["Mat_B03_Cream_Porcelain"] = porcelain_mat
+
+	var cobalt_mat : StandardMaterial3D = make_solid_standard_material(Color(0.12, 0.22, 0.44, 1.0), 0.0, 0.18)
+	cobalt_mat.clearcoat_enabled = true
+	cobalt_mat.clearcoat = 0.70
+	cobalt_mat.clearcoat_roughness = 0.12
+	vip_fish_pond_pavilion_material_library["Mat_B03_Porcelain_Cobalt"] = cobalt_mat
+
+	var milk_tea_mat : StandardMaterial3D = make_solid_standard_material(Color(0.66, 0.43, 0.22, 1.0), 0.0, 0.14)
+	milk_tea_mat.clearcoat_enabled = true
+	milk_tea_mat.clearcoat = 0.55
+	milk_tea_mat.clearcoat_roughness = 0.10
+	vip_fish_pond_pavilion_material_library["Mat_B03_Milk_Tea"] = milk_tea_mat
+
+	vip_fish_pond_pavilion_material_library["Mat_B03_Terracotta_Pot"] = make_b01_pbr_material(
+		load_b03, "b03_terracotta_pot", 0.0, 1.05, false, 0.0, false, true
+	)
+	var soil_mat : StandardMaterial3D = make_solid_standard_material(Color(0.075, 0.052, 0.034, 1.0), 0.0, 0.96)
+	soil_mat.metallic_specular = 0.12
+	vip_fish_pond_pavilion_material_library["Mat_B03_Potting_Soil"] = soil_mat
+
+	vip_fish_pond_pavilion_material_library["Mat_B03_Tropical_Leaf"] = make_b01_pbr_material(
+		load_b03, "b03_tropical_leaf", 0.0, 1.05, false, 0.0, false, true, Color(1.0, 1.0, 1.0, 1.0), 0.18, 0.28
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Tropical_Leaf_Dk"] = make_b01_pbr_material(
+		load_b03, "b03_tropical_leaf", 0.0, 1.00, false, 0.0, false, true, Color(0.76, 0.78, 0.74, 1.0), 0.15, 0.30
+	)
+
+	# 28-30. Standalone Openwork Split-Bamboo Fish Traps ("পলো" & "চাই") & Alpha-Scissor Cast-Net ("ঝাঁকি জাল")
+	vip_fish_pond_pavilion_material_library["Mat_B03_Split_Cane_Light"] = make_b01_pbr_material(
+		load_b03, "b03_split_cane", 0.0, 1.05, false, 0.0, false, true, Color(1.06, 1.05, 1.02, 1.0)
+	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Dark_Rattan_Bind"] = make_b01_pbr_material(
+		load_b03, "b03_split_cane", 0.0, 1.10, false, 0.0, false, true, Color(0.56, 0.54, 0.50, 1.0)
+	)
+	var fishnet_mat : StandardMaterial3D = StandardMaterial3D.new()
+	fishnet_mat.albedo_texture = load_b03.call("b03_fishnet_albedo.png")
+	fishnet_mat.albedo_color = Color(1.02, 1.01, 0.99, 1.0)
+	fishnet_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	fishnet_mat.alpha_scissor_threshold = 0.36
+	fishnet_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	fishnet_mat.metallic = 0.0
+	fishnet_mat.roughness = 1.0
+	fishnet_mat.roughness_texture = load_b03.call("b03_fishnet_roughness.png")
+	fishnet_mat.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+	fishnet_mat.normal_enabled = true
+	fishnet_mat.normal_texture = load_b03.call("b03_fishnet_normal.png")
+	fishnet_mat.normal_scale = 1.20
+	fishnet_mat.texture_repeat = true
+	vip_fish_pond_pavilion_material_library["Mat_B03_Fish_Net_Mesh"] = fishnet_mat
+
+	# 31-32. Weathered DirectWrite Bengali Fascia Signboard & Front-Left Brick Pillar Warning Plaque
+	var b03_main_sign_mat : StandardMaterial3D = StandardMaterial3D.new()
+	b03_main_sign_mat.albedo_texture = load_b03.call("b03_sign_main_albedo.png")
+	b03_main_sign_mat.metallic = 0.08
+	b03_main_sign_mat.roughness = 1.0
+	b03_main_sign_mat.roughness_texture = load_b03.call("b03_sign_main_roughness.png")
+	b03_main_sign_mat.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+	b03_main_sign_mat.normal_enabled = true
+	b03_main_sign_mat.normal_texture = load_b03.call("b03_sign_main_normal.png")
+	b03_main_sign_mat.normal_scale = 0.80
+	b03_main_sign_mat.texture_repeat = false
+	vip_fish_pond_pavilion_material_library["Mat_B03_Sign_Main_VIP_Pond"] = b03_main_sign_mat
+
+	var b03_plaque_mat : StandardMaterial3D = StandardMaterial3D.new()
+	b03_plaque_mat.albedo_texture = load_b03.call("b03_sign_plaque_albedo.png")
+	b03_plaque_mat.metallic = 0.08
+	b03_plaque_mat.roughness = 1.0
+	b03_plaque_mat.roughness_texture = load_b03.call("b03_sign_plaque_roughness.png")
+	b03_plaque_mat.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+	b03_plaque_mat.normal_enabled = true
+	b03_plaque_mat.normal_texture = load_b03.call("b03_sign_plaque_normal.png")
+	b03_plaque_mat.normal_scale = 0.80
+	b03_plaque_mat.texture_repeat = false
+	vip_fish_pond_pavilion_material_library["Mat_B03_Sign_Plaque_NoFishing"] = b03_plaque_mat
+
+
+# Instantiate Building #13 (B03 VIP Fish Pond Pavilion) perched at exact world Y=0.0m overlooking W05_Water (-0.45m)!
+func spawn_vip_fish_pond_pavilion(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_vip_fish_pond_pavilion_scene == null:
+		push_warning("VIP Fish Pond Pavilion GLB not loaded: " + VIP_FISH_POND_PAVILION_MODEL_PATH)
+		return
+
+	# B03 local Y is calibrated 1:1 to exact Godot World Y (0.000m)!
+	# PL_UNION courtyard sits at +0.095m, pavilion deck at +0.668m, W05_Water at -0.450m, pond bed at -1.30m!
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var pavilion_root : Node3D = Node3D.new()
+	pavilion_root.name = "VIPFishPondPavilion_" + building_id
+	pavilion_root.position = Vector3(world_x, 0.0, world_z)
+	pavilion_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(pavilion_root)
+
+	var pavilion_model : Node = cached_vip_fish_pond_pavilion_scene.instantiate()
+	pavilion_root.add_child(pavilion_model)
+	apply_vip_fish_pond_pavilion_materials_recursively(pavilion_model)
+
+	# Subtle warm under-truss pavilion lantern glow warming the teak lounge & open timber carpentry!
+	var pavilion_lamp : OmniLight3D = OmniLight3D.new()
+	pavilion_lamp.name = "B03_Pavilion_WarmTrussLight"
+	pavilion_lamp.position = Vector3(0.0, 3.05, 3.05)
+	pavilion_lamp.light_color = Color(1.0, 0.84, 0.56, 1.0)
+	pavilion_lamp.light_energy = 1.15
+	pavilion_lamp.omni_range = 6.8
+	pavilion_lamp.omni_attenuation = 1.45
+	pavilion_lamp.shadow_enabled = false
+	pavilion_root.add_child(pavilion_lamp)
+
+	if Engine.is_editor_hint() == false:
+		attach_vip_fish_pond_pavilion_gameplay_collisions(pavilion_root)
+
+
+# Assign all 32 canonical Mat_B03_* PBR materials recursively across all 24 meshes
+func apply_vip_fish_pond_pavilion_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_vip_fish_pond_pavilion_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+				else:
+					push_warning("B03 VIPFishPondPavilion missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_vip_fish_pond_pavilion_materials_recursively(child_node)
+
+
+func find_matching_vip_fish_pond_pavilion_material(slot_material_name : String) -> Material:
+	if vip_fish_pond_pavilion_material_library.has(slot_material_name):
+		return vip_fish_pond_pavilion_material_library[slot_material_name]
+
+	for known_material_name in vip_fish_pond_pavilion_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return vip_fish_pond_pavilion_material_library[known_material_name]
+
+	return null
+
+
+# Add walkable rear stairs, pavilion deck, balustrades, ghat stairs dipping into pond, embankment curbs,
+# bamboo jetty deck, moored wooden dinghy & left-bank fishing gear collisions for B03 VIP Fish Pond Pavilion!
+# Blender (X, Y, Z) -> Godot (X, Z, -Y)
+func attach_vip_fish_pond_pavilion_gameplay_collisions(pavilion_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "VIPFishPondPavilionStaticCollision"
+	pavilion_root.add_child(collision_body)
+
+	# 1. Walkable Raised Concrete Pavilion Deck Slab (X=-3.56..+3.56, Godot Z=+0.70..+5.40, top Y=+0.668m!)
+	add_box_collider(collision_body, "B03_Pavilion_Deck_Slab", Vector3(7.12, 1.02, 4.70), Vector3(0.0, 0.158, 3.05))
+
+	# 2. Walkable Rear 3-Step Entry Ramp from PL_UNION Plaza (Godot Z=-0.05..+0.80, X=-1.06..+1.06)
+	add_tilted_ramp_collider(collision_body, "B03_Rear_Plaza_Steps_Ramp", Vector3(2.12, 0.16, 1.05), Vector3(0.0, 0.34, 0.35), -33.0)
+
+	# 3. Walkable Monumental 6-Step Waterfront Ghat Stairs descending straight into W05_Water!
+	#    Spans Godot Z=+5.35..+7.87 (2.52m run), Y=+0.66 -> -0.66 (1.32m drop -> slope 27.6 deg!)
+	add_tilted_ramp_collider(collision_body, "B03_Ghat_Water_Steps_Ramp", Vector3(4.68, 0.18, 2.86), Vector3(0.0, -0.06, 6.61), +27.6)
+
+	# 4. Twin Stepped Brick Ghat Cheek Walls & Waterfront Mooring Bollards (X=±2.60, Godot Z=+5.18..+7.78)
+	add_box_collider(collision_body, "B03_Ghat_Cheek_Left", Vector3(0.56, 1.60, 2.60), Vector3(-2.60, 0.44, 6.48))
+	add_box_collider(collision_body, "B03_Ghat_Cheek_Right", Vector3(0.56, 1.60, 2.60), Vector3(+2.60, 0.44, 6.48))
+
+	# 5. Flanking Brick Pond Embankment Retaining Curbs (Left X=-7.44..-2.84, Right X=+2.84..+8.04, Godot Z=+6.02)
+	add_box_collider(collision_body, "B03_Pond_Curb_Left", Vector3(4.60, 1.80, 0.48), Vector3(-5.14, -0.40, 6.02))
+	add_box_collider(collision_body, "B03_Pond_Curb_Right", Vector3(5.20, 1.80, 0.48), Vector3(+5.44, -0.40, 6.02))
+
+	# 6. Four Corner Brick Columns + Front Center & Rear Entry Hardwood Posts
+	for col_pt in [Vector2(-3.22, 5.08), Vector2(+3.22, 5.08), Vector2(-3.22, 1.02), Vector2(+3.22, 1.02)]:
+		add_box_collider(collision_body, "B03_CornerPillar_" + str(int(col_pt.x * 10)) + "_" + str(int(col_pt.y * 10)), Vector3(0.46, 2.60, 0.46), Vector3(col_pt.x, 1.96, col_pt.y))
+	add_box_collider(collision_body, "B03_FrontCenterPost", Vector3(0.18, 2.60, 0.18), Vector3(0.0, 1.96, 5.08))
+	add_box_collider(collision_body, "B03_RearPost_Left", Vector3(0.18, 2.60, 0.18), Vector3(-1.14, 1.96, 1.02))
+	add_box_collider(collision_body, "B03_RearPost_Right", Vector3(0.18, 2.60, 0.18), Vector3(+1.14, 1.96, 1.02))
+
+	# 7. Colonial Hardwood Balustrade Railings (Left, Right, Rear-Left & Rear-Right; Front & Rear Center OPEN!)
+	add_box_collider(collision_body, "B03_Rail_Left", Vector3(0.14, 0.90, 3.64), Vector3(-3.22, 1.12, 3.05))
+	add_box_collider(collision_body, "B03_Rail_Right", Vector3(0.14, 0.90, 3.64), Vector3(+3.22, 1.12, 3.05))
+	add_box_collider(collision_body, "B03_Rail_RearLeft", Vector3(1.80, 0.90, 0.14), Vector3(-2.11, 1.12, 1.02))
+	add_box_collider(collision_body, "B03_Rail_RearRight", Vector3(1.80, 0.90, 0.14), Vector3(+2.11, 1.12, 1.02))
+
+	# 8. Pavilion Interior Teak Lounge Furniture Colliders (keeping walkways clean!)
+	add_box_collider(collision_body, "B03_Furn_Armchair_Table", Vector3(1.65, 0.85, 1.45), Vector3(-1.90, 1.09, 3.12))
+	add_box_collider(collision_body, "B03_Furn_Settee_Bench", Vector3(1.75, 0.90, 0.95), Vector3(+1.82, 1.12, 2.58))
+
+	# 9. Walkable Lashed Bamboo Fish-Feeding Jetty Dock (X=+3.10..+5.60, Godot Z=+6.02..+8.60, deck top Y=-0.165m!)
+	add_box_collider(collision_body, "B03_Bamboo_Jetty_Deck", Vector3(2.50, 0.22, 2.58), Vector3(+4.35, -0.27, 7.32))
+	add_box_collider(collision_body, "B03_Bamboo_Jetty_PostL", Vector3(0.14, 1.10, 0.14), Vector3(+3.29, 0.15, 8.46))
+	add_box_collider(collision_body, "B03_Bamboo_Jetty_PostR", Vector3(0.14, 1.10, 0.14), Vector3(+5.41, 0.15, 8.46))
+
+	# 10. Floating Traditional Wooden Dinghy Boat & Left-Bank Fishing Gear Vignette
+	add_box_collider(collision_body, "B03_Dinghy_Boat_Hull", Vector3(3.40, 0.65, 1.25), Vector3(-1.15, -0.18, 10.55))
+	add_box_collider(collision_body, "B03_LeftBank_FishTraps", Vector3(2.15, 0.92, 2.10), Vector3(-4.95, 0.55, 4.25))
+
+	# 11. Dutch-Gable Rusty Tin Roof Canopy
+	add_box_collider(collision_body, "B03_Roof_Canopy", Vector3(8.40, 1.95, 5.95), Vector3(0.0, 4.02, 3.05))
