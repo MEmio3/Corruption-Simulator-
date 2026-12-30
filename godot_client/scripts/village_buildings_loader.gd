@@ -82,6 +82,14 @@
 #     Corrugated Heritage-Green Tin Gable Roof + Standalone Hexagonal Colonial Pier & Bracket Lanterns, Engraved
 #     Black-Granite Foundation Plaque & Fluted Terracotta Floral Urns + Standalone Draped Marigold & Mango-Leaf
 #     Welcome Toran Garland & Octagonal Stepped-Brick Ceremonial Civic Flagpole Plinth. Completes 100% of Union Parishad!).
+#   - Building #15: B18 Union Health Clinic Main Building ("গ্রাম ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র" | 20,719 unique /
+#     36,721 instanced faces | L-Shaped Bangladeshi Rural Govt Health Center matching exact l_clinic footprint on PL_CLINIC
+#     + Sun-Bleached Mint-Cream Plaster & Seafoam-Teal Hospital Dado + Walkable Terrazzo L-Veranda, Front 3-Step Stairs,
+#     East Dispensary Stairs & Gentle 7-Deg Concrete Wheelchair Ramp w/ Teal Steel Handrails + Molded uPVC Plastic Hospital
+#     Doors & 11 Outward-Opening Ward Windows + Spider-Man 3D Interior Mapping Parallax Shader (clinic_interior_mapping.gdshader)
+#     projecting a full stocked Pharmacy Backroom & Hospital Ward Room onto single 2-triangle quads! + Standalone 16-Spoke
+#     Chrome Hospital Wheelchair, Sal-Wood Waiting Benches, Satirical Doctor Duty Roster, Twin Ribbed Blue Rooftop Water
+#     Tanks w/ uPVC Plumbing Manifold, Galvanized Roof Ladder & Forecourt Emergency Directional Signpost).
 
 @tool
 extends Node3D
@@ -143,6 +151,10 @@ const VIP_FISH_POND_PAVILION_TEXTURE_FOLDER : String = "res://textures/buildings
 const WELCOME_GATE_ARCH_MODEL_PATH : String = "res://models/buildings/welcome_gate_arch/welcome_gate_arch.glb"
 const WELCOME_GATE_ARCH_TEXTURE_FOLDER : String = "res://textures/buildings/welcome_gate_arch/"
 
+const HEALTH_CLINIC_MAIN_MODEL_PATH : String = "res://models/buildings/health_clinic_main/health_clinic_main.glb"
+const HEALTH_CLINIC_MAIN_TEXTURE_FOLDER : String = "res://textures/buildings/health_clinic_main/"
+const CLINIC_INTERIOR_MAPPING_SHADER_PATH : String = "res://shaders/clinic_interior_mapping.gdshader"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -171,6 +183,7 @@ const CHAIRMANS_OFFICE_PAD_ID : String = "B01"
 const GOVT_TREASURY_VAULT_PAD_ID : String = "B02"
 const VIP_FISH_POND_PAVILION_PAD_ID : String = "B03"
 const WELCOME_GATE_ARCH_PAD_ID : String = "B04"
+const HEALTH_CLINIC_MAIN_PAD_ID : String = "B18"
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -196,6 +209,7 @@ var chairmans_office_material_library : Dictionary = {}
 var govt_treasury_vault_material_library : Dictionary = {}
 var vip_fish_pond_pavilion_material_library : Dictionary = {}
 var welcome_gate_arch_material_library : Dictionary = {}
+var health_clinic_main_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -211,6 +225,7 @@ var cached_chairmans_office_scene : PackedScene = null
 var cached_govt_treasury_vault_scene : PackedScene = null
 var cached_vip_fish_pond_pavilion_scene : PackedScene = null
 var cached_welcome_gate_arch_scene : PackedScene = null
+var cached_health_clinic_main_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -238,6 +253,7 @@ func rebuild_all_buildings():
 	build_govt_treasury_vault_material_library()
 	build_vip_fish_pond_pavilion_material_library()
 	build_welcome_gate_arch_material_library()
+	build_health_clinic_main_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -481,6 +497,14 @@ func load_welcome_gate_arch_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+func load_health_clinic_main_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = HEALTH_CLINIC_MAIN_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing health clinic main texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -513,6 +537,8 @@ func load_building_model_scenes():
 		cached_vip_fish_pond_pavilion_scene = load(VIP_FISH_POND_PAVILION_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(WELCOME_GATE_ARCH_MODEL_PATH):
 		cached_welcome_gate_arch_scene = load(WELCOME_GATE_ARCH_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(HEALTH_CLINIC_MAIN_MODEL_PATH):
+		cached_health_clinic_main_scene = load(HEALTH_CLINIC_MAIN_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -922,6 +948,8 @@ func populate_all_completed_buildings():
 			spawn_vip_fish_pond_pavilion(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == WELCOME_GATE_ARCH_PAD_ID:
 			spawn_welcome_gate_arch(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == HEALTH_CLINIC_MAIN_PAD_ID:
+			spawn_health_clinic_main(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -4573,3 +4601,303 @@ func attach_welcome_gate_arch_gameplay_collisions(gate_root : Node3D):
 	# 7. Twin Front Terracotta Floral Urns on Sandstone Pedestals (Godot X=±3.25, Z=+1.16)
 	add_box_collider(collision_body, "B04_FloralUrn_Left", Vector3(0.58, 1.05, 0.58), Vector3(-3.25, 0.52, 1.16))
 	add_box_collider(collision_body, "B04_FloralUrn_Right", Vector3(0.58, 1.05, 0.58), Vector3(+3.25, 0.52, 1.16))
+
+
+# ==============================================================================
+# BUILDING #15: B18 UNION HEALTH CLINIC MAIN BUILDING (L-SHAPED)
+#               ("গ্রাম ইউনিয়ন স্বাস্থ্য ও পরিবার কল্যাণ কেন্দ্র")
+# ==============================================================================
+
+# Helper to build a Spider-Man style 3D Interior Mapping ShaderMaterial for inaccessible clinic rooms!
+func make_b18_interior_mapping_material(
+	room_texture : Texture2D,
+	virtual_depth : float,
+	brightness : float,
+	emission_glow : float,
+	glass_reflection : float
+) -> Material:
+	if ResourceLoader.exists(CLINIC_INTERIOR_MAPPING_SHADER_PATH) and room_texture != null:
+		var interior_mat : ShaderMaterial = ShaderMaterial.new()
+		interior_mat.shader = load(CLINIC_INTERIOR_MAPPING_SHADER_PATH) as Shader
+		interior_mat.set_shader_parameter("interior_room_texture", room_texture)
+		interior_mat.set_shader_parameter("room_depth", virtual_depth)
+		interior_mat.set_shader_parameter("interior_brightness", brightness)
+		interior_mat.set_shader_parameter("interior_emission", emission_glow)
+		interior_mat.set_shader_parameter("glass_reflection_strength", glass_reflection)
+		return interior_mat
+
+	# Clean fallback if shader file is unavailable
+	var fallback_mat : StandardMaterial3D = StandardMaterial3D.new()
+	fallback_mat.albedo_texture = room_texture
+	fallback_mat.roughness = 0.25
+	return fallback_mat
+
+
+# Build all 30 calibrated PBR & Spider-Man Interior Mapping materials for Building #15 (B18 Union Health Clinic)
+func build_health_clinic_main_material_library():
+	health_clinic_main_material_library.clear()
+
+	var load_b01 : Callable = Callable(self, "load_chairmans_office_texture")
+	var load_b18 : Callable = Callable(self, "load_health_clinic_main_texture")
+
+	# 1-5. Fresh Bangladeshi Govt Hospital Plaster, Seafoam-Teal Dado, Terrazzo Veranda Floor & Concrete
+	health_clinic_main_material_library["Mat_B18_Clinic_MintPlaster"] = make_b01_pbr_material(
+		load_b18, "b18_mint_plaster", 0.0, 0.95, false, 0.0, false, true
+	)
+	health_clinic_main_material_library["Mat_B18_Clinic_WhiteTrim"] = make_b01_pbr_material(
+		load_b18, "b18_mint_plaster", 0.0, 0.70, false, 0.0, false, true, Color(1.08, 1.07, 1.06, 1.0)
+	)
+	health_clinic_main_material_library["Mat_B18_Clinic_TealDado"] = make_b01_pbr_material(
+		load_b18, "b18_teal_dado", 0.0, 0.95, false, 0.0, false, true
+	)
+	health_clinic_main_material_library["Mat_B18_Veranda_Terrazzo"] = make_b01_pbr_material(
+		load_b18, "b18_terrazzo_floor", 0.0, 0.90, false, 0.0, false, true, Color(1.0, 1.0, 1.0, 1.0), 0.22, 0.26
+	)
+	health_clinic_main_material_library["Mat_B18_Clinic_Concrete"] = make_b01_pbr_material(
+		load_b18, "b18_clinic_concrete", 0.0, 1.10, false, 0.0, false, true
+	)
+
+	# 6-10. Molded Satin uPVC Plastic Doors/Windows, Sal-Wood Bench Slats, Ribbed Blue Water Tanks & Brick Cradle
+	health_clinic_main_material_library["Mat_B18_Door_TealPlastic"] = make_b01_pbr_material(
+		load_b18, "b18_upvc_plastic", 0.0, 0.75, false, 0.0, false, true, Color(0.145, 0.495, 0.525, 1.0), 0.38, 0.18
+	)
+	health_clinic_main_material_library["Mat_B18_uPVC_WhiteFrame"] = make_b01_pbr_material(
+		load_b18, "b18_upvc_plastic", 0.0, 0.65, false, 0.0, false, true, Color(0.98, 0.99, 0.98, 1.0), 0.42, 0.16
+	)
+	health_clinic_main_material_library["Mat_B18_Bench_SalWood"] = make_b01_pbr_material(
+		load_b18, "b18_bench_wood", 0.0, 0.90, false, 0.0, false, true, Color(1.0, 1.0, 1.0, 1.0), 0.18, 0.28
+	)
+	health_clinic_main_material_library["Mat_B18_WaterTank_BluePoly"] = make_b01_pbr_material(
+		load_b18, "b18_water_tank_blue", 0.0, 0.75, false, 0.0, false, true, Color(1.0, 1.0, 1.0, 1.0), 0.30, 0.22
+	)
+	health_clinic_main_material_library["Mat_B18_Rooftop_BrickCradle"] = make_b01_pbr_material(
+		load_b01, "b01_civic_brick", 0.0, 1.10, false, 0.0, false, true, Color(0.92, 0.90, 0.88, 1.0)
+	)
+
+	# 11-12. SPIDER-MAN 3D INTERIOR MAPPING SHADERS (2-triangle virtual 3D Pharmacy & Hospital Ward Rooms!)
+	health_clinic_main_material_library["Mat_B18_Dispensary_InteriorParallax"] = make_b18_interior_mapping_material(
+		load_b18.call("b18_interior_pharmacy_albedo.png"), 0.85, 0.96, 0.32, 0.04
+	)
+	health_clinic_main_material_library["Mat_B18_Ward_InteriorParallax"] = make_b18_interior_mapping_material(
+		load_b18.call("b18_interior_ward_albedo.png"), 1.25, 0.92, 0.28, 0.26
+	)
+
+	# 13-17. 5 Crisp DirectWrite Bengali Clinic Signboards, Emergency Transom, Roster Board & Forecourt Signpost
+	health_clinic_main_material_library["Mat_B18_Sign_MainClinic"] = make_b01_pbr_material(
+		load_b18, "b18_sign_main", 0.04, 0.65, false, 0.0, false, false
+	)
+	health_clinic_main_material_library["Mat_B18_Sign_Emergency"] = make_b01_pbr_material(
+		load_b18, "b18_sign_emergency", 0.04, 0.60, false, 0.0, false, false
+	)
+	health_clinic_main_material_library["Mat_B18_Sign_Dispensary"] = make_b01_pbr_material(
+		load_b18, "b18_sign_dispensary", 0.04, 0.65, false, 0.0, false, false
+	)
+	health_clinic_main_material_library["Mat_B18_Doctor_RosterBoard"] = make_b01_pbr_material(
+		load_b18, "b18_doctor_roster", 0.02, 0.55, false, 0.0, false, false
+	)
+	var signpost_mat : StandardMaterial3D = make_b01_pbr_material(
+		load_b18, "b18_signpost", 0.04, 0.60, false, 0.0, false, false
+	)
+	signpost_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	health_clinic_main_material_library["Mat_B18_Forecourt_Signpost"] = signpost_mat
+
+	# 18-30. Hospital Chrome, Painted Steel, Galvanized Ladder, PVC Pipes, Wheelchair Vinyl, Glass & Tube Lights
+	health_clinic_main_material_library["Mat_B18_Hospital_StainlessChrome"] = make_solid_standard_material(
+		Color(0.82, 0.85, 0.87, 1.0), 0.92, 0.22
+	)
+	var teal_steel : StandardMaterial3D = make_solid_standard_material(Color(0.12, 0.39, 0.42, 1.0), 0.45, 0.38)
+	teal_steel.clearcoat_enabled = true
+	teal_steel.clearcoat = 0.22
+	health_clinic_main_material_library["Mat_B18_Painted_TealSteel"] = teal_steel
+
+	var white_steel : StandardMaterial3D = make_solid_standard_material(Color(0.88, 0.91, 0.90, 1.0), 0.35, 0.34)
+	white_steel.clearcoat_enabled = true
+	white_steel.clearcoat = 0.28
+	health_clinic_main_material_library["Mat_B18_Hospital_WhiteEnamelSteel"] = white_steel
+
+	health_clinic_main_material_library["Mat_B18_Galvanized_LadderSteel"] = make_solid_standard_material(
+		Color(0.64, 0.67, 0.69, 1.0), 0.82, 0.42
+	)
+	var pvc_mat : StandardMaterial3D = make_solid_standard_material(Color(0.85, 0.86, 0.84, 1.0), 0.0, 0.34)
+	pvc_mat.clearcoat_enabled = true
+	pvc_mat.clearcoat = 0.25
+	health_clinic_main_material_library["Mat_B18_White_PVC_Pipe"] = pvc_mat
+
+	health_clinic_main_material_library["Mat_B18_Brass_Hardware"] = make_solid_standard_material(
+		Color(0.78, 0.60, 0.24, 1.0), 0.88, 0.32
+	)
+	health_clinic_main_material_library["Mat_B18_Black_RubberTire"] = make_solid_standard_material(
+		Color(0.06, 0.06, 0.065, 1.0), 0.0, 0.86
+	)
+	health_clinic_main_material_library["Mat_B18_Wheelchair_TealVinyl"] = make_solid_standard_material(
+		Color(0.08, 0.24, 0.28, 1.0), 0.0, 0.48
+	)
+	health_clinic_main_material_library["Mat_B18_Medical_CrimsonRed"] = make_solid_standard_material(
+		Color(0.72, 0.09, 0.11, 1.0), 0.05, 0.38
+	)
+	health_clinic_main_material_library["Mat_B18_Ward_InteriorShadow"] = make_solid_standard_material(
+		Color(0.14, 0.22, 0.23, 1.0), 0.0, 0.88
+	)
+	var gran_mat : StandardMaterial3D = make_solid_standard_material(Color(0.16, 0.19, 0.20, 1.0), 0.05, 0.22)
+	gran_mat.clearcoat_enabled = true
+	gran_mat.clearcoat = 0.55
+	health_clinic_main_material_library["Mat_B18_Dispensary_GraniteCounter"] = gran_mat
+
+	var clear_glass : StandardMaterial3D = StandardMaterial3D.new()
+	clear_glass.albedo_color = Color(0.86, 0.94, 0.95, 0.16)
+	clear_glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	clear_glass.roughness = 0.06
+	clear_glass.metallic_specular = 0.65
+	health_clinic_main_material_library["Mat_B18_Hospital_ClearGlass"] = clear_glass
+
+	var tube_mat : StandardMaterial3D = StandardMaterial3D.new()
+	tube_mat.albedo_color = Color(0.96, 0.99, 1.0, 1.0)
+	tube_mat.roughness = 0.18
+	tube_mat.emission_enabled = true
+	tube_mat.emission = Color(0.90, 0.98, 1.0, 1.0)
+	tube_mat.emission_energy_multiplier = 3.8
+	health_clinic_main_material_library["Mat_B18_Veranda_TubeLightGlow"] = tube_mat
+
+
+# Instantiate Building #15 (B18 L-Shaped Union Health Clinic) flush on PL_CLINIC Forecourt (+0.095m)!
+func spawn_health_clinic_main(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_health_clinic_main_scene == null:
+		push_warning("Health Clinic Main GLB not loaded: " + HEALTH_CLINIC_MAIN_MODEL_PATH)
+		return
+
+	# Ground local Y=0.000 strictly flush on PL_CLINIC concrete forecourt (+0.095m), buried -32cm skirt seals outer grass!
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var grounded_clinic_y : float = center_terrain_y + 0.095
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var clinic_root : Node3D = Node3D.new()
+	clinic_root.name = "HealthClinicMain_" + building_id
+	clinic_root.position = Vector3(world_x, grounded_clinic_y, world_z)
+	clinic_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(clinic_root)
+
+	var clinic_model : Node = cached_health_clinic_main_scene.instantiate()
+	clinic_root.add_child(clinic_model)
+	apply_health_clinic_main_materials_recursively(clinic_model)
+
+	# 2 Soft cool-white fluorescent veranda OmniLight3Ds (shadow_enabled=false for crisp low-end GPU FPS!)
+	for light_spec in [
+		["B18_VerandaLight_MainEntry", Vector3(-3.70, 3.65, -1.72)],
+		["B18_VerandaLight_Dispensary", Vector3(4.72, 3.65, 5.20)],
+	]:
+		var tube_omni : OmniLight3D = OmniLight3D.new()
+		tube_omni.name = light_spec[0]
+		tube_omni.position = light_spec[1]
+		tube_omni.light_color = Color(0.90, 0.97, 1.0, 1.0)
+		tube_omni.light_energy = 1.10
+		tube_omni.omni_range = 7.5
+		tube_omni.omni_attenuation = 1.45
+		tube_omni.shadow_enabled = false
+		clinic_root.add_child(tube_omni)
+
+	if Engine.is_editor_hint() == false:
+		attach_health_clinic_main_gameplay_collisions(clinic_root)
+
+
+# Apply all 30 Mat_B18_* PBR & Spider-Man Interior Mapping materials cleanly across all 135 clinic meshes
+func apply_health_clinic_main_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_health_clinic_main_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+				else:
+					push_warning("B18 HealthClinicMain missing material override for slot: " + slot_material_name)
+			if mesh_instance.name.contains("GlassPanes") or mesh_instance.name.contains("FrostedGlass"):
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			else:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_health_clinic_main_materials_recursively(child_node)
+
+
+func find_matching_health_clinic_main_material(slot_material_name : String) -> Material:
+	if health_clinic_main_material_library.has(slot_material_name):
+		return health_clinic_main_material_library[slot_material_name]
+
+	for known_material_name in health_clinic_main_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return health_clinic_main_material_library[known_material_name]
+
+	return null
+
+
+# Add walkable L-veranda floor, front stairs, wheelchair ramp, east dispensary stairs, parapet railings & solid walls!
+# Coordinate map: Blender (X, Y, Z) -> Godot (X, Z, -Y)
+func attach_health_clinic_main_gameplay_collisions(clinic_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "HealthClinicMainStaticCollision"
+	clinic_root.add_child(collision_body)
+
+	# 1. Walkable L-Shaped Terrazzo Veranda Floor Slabs (top strictly Y=+0.52m!)
+	add_box_collider(collision_body, "B18_VerandaFloor_MainNW", Vector3(16.70, 0.52, 2.24), Vector3(-2.60, 0.26, -1.635))
+	add_box_collider(collision_body, "B18_VerandaFloor_EastWing", Vector3(2.24, 0.52, 10.06), Vector3(4.635, 0.26, 4.425))
+
+	# 2. Walkable Front 3-Step Entrance Stairs Ramp (Godot X=-3.70, Z=-0.52..+0.52, rising toward -Z!)
+	add_tilted_ramp_collider(collision_body, "B18_FrontStairs_Ramp", Vector3(3.44, 0.14, 1.18), Vector3(-3.70, 0.22, 0.0), -26.5)
+
+	# 3. Walkable Concrete Wheelchair Ramp & Top Landing (Godot X=-10.95..-5.75, Z=+0.05!)
+	add_box_collider(collision_body, "B18_Wheelchair_Landing", Vector3(1.12, 0.52, 1.14), Vector3(-10.40, 0.26, 0.05))
+	var wc_ramp_shape : CollisionShape3D = CollisionShape3D.new()
+	wc_ramp_shape.name = "B18_Wheelchair_SlopeRamp"
+	var wc_ramp_box : BoxShape3D = BoxShape3D.new()
+	wc_ramp_box.size = Vector3(4.20, 0.14, 1.14)
+	wc_ramp_shape.shape = wc_ramp_box
+	wc_ramp_shape.position = Vector3(-7.80, 0.21, 0.05)
+	wc_ramp_shape.rotation = Vector3(0.0, 0.0, deg_to_rad(-7.2))
+	collision_body.add_child(wc_ramp_shape)
+	# Wheelchair ramp outer teal steel safety railing
+	add_box_collider(collision_body, "B18_Wheelchair_OuterRail", Vector3(5.10, 1.25, 0.14), Vector3(-8.35, 0.65, 0.56))
+
+	# 4. Walkable East Dispensary 3-Step Entry Stairs Ramp (Godot X=+2.46..+3.50, Z=+5.20, rising toward +X!)
+	var east_ramp_shape : CollisionShape3D = CollisionShape3D.new()
+	east_ramp_shape.name = "B18_EastDispensaryStairs_Ramp"
+	var east_ramp_box : BoxShape3D = BoxShape3D.new()
+	east_ramp_box.size = Vector3(1.18, 0.14, 2.74)
+	east_ramp_shape.shape = east_ramp_box
+	east_ramp_shape.position = Vector3(2.98, 0.22, 5.20)
+	east_ramp_shape.rotation = Vector3(0.0, 0.0, deg_to_rad(+26.5))
+	collision_body.add_child(east_ramp_shape)
+
+	# 5. Solid Enclosed L-Shaped Clinic Building Core Walls (Main NW Wing + Forward East Wing)
+	add_box_collider(collision_body, "B18_ClinicCore_MainNW", Vector3(21.84, 5.20, 4.72), Vector3(0.0, 2.60, -5.05))
+	add_box_collider(collision_body, "B18_ClinicCore_EastWing", Vector3(5.22, 5.20, 12.22), Vector3(8.30, 2.60, 3.29))
+
+	# 6. Closed Veranda Breeze-Block Railings (leaving stairs & wheelchair landing 100% OPEN to walk onto!)
+	add_box_collider(collision_body, "B18_Rail_FrontWestMid", Vector3(2.50, 0.85, 0.22), Vector3(-6.95, 0.94, -0.72))
+	add_box_collider(collision_body, "B18_Rail_FrontEast", Vector3(5.35, 0.85, 0.22), Vector3(0.95, 0.94, -0.72))
+	add_box_collider(collision_body, "B18_Rail_EastNorth", Vector3(0.22, 0.85, 4.10), Vector3(3.72, 0.94, 1.50))
+	add_box_collider(collision_body, "B18_Rail_EastSouth", Vector3(0.22, 0.85, 2.45), Vector3(3.72, 0.94, 8.00))
+	add_box_collider(collision_body, "B18_Rail_WestEnd", Vector3(0.22, 0.85, 2.00), Vector3(-10.76, 0.94, -1.78))
+	add_box_collider(collision_body, "B18_Rail_SouthEnd", Vector3(2.00, 0.85, 0.22), Vector3(4.78, 0.94, 9.26))
+
+	# 7. Veranda Waiting Benches, Parked Hospital Wheelchair & Forecourt Directional Signpost
+	add_box_collider(collision_body, "B18_Bench_MainEast", Vector3(2.04, 0.84, 0.62), Vector3(0.65, 0.94, -2.24))
+	add_box_collider(collision_body, "B18_Bench_MainWest", Vector3(2.04, 0.84, 0.62), Vector3(-6.20, 0.94, -2.24))
+	add_box_collider(collision_body, "B18_Bench_EastWing", Vector3(0.62, 0.84, 2.04), Vector3(5.22, 0.94, 7.85))
+	add_box_collider(collision_body, "B18_Wheelchair_Solid", Vector3(0.76, 0.94, 0.96), Vector3(-9.75, 0.99, -1.48))
+	add_box_collider(collision_body, "B18_ForecourtSignpost_Solid", Vector3(1.16, 2.38, 0.46), Vector3(-0.85, 1.19, 1.65))
+
+	# 8. L-Shaped Overhead Roof Slab Cap over Verandas
+	add_box_collider(collision_body, "B18_RoofCap_MainVeranda", Vector3(17.50, 1.05, 2.80), Vector3(-2.60, 4.65, -1.60))
+	add_box_collider(collision_body, "B18_RoofCap_EastVeranda", Vector3(2.80, 1.05, 10.60), Vector3(4.65, 4.65, 4.40))
