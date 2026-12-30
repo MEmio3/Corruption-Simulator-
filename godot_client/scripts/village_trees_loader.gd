@@ -33,15 +33,28 @@ const BUSH_LOD0_END_DISTANCE : float = 52.0
 const BUSH_LOD1_BEGIN_DISTANCE : float = 47.0
 const BUSH_LOD1_END_DISTANCE : float = 128.0
 
+@export var preview_in_editor : bool = false:
+	set(value):
+		preview_in_editor = value
+		if Engine.is_editor_hint() and is_inside_tree():
+			clear_existing_tree_children()
+			if preview_in_editor:
+				load_and_populate_village_trees()
 
-# Build all chunked MultiMeshInstance3D tree layers cleanly in both Godot Editor and live gameplay
+
+# Build all chunked MultiMeshInstance3D tree layers cleanly in live gameplay (and optionally in Editor)
 func _ready():
+	clear_existing_tree_children()
+	if Engine.is_editor_hint() and not preview_in_editor:
+		return
+	load_and_populate_village_trees()
+
+
+func clear_existing_tree_children():
 	if get_child_count() > 0:
 		for child_idx in range(get_child_count() - 1, -1, -1):
 			var stale_child : Node = get_child(child_idx)
 			stale_child.queue_free()
-
-	load_and_populate_village_trees()
 
 
 # Read species catalog & tree placements JSON, then upload transforms directly to GPU MultiMeshes

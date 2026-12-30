@@ -29,6 +29,17 @@ const RING_2_TILE_SIZE : float = 42.0
 const RING_2_GRID_PER_TILE : int = 38
 const RING_2_TILES_PER_AXIS : int = 4
 
+@export var preview_in_editor : bool = false:
+	set(value):
+		preview_in_editor = value
+		if Engine.is_editor_hint() and is_inside_tree():
+			clear_existing_grass_children()
+			if preview_in_editor:
+				initialize_dense_short_grass_rings()
+				set_process(true)
+			else:
+				set_process(false)
+
 var ring_containers : Array = [null, null, null]
 var ring_materials : Array = [null, null, null]
 var ring_tile_sizes : Array = [RING_0_TILE_SIZE, RING_1_TILE_SIZE, RING_2_TILE_SIZE]
@@ -36,14 +47,24 @@ var ring_tile_counts : Array = [RING_0_TILES_PER_AXIS, RING_1_TILES_PER_AXIS, RI
 var last_ring_anchors : Array = [Vector2(999999.0, 999999.0), Vector2(999999.0, 999999.0), Vector2(999999.0, 999999.0)]
 
 
-# Build the lightweight GPU 3-ring tile cascades on scene startup or editor load
+# Build the lightweight GPU 3-ring tile cascades on scene startup (and optionally in Editor)
 func _ready():
+	clear_existing_grass_children()
+	if Engine.is_editor_hint() and not preview_in_editor:
+		set_process(false)
+		return
+	initialize_dense_short_grass_rings()
+	set_process(true)
+
+
+func clear_existing_grass_children():
+	ring_containers = [null, null, null]
+	ring_materials = [null, null, null]
+	last_ring_anchors = [Vector2(999999.0, 999999.0), Vector2(999999.0, 999999.0), Vector2(999999.0, 999999.0)]
 	if get_child_count() > 0:
 		for child_idx in range(get_child_count() - 1, -1, -1):
 			var stale_child : Node = get_child(child_idx)
 			stale_child.queue_free()
-
-	initialize_dense_short_grass_rings()
 
 
 # Track whichever 3D camera is active (Editor viewport camera OR live F5 game camera)

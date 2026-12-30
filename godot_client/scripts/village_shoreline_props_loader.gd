@@ -15,15 +15,28 @@ const WORLD_X_MIN : float = -190.0
 const CHUNK_WIDTH_X : float = 64.0
 const CHUNK_COLS : int = 6
 
+@export var preview_in_editor : bool = false:
+	set(value):
+		preview_in_editor = value
+		if Engine.is_editor_hint() and is_inside_tree():
+			clear_existing_shoreline_children()
+			if preview_in_editor:
+				load_and_populate_shoreline_props()
 
-# Rebuild GPU MultiMesh chunks cleanly in both Godot Editor and live F5 gameplay
+
+# Rebuild GPU MultiMesh chunks cleanly in live gameplay (and optionally in Editor)
 func _ready():
+	clear_existing_shoreline_children()
+	if Engine.is_editor_hint() and not preview_in_editor:
+		return
+	load_and_populate_shoreline_props()
+
+
+func clear_existing_shoreline_children():
 	if get_child_count() > 0:
 		for child_idx in range(get_child_count() - 1, -1, -1):
 			var stale_child : Node = get_child(child_idx)
 			stale_child.queue_free()
-
-	load_and_populate_shoreline_props()
 
 
 # Read shoreline_props_layout.json and upload reed & wet river stone transforms to GPU

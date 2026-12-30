@@ -1,6 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://blvtsgq8i7yln"]
 
 [ext_resource type="Shader" uid="uid://hmar5n2d7aik" path="res://shaders/village_water.gdshader" id="1_mpw1f"]
+[ext_resource type="Texture2D" path="res://textures/map_generated/water_foam_noise.png" id="2_ok0t3"]
 [ext_resource type="Texture2D" uid="uid://c0ac4sqsmfqa2" path="res://textures/map_generated/water_normal_a.png" id="3_8u31t"]
 [ext_resource type="Texture2D" uid="uid://bu0ati3opxran" path="res://textures/map_generated/water_normal_b.png" id="4_umhk5"]
 
@@ -9,6 +10,7 @@ render_priority = 0
 shader = ExtResource("1_mpw1f")
 shader_parameter/water_normal_texture_a = ExtResource("3_8u31t")
 shader_parameter/water_normal_texture_b = ExtResource("4_umhk5")
+shader_parameter/water_foam_noise_texture = ExtResource("2_ok0t3")
 shader_parameter/shallow_water_color = Color(0.32, 0.8, 0.76, 1)
 shader_parameter/mid_river_color = Color(0.16, 0.6, 0.7, 1)
 shader_parameter/deep_river_color = Color(0.1, 0.42, 0.58, 1)

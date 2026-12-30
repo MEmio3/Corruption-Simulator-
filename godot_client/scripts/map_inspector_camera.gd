@@ -8,6 +8,7 @@ extends Camera3D
 @export var lighting_controller_path : NodePath
 @export var ground_markers_root_path : NodePath
 @export var status_banner_label_path : NodePath
+@export var first_person_player_path : NodePath
 
 # Movement and mouse look settings
 var base_fly_speed_meters_per_second : float = 28.0
@@ -19,10 +20,12 @@ var camera_pitch_radians : float = -0.45
 var is_right_mouse_looking : bool = false
 var is_ground_markers_visible : bool = true
 var current_zone_preset_index : int = 0
+var is_inspector_active : bool = true
 
 var lighting_controller_node : Node = null
 var ground_markers_root_node : Node3D = null
 var status_banner_label : Label = null
+var first_person_player_node : Node = null
 
 # Curated camera viewpoints covering every compound, lush 3-tier grass meadow, concrete courtyard, and wide river
 var zone_viewpoint_presets : Array = [
@@ -48,12 +51,40 @@ func _ready():
 		ground_markers_root_node = get_node_or_null(ground_markers_root_path)
 	if status_banner_label_path != NodePath(""):
 		status_banner_label = get_node_or_null(status_banner_label_path)
+	if first_person_player_path != NodePath(""):
+		first_person_player_node = get_node_or_null(first_person_player_path)
 
 	jump_to_zone_preset(0)
 
 
-# Handle mouse look and keyboard shortcuts (1/2/3 lighting, M markers, G grading, Tab zones)
+# Enable or disable free-fly overview camera when toggling with FirstPersonTestPlayer (V key)
+func set_inspector_active(active : bool):
+	is_inspector_active = active
+	set_process(active)
+	set_process_unhandled_input(active)
+	if active:
+		current = true
+		is_right_mouse_looking = false
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		update_status_hud_text()
+	else:
+		is_right_mouse_looking = false
+
+
+# Smoothly start flying right from above the first-person player's location
+func sync_and_activate_from_player(world_pos : Vector3, yaw_rad : float, pitch_rad : float):
+	global_position = world_pos
+	camera_yaw_radians = yaw_rad
+	camera_pitch_radians = clamp(pitch_rad, -1.48, 1.35)
+	apply_camera_rotation()
+	set_inspector_active(true)
+
+
+# Handle mouse look and keyboard shortcuts (1/2/3 lighting, M markers, G grading, Tab zones, V walk mode)
 func _unhandled_input(input_event : InputEvent):
+	if not is_inspector_active:
+		return
+
 	if input_event is InputEventMouseButton:
 		var mouse_button_event : InputEventMouseButton = input_event
 		if mouse_button_event.button_index == MOUSE_BUTTON_RIGHT:
@@ -72,7 +103,10 @@ func _unhandled_input(input_event : InputEvent):
 
 	elif input_event is InputEventKey and input_event.pressed == true and input_event.echo == false:
 		var key_event : InputEventKey = input_event
-		if key_event.keycode == KEY_M:
+		if key_event.keycode == KEY_V and first_person_player_node != null and first_person_player_node.has_method("set_controller_active"):
+			set_inspector_active(false)
+			first_person_player_node.set_controller_active(true, true)
+		elif key_event.keycode == KEY_M:
 			toggle_ground_layout_markers()
 		elif key_event.keycode == KEY_G:
 			toggle_film_color_grading()
@@ -92,6 +126,9 @@ func _unhandled_input(input_event : InputEvent):
 
 # Move camera smoothly every frame using WASD + Q/E + Shift
 func _process(delta_seconds : float):
+	if not is_inspector_active:
+		return
+
 	var movement_direction : Vector3 = Vector3.ZERO
 
 	if Input.is_key_pressed(KEY_W):
@@ -179,7 +216,7 @@ func update_status_hud_text():
 
 	var coordinate_text : String = "X=%.1fm  Y=%.1fm  Z=%.1fm" % [global_position.x, global_position.y, global_position.z]
 	status_banner_label.text = (
-		"Village_Map_corruption  |  View: %s  |  %s  |  Lighting: %s  |  Grading [G]: %s  |  Markers [M]: %s\n"
+		"Overview Fly Camera  |  View: %s  |  %s  |  Lighting: %s  |  Grading [G]: %s  |  Markers [M]: %s\n"
 		% [preset_name, coordinate_text, lighting_name, grading_status_text, markers_status_text]
-		+ "Controls: [WASD + Q/E] Fly  |  [Shift] Fast  |  [Right-Click Drag] Look  |  [Tab] Next Zone  |  [1/2/3] Morning/Afternoon/Sunset"
+		+ "Controls: [V] First-Person Walk  |  [WASD + Q/E] Fly  |  [Shift] Fast  |  [Right-Click Drag] Look  |  [Tab] Next Zone  |  [1/2/3] Sun"
 	)

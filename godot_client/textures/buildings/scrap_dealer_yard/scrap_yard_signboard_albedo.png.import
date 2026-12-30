@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bv4hhjb1oipvg"
-path.s3tc="res://.godot/imported/scrap_yard_signboard_albedo.png-740b4b1163032e1a9c635652dc32a6a4.s3tc.ctex"
+path.bptc="res://.godot/imported/scrap_yard_signboard_albedo.png-740b4b1163032e1a9c635652dc32a6a4.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://textures/buildings/scrap_dealer_yard/scrap_yard_signboard_albedo.png"
-dest_files=["res://.godot/imported/scrap_yard_signboard_albedo.png-740b4b1163032e1a9c635652dc32a6a4.s3tc.ctex"]
+dest_files=["res://.godot/imported/scrap_yard_signboard_albedo.png-740b4b1163032e1a9c635652dc32a6a4.bptc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -159,6 +159,15 @@ const CHAIRMANS_OFFICE_PAD_ID : String = "B01"
 const GOVT_TREASURY_VAULT_PAD_ID : String = "B02"
 const VIP_FISH_POND_PAVILION_PAD_ID : String = "B03"
 
+@export var preview_in_editor : bool = false:
+	set(value):
+		preview_in_editor = value
+		if Engine.is_editor_hint() and is_inside_tree():
+			if preview_in_editor:
+				rebuild_all_buildings()
+			else:
+				clear_existing_building_children()
+
 var cached_terrain_heights : PackedFloat32Array = PackedFloat32Array()
 var homestead_material_library : Dictionary = {}
 var checkpost_material_library : Dictionary = {}
@@ -189,8 +198,15 @@ var cached_govt_treasury_vault_scene : PackedScene = null
 var cached_vip_fish_pond_pavilion_scene : PackedScene = null
 
 
-# Populate all finished buildings automatically in both the Godot Editor and live gameplay
+# Populate all finished buildings automatically in live gameplay (and optionally in Editor)
 func _ready():
+	clear_existing_building_children()
+	if Engine.is_editor_hint() and not preview_in_editor:
+		return
+	rebuild_all_buildings()
+
+
+func rebuild_all_buildings():
 	clear_existing_building_children()
 	load_terrain_height_grid()
 	build_homestead_material_library()
