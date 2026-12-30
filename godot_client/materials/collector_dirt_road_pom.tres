@@ -7,15 +7,16 @@
 [ext_resource type="Texture2D" uid="uid://cyxewyk05rxtm" path="res://textures/polyhaven/dirt_floor/roughness.png" id="5_hn3nq"]
 
 [resource]
-albedo_color = Color(0.95, 0.87, 0.72, 1)
+albedo_color = Color(0.96, 0.89, 0.76, 1)
 albedo_texture = ExtResource("1_fbsj7")
+metallic_specular = 0.2
 roughness = 0.94
 roughness_texture = ExtResource("5_hn3nq")
 normal_enabled = true
-normal_scale = 0.58
+normal_scale = 0.62
 normal_texture = ExtResource("4_plywx")
 ao_enabled = true
-ao_light_affect = 0.38
+ao_light_affect = 0.18
 ao_texture = ExtResource("2_hx8gd")
 heightmap_enabled = true
 heightmap_scale = 0.48

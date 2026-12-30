@@ -6,13 +6,13 @@
 shader_type spatial;
 render_mode blend_mix, cull_back, diffuse_burley, specular_schlick_ggx;
 
-uniform vec3 border_meadow_color : source_color = vec3(0.24, 0.34, 0.14);
-uniform vec3 paddy_lush_green : source_color = vec3(0.27, 0.43, 0.15);
-uniform vec3 paddy_young_lime : source_color = vec3(0.39, 0.50, 0.18);
-uniform vec3 paddy_golden_crop : source_color = vec3(0.56, 0.50, 0.22);
-uniform vec3 earthen_bund_color : source_color = vec3(0.42, 0.34, 0.21);
-uniform vec3 riverbank_mud_color : source_color = vec3(0.36, 0.29, 0.19);
-uniform vec3 distant_ridge_color : source_color = vec3(0.21, 0.32, 0.22);
+uniform vec3 border_meadow_color : source_color = vec3(0.24, 0.31, 0.15);
+uniform vec3 paddy_lush_green : source_color = vec3(0.26, 0.36, 0.16);
+uniform vec3 paddy_young_lime : source_color = vec3(0.36, 0.42, 0.19);
+uniform vec3 paddy_golden_crop : source_color = vec3(0.55, 0.46, 0.25);
+uniform vec3 earthen_bund_color : source_color = vec3(0.45, 0.35, 0.24);
+uniform vec3 riverbank_mud_color : source_color = vec3(0.39, 0.30, 0.21);
+uniform vec3 distant_ridge_color : source_color = vec3(0.26, 0.30, 0.23);
 
 varying vec3 world_pos;
 

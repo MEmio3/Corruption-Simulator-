@@ -234,103 +234,104 @@ func apply_lighting_phase(phase_number : int):
 	if env.sky != null and env.sky.sky_material is ShaderMaterial:
 		sky_shader_mat = env.sky.sky_material as ShaderMaterial
 
-	# CRITICAL: Keep fog_sky_affect near 0 & volumetric_fog_sky_affect = 0 so our blue sky & clouds NEVER wash out!
+	# CRITICAL: Keep fog_sky_affect subtle & volumetric_fog_sky_affect = 0 so our Dawson Oaks clouds stay crisp!
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_DEPTH
-	env.fog_depth_begin = 135.0
-	env.fog_depth_end = 980.0
-	env.fog_density = 0.0018
-	env.fog_sky_affect = 0.04
+	env.fog_depth_begin = 95.0
+	env.fog_depth_end = 820.0
+	env.fog_density = 0.0024
+	env.fog_sky_affect = 0.06
 
 	env.volumetric_fog_sky_affect = 0.0
 	env.volumetric_fog_gi_inject = 0.75
-	env.volumetric_fog_anisotropy = 0.64
+	env.volumetric_fog_anisotropy = 0.65
 	env.volumetric_fog_detail_spread = 2.4
-	env.volumetric_fog_ambient_inject = 0.35
+	env.volumetric_fog_ambient_inject = 0.38
 
+	# Restore authentic signature Dawson Oaks Trailer Park editorial film tone (clean, zero grain!)
 	env.adjustment_enabled = true
 	env.adjustment_brightness = 1.02
-	env.adjustment_contrast = 1.04
-	env.adjustment_saturation = 1.06
+	env.adjustment_contrast = 0.98
+	env.adjustment_saturation = 0.90
 
 	if phase_number == 1:
-		# Phase 1: Golden Rural Morning Mist (luminous cool sky, soft golden valley mist shafts)
-		sun_directional_light.rotation_degrees = Vector3(-24.0, -34.0, 0.0)
-		sun_directional_light.light_color = Color("#FFEDD0")
-		sun_directional_light.light_energy = 1.48
-		sun_directional_light.light_volumetric_fog_energy = 2.2
-		sun_directional_light.shadow_blur = 1.6
-		sun_directional_light.shadow_opacity = 0.78
-		env.fog_light_color = Color("#D6E7F2")
-		env.fog_sun_scatter = 0.42
-		env.volumetric_fog_density = 0.0044
-		env.volumetric_fog_albedo = Color("#EBF2F7")
-		env.volumetric_fog_emission = Color("#243038")
-		env.volumetric_fog_emission_energy = 0.04
-		env.ambient_light_color = Color("#C4DDF0")
-		env.ambient_light_energy = 0.66
-		if sky_shader_mat != null:
-			sky_shader_mat.set_shader_parameter("sky_top_color", Color("#1759B8"))
-			sky_shader_mat.set_shader_parameter("sky_mid_color", Color("#5AA6E6"))
-			sky_shader_mat.set_shader_parameter("sky_horizon_color", Color("#E8EFF2"))
-			sky_shader_mat.set_shader_parameter("ground_horizon_color", Color("#87A07C"))
-			sky_shader_mat.set_shader_parameter("sun_disc_color", Color("#FFFDF0"))
-			sky_shader_mat.set_shader_parameter("sun_glow_color", Color("#FFD996"))
-			sky_shader_mat.set_shader_parameter("cloud_lit_color", Color("#FFFFFF"))
-			sky_shader_mat.set_shader_parameter("cloud_shadow_color", Color("#89A8C9"))
-			sky_shader_mat.set_shader_parameter("cloud_coverage", 0.50)
-	elif phase_number == 3:
-		# Phase 3: Golden Bengal Sunset (deep cobalt-violet sky, golden volumetric shafts, rose-amber clouds)
-		sun_directional_light.rotation_degrees = Vector3(-11.5, -68.0, 0.0)
-		sun_directional_light.light_color = Color("#FFA06E")
-		sun_directional_light.light_energy = 1.32
-		sun_directional_light.light_volumetric_fog_energy = 2.6
-		sun_directional_light.shadow_blur = 2.2
-		sun_directional_light.shadow_opacity = 0.82
-		env.fog_light_color = Color("#DE9F82")
-		env.fog_sun_scatter = 0.65
-		env.volumetric_fog_density = 0.0040
-		env.volumetric_fog_albedo = Color("#F5C19B")
-		env.volumetric_fog_emission = Color("#45271E")
-		env.volumetric_fog_emission_energy = 0.06
-		env.ambient_light_color = Color("#B58478")
-		env.ambient_light_energy = 0.56
-		if sky_shader_mat != null:
-			sky_shader_mat.set_shader_parameter("sky_top_color", Color("#1F2F66"))
-			sky_shader_mat.set_shader_parameter("sky_mid_color", Color("#8A5A7E"))
-			sky_shader_mat.set_shader_parameter("sky_horizon_color", Color("#F59E6C"))
-			sky_shader_mat.set_shader_parameter("ground_horizon_color", Color("#765848"))
-			sky_shader_mat.set_shader_parameter("sun_disc_color", Color("#FFE5B0"))
-			sky_shader_mat.set_shader_parameter("sun_glow_color", Color("#FF7F42"))
-			sky_shader_mat.set_shader_parameter("cloud_lit_color", Color("#FFC99E"))
-			sky_shader_mat.set_shader_parameter("cloud_shadow_color", Color("#5B435F"))
-			sky_shader_mat.set_shader_parameter("cloud_coverage", 0.56)
-	else:
-		# Phase 2: Main Sunlit Bengal Afternoon (Default — vibrant cerulean sky, crisp white cumulus clouds, soft volumetric sun glow!)
-		sun_directional_light.rotation_degrees = Vector3(-32.0, -48.0, 0.0)
-		sun_directional_light.light_color = Color("#FFE9C7")
-		sun_directional_light.light_energy = 1.54
-		sun_directional_light.light_volumetric_fog_energy = 1.85
+		# Phase 1: Morning Briefing (Warm golden morning sunlight, muted dusty-slate zenith, apricot horizon)
+		sun_directional_light.rotation_degrees = Vector3(-28.0, -35.0, 0.0)
+		sun_directional_light.light_color = Color("#FFE8C8")
+		sun_directional_light.light_energy = 1.38
+		sun_directional_light.light_volumetric_fog_energy = 2.1
 		sun_directional_light.shadow_blur = 1.8
-		sun_directional_light.shadow_opacity = 0.74
-		env.fog_light_color = Color("#CCE0EC")
-		env.fog_sun_scatter = 0.36
-		env.volumetric_fog_density = 0.0026
-		env.volumetric_fog_albedo = Color("#E4EEF2")
-		env.volumetric_fog_emission = Color("#1F2D33")
-		env.volumetric_fog_emission_energy = 0.03
-		env.ambient_light_color = Color("#BDD3E3")
+		sun_directional_light.shadow_opacity = 0.78
+		env.fog_light_color = Color("#DFB9A2")
+		env.fog_sun_scatter = 0.40
+		env.volumetric_fog_density = 0.0040
+		env.volumetric_fog_albedo = Color("#EED2BE")
+		env.volumetric_fog_emission = Color("#3A2B24")
+		env.volumetric_fog_emission_energy = 0.04
+		env.ambient_light_color = Color("#D6B69E")
+		env.ambient_light_energy = 0.70
+		if sky_shader_mat != null:
+			sky_shader_mat.set_shader_parameter("sky_top_color", Color("#7E7678"))
+			sky_shader_mat.set_shader_parameter("sky_mid_color", Color("#C9AA9A"))
+			sky_shader_mat.set_shader_parameter("sky_horizon_color", Color("#F5D1AA"))
+			sky_shader_mat.set_shader_parameter("ground_horizon_color", Color("#D4B09A"))
+			sky_shader_mat.set_shader_parameter("sun_disc_color", Color("#FFF8E6"))
+			sky_shader_mat.set_shader_parameter("sun_glow_color", Color("#FFD6A0"))
+			sky_shader_mat.set_shader_parameter("cloud_lit_color", Color("#FFF5E6"))
+			sky_shader_mat.set_shader_parameter("cloud_shadow_color", Color("#A48E8A"))
+			sky_shader_mat.set_shader_parameter("cloud_coverage", 0.46)
+	elif phase_number == 3:
+		# Phase 3: Sunset Banking Dash ("Last Bell" deep plum-rose dusk, coral clouds, amber shafts)
+		sun_directional_light.rotation_degrees = Vector3(-11.5, -68.0, 0.0)
+		sun_directional_light.light_color = Color("#FF9E7A")
+		sun_directional_light.light_energy = 1.20
+		sun_directional_light.light_volumetric_fog_energy = 2.5
+		sun_directional_light.shadow_blur = 2.4
+		sun_directional_light.shadow_opacity = 0.82
+		env.fog_light_color = Color("#C9897C")
+		env.fog_sun_scatter = 0.58
+		env.volumetric_fog_density = 0.0042
+		env.volumetric_fog_albedo = Color("#E6A492")
+		env.volumetric_fog_emission = Color("#422320")
+		env.volumetric_fog_emission_energy = 0.05
+		env.ambient_light_color = Color("#B57E74")
+		env.ambient_light_energy = 0.58
+		if sky_shader_mat != null:
+			sky_shader_mat.set_shader_parameter("sky_top_color", Color("#5C3F49"))
+			sky_shader_mat.set_shader_parameter("sky_mid_color", Color("#A66764"))
+			sky_shader_mat.set_shader_parameter("sky_horizon_color", Color("#E89B7E"))
+			sky_shader_mat.set_shader_parameter("ground_horizon_color", Color("#A8736A"))
+			sky_shader_mat.set_shader_parameter("sun_disc_color", Color("#FFE0B5"))
+			sky_shader_mat.set_shader_parameter("sun_glow_color", Color("#F5865E"))
+			sky_shader_mat.set_shader_parameter("cloud_lit_color", Color("#FFCAA8"))
+			sky_shader_mat.set_shader_parameter("cloud_shadow_color", Color("#6B464F"))
+			sky_shader_mat.set_shader_parameter("cloud_coverage", 0.54)
+	else:
+		# Phase 2: Main Village Action (Signature Dawson Oaks Trailer Park Warm Dusty-Rose & Peach-Amber Look!)
+		sun_directional_light.rotation_degrees = Vector3(-22.0, -52.0, 0.0)
+		sun_directional_light.light_color = Color("#F6CE9B")
+		sun_directional_light.light_energy = 1.48
+		sun_directional_light.light_volumetric_fog_energy = 2.0
+		sun_directional_light.shadow_blur = 2.0
+		sun_directional_light.shadow_opacity = 0.72
+		env.fog_light_color = Color("#D4A694")
+		env.fog_sun_scatter = 0.42
+		env.volumetric_fog_density = 0.0032
+		env.volumetric_fog_albedo = Color("#E6BEAA")
+		env.volumetric_fog_emission = Color("#342420")
+		env.volumetric_fog_emission_energy = 0.04
+		env.ambient_light_color = Color("#C49F87")
 		env.ambient_light_energy = 0.65
 		if sky_shader_mat != null:
-			sky_shader_mat.set_shader_parameter("sky_top_color", Color("#124AB0"))
-			sky_shader_mat.set_shader_parameter("sky_mid_color", Color("#4B96DE"))
-			sky_shader_mat.set_shader_parameter("sky_horizon_color", Color("#DCE8ED"))
-			sky_shader_mat.set_shader_parameter("ground_horizon_color", Color("#7C9770"))
-			sky_shader_mat.set_shader_parameter("sun_disc_color", Color("#FFFDF0"))
-			sky_shader_mat.set_shader_parameter("sun_glow_color", Color("#FFD58C"))
-			sky_shader_mat.set_shader_parameter("cloud_lit_color", Color("#FFFFFF"))
-			sky_shader_mat.set_shader_parameter("cloud_shadow_color", Color("#7E9CBD"))
-			sky_shader_mat.set_shader_parameter("cloud_coverage", 0.52)
+			sky_shader_mat.set_shader_parameter("sky_top_color", Color("#876D66"))
+			sky_shader_mat.set_shader_parameter("sky_mid_color", Color("#C49988"))
+			sky_shader_mat.set_shader_parameter("sky_horizon_color", Color("#EABC95"))
+			sky_shader_mat.set_shader_parameter("ground_horizon_color", Color("#C49F87"))
+			sky_shader_mat.set_shader_parameter("sun_disc_color", Color("#FFF3DC"))
+			sky_shader_mat.set_shader_parameter("sun_glow_color", Color("#F8C288"))
+			sky_shader_mat.set_shader_parameter("cloud_lit_color", Color("#FFEFDC"))
+			sky_shader_mat.set_shader_parameter("cloud_shadow_color", Color("#9B7A74"))
+			sky_shader_mat.set_shader_parameter("cloud_coverage", 0.48)
 
 
 func set_film_grading_enabled(should_enable : bool):
@@ -342,15 +343,15 @@ func set_film_grading_enabled(should_enable : bool):
 		var shader_material : ShaderMaterial = grading_overlay_rect.material as ShaderMaterial
 		shader_material.set_shader_parameter("film_grain_strength", 0.0)
 		if is_film_grading_enabled == true:
-			shader_material.set_shader_parameter("grading_blend_strength", 0.38)
+			shader_material.set_shader_parameter("grading_blend_strength", 0.92)
 		else:
 			shader_material.set_shader_parameter("grading_blend_strength", 0.0)
 
 
 func get_current_phase_display_name() -> String:
 	if current_lighting_phase_number == 1:
-		return "1: Morning Mist"
+		return "1: Morning Briefing"
 	elif current_lighting_phase_number == 3:
-		return "3: Bengal Sunset"
+		return "3: Sunset Dash"
 	else:
-		return "2: Sunlit Afternoon"
+		return "2: Dawson Oaks Afternoon"

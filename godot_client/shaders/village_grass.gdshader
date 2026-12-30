@@ -177,22 +177,28 @@ void vertex()
 	float mask_density = texture(grass_mask_texture, mask_uv).r;
 	float drop_roll = hash_2d(stable_cell_id + vec2(91.7, 53.3));
 
-	// Compute shared organic dirt patch underneath!
-	// Grass STILL grows right across dirt patches, just naturally thinned & slightly shorter
-	float dirt_patch = compute_organic_dirt_patch(tuft_world_xz) * dirt_patch_coverage_strength;
+	float ground_y = sample_terrain_height_meters(tuft_world_xz);
+
+	// Keep riverbank grass natural & soft (fade dirt-patch thinning gently near shores)
+	float dirt_patch = compute_organic_dirt_patch(tuft_world_xz) * min(dirt_patch_coverage_strength, 0.32) * smoothstep(-0.15, 0.25, ground_y);
 	local_dirt_patch = dirt_patch;
 
-	float ground_y = sample_terrain_height_meters(tuft_world_xz);
+	// Organic noise-waved shoreline taper: grass naturally thins & shortens near riverbanks/ponds
+	// (replaces the old hard ground_y >= -0.22 cutoff that caused a straight line along the shore!)
+	float shore_wave = (quintic_noise_2d(tuft_world_xz * 0.38 + vec2(3.4, 7.1)) - 0.5) * 0.28;
+	float shore_fade = smoothstep(-0.46 + shore_wave, 0.04 + shore_wave, ground_y);
 
 	// Keep ~56% of tufts sprouting right across dirt patches so soil shows underneath WITH grass on top!
 	float dirt_survival_threshold = dirt_patch * 0.44;
-	float edge_survival_threshold = 1.0 - smoothstep(0.18, 0.62, mask_density);
+	float edge_survival_threshold = 1.0 - smoothstep(0.14, 0.68, mask_density);
+	float shore_survival_threshold = 1.0 - shore_fade;
 	bool is_tuft_alive = inside_bounds
 		&& (ring_fade > 0.02)
-		&& (mask_density > 0.18)
-		&& (ground_y >= -0.22)
+		&& (mask_density > 0.14)
+		&& (shore_fade > 0.04)
 		&& (drop_roll >= dirt_survival_threshold)
-		&& (drop_roll >= edge_survival_threshold);
+		&& (drop_roll >= edge_survival_threshold)
+		&& (drop_roll >= shore_survival_threshold);
 
 	if (!is_tuft_alive)
 	{
@@ -234,8 +240,8 @@ void vertex()
 		float roadside_height_scale = mix(0.58, 2.42, smoothstep(0.10, 0.90, roadside_length_blend));
 		float active_roadside_scale = mix(1.0, roadside_height_scale, roadside_zone_mask);
 
-		// Keep right-at-pavement-edge blades neat while letting varied roadside tufts & bush-base grass rise organically!
-		float road_edge_scale = smoothstep(0.14, 0.56, mask_density);
+		// Keep right-at-pavement-edge & riverbank-edge blades tapered neatly and organically!
+		float road_edge_scale = smoothstep(0.12, 0.58, mask_density) * mix(0.32, 1.0, shore_fade);
 		float dirt_height_scale = mix(1.0, 0.62, dirt_patch);
 		float tree_base_boost = mix(1.0, 2.05, tree_and_bush_tall_mask);
 		float combined_height_boost = max(tree_base_boost, active_roadside_scale);

@@ -22,17 +22,15 @@ const HALF_X : float = 190.0
 const HALF_Z : float = 115.0
 const RIVER_WATER_Y : float = -0.72
 
-# Authentic rural Bangladeshi species already loaded in VRAM (using lightweight far LOD meshes!)
+# Lightweight crisp small-leaf village species already loaded in VRAM (avoids mega-poly mango glTFs on far outer belt!)
 const HORIZON_SPECIES_WEIGHTS : Array = [
-	{"id": "mango_large", "w": 22},
-	{"id": "mango_wide", "w": 18},
-	{"id": "indian_banyan", "w": 14},
-	{"id": "neem", "w": 14},
-	{"id": "tamarind", "w": 10},
-	{"id": "village_bamboo", "w": 10},
+	{"id": "indian_banyan", "w": 20},
+	{"id": "neem", "w": 22},
+	{"id": "tamarind", "w": 18},
+	{"id": "jackfruit", "w": 14},
+	{"id": "village_bamboo", "w": 12},
 	{"id": "coconut_palm_a", "w": 12},
-	{"id": "coconut_palm_b", "w": 8},
-	{"id": "betel_palm", "w": 10}
+	{"id": "betel_palm", "w": 14}
 ]
 
 @export var preview_in_editor : bool = false:
@@ -269,7 +267,8 @@ func build_real_lod_perimeter_treeline():
 		return
 	var catalog : Dictionary = parsed
 
-	# Preload lightweight far-LOD parts (already shared in VRAM by VillageTreesAndFoliage!)
+	# Preload crisp small-leaf LOD0 meshes (already shared in VRAM by VillageTreesAndFoliage!)
+	# Never use giant-leaf far LOD cards right next to the village border!
 	var species_parts : Dictionary = {}
 	var weighted_ids : Array = []
 	for item in HORIZON_SPECIES_WEIGHTS:
@@ -279,15 +278,18 @@ func build_real_lod_perimeter_treeline():
 		var lods : Array = catalog[sid].get("lods", [])
 		if lods.is_empty():
 			continue
-		# Pick the lightest TreeGen LOD (last LOD) for blazing low-end GPU speed + real foliage!
-		var far_lod_parts : Array = lods[lods.size() - 1]
+		# Always use LOD0 (fine small leaves & realistic palm fronds) so outer trees match village trees!
+		var crisp_lod_parts : Array = lods[0]
 		var loaded : Array = []
-		for p in far_lod_parts:
+		for p in crisp_lod_parts:
 			var m_path : String = str(p.get("mesh_path", ""))
 			var mat_path : String = str(p.get("material_path", ""))
+			var is_multi_surf : bool = bool(p.get("is_multi_surface", false))
 			if m_path != "" and ResourceLoader.exists(m_path):
 				var mesh_res : Mesh = load(m_path) as Mesh
-				var mat_res : Material = load(mat_path) as Material if (mat_path != "" and ResourceLoader.exists(mat_path)) else null
+				var mat_res : Material = null
+				if (not is_multi_surf) and mat_path != "" and ResourceLoader.exists(mat_path):
+					mat_res = load(mat_path) as Material
 				if mesh_res != null:
 					loaded.append({"name": str(p.get("part_name", "part")), "mesh": mesh_res, "mat": mat_res})
 		if not loaded.is_empty():
@@ -301,32 +303,40 @@ func build_real_lod_perimeter_treeline():
 	var rng : RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = 20260419
 
-	# Buckets: [sector_side (0..3)][species_id] -> Array of world-space Transform3D
-	var sector_buckets : Array = [{}, {}, {}, {}]
-	var sector_names : Array = ["North", "South", "West", "East"]
+	# 8 tight perimeter sectors (2 halves per side) so frustum culling skips 7/8 of outer trees!
+	var sector_buckets : Array = [{}, {}, {}, {}, {}, {}, {}, {}]
+	var sector_names : Array = ["NorthW", "NorthE", "SouthW", "SouthE", "WestN", "WestS", "EastN", "EastS"]
 
-	# 480 real trees: 340 in natural perimeter orchard belt (5m..85m) + 140 in outer paddy groves (90m..220m)
-	for i in range(480):
+	# 260 well-placed crisp small-leaf outer trees wrapping all 4 borders cleanly (low-end GPU friendly!)
+	for i in range(260):
 		var side : int = i % 4
-		var is_near_belt : bool = i < 340
-		var dist_out : float = rng.randf_range(5.5, 86.0) if is_near_belt else rng.randf_range(90.0, 225.0)
+		var is_near_belt : bool = i < 190
+		var dist_out : float = rng.randf_range(6.0, 65.0) if is_near_belt else rng.randf_range(70.0, 165.0)
 		var wx : float = 0.0
 		var wz : float = 0.0
+		var sub_sector : int = side * 2
 
 		if side == 0:
 			wx = rng.randf_range(-HALF_X - dist_out, HALF_X + dist_out)
 			wz = -HALF_Z - dist_out
+			if wx >= 0.0:
+				sub_sector += 1
 		elif side == 1:
 			wx = rng.randf_range(-HALF_X - dist_out, HALF_X + dist_out)
 			wz = HALF_Z + dist_out
+			if wx >= 0.0:
+				sub_sector += 1
 		elif side == 2:
 			wx = -HALF_X - dist_out
 			wz = rng.randf_range(-HALF_Z - dist_out, HALF_Z + dist_out)
+			if wz >= 0.0:
+				sub_sector += 1
 		else:
 			wx = HALF_X + dist_out
 			wz = rng.randf_range(-HALF_Z - dist_out, HALF_Z + dist_out)
+			if wz >= 0.0:
+				sub_sector += 1
 
-		# Open natural paddy field clearings in outer ring so sunlit green fields peek through!
 		if not is_near_belt:
 			var grove_n : float = sin(wx * 0.021) * cos(wz * 0.023)
 			if grove_n < 0.14:
@@ -341,26 +351,25 @@ func build_real_lod_perimeter_treeline():
 			continue
 
 		var sid : String = weighted_ids[rng.randi() % weighted_ids.size()]
-		var sc : float = rng.randf_range(0.88, 1.32) if is_near_belt else rng.randf_range(1.05, 1.48)
+		var sc : float = rng.randf_range(0.88, 1.24) if is_near_belt else rng.randf_range(1.0, 1.35)
 		var yaw : float = rng.randf_range(0.0, TAU)
 		var xform : Transform3D = Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(sc, sc, sc)), Vector3(wx, wy - 0.12, wz))
 
-		if not sector_buckets[side].has(sid):
-			sector_buckets[side][sid] = []
-		sector_buckets[side][sid].append(xform)
+		if not sector_buckets[sub_sector].has(sid):
+			sector_buckets[sub_sector][sid] = []
+		sector_buckets[sub_sector][sid].append(xform)
 
 	var treeline_root : Node3D = Node3D.new()
 	treeline_root.name = "OuterRealTreelineSectors"
 	add_child(treeline_root)
 
-	for side in range(4):
-		var bucket : Dictionary = sector_buckets[side]
+	for sec_idx in range(8):
+		var bucket : Dictionary = sector_buckets[sec_idx]
 		for sid in bucket.keys():
 			var xforms : Array = bucket[sid]
 			if xforms.is_empty():
 				continue
 
-			# Compute centroid so Godot frustum-culls each compass sector tightly
 			var sum_pos : Vector3 = Vector3.ZERO
 			for xf in xforms:
 				sum_pos += xf.origin
@@ -379,14 +388,14 @@ func build_real_lod_perimeter_treeline():
 					mm.set_instance_transform(idx, xf)
 
 				var mmi : MultiMeshInstance3D = MultiMeshInstance3D.new()
-				mmi.name = "Horizon_" + sector_names[side] + "_" + sid + "_" + p["name"]
+				mmi.name = "Horizon_" + sector_names[sec_idx] + "_" + sid + "_" + p["name"]
 				mmi.position = centroid
 				mmi.multimesh = mm
 				if p["mat"] != null:
 					mmi.material_override = p["mat"]
 				mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				mmi.visibility_range_end = 330.0
-				mmi.visibility_range_end_margin = 25.0
+				mmi.visibility_range_end = 215.0
+				mmi.visibility_range_end_margin = 22.0
 				mmi.extra_cull_margin = 16.0
 				treeline_root.add_child(mmi)
 				horizon_tree_nodes.append(mmi)

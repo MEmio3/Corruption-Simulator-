@@ -12,26 +12,26 @@ const TREE_CATALOG_PATH : String = "res://data/tree_species_catalog.json"
 const TREE_LAYOUT_PATH : String = "res://data/village_trees_layout.json"
 const HERO_TEXTURE_DIR : String = "res://textures/hero_trees"
 
-# Balanced 6x4 spatial chunks across the 380m x 230m village (~63m x 57m sectors)
-# Centroid-centered so Hero LOD0 stays crisp up close while keeping node/RAM footprint super lean!
+# Tight 10x6 spatial chunks (~38m x 38m sectors) so Hero small-leaf LOD0 stays crisp out to 66m
+# while trees behind or far from the camera are cleanly frustum-culled for low-end GPUs!
 const WORLD_X_MIN : float = -190.0
 const WORLD_Z_MIN : float = -115.0
-const CHUNK_WIDTH_X : float = 63.4
-const CHUNK_DEPTH_Z : float = 57.5
-const CHUNK_COLS : int = 6
-const CHUNK_ROWS : int = 4
+const CHUNK_WIDTH_X : float = 38.0
+const CHUNK_DEPTH_Z : float = 38.4
+const CHUNK_COLS : int = 10
+const CHUNK_ROWS : int = 6
 
-# Low-end optimized 3-tier hardware visibility distances (crisp Hero LOD0 up close, fast LOD1/LOD2 beyond 20m!)
-const HERO_LOD0_END_DISTANCE : float = 20.0
-const MID_LOD1_BEGIN_DISTANCE : float = 17.0
-const MID_LOD1_END_DISTANCE : float = 60.0
-const FAR_LOD2_BEGIN_DISTANCE : float = 55.0
-const FAR_LOD2_END_DISTANCE : float = 240.0
+# Generous crisp Hero LOD0 range (keeps fine realistic small leaves everywhere near the player while staying fast!)
+const HERO_LOD0_END_DISTANCE : float = 52.0
+const MID_LOD1_BEGIN_DISTANCE : float = 47.0
+const MID_LOD1_END_DISTANCE : float = 125.0
+const FAR_LOD2_BEGIN_DISTANCE : float = 118.0
+const FAR_LOD2_END_DISTANCE : float = 265.0
 
 # Understory shrub & banana distance limits
-const BUSH_LOD0_END_DISTANCE : float = 22.0
-const BUSH_LOD1_BEGIN_DISTANCE : float = 19.0
-const BUSH_LOD1_END_DISTANCE : float = 65.0
+const BUSH_LOD0_END_DISTANCE : float = 42.0
+const BUSH_LOD1_BEGIN_DISTANCE : float = 37.0
+const BUSH_LOD1_END_DISTANCE : float = 95.0
 
 @export var preview_in_editor : bool = false:
 	set(value):

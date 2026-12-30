@@ -46,34 +46,12 @@ float hash_tree_origin(vec2 tree_world_xz)
 	return fract(sin(dot(tree_world_xz, vec2(127.1, 311.7))) * 43758.5453123);
 }
 
-// 8-layer Tangent-Space Parallax Occlusion Mapping (POM) for photo-scanned 1K tree bark
+// Fast 1-tap parallax UV shift for photo-scanned tree bark (low-end GPU friendly & simple)
 vec2 compute_bark_pom_uv(vec2 tiled_uv, vec3 view_tangent_space, float active_scale)
 {
-	const int POM_LAYER_COUNT = 8;
-	float layer_depth_step = 1.0 / float(POM_LAYER_COUNT);
-	vec2 max_parallax_offset = (view_tangent_space.xy / max(view_tangent_space.z, 0.24)) * active_scale;
-	vec2 delta_uv = max_parallax_offset * layer_depth_step;
-
-	vec2 current_uv = tiled_uv;
-	float current_layer_depth = 0.0;
-	float sampled_depth = 1.0 - texture(bark_height_map, current_uv).r;
-
-	for (int step_index = 0; step_index < POM_LAYER_COUNT; step_index++)
-	{
-		if (current_layer_depth >= sampled_depth)
-		{
-			break;
-		}
-		current_uv = current_uv - delta_uv;
-		sampled_depth = 1.0 - texture(bark_height_map, current_uv).r;
-		current_layer_depth = current_layer_depth + layer_depth_step;
-	}
-
-	vec2 previous_uv = current_uv + delta_uv;
-	float depth_after = sampled_depth - current_layer_depth;
-	float depth_before = (1.0 - texture(bark_height_map, previous_uv).r) - (current_layer_depth - layer_depth_step);
-	float interp_weight = clamp(depth_after / (depth_after - depth_before + 0.0001), 0.0, 1.0);
-	return mix(current_uv, previous_uv, interp_weight);
+	float bark_depth = 1.0 - texture(bark_height_map, tiled_uv).r;
+	vec2 uv_shift = (view_tangent_space.xy / max(view_tangent_space.z, 0.30)) * (bark_depth * active_scale * 0.55);
+	return tiled_uv - uv_shift;
 }
 
 void vertex()
