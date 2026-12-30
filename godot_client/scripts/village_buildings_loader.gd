@@ -39,6 +39,13 @@
 #     Parallel Timber River Jetties over Deep Water w/ Wet Pilings, Hollow-End Borak Bamboo & Tire Fenders
 #     + Standalone Open Bengali Tally Ledger & Fountain Pen, Hammered Steel Cashbox w/ Brass Padlock,
 #     300kg Cast-Iron Platform Weighing Scale, 3 Salvaged Scrap Metal/Drum/Copper Clusters & Contraband Cargo).
+#   - Building #10: B10 Bamboo Harvest Grove & Shed (191,442 unique / 217,902 instanced tris | Staggered Double-Row
+#     Kiln-Brick Bordered Compacted Rammed-Earth Plinth w/ Flush Dirt Entry Break + 10-Column Borak Bamboo
+#     Gable Frame, Hollow-End Saw-Cut Poles, 3D Helical Jute Lashings & Open-Ended 2-Tier Bamboo Storage Rack
+#     + Double-Sided 6-Segment Scalloped Weathered Corrugated Tin Gable Roof, Overlapped Ridge Cap & Hand-Painted
+#     2-Plank Mango-Wood Bengali Signboard + Standalone Hardwood V-Notched Cutting Sawhorse w/ Draped Jute Coil,
+#     Forged Curved Bangladeshi Bamboo Machetes ("Da"), 40-Tooth Crosscut Saw & Fresh/Seasoned/Split Bamboo Bundles).
+#     Completes 100% of the Construction Base district (B05-B10)!
 
 @tool
 extends Node3D
@@ -83,6 +90,10 @@ const SCRAP_YARD_MODEL_PATH : String = "res://models/buildings/scrap_dealer_yard
 const SCRAP_YARD_TEXTURE_FOLDER : String = "res://textures/buildings/scrap_dealer_yard/"
 const SCRAP_PROPS_TEXTURE_FOLDER : String = "res://textures/props/scrap_yard_props/"
 
+const BAMBOO_SHED_MODEL_PATH : String = "res://models/buildings/bamboo_harvest_shed/bamboo_harvest_shed.glb"
+const BAMBOO_SHED_TEXTURE_FOLDER : String = "res://textures/buildings/bamboo_harvest_shed/"
+const BAMBOO_PROPS_TEXTURE_FOLDER : String = "res://textures/props/bamboo_shed_props/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -106,6 +117,7 @@ const MATERIAL_DEPOT_PAD_ID : String = "B06"
 const MIXER_YARD_PAD_ID : String = "B07"
 const TOOL_SHED_PAD_ID : String = "B08"
 const SCRAP_YARD_PAD_ID : String = "B09"
+const BAMBOO_SHED_PAD_ID : String = "B10"
 
 var cached_terrain_heights : PackedFloat32Array = PackedFloat32Array()
 var homestead_material_library : Dictionary = {}
@@ -117,6 +129,7 @@ var material_depot_material_library : Dictionary = {}
 var tool_shed_material_library : Dictionary = {}
 var mixer_yard_material_library : Dictionary = {}
 var scrap_yard_material_library : Dictionary = {}
+var bamboo_shed_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -127,6 +140,7 @@ var cached_material_depot_scene : PackedScene = null
 var cached_tool_shed_scene : PackedScene = null
 var cached_mixer_yard_scene : PackedScene = null
 var cached_scrap_yard_scene : PackedScene = null
+var cached_bamboo_shed_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in both the Godot Editor and live gameplay
@@ -142,6 +156,7 @@ func _ready():
 	build_tool_shed_material_library()
 	build_mixer_yard_material_library()
 	build_scrap_yard_material_library()
+	build_bamboo_shed_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -323,6 +338,24 @@ func load_scrap_prop_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+# Safely load a Bamboo Harvest Shed (B10) architectural PBR texture map
+func load_bamboo_shed_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = BAMBOO_SHED_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing bamboo shed texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
+# Safely load a standalone Bamboo Shed Hero Prop PBR texture map (sawhorse, machete, saw, green/golden/split bamboo)
+func load_bamboo_prop_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = BAMBOO_PROPS_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing bamboo prop texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -345,6 +378,8 @@ func load_building_model_scenes():
 		cached_mixer_yard_scene = load(MIXER_YARD_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(SCRAP_YARD_MODEL_PATH):
 		cached_scrap_yard_scene = load(SCRAP_YARD_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(BAMBOO_SHED_MODEL_PATH):
+		cached_bamboo_shed_scene = load(BAMBOO_SHED_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -744,6 +779,8 @@ func populate_all_completed_buildings():
 			spawn_tool_and_plastering_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == SCRAP_YARD_PAD_ID:
 			spawn_scrap_dealer_yard(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == BAMBOO_SHED_PAD_ID:
+			spawn_bamboo_harvest_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -3081,3 +3118,210 @@ func attach_scrap_yard_gameplay_collisions(yard_root : Node3D):
 	add_box_collider(collision_body, "JettyCementPalletCollider", Vector3(1.44, 0.46, 1.00), Vector3(18.92, 0.75, -2.28))
 	add_box_collider(collision_body, "JettyCopperCargoCollider", Vector3(1.05, 0.44, 1.05), Vector3(26.35, 0.74, -2.48))
 	add_box_collider(collision_body, "JettyWheelbarrowCollider", Vector3(1.42, 0.66, 0.72), Vector3(24.90, 0.85, 2.44))
+
+
+# Build all 24 calibrated PBR materials for Building #10 (B10 Bamboo Harvest Grove & Shed)
+func build_bamboo_shed_material_library():
+	bamboo_shed_material_library.clear()
+
+	# 1-3. Staggered Kiln-Fired Red Brick Border, Recessed Earthy Mortar & Compacted Rammed-Earth Workshop Floor
+	bamboo_shed_material_library["Mat_B10_Plinth_Brick"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_shed_texture"), "b10_plinth_brick", false, 1.10, true, 1.25, true
+	)
+	bamboo_shed_material_library["Mat_B10_Plinth_Mortar"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_shed_texture"), "b10_earth_floor", false, 0.65, false, 0.0, true, Color(0.76, 0.72, 0.66, 1.0)
+	)
+	bamboo_shed_material_library["Mat_B10_Earth_Floor"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_shed_texture"), "b10_earth_floor", false, 1.05, true, 0.85, true
+	)
+
+	# 4-7. Structural Borak Bamboo Columns, Beams, Rafters, Purlins, Rack, Cut Rims, Pitch-Black Hollow Ends & Jute Lashings
+	bamboo_shed_material_library["Mat_B10_Bamboo_Golden"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_shed_texture"), "b10_bamboo_golden", false, 1.05, true, 0.85, true
+	)
+	bamboo_shed_material_library["Mat_B10_Bamboo_Cut_Rim"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_shed_texture"), "b10_bamboo_cut_rim", false, 0.80, false, 0.0, true
+	)
+	bamboo_shed_material_library["Mat_B10_Bamboo_Hollow"] = make_solid_standard_material(
+		Color(0.012, 0.010, 0.008, 1.0), 0.0, 0.98, false, true
+	)
+	bamboo_shed_material_library["Mat_B10_Jute_Rope"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_shed_texture"), "b10_jute_rope", false, 1.15, false, 0.0, true
+	)
+
+	# 8-12. Double-Sided Weathered Corrugated Tin Gable Roof, Calm Satin Underside, Screws & Mango-Wood Bengali Signboard
+	bamboo_shed_material_library["Mat_B10_Roof_Tin_Top"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_shed_texture"), "b10_roof_tin", true, 0.95, true, 0.55, true
+	)
+	bamboo_shed_material_library["Mat_B10_Roof_Tin_Under"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_shed_texture"), "b10_roof_under", true, 0.55, false, 0.0, true
+	)
+	bamboo_shed_material_library["Mat_B10_Galv_Hardware"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_shed_texture"), "b10_roof_under", true, 0.40, false, 0.0, true, Color(0.82, 0.84, 0.86, 1.0)
+	)
+	bamboo_shed_material_library["Mat_B10_Signboard_Face"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_shed_texture"), "b10_signboard", false, 0.72, false, 0.0, false
+	)
+	bamboo_shed_material_library["Mat_B10_Signboard_Wood"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_shed_texture"), "b10_signboard_wood", false, 0.82, false, 0.0, true
+	)
+
+	# 13-15. Standalone Prop 1: Seasoned Sal-Hardwood Cutting Sawhorse, Carriage Bolts & Draped 3-Ply Jute Coil
+	bamboo_shed_material_library["Mat_Sawhorse_Hardwood"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_prop_texture"), "sawhorse_hardwood", false, 1.05, false, 0.0, true
+	)
+	bamboo_shed_material_library["Mat_Sawhorse_Hardware"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_prop_texture"), "sawhorse_hardware", true, 0.80, false, 0.0, true
+	)
+	bamboo_shed_material_library["Mat_Sawhorse_Jute_Coil"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_prop_texture"), "sawhorse_jute_coil", false, 1.15, false, 0.0, true
+	)
+
+	# 16-19. Standalone Prop 2: Forged Bangladeshi Bamboo Machetes ("Da") & 40-Tooth Crosscut Saw
+	bamboo_shed_material_library["Mat_Machete_Blade_Steel"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_prop_texture"), "machete_blade_steel", true, 0.95, false, 0.0, false
+	)
+	bamboo_shed_material_library["Mat_Bamboo_Saw_Blade"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_prop_texture"), "bamboo_saw_blade", true, 0.75, false, 0.0, false
+	)
+	bamboo_shed_material_library["Mat_Tool_Teak_Handle"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_prop_texture"), "tool_teak_handle", false, 0.95, false, 0.0, true
+	)
+	bamboo_shed_material_library["Mat_Tool_Brass_Ferrule"] = make_solid_standard_material(
+		Color(0.76, 0.56, 0.22, 1.0), 0.90, 0.28
+	)
+
+	# 20-24. Standalone Prop 3: Fresh Green Culms, Seasoned Golden Culms, Cut Rims, Split-Bamboo Pith & Hollow Cavities
+	bamboo_shed_material_library["Mat_Bamboo_Fresh_Green"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_prop_texture"), "bamboo_fresh_green", false, 1.05, false, 0.0, true
+	)
+	bamboo_shed_material_library["Mat_Bamboo_Seasoned_Gold"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_prop_texture"), "bamboo_seasoned_gold", false, 1.05, false, 0.0, true
+	)
+	bamboo_shed_material_library["Mat_Bamboo_Fresh_Cut_Rim"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_prop_texture"), "bamboo_fresh_cut_rim", false, 0.80, false, 0.0, true
+	)
+	bamboo_shed_material_library["Mat_Bamboo_Split_Inner"] = make_standard_pbr_material(
+		Callable(self, "load_bamboo_prop_texture"), "bamboo_split_inner", false, 0.95, false, 0.0, true
+	)
+	bamboo_shed_material_library["Mat_Bamboo_Hollow_Black"] = make_solid_standard_material(
+		Color(0.012, 0.010, 0.008, 1.0), 0.0, 0.98, false, true
+	)
+
+
+# Instantiate Building #10 (B10 Bamboo Harvest Grove & Shed) cleanly inside NE Bamboo Grove facing West
+func spawn_bamboo_harvest_shed(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_bamboo_shed_scene == null:
+		push_warning("Bamboo Harvest Shed GLB not loaded: " + BAMBOO_SHED_MODEL_PATH)
+		return
+
+	# Ground on the lowest corner across the 9.2m x 5.8m brick plinth footprint (buried -18cm skirt prevents any float!)
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+	var cos_yaw : float = cos(yaw_radians)
+	var sin_yaw : float = sin(yaw_radians)
+	var lowest_pad_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var pad_offsets : Array = [
+		Vector2(-4.6, -2.9), Vector2(4.6, -2.9),
+		Vector2(-4.6,  2.9), Vector2(4.6,  2.9)
+	]
+	for local_offset in pad_offsets:
+		var rx : float = world_x + local_offset.x * cos_yaw + local_offset.y * sin_yaw
+		var rz : float = world_z - local_offset.x * sin_yaw + local_offset.y * cos_yaw
+		lowest_pad_y = min(lowest_pad_y, sample_terrain_height_at_world_xz(rx, rz))
+	var grounded_shed_y : float = lowest_pad_y + 0.01
+
+	var shed_root : Node3D = Node3D.new()
+	shed_root.name = "BambooHarvestShed_" + building_id
+	shed_root.position = Vector3(world_x, grounded_shed_y, world_z)
+	shed_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(shed_root)
+
+	var shed_model : Node = cached_bamboo_shed_scene.instantiate()
+	shed_root.add_child(shed_model)
+	apply_bamboo_shed_materials_recursively(shed_model)
+
+	# Build walkable plinth, open bamboo post grid, storage rack, sawhorse & bamboo bundle collisions
+	if Engine.is_editor_hint() == false:
+		attach_bamboo_shed_gameplay_collisions(shed_root)
+
+
+# Assign all 24 calibrated Bamboo Harvest Shed PBR materials recursively across all 23 mesh instances
+func apply_bamboo_shed_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var uses_roof_sheet : bool = false
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_bamboo_shed_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+				else:
+					push_warning("B10 BambooShed missing material override for slot: " + slot_material_name)
+				if slot_material_name.contains("Roof_Tin"):
+					uses_roof_sheet = true
+
+			if uses_roof_sheet == true:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+			else:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_bamboo_shed_materials_recursively(child_node)
+
+
+# Match B10 glTF material names cleanly even if Blender appends numeric suffixes
+func find_matching_bamboo_shed_material(slot_material_name : String) -> Material:
+	if bamboo_shed_material_library.has(slot_material_name):
+		return bamboo_shed_material_library[slot_material_name]
+
+	for known_material_name in bamboo_shed_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return bamboo_shed_material_library[known_material_name]
+
+	return null
+
+
+# Add walkable brick-bordered earth plinth, 10 bamboo columns, 2-tier rack, floor bundles & cutting sawhorse collisions
+# Note Blender -> Godot Y-up axis mapping: Blender (X, Y, Z) -> Godot (X, Z, -Y)
+func attach_bamboo_shed_gameplay_collisions(shed_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "BambooShedStaticCollision"
+	shed_root.add_child(collision_body)
+
+	# 1. Walkable Brick-Bordered Rammed-Earth Plinth (9.20m x 0.44m x 5.80m -> top flush at Y=+0.256m!)
+	add_box_collider(collision_body, "BambooPlinthSlabCollider", Vector3(9.20, 0.44, 5.80), Vector3(0.0, 0.036, 0.0))
+
+	# 2. Ten Structural Borak Bamboo Perimeter Columns (leaving all 4 sides open & walkable!)
+	var column_xz_list : Array = [
+		Vector2(-4.16, 2.44), Vector2(-1.39, 2.44), Vector2(1.39, 2.44), Vector2(4.16, 2.44),
+		Vector2(-4.16, -2.44), Vector2(-1.39, -2.44), Vector2(1.39, -2.44), Vector2(4.16, -2.44),
+		Vector2(-4.16, 0.0), Vector2(4.16, 0.0)
+	]
+	for idx in range(column_xz_list.size()):
+		var col_xz : Vector2 = column_xz_list[idx]
+		add_box_collider(
+			collision_body,
+			"BambooColumnCollider_" + str(idx + 1),
+			Vector3(0.16, 2.50, 0.16),
+			Vector3(col_xz.x, 1.50, col_xz.y)
+		)
+
+	# 3. 2-Tier Bamboo Storage Rack & Stacked Green/Golden Culms (Blender X=-4.12..+0.68, Y=+0.34..+2.02 -> Godot Z=-2.02..-0.34)
+	add_box_collider(collision_body, "BambooStorageRackCollider", Vector3(4.80, 1.65, 1.72), Vector3(-1.72, 1.08, -1.18))
+
+	# 4. Foreground Green Ground Bundle, Cutting Sawhorse & Upright Leaning Green Sheaf
+	add_box_collider(collision_body, "ForegroundBambooBundleCollider", Vector3(2.60, 0.42, 0.65), Vector3(-2.42, 0.46, 1.56))
+	add_box_collider(collision_body, "CuttingSawhorseCollider", Vector3(1.66, 0.84, 0.78), Vector3(2.10, 0.67, 0.58))
+	add_box_collider(collision_body, "LeaningBambooBundleCollider", Vector3(0.42, 2.15, 0.42), Vector3(3.84, 1.33, 2.12))
