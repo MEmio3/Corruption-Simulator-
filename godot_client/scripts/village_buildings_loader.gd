@@ -46,6 +46,13 @@
 #     2-Plank Mango-Wood Bengali Signboard + Standalone Hardwood V-Notched Cutting Sawhorse w/ Draped Jute Coil,
 #     Forged Curved Bangladeshi Bamboo Machetes ("Da"), 40-Tooth Crosscut Saw & Fresh/Seasoned/Split Bamboo Bundles).
 #     Completes 100% of the Construction Base district (B05-B10)!
+#   - Building #11: B01 Chairman's Office ("ইউনিয়ন পরিষদ কার্যালয়" | 113,194 unique / 277,326 instanced tris |
+#     Two-Story Exposed 2K Photogrammetry Red-Brick & Weathered RCC Civic Landmark grounded flush to PL_UNION
+#     Flagpole Plaza + Twin 3-Step Front Staircases, IPS Veranda Deck & 72 Turned Colonial Balusters + Weathered
+#     Bengali Signboard & Civic Emblem Plaque + Standalone 6-Panel Burmese Teak Doors w/ 5-Knuckle Brass Hinges,
+#     Sculpted Barred Shuttered Windows & Continuous 2-Story Dog-Leg Staircase w/ Collapsible Accordion Gate
+#     + Rooftop Brick Parapet, 12 Piers, Cast-Iron Rainwater Pipes & Stairwell Mumty + Standalone Veranda Waiting
+#     Benches, Glass-Fronted Bengali Notice Board ("বিজ্ঞপ্তি বোর্ড") & Rooftop PA Horn + VHF Yagi Antenna).
 
 @tool
 extends Node3D
@@ -94,6 +101,10 @@ const BAMBOO_SHED_MODEL_PATH : String = "res://models/buildings/bamboo_harvest_s
 const BAMBOO_SHED_TEXTURE_FOLDER : String = "res://textures/buildings/bamboo_harvest_shed/"
 const BAMBOO_PROPS_TEXTURE_FOLDER : String = "res://textures/props/bamboo_shed_props/"
 
+const CHAIRMANS_OFFICE_MODEL_PATH : String = "res://models/buildings/chairmans_office/chairmans_office.glb"
+const CHAIRMANS_OFFICE_TEXTURE_FOLDER : String = "res://textures/buildings/chairmans_office/"
+const UNION_PARISHAD_PROPS_TEXTURE_FOLDER : String = "res://textures/props/union_parishad_props/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -118,6 +129,7 @@ const MIXER_YARD_PAD_ID : String = "B07"
 const TOOL_SHED_PAD_ID : String = "B08"
 const SCRAP_YARD_PAD_ID : String = "B09"
 const BAMBOO_SHED_PAD_ID : String = "B10"
+const CHAIRMANS_OFFICE_PAD_ID : String = "B01"
 
 var cached_terrain_heights : PackedFloat32Array = PackedFloat32Array()
 var homestead_material_library : Dictionary = {}
@@ -130,6 +142,7 @@ var tool_shed_material_library : Dictionary = {}
 var mixer_yard_material_library : Dictionary = {}
 var scrap_yard_material_library : Dictionary = {}
 var bamboo_shed_material_library : Dictionary = {}
+var chairmans_office_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -141,6 +154,7 @@ var cached_tool_shed_scene : PackedScene = null
 var cached_mixer_yard_scene : PackedScene = null
 var cached_scrap_yard_scene : PackedScene = null
 var cached_bamboo_shed_scene : PackedScene = null
+var cached_chairmans_office_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in both the Godot Editor and live gameplay
@@ -157,6 +171,7 @@ func _ready():
 	build_mixer_yard_material_library()
 	build_scrap_yard_material_library()
 	build_bamboo_shed_material_library()
+	build_chairmans_office_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -356,6 +371,24 @@ func load_bamboo_prop_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+# Safely load a Chairman's Office (B01) architectural PBR texture map
+func load_chairmans_office_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = CHAIRMANS_OFFICE_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing chairmans office texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
+# Safely load a Union Parishad Standalone Hero Prop PBR texture map (bench, notice board, PA horn, antenna, brass)
+func load_union_parishad_prop_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = UNION_PARISHAD_PROPS_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing union parishad prop texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -380,6 +413,8 @@ func load_building_model_scenes():
 		cached_scrap_yard_scene = load(SCRAP_YARD_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(BAMBOO_SHED_MODEL_PATH):
 		cached_bamboo_shed_scene = load(BAMBOO_SHED_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(CHAIRMANS_OFFICE_MODEL_PATH):
+		cached_chairmans_office_scene = load(CHAIRMANS_OFFICE_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -781,6 +816,8 @@ func populate_all_completed_buildings():
 			spawn_scrap_dealer_yard(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == BAMBOO_SHED_PAD_ID:
 			spawn_bamboo_harvest_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == CHAIRMANS_OFFICE_PAD_ID:
+			spawn_chairmans_office(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -3325,3 +3362,300 @@ func attach_bamboo_shed_gameplay_collisions(shed_root : Node3D):
 	add_box_collider(collision_body, "ForegroundBambooBundleCollider", Vector3(2.60, 0.42, 0.65), Vector3(-2.42, 0.46, 1.56))
 	add_box_collider(collision_body, "CuttingSawhorseCollider", Vector3(1.66, 0.84, 0.78), Vector3(2.10, 0.67, 0.58))
 	add_box_collider(collision_body, "LeaningBambooBundleCollider", Vector3(0.42, 2.15, 0.42), Vector3(3.84, 1.33, 2.12))
+
+
+# Helper to build a calibrated StandardMaterial3D for B01 (uses *_normal.png + optional Deep Parallax heightmap!)
+func make_b01_pbr_material(
+	loader_fn : Callable,
+	prefix : String,
+	metallic_val : float = 0.0,
+	normal_strength : float = 0.85,
+	has_height : bool = false,
+	height_scale : float = 1.20,
+	deep_parallax : bool = false,
+	repeat_uv : bool = true,
+	albedo_tint : Color = Color(1.0, 1.0, 1.0, 1.0),
+	clearcoat_val : float = 0.0,
+	clearcoat_rough : float = 0.30,
+	double_sided : bool = false
+) -> StandardMaterial3D:
+	var mat : StandardMaterial3D = StandardMaterial3D.new()
+	mat.albedo_texture = loader_fn.call(prefix + "_albedo.png")
+	mat.albedo_color = albedo_tint
+	mat.roughness = 1.0
+	mat.roughness_texture = loader_fn.call(prefix + "_roughness.png")
+	mat.metallic = metallic_val
+	mat.normal_enabled = true
+	mat.normal_texture = loader_fn.call(prefix + "_normal.png")
+	mat.normal_scale = normal_strength
+	if has_height:
+		mat.heightmap_enabled = true
+		mat.heightmap_texture = loader_fn.call(prefix + "_height.png")
+		mat.heightmap_scale = height_scale
+		mat.heightmap_flip_texture = true
+		if deep_parallax:
+			mat.heightmap_deep_parallax = true
+			mat.heightmap_min_layers = 4
+			mat.heightmap_max_layers = 14
+	if clearcoat_val > 0.0:
+		mat.clearcoat_enabled = true
+		mat.clearcoat = clearcoat_val
+		mat.clearcoat_roughness = clearcoat_rough
+	if double_sided:
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.texture_repeat = repeat_uv
+	return mat
+
+
+# Build all 24 calibrated PBR materials for Building #11 (B01 Chairman's Office - "ইউনিয়ন পরিষদ কার্যালয়")
+func build_chairmans_office_material_library():
+	chairmans_office_material_library.clear()
+
+	var load_bldg : Callable = Callable(self, "load_chairmans_office_texture")
+	var load_prop : Callable = Callable(self, "load_union_parishad_prop_texture")
+
+	# 1-7. Core Architecture: 2K Photogrammetry Red Brick (Deep Parallax!), Concrete Plinth, IPS Veranda, Plaster & Interior
+	chairmans_office_material_library["Mat_B01_Civic_Brick"] = make_b01_pbr_material(
+		load_bldg, "b01_civic_brick", 0.0, 1.12, true, 1.30, true, true, Color(0.95, 0.91, 0.88, 1.0)
+	)
+	chairmans_office_material_library["Mat_B01_Plinth_Concrete"] = make_b01_pbr_material(
+		load_bldg, "b01_plinth_concrete", 0.0, 0.88, false, 0.0, false, true
+	)
+	chairmans_office_material_library["Mat_B01_Veranda_Floor"] = make_b01_pbr_material(
+		load_bldg, "b01_veranda_floor", 0.0, 0.72, false, 0.0, false, true
+	)
+	chairmans_office_material_library["Mat_B01_Weathered_Plaster"] = make_b01_pbr_material(
+		load_bldg, "b01_weathered_plaster", 0.0, 0.78, false, 0.0, false, true
+	)
+	chairmans_office_material_library["Mat_B01_Interior_Plaster"] = make_b01_pbr_material(
+		load_bldg, "b01_interior_plaster", 0.0, 0.55, false, 0.0, false, true
+	)
+	chairmans_office_material_library["Mat_B01_Dark_Interior_Floor"] = make_solid_standard_material(
+		Color(0.14, 0.135, 0.125, 1.0), 0.0, 0.94
+	)
+
+	# 8-13. Standalone Joinery, Signage & Hardware: 2K Photogrammetry Teak, Bengali Signboard, Civic Emblem, Iron & Brass
+	chairmans_office_material_library["Mat_B01_Civic_Teak_Wood"] = make_b01_pbr_material(
+		load_bldg, "b01_civic_teak_wood", 0.0, 0.95, true, 1.05, false, true, Color(1.0, 1.0, 1.0, 1.0), 0.16, 0.28
+	)
+	chairmans_office_material_library["Mat_B01_Bengali_Signboard"] = make_b01_pbr_material(
+		load_bldg, "b01_signboard", 0.0, 0.55, false, 0.0, false, false
+	)
+	chairmans_office_material_library["Mat_B01_Civic_Emblem"] = make_b01_pbr_material(
+		load_bldg, "b01_civic_emblem", 0.0, 0.75, false, 0.0, false, false
+	)
+	chairmans_office_material_library["Mat_B01_Window_Grill_Iron"] = make_b01_pbr_material(
+		load_bldg, "b01_grill_iron", 0.72, 0.68, false, 0.0, false, true
+	)
+	chairmans_office_material_library["Mat_B01_Antique_Brass"] = make_b01_pbr_material(
+		load_prop, "b01_antique_brass", 0.92, 0.55, false, 0.0, false, true
+	)
+	chairmans_office_material_library["Mat_B01_Latch_Steel"] = make_solid_standard_material(
+		Color(0.64, 0.66, 0.68, 1.0), 0.92, 0.28
+	)
+	chairmans_office_material_library["Mat_B01_Keyhole_Dark"] = make_solid_standard_material(
+		Color(0.015, 0.015, 0.018, 1.0), 0.0, 0.98, false, true
+	)
+
+	# 14-21. Standalone Veranda Props: 2K Oak Bench Hardwood, Notice Board Header, Cork, 9 Bengali Papers, Pins & Glass
+	chairmans_office_material_library["Mat_B01_Bench_Hardwood"] = make_b01_pbr_material(
+		load_prop, "b01_bench_hardwood", 0.0, 0.85, true, 0.90, false, true, Color(0.92, 0.85, 0.76, 1.0), 0.14, 0.34
+	)
+	chairmans_office_material_library["Mat_B01_Notice_Header"] = make_b01_pbr_material(
+		load_prop, "b01_notice_header", 0.0, 0.70, false, 0.0, false, false, Color(1.0, 1.0, 1.0, 1.0), 0.18, 0.26
+	)
+	chairmans_office_material_library["Mat_B01_Notice_Cork"] = make_b01_pbr_material(
+		load_prop, "b01_notice_cork", 0.0, 0.95, false, 0.0, false, true
+	)
+	chairmans_office_material_library["Mat_B01_Notice_Papers"] = make_b01_pbr_material(
+		load_prop, "b01_notice_papers", 0.0, 0.45, false, 0.0, false, false, Color(1.0, 1.0, 1.0, 1.0), 0.0, 0.30, true
+	)
+	var cabinet_glass_mat : StandardMaterial3D = StandardMaterial3D.new()
+	cabinet_glass_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	cabinet_glass_mat.albedo_color = Color(0.14, 0.20, 0.19, 0.10)
+	cabinet_glass_mat.roughness = 0.04
+	cabinet_glass_mat.metallic = 0.0
+	cabinet_glass_mat.clearcoat_enabled = true
+	cabinet_glass_mat.clearcoat = 0.85
+	cabinet_glass_mat.clearcoat_roughness = 0.03
+	cabinet_glass_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	chairmans_office_material_library["Mat_B01_Cabinet_Glass"] = cabinet_glass_mat
+
+	chairmans_office_material_library["Mat_B01_Pin_Red"] = make_solid_standard_material(Color(0.68, 0.09, 0.08, 1.0), 0.05, 0.28)
+	chairmans_office_material_library["Mat_B01_Pin_Blue"] = make_solid_standard_material(Color(0.08, 0.24, 0.62, 1.0), 0.05, 0.28)
+	chairmans_office_material_library["Mat_B01_Pin_Yellow"] = make_solid_standard_material(Color(0.76, 0.56, 0.08, 1.0), 0.05, 0.28)
+
+	# 22-24. Standalone Rooftop Broadcast Duo: Spun PA Horn Aluminum, Galvanized Yagi Antenna & Weatherproof Rubber
+	chairmans_office_material_library["Mat_B01_PA_Aluminum"] = make_b01_pbr_material(
+		load_prop, "b01_pa_aluminum", 0.38, 0.45, false, 0.0, false, true, Color(1.0, 1.0, 1.0, 1.0), 0.14, 0.25
+	)
+	chairmans_office_material_library["Mat_B01_Antenna_Galv_Metal"] = make_b01_pbr_material(
+		load_prop, "b01_antenna_galv", 0.88, 0.55, false, 0.0, false, true
+	)
+	chairmans_office_material_library["Mat_B01_Weatherproof_Rubber"] = make_solid_standard_material(
+		Color(0.045, 0.047, 0.052, 1.0), 0.0, 0.62
+	)
+
+
+# Instantiate Building #11 (B01 Chairman's Office) facing SE directly onto PL_UNION concrete plaza!
+func spawn_chairmans_office(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_chairmans_office_scene == null:
+		push_warning("Chairman's Office GLB not loaded: " + CHAIRMANS_OFFICE_MODEL_PATH)
+		return
+
+	# Ground local Y=0.000 strictly flush with PL_UNION concrete courtyard slab (+0.095m above terrain_y!)
+	# so Step 1 rises full 18cm off the plaza slab while the -26cm buried foundation skirt seals outer grass!
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var grounded_office_y : float = center_terrain_y + 0.095
+
+	var office_root : Node3D = Node3D.new()
+	office_root.name = "ChairmansOffice_" + building_id
+	office_root.position = Vector3(world_x, grounded_office_y, world_z)
+	office_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(office_root)
+
+	var office_model : Node = cached_chairmans_office_scene.instantiate()
+	office_root.add_child(office_model)
+	apply_chairmans_office_materials_recursively(office_model)
+
+	# Build full walkable multi-story gameplay collisions (plinth, stairs, GF/2F verandas, dog-leg stairwell & roof!)
+	if Engine.is_editor_hint() == false:
+		attach_chairmans_office_gameplay_collisions(office_root)
+
+
+# Assign all 24 canonical Mat_B01_* PBR materials recursively across all 144 nodes
+func apply_chairmans_office_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var is_glass_pane : bool = false
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_chairmans_office_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+				else:
+					push_warning("B01 ChairmansOffice missing material override for slot: " + slot_material_name)
+				if slot_material_name.begins_with("Mat_B01_Cabinet_Glass"):
+					is_glass_pane = true
+
+			# Transparent notice board glass never casts opaque shadows onto the Bengali circulars behind it!
+			if is_glass_pane == true:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			else:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_chairmans_office_materials_recursively(child_node)
+
+
+# Match B01 glTF material names cleanly even if Blender appends numeric suffixes
+func find_matching_chairmans_office_material(slot_material_name : String) -> Material:
+	if chairmans_office_material_library.has(slot_material_name):
+		return chairmans_office_material_library[slot_material_name]
+
+	for known_material_name in chairmans_office_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return chairmans_office_material_library[known_material_name]
+
+	return null
+
+
+# Helper to add a tilted walkable staircase ramp BoxShape3D along local Z (Blender -Y/+Y)
+func add_tilted_ramp_collider(
+	static_body : StaticBody3D,
+	collider_name : String,
+	box_size : Vector3,
+	local_center : Vector3,
+	rot_x_degrees : float
+):
+	var box_shape : BoxShape3D = BoxShape3D.new()
+	box_shape.size = box_size
+	var collision_shape : CollisionShape3D = CollisionShape3D.new()
+	collision_shape.name = collider_name
+	collision_shape.shape = box_shape
+	collision_shape.position = local_center
+	collision_shape.rotation = Vector3(deg_to_rad(rot_x_degrees), 0.0, 0.0)
+	static_body.add_child(collision_shape)
+
+
+# Add complete walkable 2-story + rooftop gameplay collisions for Chairman's Office (B01)
+# Note Blender -> Godot Y-up axis mapping: Blender (X, Y, Z) -> Godot (X, Z, -Y)
+func attach_chairmans_office_gameplay_collisions(office_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "ChairmansOfficeStaticCollision"
+	office_root.add_child(collision_body)
+
+	# 1. Ground Floor Plinth & Veranda Deck (17.60m x 0.80m x 8.20m -> walkable top at Y=+0.54m!)
+	add_box_collider(collision_body, "B01_GF_PlinthSlab", Vector3(17.60, 0.80, 8.20), Vector3(0.0, 0.14, -0.40))
+
+	# 2. Twin Front 3-Step Entry Staircases (Bays 2 & 3, Godot Z=+3.65..+4.80) + 3 Cheek Walls!
+	add_tilted_ramp_collider(collision_body, "B01_FrontStepsRamp_Bay2", Vector3(3.84, 0.18, 1.32), Vector3(-2.135, 0.18, 4.22), 24.5)
+	add_tilted_ramp_collider(collision_body, "B01_FrontStepsRamp_Bay3", Vector3(3.84, 0.18, 1.32), Vector3(+2.135, 0.18, 4.22), 24.5)
+	for cx in [-4.27, 0.00, 4.27]:
+		add_box_collider(collision_body, "B01_CheekWall_" + str(int(cx * 100)), Vector3(0.42, 0.56, 1.24), Vector3(cx, 0.28, 4.22))
+
+	# 3. Ground Floor 5 Front Columns (Godot Z=+3.44), Veranda Waiting Benches & Perimeter Walls
+	for col_x in [-8.54, -4.27, 0.00, 4.27, 8.54]:
+		add_box_collider(collision_body, "B01_GF_Col_" + str(int(col_x * 100)), Vector3(0.42, 3.10, 0.42), Vector3(col_x, 2.09, 3.44))
+		add_box_collider(collision_body, "B01_F2_Col_" + str(int(col_x * 100)), Vector3(0.42, 3.00, 0.42), Vector3(col_x, 5.34, 3.44))
+	add_box_collider(collision_body, "B01_Bench_Bay1", Vector3(1.70, 0.88, 0.64), Vector3(-7.18, 0.98, 1.84))
+	add_box_collider(collision_body, "B01_Bench_Bay2", Vector3(1.80, 0.88, 0.64), Vector3(-2.135, 0.98, 1.84))
+
+	# GF Rear, Left & Right Exterior Brick Walls (Blender Y=+4.45 -> Godot Z=-4.31)
+	add_box_collider(collision_body, "B01_GF_RearWall", Vector3(17.50, 6.52, 0.30), Vector3(0.0, 3.80, -4.30))
+	add_box_collider(collision_body, "B01_GF_LeftWall", Vector3(0.30, 6.52, 5.90), Vector3(-8.60, 3.80, -1.50))
+	add_box_collider(collision_body, "B01_GF_RightWall", Vector3(0.30, 6.52, 5.90), Vector3(+8.60, 3.80, -1.50))
+	# GF Front Brick Wall segments (leaving Bay 1 open doorway X=-5.90..-4.84 & Bay 3 stairwell X=+0.44..+2.32 OPEN!)
+	add_box_collider(collision_body, "B01_GF_FrontWall_Left", Vector3(2.85, 3.10, 0.30), Vector3(-7.32, 2.09, 1.31))
+	add_box_collider(collision_body, "B01_GF_FrontWall_Mid", Vector3(5.28, 3.10, 0.30), Vector3(-2.20, 2.09, 1.31))
+	add_box_collider(collision_body, "B01_GF_FrontWall_Right", Vector3(6.43, 3.10, 0.30), Vector3(+5.53, 2.09, 1.31))
+
+	# 4. Walkable 2F Floor Slab (split cleanly around central stairwell void X=+0.44..+2.32, Godot Z=-4.17..+0.17!)
+	add_box_collider(collision_body, "B01_F2_Slab_Left", Vector3(9.47, 0.22, 8.66), Vector3(-4.30, 3.73, -0.40))
+	add_box_collider(collision_body, "B01_F2_Slab_Right", Vector3(6.71, 0.22, 8.66), Vector3(+5.68, 3.73, -0.40))
+	add_box_collider(collision_body, "B01_F2_Slab_FrontStair", Vector3(1.90, 0.22, 3.76), Vector3(+1.38, 3.73, +2.05))
+	# 2F Balustrade Guardrails & Front Brick Wall (leaving stairwell portal X=+0.44..+2.32 OPEN!)
+	add_box_collider(collision_body, "B01_F2_Balustrade_Front", Vector3(17.50, 0.96, 0.26), Vector3(0.0, 4.32, 3.44))
+	add_box_collider(collision_body, "B01_F2_Balustrade_Left", Vector3(0.26, 0.96, 2.15), Vector3(-8.54, 4.32, 2.45))
+	add_box_collider(collision_body, "B01_F2_Balustrade_Right", Vector3(0.26, 0.96, 2.15), Vector3(+8.54, 4.32, 2.45))
+	add_box_collider(collision_body, "B01_F2_FrontWall_Left", Vector3(9.19, 3.00, 0.30), Vector3(-4.15, 5.34, 1.31))
+	add_box_collider(collision_body, "B01_F2_FrontWall_Right", Vector3(6.43, 3.00, 0.30), Vector3(+5.53, 5.34, 1.31))
+
+	# 5. Walkable Interior 2-Story Dog-Leg Staircase Flights & Mid-Landings (GF +0.54 -> 2F +3.84 -> Roof +7.06!)
+	#    Flight 1 (Left half X=+0.44..+1.34): rises from Godot Z=+0.17 (Y=0.54) to Z=-2.53 (Y=2.19) -> slope 31.4 deg!
+	add_tilted_ramp_collider(collision_body, "B01_Stair_Flight1", Vector3(0.92, 0.16, 3.16), Vector3(0.89, 1.28, -1.18), -31.4)
+	add_box_collider(collision_body, "B01_Stair_MidLanding1", Vector3(1.90, 0.18, 1.66), Vector3(1.38, 2.10, -3.35))
+	#    Flight 2 (Right half X=+1.42..+2.32): rises from Godot Z=-2.53 (Y=2.19) to Z=+0.17 (Y=3.84) -> slope +31.4 deg!
+	add_tilted_ramp_collider(collision_body, "B01_Stair_Flight2", Vector3(0.92, 0.16, 3.16), Vector3(1.87, 2.93, -1.18), +31.4)
+	#    Flight 3 (Left half): rises from Godot Z=+0.17 (Y=3.84) to Z=-2.53 (Y=5.45) -> slope -30.8 deg!
+	add_tilted_ramp_collider(collision_body, "B01_Stair_Flight3", Vector3(0.92, 0.16, 3.14), Vector3(0.89, 4.56, -1.18), -30.8)
+	add_box_collider(collision_body, "B01_Stair_MidLanding2", Vector3(1.90, 0.18, 1.66), Vector3(1.38, 5.36, -3.35))
+	#    Flight 4 (Right half): rises from Godot Z=-2.53 (Y=5.45) to Z=+0.17 (Y=7.06) -> slope +30.8 deg!
+	add_tilted_ramp_collider(collision_body, "B01_Stair_Flight4", Vector3(0.92, 0.16, 3.14), Vector3(1.87, 6.17, -1.18), +30.8)
+
+	# 6. Walkable Rooftop Terrace Slab (split cleanly around stairwell void!) + Perimeter Parapet Guardrails + Mumty!
+	add_box_collider(collision_body, "B01_Roof_Slab_Left", Vector3(9.47, 0.24, 8.66), Vector3(-4.30, 6.94, -0.40))
+	add_box_collider(collision_body, "B01_Roof_Slab_Right", Vector3(6.71, 0.24, 8.66), Vector3(+5.68, 6.94, -0.40))
+	add_box_collider(collision_body, "B01_Roof_Slab_FrontStair", Vector3(1.90, 0.24, 3.76), Vector3(+1.38, 6.94, +2.05))
+	add_box_collider(collision_body, "B01_Roof_Parapet_Front", Vector3(17.60, 0.90, 0.30), Vector3(0.0, 7.51, 3.53))
+	add_box_collider(collision_body, "B01_Roof_Parapet_Back", Vector3(17.60, 0.90, 0.30), Vector3(0.0, 7.51, -4.33))
+	add_box_collider(collision_body, "B01_Roof_Parapet_Left", Vector3(0.30, 0.90, 8.20), Vector3(-8.63, 7.51, -0.40))
+	add_box_collider(collision_body, "B01_Roof_Parapet_Right", Vector3(0.30, 0.90, 8.20), Vector3(+8.63, 7.51, -0.40))
+	# Rooftop Mumty walls & roof slab (X=+0.16..+3.36, Godot Z=-4.45..+1.45)
+	add_box_collider(collision_body, "B01_Roof_Mumty_LeftWall", Vector3(0.28, 2.38, 5.90), Vector3(0.30, 8.25, -1.50))
+	add_box_collider(collision_body, "B01_Roof_Mumty_RightWall", Vector3(0.28, 2.38, 5.90), Vector3(3.22, 8.25, -1.50))
+	add_box_collider(collision_body, "B01_Roof_Mumty_BackWall", Vector3(3.20, 2.38, 0.28), Vector3(1.76, 8.25, -4.31))
+	add_box_collider(collision_body, "B01_Roof_Mumty_RoofSlab", Vector3(3.74, 0.22, 6.38), Vector3(1.76, 9.52, -1.50))
