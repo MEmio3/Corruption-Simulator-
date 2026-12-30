@@ -73,6 +73,15 @@
 #     w/ Brass Tray & Porcelain Tea Service, 3-Seater Settee Bench & 4 GPU-Instanced Terracotta Tropical Planters
 #     + Standalone Openwork Split-Bamboo Fish Traps ("পলো" & "চাই") & Bamboo Cast-Net Drying Rack ("ঝাঁকি জাল")
 #     + Weathered DirectWrite Bengali Fascia Signboard & Left Pillar Warning Plaque).
+#   - Building #14: B04 Union Parishad Welcome Gate Arch & Plaza ("স্বাগতম তোরণ ও নোটিশ বোর্ড" | 41,796 faces |
+#     Monumental Bangladeshi PWD Cream-Plaster, Chiseled Sandstone & Exposed Red-Brick Drive-Through Gate Arch
+#     (5.40m open carriageway along R09 driveway into PL_UNION Flagpole Plaza) + Flanking Brick Jaali Wing-Walls
+#     interlocking compound walls F01A & F01B + Front & Rear Embossed Maroon/Gold DirectWrite Bengali Welcome Signs
+#     + Standalone Forged Wrought-Iron Double Gate Leaves pinned wide open (96 deg) w/ S-Scrolls, Spearheads &
+#     3-Knuckle Barrel Pintle Hinges + Standalone Roofed Mahogany Civic Notice & Corrupt-Budget Kiosk w/ 6-Segment
+#     Corrugated Heritage-Green Tin Gable Roof + Standalone Hexagonal Colonial Pier & Bracket Lanterns, Engraved
+#     Black-Granite Foundation Plaque & Fluted Terracotta Floral Urns + Standalone Draped Marigold & Mango-Leaf
+#     Welcome Toran Garland & Octagonal Stepped-Brick Ceremonial Civic Flagpole Plinth. Completes 100% of Union Parishad!).
 
 @tool
 extends Node3D
@@ -131,6 +140,9 @@ const GOVT_TREASURY_VAULT_TEXTURE_FOLDER : String = "res://textures/buildings/go
 const VIP_FISH_POND_PAVILION_MODEL_PATH : String = "res://models/buildings/vip_fish_pond_pavilion/vip_fish_pond_pavilion.glb"
 const VIP_FISH_POND_PAVILION_TEXTURE_FOLDER : String = "res://textures/buildings/vip_fish_pond_pavilion/"
 
+const WELCOME_GATE_ARCH_MODEL_PATH : String = "res://models/buildings/welcome_gate_arch/welcome_gate_arch.glb"
+const WELCOME_GATE_ARCH_TEXTURE_FOLDER : String = "res://textures/buildings/welcome_gate_arch/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -158,6 +170,7 @@ const BAMBOO_SHED_PAD_ID : String = "B10"
 const CHAIRMANS_OFFICE_PAD_ID : String = "B01"
 const GOVT_TREASURY_VAULT_PAD_ID : String = "B02"
 const VIP_FISH_POND_PAVILION_PAD_ID : String = "B03"
+const WELCOME_GATE_ARCH_PAD_ID : String = "B04"
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -182,6 +195,7 @@ var bamboo_shed_material_library : Dictionary = {}
 var chairmans_office_material_library : Dictionary = {}
 var govt_treasury_vault_material_library : Dictionary = {}
 var vip_fish_pond_pavilion_material_library : Dictionary = {}
+var welcome_gate_arch_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -196,6 +210,7 @@ var cached_bamboo_shed_scene : PackedScene = null
 var cached_chairmans_office_scene : PackedScene = null
 var cached_govt_treasury_vault_scene : PackedScene = null
 var cached_vip_fish_pond_pavilion_scene : PackedScene = null
+var cached_welcome_gate_arch_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -222,6 +237,7 @@ func rebuild_all_buildings():
 	build_chairmans_office_material_library()
 	build_govt_treasury_vault_material_library()
 	build_vip_fish_pond_pavilion_material_library()
+	build_welcome_gate_arch_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -457,6 +473,14 @@ func load_vip_fish_pond_pavilion_texture(texture_filename : String) -> Texture2D
 	return load(full_texture_path) as Texture2D
 
 
+func load_welcome_gate_arch_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = WELCOME_GATE_ARCH_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing welcome gate arch texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -487,6 +511,8 @@ func load_building_model_scenes():
 		cached_govt_treasury_vault_scene = load(GOVT_TREASURY_VAULT_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(VIP_FISH_POND_PAVILION_MODEL_PATH):
 		cached_vip_fish_pond_pavilion_scene = load(VIP_FISH_POND_PAVILION_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(WELCOME_GATE_ARCH_MODEL_PATH):
+		cached_welcome_gate_arch_scene = load(WELCOME_GATE_ARCH_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -894,6 +920,8 @@ func populate_all_completed_buildings():
 			spawn_govt_treasury_vault(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == VIP_FISH_POND_PAVILION_PAD_ID:
 			spawn_vip_fish_pond_pavilion(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == WELCOME_GATE_ARCH_PAD_ID:
+			spawn_welcome_gate_arch(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -4294,3 +4322,254 @@ func attach_vip_fish_pond_pavilion_gameplay_collisions(pavilion_root : Node3D):
 
 	# 11. Dutch-Gable Rusty Tin Roof Canopy
 	add_box_collider(collision_body, "B03_Roof_Canopy", Vector3(8.40, 1.95, 5.95), Vector3(0.0, 4.02, 3.05))
+
+
+# ==============================================================================
+# BUILDING #14: B04 UNION PARISHAD WELCOME GATE ARCH & PLAZA ("স্বাগতম তোরণ ও নোটিশ বোর্ড")
+# ==============================================================================
+
+# Build all 26 calibrated PBR materials for B04 Welcome Gate Arch (matching Blender Mat_B04_* slots 1:1)
+func build_welcome_gate_arch_material_library():
+	welcome_gate_arch_material_library.clear()
+
+	var load_b01 : Callable = Callable(self, "load_chairmans_office_texture")
+	var load_b04 : Callable = Callable(self, "load_welcome_gate_arch_texture")
+
+	# 1. Compound-matched 2K Photogrammetry Red Brick (shared cleanly with B01/B02/B03 to save low-end VRAM!)
+	welcome_gate_arch_material_library["Mat_B04_Gate_Brick"] = make_b01_pbr_material(
+		load_b01, "b01_civic_brick", 0.0, 1.15, true, 1.25, true, true, Color(0.94, 0.90, 0.87, 1.0)
+	)
+
+	# 2-4. Bespoke Colonial Cream-Ochre Limewashed Plaster, Bright Molding Trim & Chiseled Sandstone Plinth
+	welcome_gate_arch_material_library["Mat_B04_Cream_Plaster"] = make_b01_pbr_material(
+		load_b04, "b04_cream_plaster", 0.0, 0.95, false, 0.0, false, true, Color(1.0, 0.99, 0.96, 1.0)
+	)
+	welcome_gate_arch_material_library["Mat_B04_Cream_Plaster_Trim"] = make_b01_pbr_material(
+		load_b04, "b04_cream_plaster", 0.0, 0.78, false, 0.0, false, true, Color(1.08, 1.06, 1.02, 1.0)
+	)
+	welcome_gate_arch_material_library["Mat_B04_Stone_Plinth"] = make_b01_pbr_material(
+		load_b04, "b04_stone_plinth", 0.0, 1.18, true, 1.10, true, true
+	)
+
+	# 5-8. Hand-Forged Wrought Iron Gates, Antique Brushed Brass, Varnished Mahogany & Heritage Green Kiosk Tin
+	welcome_gate_arch_material_library["Mat_B04_Wrought_Iron"] = make_b02_metallic_pbr_material(
+		load_b04, "b04_wrought_iron", 1.05, Color(1.0, 1.0, 1.0, 1.0)
+	)
+	welcome_gate_arch_material_library["Mat_B04_Aged_Brass"] = make_b02_metallic_pbr_material(
+		load_b04, "b04_aged_brass", 0.85, Color(1.0, 0.99, 0.96, 1.0)
+	)
+	welcome_gate_arch_material_library["Mat_B04_Mahogany_Wood"] = make_b01_pbr_material(
+		load_b04, "b04_mahogany_wood", 0.0, 0.92, false, 0.0, false, true, Color(1.0, 1.0, 1.0, 1.0), 0.20, 0.28
+	)
+	welcome_gate_arch_material_library["Mat_B04_Kiosk_Tin_Roof"] = make_b02_metallic_pbr_material(
+		load_b04, "b04_kiosk_tin_roof", 1.10, Color(1.0, 1.0, 1.0, 1.0), false, 0.0, true
+	)
+
+	# 9-12. Terracotta Floral Urns, Ruffled Marigold Garlands & Woven Civic Flag Cloth (double-sided cloth/petals!)
+	welcome_gate_arch_material_library["Mat_B04_Terracotta_Urn"] = make_b01_pbr_material(
+		load_b04, "b04_terracotta_urn", 0.0, 1.05, false, 0.0, false, true
+	)
+	var marigold_o : StandardMaterial3D = make_b01_pbr_material(
+		load_b04, "b04_marigold_petal", 0.0, 1.0, false, 0.0, false, true, Color(1.0, 0.72, 0.42, 1.0)
+	)
+	marigold_o.cull_mode = BaseMaterial3D.CULL_DISABLED
+	welcome_gate_arch_material_library["Mat_B04_Marigold_Orange"] = marigold_o
+
+	var marigold_g : StandardMaterial3D = make_b01_pbr_material(
+		load_b04, "b04_marigold_petal", 0.0, 1.0, false, 0.0, false, true, Color(1.08, 1.04, 0.56, 1.0)
+	)
+	marigold_g.cull_mode = BaseMaterial3D.CULL_DISABLED
+	welcome_gate_arch_material_library["Mat_B04_Marigold_Gold"] = marigold_g
+
+	var flag_mat : StandardMaterial3D = make_b01_pbr_material(
+		load_b04, "b04_civic_flag", 0.0, 0.95, false, 0.0, false, false
+	)
+	flag_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	welcome_gate_arch_material_library["Mat_B04_Civic_Flag"] = flag_mat
+
+	# 13-16. Razor-Sharp DirectWrite Bengali Signboards, Engraved Black-Granite Plaque & Budget Notice Sheet
+	var sign_front : StandardMaterial3D = make_b01_pbr_material(
+		load_b04, "b04_arch_sign_front", 0.08, 0.90, false, 0.0, false, false
+	)
+	welcome_gate_arch_material_library["Mat_B04_Arch_Sign_Front"] = sign_front
+
+	var sign_rear : StandardMaterial3D = make_b01_pbr_material(
+		load_b04, "b04_arch_sign_rear", 0.08, 0.90, false, 0.0, false, false
+	)
+	welcome_gate_arch_material_library["Mat_B04_Arch_Sign_Rear"] = sign_rear
+
+	var plaque_mat : StandardMaterial3D = make_b01_pbr_material(
+		load_b04, "b04_granite_plaque", 0.06, 1.0, false, 0.0, false, false, Color(1.0, 1.0, 1.0, 1.0), 0.45, 0.14
+	)
+	welcome_gate_arch_material_library["Mat_B04_Granite_Plaque"] = plaque_mat
+
+	var notice_mat : StandardMaterial3D = make_b01_pbr_material(
+		load_b04, "b04_notice_board_sheet", 0.0, 0.85, false, 0.0, false, false
+	)
+	welcome_gate_arch_material_library["Mat_B04_Notice_Board_Sheet"] = notice_mat
+
+	# 17-26. Architectural Trim, Foliage, Flagpole Mast, Glowing Colonial Lantern Glass & Crystal-Clear Kiosk Glass
+	welcome_gate_arch_material_library["Mat_B04_Royal_Maroon_Trim"] = make_solid_standard_material(
+		Color(0.28, 0.055, 0.075, 1.0), 0.05, 0.48
+	)
+	var mast_mat : StandardMaterial3D = make_solid_standard_material(Color(0.86, 0.85, 0.81, 1.0), 0.35, 0.34)
+	mast_mat.clearcoat_enabled = true
+	mast_mat.clearcoat = 0.25
+	welcome_gate_arch_material_library["Mat_B04_Flagpole_White_Steel"] = mast_mat
+
+	welcome_gate_arch_material_library["Mat_B04_Halyard_Rope"] = make_solid_standard_material(
+		Color(0.76, 0.70, 0.56, 1.0), 0.0, 0.92
+	)
+	var mango_leaf : StandardMaterial3D = make_solid_standard_material(Color(0.11, 0.30, 0.10, 1.0), 0.0, 0.42)
+	mango_leaf.cull_mode = BaseMaterial3D.CULL_DISABLED
+	welcome_gate_arch_material_library["Mat_B04_Mango_Leaf"] = mango_leaf
+
+	var boug_mat : StandardMaterial3D = make_solid_standard_material(Color(0.74, 0.09, 0.34, 1.0), 0.0, 0.62)
+	boug_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	welcome_gate_arch_material_library["Mat_B04_Bougainvillea_Magenta"] = boug_mat
+
+	welcome_gate_arch_material_library["Mat_B04_Red_Silk_Tassel"] = make_solid_standard_material(
+		Color(0.68, 0.07, 0.09, 1.0), 0.0, 0.58
+	)
+	welcome_gate_arch_material_library["Mat_B04_Potting_Soil"] = make_solid_standard_material(
+		Color(0.09, 0.06, 0.038, 1.0), 0.0, 0.96
+	)
+
+	var lantern_glass : StandardMaterial3D = StandardMaterial3D.new()
+	lantern_glass.albedo_color = Color(0.98, 0.90, 0.72, 0.88)
+	lantern_glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	lantern_glass.roughness = 0.22
+	lantern_glass.emission_enabled = true
+	lantern_glass.emission = Color(1.0, 0.80, 0.42, 1.0)
+	lantern_glass.emission_energy_multiplier = 1.45
+	welcome_gate_arch_material_library["Mat_B04_Lantern_Frosted_Glass"] = lantern_glass
+
+	var lamp_bulb : StandardMaterial3D = StandardMaterial3D.new()
+	lamp_bulb.albedo_color = Color(1.0, 0.92, 0.65, 1.0)
+	lamp_bulb.roughness = 0.12
+	lamp_bulb.emission_enabled = true
+	lamp_bulb.emission = Color(1.0, 0.78, 0.32, 1.0)
+	lamp_bulb.emission_energy_multiplier = 4.8
+	welcome_gate_arch_material_library["Mat_B04_Lamp_Filament_Glow"] = lamp_bulb
+
+	# Ultra-clear subtle glass pane over the Bengali budget notice board so every Bengali line stays 100% crisp!
+	var kiosk_glass : StandardMaterial3D = StandardMaterial3D.new()
+	kiosk_glass.albedo_color = Color(0.92, 0.97, 1.0, 0.08)
+	kiosk_glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	kiosk_glass.roughness = 0.06
+	kiosk_glass.metallic_specular = 0.55
+	welcome_gate_arch_material_library["Mat_B04_Kiosk_Cabinet_Glass"] = kiosk_glass
+
+
+# Instantiate Building #14 (B04 Union Parishad Welcome Gate Arch & Plaza) across R09 Driveway!
+func spawn_welcome_gate_arch(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_welcome_gate_arch_scene == null:
+		push_warning("Welcome Gate Arch GLB not loaded: " + WELCOME_GATE_ARCH_MODEL_PATH)
+		return
+
+	# Ground cleanly on terrain elevation (dead flat 0.000m at R09 driveway entry, buried stone skirts seal any slope)
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var gate_root : Node3D = Node3D.new()
+	gate_root.name = "WelcomeGateArch_" + building_id
+	gate_root.position = Vector3(world_x, center_terrain_y, world_z)
+	gate_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(gate_root)
+
+	var gate_model : Node = cached_welcome_gate_arch_scene.instantiate()
+	gate_root.add_child(gate_model)
+	apply_welcome_gate_arch_materials_recursively(gate_model)
+
+	# Pair of warm tungsten glow lights inside the front colonial wall-sconce lanterns (shadow_enabled=false for low-end speed!)
+	for side_x in [-3.25, 3.25]:
+		var sconce_light : OmniLight3D = OmniLight3D.new()
+		sconce_light.name = "B04_SconceLight_" + ("L" if side_x < 0.0 else "R")
+		sconce_light.position = Vector3(side_x, 2.42, 0.92)
+		sconce_light.light_color = Color(1.0, 0.80, 0.44, 1.0)
+		sconce_light.light_energy = 1.25
+		sconce_light.omni_range = 6.2
+		sconce_light.omni_attenuation = 1.5
+		sconce_light.shadow_enabled = false
+		gate_root.add_child(sconce_light)
+
+	if Engine.is_editor_hint() == false:
+		attach_welcome_gate_arch_gameplay_collisions(gate_root)
+
+
+# Assign all 26 canonical Mat_B04_* PBR materials recursively across every mesh of the arch & props
+func apply_welcome_gate_arch_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_welcome_gate_arch_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+				else:
+					push_warning("B04 WelcomeGateArch missing material override for slot: " + slot_material_name)
+			# Kiosk glass pane doesn't cast hard dark shadow over the Bengali notice papers behind it!
+			if mesh_instance.name.contains("CabinetGlass"):
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			else:
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_welcome_gate_arch_materials_recursively(child_node)
+
+
+func find_matching_welcome_gate_arch_material(slot_material_name : String) -> Material:
+	if welcome_gate_arch_material_library.has(slot_material_name):
+		return welcome_gate_arch_material_library[slot_material_name]
+
+	for known_material_name in welcome_gate_arch_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return welcome_gate_arch_material_library[known_material_name]
+
+	return null
+
+
+# Add solid pier, wing-wall, open-gate, notice-kiosk & flagpole collisions while keeping the 5.40m R09 driveway 100% OPEN!
+# Coordinate map: Blender (X, Y, Z) -> Godot (X, Z, -Y)
+func attach_welcome_gate_arch_gameplay_collisions(gate_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "WelcomeGateArchStaticCollision"
+	gate_root.add_child(collision_body)
+
+	# 1. Twin Monumental Main Gate Piers (Center 5.40m carriageway X=-2.62..+2.62m stays 100% OPEN & WALKABLE!)
+	add_box_collider(collision_body, "B04_MainPier_Left", Vector3(1.24, 5.20, 1.24), Vector3(-3.25, 2.60, 0.0))
+	add_box_collider(collision_body, "B04_MainPier_Right", Vector3(1.24, 5.20, 1.24), Vector3(+3.25, 2.60, 0.0))
+
+	# 2. High Overhead Arch Span & Entablature Beam (Bottom clearance at Y=3.98m -> zero player head collision!)
+	add_box_collider(collision_body, "B04_Overhead_ArchSpan", Vector3(5.60, 1.62, 1.12), Vector3(0.0, 4.79, 0.0))
+
+	# 3. Flanking Brick Jaali Wing-Walls & Secondary Lamp Piers (interlocking F01B & F01A compound walls!)
+	add_box_collider(collision_body, "B04_WingWall_Left", Vector3(2.48, 2.40, 0.72), Vector3(-4.98, 1.20, 0.0))
+	add_box_collider(collision_body, "B04_WingWall_Right", Vector3(2.48, 2.40, 0.72), Vector3(+4.98, 1.20, 0.0))
+
+	# 4. Twin Pinned-Open Wrought-Iron Gate Leaves tucked cleanly behind piers (±114 deg, Godot Z=-0.66..-2.96m)
+	add_box_collider(collision_body, "B04_OpenGateLeaf_Left", Vector3(1.10, 2.45, 2.34), Vector3(-3.12, 1.22, -1.82))
+	add_box_collider(collision_body, "B04_OpenGateLeaf_Right", Vector3(1.10, 2.45, 2.34), Vector3(+3.12, 1.22, -1.82))
+
+	# 5. Front-Left Roofed Mahogany Civic Notice Kiosk (Godot X=-5.20, Z=+1.75)
+	add_box_collider(collision_body, "B04_NoticeKiosk_Solid", Vector3(1.90, 2.74, 0.90), Vector3(-5.20, 1.37, 1.75))
+
+	# 6. Front-Right Stepped-Brick Ceremonial Flagpole Plinth & Steel Mast (Godot X=+5.20, Z=+1.75)
+	add_box_collider(collision_body, "B04_Flagpole_Dais", Vector3(1.62, 0.72, 1.62), Vector3(+5.20, 0.36, 1.75))
+	add_box_collider(collision_body, "B04_Flagpole_Mast", Vector3(0.22, 6.10, 0.22), Vector3(+5.20, 3.45, 1.75))
+
+	# 7. Twin Front Terracotta Floral Urns on Sandstone Pedestals (Godot X=±3.25, Z=+1.16)
+	add_box_collider(collision_body, "B04_FloralUrn_Left", Vector3(0.58, 1.05, 0.58), Vector3(-3.25, 0.52, 1.16))
+	add_box_collider(collision_body, "B04_FloralUrn_Right", Vector3(0.58, 1.05, 0.58), Vector3(+3.25, 0.52, 1.16))
