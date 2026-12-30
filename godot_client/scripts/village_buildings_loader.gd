@@ -107,6 +107,13 @@
 #     203-Face UV+Normal+POM Imported Split-AC Outdoor Units & Italian VIP Marble Crates + Satirical 2.5 Crore Taka PWD
 #     Project Tender Board & Danger Barricade + Smart Zero-VRAM Reuse of Approved Galvanized Buckets, Mortar Korai Pans,
 #     Contractor Wheelbarrow, Shovel & 20-Bag 50kg Cement Pallet!).
+#   - Building #18: B21 Waiting Area, Syrup & Expense Board ("রোগী অপেক্ষা ও খরচের বোর্ড" | 27,238 faces | Open Breezy
+#     16m x 7.5m Clinic Patient Waiting Pavilion grounded flush on PL_CLINIC +0.095m w/ buried -32cm skirt + Terrazzo Deck,
+#     Twin Wide Entry Stairs, Hospital-Teal Tubular Steel Shade Trusses, Striped Scalloped Tent Valance & Corrugated Overshed
+#     Roof + Free Children's Syrup & Oral Saline ("ওরস্যালাইন") Distribution Counter w/ Brushed Stainless Gravity Water Filter
+#     + Monumental Satirical Annual Clinic Expense & Transparency Board + Glowing Patient Token Display ("০৪") & 3 Ceiling Fans
+#     + Zero-VRAM Reuse of 7 Approved B18 Clinic Waiting Benches, B19 Open Syrup Cartons & B03 Terracotta Planters!
+#     Completes 100% of the Union Health Clinic (D_CLINIC) District: B18, B19, B20 & B21!).
 
 @tool
 extends Node3D
@@ -178,6 +185,9 @@ const MEDICINE_STORAGE_SHED_TEXTURE_FOLDER : String = "res://textures/buildings/
 const VIP_CLINIC_WARD_MODEL_PATH : String = "res://models/buildings/vip_clinic_ward/vip_clinic_ward.glb"
 const VIP_CLINIC_WARD_TEXTURE_FOLDER : String = "res://textures/buildings/vip_clinic_ward/"
 
+const CLINIC_WAITING_AREA_MODEL_PATH : String = "res://models/buildings/clinic_waiting_area/clinic_waiting_area.glb"
+const CLINIC_WAITING_AREA_TEXTURE_FOLDER : String = "res://textures/buildings/clinic_waiting_area/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -209,6 +219,7 @@ const WELCOME_GATE_ARCH_PAD_ID : String = "B04"
 const HEALTH_CLINIC_MAIN_PAD_ID : String = "B18"
 const MEDICINE_STORAGE_SHED_PAD_ID : String = "B19"
 const VIP_CLINIC_WARD_PAD_ID : String = "B20"
+const CLINIC_WAITING_AREA_PAD_ID : String = "B21"
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -237,6 +248,7 @@ var welcome_gate_arch_material_library : Dictionary = {}
 var health_clinic_main_material_library : Dictionary = {}
 var medicine_storage_shed_material_library : Dictionary = {}
 var vip_clinic_ward_material_library : Dictionary = {}
+var clinic_waiting_area_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -255,6 +267,7 @@ var cached_welcome_gate_arch_scene : PackedScene = null
 var cached_health_clinic_main_scene : PackedScene = null
 var cached_medicine_storage_shed_scene : PackedScene = null
 var cached_vip_clinic_ward_scene : PackedScene = null
+var cached_clinic_waiting_area_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -285,6 +298,7 @@ func rebuild_all_buildings():
 	build_health_clinic_main_material_library()
 	build_medicine_storage_shed_material_library()
 	build_vip_clinic_ward_material_library()
+	build_clinic_waiting_area_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -552,6 +566,14 @@ func load_vip_clinic_ward_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+func load_clinic_waiting_area_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = CLINIC_WAITING_AREA_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing clinic waiting area texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -590,6 +612,8 @@ func load_building_model_scenes():
 		cached_medicine_storage_shed_scene = load(MEDICINE_STORAGE_SHED_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(VIP_CLINIC_WARD_MODEL_PATH):
 		cached_vip_clinic_ward_scene = load(VIP_CLINIC_WARD_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(CLINIC_WAITING_AREA_MODEL_PATH):
+		cached_clinic_waiting_area_scene = load(CLINIC_WAITING_AREA_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -1005,6 +1029,8 @@ func populate_all_completed_buildings():
 			spawn_medicine_storage_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == VIP_CLINIC_WARD_PAD_ID:
 			spawn_vip_clinic_ward(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == CLINIC_WAITING_AREA_PAD_ID:
+			spawn_clinic_waiting_area(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -5396,3 +5422,219 @@ func attach_vip_clinic_ward_gameplay_collisions(ward_root : Node3D):
 	add_box_collider(collision_body, "B20_VIP_AC_AndMarble_Left", Vector3(3.65, 0.94, 0.65), Vector3(-3.55, 0.89, 1.48))
 	add_box_collider(collision_body, "B20_Wheelbarrow_Veranda", Vector3(1.45, 0.72, 0.72), Vector3(3.00, 0.78, 1.58))
 	add_box_collider(collision_body, "B20_CementPallet_Indoor", Vector3(1.45, 0.72, 1.22), Vector3(-3.40, 0.78, -1.65))
+
+
+# ==============================================================================
+# BUILDING #18: B21 WAITING AREA, SYRUP & EXPENSE BOARD ("রোগী অপেক্ষা ও খরচের বোর্ড")
+# Completes 100% of the Union Health Clinic (D_CLINIC) District!
+# ==============================================================================
+func build_clinic_waiting_area_material_library():
+	clinic_waiting_area_material_library.clear()
+
+	var load_b18 : Callable = Callable(self, "load_health_clinic_main_texture")
+	var load_b19 : Callable = Callable(self, "load_medicine_storage_shed_texture")
+	var load_b21 : Callable = Callable(self, "load_clinic_waiting_area_texture")
+
+	# 1-9. Zero-VRAM Structural PBR Reuse directly from B18 & B19!
+	clinic_waiting_area_material_library["Mat_B21_Terrazzo_Deck"] = make_b01_pbr_material(
+		load_b18, "b18_terrazzo_floor", 0.0, 0.90, false, 0.0, false, true, Color(1.0, 1.0, 1.0, 1.0), 0.22, 0.26
+	)
+	clinic_waiting_area_material_library["Mat_B21_Concrete_Plinth"] = make_b01_pbr_material(
+		load_b18, "b18_clinic_concrete", 0.0, 1.05, false, 0.0, false, true
+	)
+	clinic_waiting_area_material_library["Mat_B21_Mint_Plaster"] = make_b01_pbr_material(
+		load_b18, "b18_mint_plaster", 0.0, 0.90, false, 0.0, false, true
+	)
+	clinic_waiting_area_material_library["Mat_B21_Teal_Dado"] = make_b01_pbr_material(
+		load_b18, "b18_teal_dado", 0.0, 0.88, false, 0.0, false, true
+	)
+	clinic_waiting_area_material_library["Mat_B21_uPVC_White"] = make_b01_pbr_material(
+		load_b18, "b18_upvc_plastic", 0.0, 0.65, false, 0.0, false, true, Color(0.98, 0.99, 0.98, 1.0), 0.40, 0.16
+	)
+	clinic_waiting_area_material_library["Mat_B21_uPVC_Teal"] = make_b01_pbr_material(
+		load_b18, "b18_upvc_plastic", 0.0, 0.72, false, 0.0, false, true, Color(0.145, 0.495, 0.525, 1.0), 0.36, 0.18
+	)
+	var val_cream : StandardMaterial3D = make_b01_pbr_material(load_b19, "b19_tent_canvas", 0.0, 0.90, false, 0.0, false, true)
+	val_cream.cull_mode = BaseMaterial3D.CULL_DISABLED
+	clinic_waiting_area_material_library["Mat_B21_Canopy_Canvas"] = val_cream
+	var val_teal : StandardMaterial3D = make_b01_pbr_material(
+		load_b19, "b19_tent_canvas", 0.0, 0.85, false, 0.0, false, true, Color(0.18, 0.52, 0.55, 1.0)
+	)
+	val_teal.cull_mode = BaseMaterial3D.CULL_DISABLED
+	clinic_waiting_area_material_library["Mat_B21_Canopy_TealStripe"] = val_teal
+	clinic_waiting_area_material_library["Mat_B21_Corrugated_Roof"] = make_b01_pbr_material(
+		load_b19, "b19_corrugated_roof", 0.56, 0.85, false, 0.0, false, true
+	)
+
+	# 10-13. ONLY 4 Crisp Bespoke Bengali Signage Textures for B21!
+	clinic_waiting_area_material_library["Mat_B21_Sign_PavilionFascia"] = make_b01_pbr_material(
+		load_b21, "b21_sign_pavilion_fascia", 0.05, 0.60, false, 0.0, false, false
+	)
+	clinic_waiting_area_material_library["Mat_B21_Expense_Board"] = make_b01_pbr_material(
+		load_b21, "b21_expense_board", 0.04, 0.55, false, 0.0, false, false
+	)
+	clinic_waiting_area_material_library["Mat_B21_Syrup_CounterSign"] = make_b01_pbr_material(
+		load_b21, "b21_syrup_counter_sign", 0.05, 0.55, false, 0.0, false, false
+	)
+	var token_mat : StandardMaterial3D = StandardMaterial3D.new()
+	var token_tex : Texture2D = load_b21.call("b21_token_display_albedo.png")
+	token_mat.albedo_texture = token_tex
+	token_mat.roughness = 0.18
+	token_mat.emission_enabled = true
+	token_mat.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+	token_mat.emission_texture = token_tex
+	token_mat.emission = Color(1.0, 1.0, 1.0, 1.0)
+	token_mat.emission_energy_multiplier = 0.95
+	clinic_waiting_area_material_library["Mat_B21_Token_Display"] = token_mat
+
+	# 14-26. Truss Steel, Stainless Water Filter, Granite, Colorful Syrup Bottles, ORS Packets, Acrylic & Tube Lights
+	var teal_truss : StandardMaterial3D = make_solid_standard_material(Color(0.13, 0.41, 0.44, 1.0), 0.58, 0.40)
+	teal_truss.clearcoat_enabled = true
+	teal_truss.clearcoat = 0.20
+	clinic_waiting_area_material_library["Mat_B21_Steel_TealTruss"] = teal_truss
+	clinic_waiting_area_material_library["Mat_B21_Galvanized_Purlin"] = make_solid_standard_material(Color(0.65, 0.68, 0.70, 1.0), 0.82, 0.38)
+	clinic_waiting_area_material_library["Mat_B21_Stainless_Filter"] = make_solid_standard_material(Color(0.83, 0.86, 0.88, 1.0), 0.92, 0.20)
+	clinic_waiting_area_material_library["Mat_B21_Fan_WhiteEnamel"] = make_solid_standard_material(Color(0.90, 0.91, 0.89, 1.0), 0.30, 0.28)
+	var gran : StandardMaterial3D = make_solid_standard_material(Color(0.17, 0.21, 0.22, 1.0), 0.05, 0.22)
+	gran.clearcoat_enabled = true
+	gran.clearcoat = 0.55
+	clinic_waiting_area_material_library["Mat_B21_Counter_Granite"] = gran
+	for syrup_pair in [
+		["Mat_B21_Syrup_RubyRed", Color(0.68, 0.07, 0.10, 1.0)],
+		["Mat_B21_Syrup_Amber", Color(0.58, 0.26, 0.04, 1.0)],
+		["Mat_B21_Syrup_MintGreen", Color(0.10, 0.52, 0.34, 1.0)],
+	]:
+		var sm : StandardMaterial3D = make_solid_standard_material(syrup_pair[1], 0.05, 0.14)
+		sm.clearcoat_enabled = true
+		sm.clearcoat = 0.68
+		clinic_waiting_area_material_library[syrup_pair[0]] = sm
+	clinic_waiting_area_material_library["Mat_B21_ORS_PacketBlue"] = make_solid_standard_material(Color(0.14, 0.46, 0.76, 1.0), 0.0, 0.34)
+	clinic_waiting_area_material_library["Mat_B21_PaperCup_White"] = make_solid_standard_material(Color(0.94, 0.94, 0.91, 1.0), 0.0, 0.68)
+	clinic_waiting_area_material_library["Mat_B21_Dark_Rubber"] = make_solid_standard_material(Color(0.07, 0.07, 0.075, 1.0), 0.0, 0.86)
+	var acr : StandardMaterial3D = StandardMaterial3D.new()
+	acr.albedo_color = Color(0.86, 0.95, 0.96, 0.18)
+	acr.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	acr.roughness = 0.06
+	acr.metallic_specular = 0.65
+	clinic_waiting_area_material_library["Mat_B21_Acrylic_Screen"] = acr
+	var tube : StandardMaterial3D = StandardMaterial3D.new()
+	tube.albedo_color = Color(0.96, 0.99, 1.0, 1.0)
+	tube.roughness = 0.18
+	tube.emission_enabled = true
+	tube.emission = Color(0.90, 0.98, 1.0, 1.0)
+	tube.emission_energy_multiplier = 3.4
+	clinic_waiting_area_material_library["Mat_B21_TubeLight_Glow"] = tube
+
+
+# Instantiate Building #18 (B21 Waiting Area, Syrup & Expense Board) flush on PL_CLINIC (+0.095m)!
+func spawn_clinic_waiting_area(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_clinic_waiting_area_scene == null:
+		push_warning("Clinic Waiting Area GLB not loaded: " + CLINIC_WAITING_AREA_MODEL_PATH)
+		return
+
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var grounded_y : float = center_terrain_y + 0.095
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var wait_root : Node3D = Node3D.new()
+	wait_root.name = "ClinicWaitingArea_" + building_id
+	wait_root.position = Vector3(world_x, grounded_y, world_z)
+	wait_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(wait_root)
+
+	var wait_model : Node = cached_clinic_waiting_area_scene.instantiate()
+	wait_root.add_child(wait_model)
+	apply_clinic_waiting_area_materials_recursively(wait_model)
+
+	# 2 Soft shadowless fluorescent pavilion lights (zero shadow GPU cost!)
+	for light_spec in [
+		["B21_PavilionLight_Left", Vector3(-3.20, 2.38, -0.20)],
+		["B21_PavilionLight_Right", Vector3(2.85, 2.38, -0.20)],
+	]:
+		var tube_omni : OmniLight3D = OmniLight3D.new()
+		tube_omni.name = light_spec[0]
+		tube_omni.position = light_spec[1]
+		tube_omni.light_color = Color(0.91, 0.98, 1.0, 1.0)
+		tube_omni.light_energy = 1.05
+		tube_omni.omni_range = 7.5
+		tube_omni.omni_attenuation = 1.45
+		tube_omni.shadow_enabled = false
+		wait_root.add_child(tube_omni)
+
+	if Engine.is_editor_hint() == false:
+		attach_clinic_waiting_area_gameplay_collisions(wait_root)
+
+
+func apply_clinic_waiting_area_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			for surface_index in range(mesh_resource.get_surface_count()):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_mat : Material = find_matching_clinic_waiting_area_material(slot_material_name)
+				if matched_mat != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_mat)
+				else:
+					push_warning("B21 ClinicWaitingArea missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_clinic_waiting_area_materials_recursively(child_node)
+
+
+func find_matching_clinic_waiting_area_material(slot_material_name : String) -> Material:
+	if clinic_waiting_area_material_library.has(slot_material_name):
+		return clinic_waiting_area_material_library[slot_material_name]
+	# Smart Zero-VRAM reuse of approved B18 Benches, B19 Syrup Cartons & B03 Planters!
+	if health_clinic_main_material_library.has(slot_material_name):
+		return health_clinic_main_material_library[slot_material_name]
+	if medicine_storage_shed_material_library.has(slot_material_name):
+		return medicine_storage_shed_material_library[slot_material_name]
+	if vip_fish_pond_pavilion_material_library.has(slot_material_name):
+		return vip_fish_pond_pavilion_material_library[slot_material_name]
+	return null
+
+
+# Walkable gameplay collisions for B21: Terrazzo waiting deck, twin wide front stairs, benches, syrup kiosk & expense board!
+func attach_clinic_waiting_area_gameplay_collisions(wait_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "ClinicWaitingArea_StaticCollision"
+	wait_root.add_child(collision_body)
+
+	# 1. Walkable Terrazzo Waiting Pavilion Deck (top strictly at local Y = +0.24m!)
+	add_box_collider(collision_body, "B21_TerrazzoDeck_Floor", Vector3(15.60, 0.24, 5.96), Vector3(0.0, 0.12, -0.30))
+
+	# 2. Twin Walkable Wide 2-Step Front Entry Stairs Ramps (Godot Z=+2.68..+3.32, rising toward -Z!)
+	add_tilted_ramp_collider(collision_body, "B21_LeftWideStairs_Ramp", Vector3(5.30, 0.12, 0.72), Vector3(-3.15, 0.09, 3.00), -20.0)
+	add_tilted_ramp_collider(collision_body, "B21_RightWideStairs_Ramp", Vector3(3.70, 0.12, 0.72), Vector3(2.55, 0.09, 3.00), -20.0)
+
+	# 3. Low Rear & Side Dwarf Backrest Walls (front stays 100% OPEN & walkable!)
+	add_box_collider(collision_body, "B21_RearDwarfWall", Vector3(15.40, 1.25, 0.26), Vector3(0.0, 0.86, -2.99))
+	add_box_collider(collision_body, "B21_LeftSideCurb", Vector3(0.26, 0.96, 5.45), Vector3(-7.59, 0.72, -0.30))
+	add_box_collider(collision_body, "B21_RightSideCurb", Vector3(0.26, 0.96, 5.45), Vector3(7.59, 0.72, -0.30))
+
+	# 4. Syrup & ORS Distribution Counter, Water Filter Stand & Monumental Outdoor Expense Board
+	add_box_collider(collision_body, "B21_SyrupCounter_Solid", Vector3(2.68, 2.20, 0.86), Vector3(2.65, 1.34, -1.35))
+	add_box_collider(collision_body, "B21_WaterFilter_Solid", Vector3(0.88, 1.44, 0.56), Vector3(0.75, 0.96, -2.22))
+	add_box_collider(collision_body, "B21_ExpenseBoard_Solid", Vector3(2.94, 2.70, 0.56), Vector3(5.90, 1.35, 3.68))
+
+	# 5. 7 Reused 4-Seater Clinic Waiting Benches (leaving wide aisles between rows!)
+	for bench_pos in [
+		Vector3(-5.85, 0.66, -1.85), Vector3(-3.45, 0.66, -1.85), Vector3(-1.05, 0.66, -1.85),
+		Vector3(-5.85, 0.66,  0.55), Vector3(-3.45, 0.66,  0.55), Vector3(-1.05, 0.66,  0.55),
+		Vector3( 5.85, 0.66, -1.55),
+	]:
+		add_box_collider(collision_body, "B21_WaitingBench_" + str(int(bench_pos.x * 10)), Vector3(2.02, 0.84, 0.62), bench_pos)
+
+	# 6. Overhead Corrugated Shade Roof Cap
+	add_box_collider(collision_body, "B21_PavilionRoof_Cap", Vector3(15.90, 0.95, 6.70), Vector3(0.0, 3.15, -0.30))
