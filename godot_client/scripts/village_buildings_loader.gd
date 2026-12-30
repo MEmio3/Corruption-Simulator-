@@ -53,6 +53,15 @@
 #     Sculpted Barred Shuttered Windows & Continuous 2-Story Dog-Leg Staircase w/ Collapsible Accordion Gate
 #     + Rooftop Brick Parapet, 12 Piers, Cast-Iron Rainwater Pipes & Stairwell Mumty + Standalone Veranda Waiting
 #     Benches, Glass-Fronted Bengali Notice Board ("বিজ্ঞপ্তি বোর্ড") & Rooftop PA Horn + VHF Yagi Antenna).
+#   - Building #12: B02 Govt Treasury Vault ("সরকারী কোষাগার" | 133,846 unique / 230,248 instanced tris |
+#     Fortified Single-Story Exposed 2K Red-Brick & RCC Pilaster Strongroom grounded flush to PL_UNION Flagpole
+#     Plaza orthogonal to B01 + Weathered Olive-Sage 6-Segment Scalloped Corrugated Dutch-Gable Tin Roof w/
+#     Exposed Hardwood Rafters & Louvered Gablet Vents + Standalone Armored Riveted Steel Vault Door w/ 4
+#     5-Knuckle Barrel Hinges, Observation Grille, Draped 3D Chain, Sliding Deadbolt & Dual Antique-Brass Padlocks
+#     + Standalone Barred Security Windows w/ Hinged Weathered Slate Shutters & Left Inspection Hatch + Standalone
+#     Diesel Backup Generator (3 Analog Gauges, Finned Alternator/Engine, Exhaust Stack) Inside Padlocked 3D
+#     Diamond Wire-Mesh Cage + Standalone Floodlight, Glowing Caged Bulkhead Lamp & 4-Wall 3D Concertina Razor Wire
+#     + Crisp Weathered Bengali Signboard & Restricted Area Warning Plaque).
 
 @tool
 extends Node3D
@@ -105,6 +114,9 @@ const CHAIRMANS_OFFICE_MODEL_PATH : String = "res://models/buildings/chairmans_o
 const CHAIRMANS_OFFICE_TEXTURE_FOLDER : String = "res://textures/buildings/chairmans_office/"
 const UNION_PARISHAD_PROPS_TEXTURE_FOLDER : String = "res://textures/props/union_parishad_props/"
 
+const GOVT_TREASURY_VAULT_MODEL_PATH : String = "res://models/buildings/govt_treasury_vault/govt_treasury_vault.glb"
+const GOVT_TREASURY_VAULT_TEXTURE_FOLDER : String = "res://textures/buildings/govt_treasury_vault/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -130,6 +142,7 @@ const TOOL_SHED_PAD_ID : String = "B08"
 const SCRAP_YARD_PAD_ID : String = "B09"
 const BAMBOO_SHED_PAD_ID : String = "B10"
 const CHAIRMANS_OFFICE_PAD_ID : String = "B01"
+const GOVT_TREASURY_VAULT_PAD_ID : String = "B02"
 
 var cached_terrain_heights : PackedFloat32Array = PackedFloat32Array()
 var homestead_material_library : Dictionary = {}
@@ -143,6 +156,7 @@ var mixer_yard_material_library : Dictionary = {}
 var scrap_yard_material_library : Dictionary = {}
 var bamboo_shed_material_library : Dictionary = {}
 var chairmans_office_material_library : Dictionary = {}
+var govt_treasury_vault_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -155,6 +169,7 @@ var cached_mixer_yard_scene : PackedScene = null
 var cached_scrap_yard_scene : PackedScene = null
 var cached_bamboo_shed_scene : PackedScene = null
 var cached_chairmans_office_scene : PackedScene = null
+var cached_govt_treasury_vault_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in both the Godot Editor and live gameplay
@@ -172,6 +187,7 @@ func _ready():
 	build_scrap_yard_material_library()
 	build_bamboo_shed_material_library()
 	build_chairmans_office_material_library()
+	build_govt_treasury_vault_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -389,6 +405,15 @@ func load_union_parishad_prop_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+# Safely load a Govt Treasury Vault (B02) bespoke PBR texture map
+func load_govt_treasury_vault_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = GOVT_TREASURY_VAULT_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing govt treasury vault texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -415,6 +440,8 @@ func load_building_model_scenes():
 		cached_bamboo_shed_scene = load(BAMBOO_SHED_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(CHAIRMANS_OFFICE_MODEL_PATH):
 		cached_chairmans_office_scene = load(CHAIRMANS_OFFICE_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(GOVT_TREASURY_VAULT_MODEL_PATH):
+		cached_govt_treasury_vault_scene = load(GOVT_TREASURY_VAULT_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -818,6 +845,8 @@ func populate_all_completed_buildings():
 			spawn_bamboo_harvest_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == CHAIRMANS_OFFICE_PAD_ID:
 			spawn_chairmans_office(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == GOVT_TREASURY_VAULT_PAD_ID:
+			spawn_govt_treasury_vault(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -3659,3 +3688,272 @@ func attach_chairmans_office_gameplay_collisions(office_root : Node3D):
 	add_box_collider(collision_body, "B01_Roof_Mumty_RightWall", Vector3(0.28, 2.38, 5.90), Vector3(3.22, 8.25, -1.50))
 	add_box_collider(collision_body, "B01_Roof_Mumty_BackWall", Vector3(3.20, 2.38, 0.28), Vector3(1.76, 8.25, -4.31))
 	add_box_collider(collision_body, "B01_Roof_Mumty_RoofSlab", Vector3(3.74, 0.22, 6.38), Vector3(1.76, 9.52, -1.50))
+
+
+# Helper to build a calibrated per-pixel metallic StandardMaterial3D for B02 weathered steel, tin, brass & iron
+func make_b02_metallic_pbr_material(
+	loader_fn : Callable,
+	prefix : String,
+	normal_strength : float = 0.92,
+	albedo_tint : Color = Color(1.0, 1.0, 1.0, 1.0),
+	has_height : bool = false,
+	height_scale : float = 0.75,
+	double_sided : bool = false,
+	clearcoat_val : float = 0.0
+) -> StandardMaterial3D:
+	var mat : StandardMaterial3D = StandardMaterial3D.new()
+	mat.albedo_texture = loader_fn.call(prefix + "_albedo.png")
+	mat.albedo_color = albedo_tint
+	mat.metallic = 1.0
+	mat.metallic_texture = loader_fn.call(prefix + "_metallic.png")
+	mat.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+	mat.roughness = 1.0
+	mat.roughness_texture = loader_fn.call(prefix + "_roughness.png")
+	mat.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+	mat.normal_enabled = true
+	mat.normal_texture = loader_fn.call(prefix + "_normal.png")
+	mat.normal_scale = normal_strength
+	if has_height:
+		mat.heightmap_enabled = true
+		mat.heightmap_texture = loader_fn.call(prefix + "_height.png")
+		mat.heightmap_scale = height_scale
+		mat.heightmap_flip_texture = true
+	if clearcoat_val > 0.0:
+		mat.clearcoat_enabled = true
+		mat.clearcoat = clearcoat_val
+		mat.clearcoat_roughness = 0.24
+	if double_sided:
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.texture_repeat = true
+	return mat
+
+
+# Build all 27 calibrated PBR materials for Building #12 (B02 Govt Treasury Vault - "সরকারী কোষাগার")
+# Shares 5 heavy 2K Union Parishad masonry/teak PBR texture sets directly with B01 for zero duplicate VRAM!
+func build_govt_treasury_vault_material_library():
+	govt_treasury_vault_material_library.clear()
+
+	var load_b01 : Callable = Callable(self, "load_chairmans_office_texture")
+	var load_b02 : Callable = Callable(self, "load_govt_treasury_vault_texture")
+
+	# 1-6. Shared Union Parishad Architecture (Deep-Parallax 2K Red Brick, Concrete Plinth, RCC Pilasters & Teak Timber)
+	govt_treasury_vault_material_library["Mat_B02_Vault_Brick"] = make_b01_pbr_material(
+		load_b01, "b01_civic_brick", 0.0, 1.12, true, 1.30, true, true, Color(0.95, 0.91, 0.88, 1.0)
+	)
+	govt_treasury_vault_material_library["Mat_B02_Plinth_Concrete"] = make_b01_pbr_material(
+		load_b01, "b01_plinth_concrete", 0.0, 0.88, false, 0.0, false, true
+	)
+	govt_treasury_vault_material_library["Mat_B02_Weathered_Plaster"] = make_b01_pbr_material(
+		load_b01, "b01_weathered_plaster", 0.0, 0.78, false, 0.0, false, true
+	)
+	govt_treasury_vault_material_library["Mat_B02_Interior_Plaster"] = make_b01_pbr_material(
+		load_b01, "b01_interior_plaster", 0.0, 0.55, false, 0.0, false, true
+	)
+	govt_treasury_vault_material_library["Mat_B02_Dark_Interior_Floor"] = make_solid_standard_material(
+		Color(0.14, 0.135, 0.125, 1.0), 0.0, 0.94
+	)
+	govt_treasury_vault_material_library["Mat_B02_Eaves_Timber"] = make_b01_pbr_material(
+		load_b01, "b01_civic_teak_wood", 0.0, 0.92, true, 0.95, false, true, Color(0.74, 0.70, 0.66, 1.0), 0.12, 0.34
+	)
+
+	# 7-8. Weathered Olive-Sage Corrugated Dutch-Gable Roof Tin + Underside Zinc Sheet
+	govt_treasury_vault_material_library["Mat_B02_Green_Roof_Tin"] = make_b02_metallic_pbr_material(
+		load_b02, "b02_green_roof_tin", 0.88, Color(1.0, 1.0, 1.0, 1.0), false, 0.0, false
+	)
+	govt_treasury_vault_material_library["Mat_B02_Roof_Underside"] = make_b01_pbr_material(
+		load_b02, "b02_roof_under", 0.56, 0.55, false, 0.0, false, true
+	)
+
+	# 9-15. Standalone Armored Steel Vault Door, Barred Shutters, Hatch & Security Hardware
+	govt_treasury_vault_material_library["Mat_B02_Vault_Armor_Steel"] = make_b02_metallic_pbr_material(
+		load_b02, "b02_vault_steel", 1.12, Color(1.04, 1.02, 1.00, 1.0)
+	)
+	govt_treasury_vault_material_library["Mat_B02_Forged_Chain_Iron"] = make_b02_metallic_pbr_material(
+		load_b02, "b02_forged_chain", 0.95, Color(0.96, 0.96, 0.98, 1.0)
+	)
+	govt_treasury_vault_material_library["Mat_B02_Antique_Brass_Lock"] = make_b02_metallic_pbr_material(
+		load_b02, "b02_antique_brass", 0.80, Color(1.00, 0.98, 0.94, 1.0)
+	)
+	govt_treasury_vault_material_library["Mat_B02_Hardened_Shackle_Steel"] = make_solid_standard_material(
+		Color(0.60, 0.61, 0.63, 1.0), 0.94, 0.28
+	)
+	govt_treasury_vault_material_library["Mat_B02_Vault_Dark_Interior"] = make_solid_standard_material(
+		Color(0.024, 0.026, 0.030, 1.0), 0.15, 0.92
+	)
+	govt_treasury_vault_material_library["Mat_B02_Shutter_Painted_Steel"] = make_b02_metallic_pbr_material(
+		load_b02, "b02_shutter_steel", 1.02, Color(1.06, 1.06, 1.08, 1.0)
+	)
+	var sec_glass_mat : StandardMaterial3D = StandardMaterial3D.new()
+	sec_glass_mat.albedo_color = Color(0.045, 0.058, 0.070, 1.0)
+	sec_glass_mat.metallic = 0.14
+	sec_glass_mat.roughness = 0.16
+	sec_glass_mat.clearcoat_enabled = true
+	sec_glass_mat.clearcoat = 0.80
+	sec_glass_mat.clearcoat_roughness = 0.06
+	govt_treasury_vault_material_library["Mat_B02_Vault_Security_Glass"] = sec_glass_mat
+
+	# 16-21. Standalone Diesel Backup Generator & Padlocked Wire-Mesh Security Cage
+	govt_treasury_vault_material_library["Mat_B02_Generator_Enamel"] = make_b02_metallic_pbr_material(
+		load_b02, "b02_gen_enamel", 0.95, Color(1.05, 1.05, 1.04, 1.0)
+	)
+	govt_treasury_vault_material_library["Mat_B02_Cage_Roof_Tin"] = make_b02_metallic_pbr_material(
+		load_b02, "b02_cage_tin", 0.95, Color(1.0, 0.99, 0.98, 1.0)
+	)
+	var gen_panel_mat : StandardMaterial3D = StandardMaterial3D.new()
+	gen_panel_mat.albedo_texture = load_b02.call("b02_gen_panel_albedo.png")
+	gen_panel_mat.metallic = 0.20
+	gen_panel_mat.roughness = 0.34
+	gen_panel_mat.clearcoat_enabled = true
+	gen_panel_mat.clearcoat = 0.35
+	gen_panel_mat.clearcoat_roughness = 0.14
+	gen_panel_mat.texture_repeat = false
+	govt_treasury_vault_material_library["Mat_B02_Gen_Control_Panel"] = gen_panel_mat
+
+	govt_treasury_vault_material_library["Mat_B02_Rubber_Vulcanized"] = make_solid_standard_material(
+		Color(0.055, 0.055, 0.058, 1.0), 0.02, 0.84
+	)
+	govt_treasury_vault_material_library["Mat_B02_Safety_Red_Enamel"] = make_solid_standard_material(
+		Color(0.38, 0.04, 0.03, 1.0), 0.16, 0.40
+	)
+	govt_treasury_vault_material_library["Mat_B02_Safety_Yellow_Enamel"] = make_solid_standard_material(
+		Color(0.74, 0.56, 0.07, 1.0), 0.10, 0.38
+	)
+
+	# 22-25. Standalone Security Floodlight, Warm Glowing Bulkhead Lamp & Double-Sided 3D Concertina Razor Wire
+	govt_treasury_vault_material_library["Mat_B02_Galvanized_Razor_Steel"] = make_b02_metallic_pbr_material(
+		load_b02, "b02_galv_conduit", 0.78, Color(1.06, 1.07, 1.08, 1.0), false, 0.0, true
+	)
+	govt_treasury_vault_material_library["Mat_B02_Floodlight_Reflector"] = make_solid_standard_material(
+		Color(0.86, 0.88, 0.90, 1.0), 0.96, 0.18
+	)
+	var flood_emit_mat : StandardMaterial3D = StandardMaterial3D.new()
+	flood_emit_mat.albedo_color = Color(1.0, 0.96, 0.88, 1.0)
+	flood_emit_mat.roughness = 0.20
+	flood_emit_mat.emission_enabled = true
+	flood_emit_mat.emission = Color(1.0, 0.92, 0.72, 1.0)
+	flood_emit_mat.emission_energy_multiplier = 2.0
+	govt_treasury_vault_material_library["Mat_B02_Floodlight_Emitter"] = flood_emit_mat
+
+	var bulb_glow_mat : StandardMaterial3D = StandardMaterial3D.new()
+	bulb_glow_mat.albedo_color = Color(1.0, 0.74, 0.28, 1.0)
+	bulb_glow_mat.roughness = 0.14
+	bulb_glow_mat.clearcoat_enabled = true
+	bulb_glow_mat.clearcoat = 0.75
+	bulb_glow_mat.emission_enabled = true
+	bulb_glow_mat.emission = Color(1.0, 0.58, 0.14, 1.0)
+	bulb_glow_mat.emission_energy_multiplier = 4.2
+	govt_treasury_vault_material_library["Mat_B02_Warm_Bulb_Glow"] = bulb_glow_mat
+
+	# 26-27. Weathered DirectWrite Bengali Treasury Signboard & Restricted Area Warning Plaque
+	var main_sign_mat : StandardMaterial3D = StandardMaterial3D.new()
+	main_sign_mat.albedo_texture = load_b02.call("b02_main_signboard_albedo.png")
+	main_sign_mat.metallic = 0.06
+	main_sign_mat.roughness = 0.54
+	main_sign_mat.texture_repeat = false
+	govt_treasury_vault_material_library["Mat_B02_Main_Signboard"] = main_sign_mat
+
+	var warn_sign_mat : StandardMaterial3D = StandardMaterial3D.new()
+	warn_sign_mat.albedo_texture = load_b02.call("b02_warning_plaque_albedo.png")
+	warn_sign_mat.metallic = 0.06
+	warn_sign_mat.roughness = 0.54
+	warn_sign_mat.texture_repeat = false
+	govt_treasury_vault_material_library["Mat_B02_Warning_Plaque"] = warn_sign_mat
+
+
+# Instantiate Building #12 (B02 Govt Treasury Vault) facing SW directly onto PL_UNION Flagpole Plaza!
+func spawn_govt_treasury_vault(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_govt_treasury_vault_scene == null:
+		push_warning("Govt Treasury Vault GLB not loaded: " + GOVT_TREASURY_VAULT_MODEL_PATH)
+		return
+
+	# Ground local Y=0.000 strictly flush with PL_UNION concrete courtyard slab (+0.095m above terrain_y!)
+	# matching B01 Chairman's Office so Step 1 sits clean on plaza & -26cm foundation skirt seals outer grass!
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var grounded_vault_y : float = center_terrain_y + 0.095
+
+	var vault_root : Node3D = Node3D.new()
+	vault_root.name = "GovtTreasuryVault_" + building_id
+	vault_root.position = Vector3(world_x, grounded_vault_y, world_z)
+	vault_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(vault_root)
+
+	var vault_model : Node = cached_govt_treasury_vault_scene.instantiate()
+	vault_root.add_child(vault_model)
+	apply_govt_treasury_vault_materials_recursively(vault_model)
+
+	# Warm subtle tungsten beacon OmniLight3D inside the caged bulkhead lamp above the armored vault door!
+	var vault_beacon : OmniLight3D = OmniLight3D.new()
+	vault_beacon.name = "B02_VaultDoor_WarmLampLight"
+	vault_beacon.position = Vector3(-4.08, 3.06, 3.96)
+	vault_beacon.light_color = Color(1.0, 0.72, 0.32, 1.0)
+	vault_beacon.light_energy = 1.45
+	vault_beacon.omni_range = 4.6
+	vault_beacon.omni_attenuation = 1.5
+	vault_beacon.shadow_enabled = false
+	vault_root.add_child(vault_beacon)
+
+	if Engine.is_editor_hint() == false:
+		attach_govt_treasury_vault_gameplay_collisions(vault_root)
+
+
+# Assign all 27 canonical Mat_B02_* PBR materials recursively across all 73 instanced meshes
+func apply_govt_treasury_vault_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			var surface_count : int = mesh_resource.get_surface_count()
+			for surface_index in range(surface_count):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_material : Material = find_matching_govt_treasury_vault_material(slot_material_name)
+				if matched_material != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_material)
+				else:
+					push_warning("B02 GovtTreasuryVault missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_govt_treasury_vault_materials_recursively(child_node)
+
+
+func find_matching_govt_treasury_vault_material(slot_material_name : String) -> Material:
+	if govt_treasury_vault_material_library.has(slot_material_name):
+		return govt_treasury_vault_material_library[slot_material_name]
+
+	for known_material_name in govt_treasury_vault_material_library.keys():
+		if slot_material_name.begins_with(known_material_name):
+			return govt_treasury_vault_material_library[known_material_name]
+
+	return null
+
+
+# Add walkable steps, solid strongroom perimeter, generator cage & roof collisions for B02 Govt Treasury Vault
+# Blender (X, Y, Z) -> Godot (X, Z, -Y)
+func attach_govt_treasury_vault_gameplay_collisions(vault_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "GovtTreasuryVaultStaticCollision"
+	vault_root.add_child(collision_body)
+
+	# 1. Fortified Strongroom Plinth & Masonry Vault Block (13.56m x 3.90m x 7.64m)
+	add_box_collider(collision_body, "B02_Strongroom_Body", Vector3(13.56, 3.90, 7.64), Vector3(0.0, 1.72, 0.0))
+
+	# 2. Walkable Front 2-Step Concrete Entry Staircase (X=-5.42..-2.74, Godot Z=+3.82..+4.56) + Twin Cheek Walls
+	add_tilted_ramp_collider(collision_body, "B02_FrontSteps_Ramp", Vector3(2.12, 0.14, 0.86), Vector3(-4.08, 0.16, 4.18), 26.0)
+	add_box_collider(collision_body, "B02_StepCheek_Left", Vector3(0.30, 0.48, 0.84), Vector3(-5.28, 0.24, 4.18))
+	add_box_collider(collision_body, "B02_StepCheek_Right", Vector3(0.30, 0.48, 0.84), Vector3(-2.88, 0.24, 4.18))
+
+	# 3. Front-Right Concrete Equipment Pad & Padlocked Wire-Mesh Generator Cage (X=+3.42..+5.66, Godot Z=+3.82..+4.88)
+	add_box_collider(collision_body, "B02_GeneratorCage_Solid", Vector3(2.24, 1.74, 1.06), Vector3(4.54, 0.87, 4.35))
+
+	# 4. Weathered Green Tin Dutch-Gable Roof Cap
+	add_box_collider(collision_body, "B02_Roof_Cap", Vector3(14.60, 2.00, 8.64), Vector3(0.0, 4.55, 0.0))
