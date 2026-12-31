@@ -1,16 +1,14 @@
 // File: godot_client/shaders/village_hero_tree.gdshader
-// Purpose: High-detail stylized-realistic PBR + Parallax Occlusion Mapping (POM) + wind
-//          shader for local sculpted AAA hero village trees (Mango A/B, Coconut Palm,
-//          Krishnachura, Betel Palm) instanced via multi-surface MultiMeshInstance3D:
-//          - True 8-layer Tangent-Space POM using real heightmaps on bark/trunks/branches/boots
-//          - Strong high-definition bark & veined-leaf normal mapping + cavity crevice AO
-//          - Opaque Alpha-Scissor pipeline + velvety low-specular matte foliage (no sky glare!)
-//          - Safe NaN-proof canopy dome normal blending + synchronized village breeze sway
+// Purpose: Shared wind and weathered bark for the imported village trees.
+//          Close bark uses a single height offset. Distant leaves soften
+//          while their alpha cutoff compensates for filtering.
 
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
 uniform sampler2D albedo_map : source_color, filter_linear_mipmap_anisotropic;
+uniform sampler2D leaf_mask : filter_linear_mipmap_anisotropic;
+uniform bool separate_leaf_mask = false;
 uniform sampler2D normal_map : hint_normal, filter_linear_mipmap_anisotropic;
 uniform sampler2D height_map : filter_linear_mipmap_anisotropic;
 uniform sampler2D ao_map : filter_linear_mipmap_anisotropic;
@@ -37,7 +35,7 @@ uniform float canopy_normal_softness = 0.40;
 uniform float canopy_center_height = 6.0;
 uniform float tree_height = 11.5;
 
-// Synchronized gentle village breeze matching grass and TreeGen species
+// Synchronized village breeze matching the grass
 uniform float wind_sway_strength = 0.28;
 uniform float wind_speed = 0.95;
 uniform float foliage_flutter_strength = 0.085;
@@ -86,7 +84,7 @@ void vertex()
 	vec3 world_delta = flow_direction * sway_amount * wind_sway_strength;
 
 	// Delicate outer-branch leaf & palm frond ripple driven by radial distance from the trunk
-	if (is_foliage && foliage_flutter_strength > 0.001)
+	if (is_foliage && foliage_flutter_strength > 0.001 && camera_distance_meters < 43.0)
 	{
 		float radial_distance = length(VERTEX.xz);
 		float radial_weight = clamp(radial_distance / 4.2, 0.0, 1.4);
@@ -98,7 +96,8 @@ void vertex()
 			0.55 * secondary_wave,
 			flow_direction.z * flutter_wave
 		);
-		world_delta = world_delta + (flutter_offset * foliage_flutter_strength * radial_weight * (0.75 + (0.25 * gust_wave)));
+		float near_motion = 1.0 - smoothstep(12.0, 43.0, camera_distance_meters);
+		world_delta += flutter_offset * foliage_flutter_strength * radial_weight * (0.75 + 0.25 * gust_wave) * near_motion;
 	}
 
 	// Fast local-space transform for MultiMesh uniform-scaled trees
@@ -133,7 +132,13 @@ void fragment()
 	if (use_albedo_texture)
 	{
 		texture_sample = texture(albedo_map, active_uv);
-		if (use_alpha_scissor && texture_sample.a < alpha_scissor_threshold)
+		if (separate_leaf_mask)
+		{
+			texture_sample.a = texture(leaf_mask, active_uv).r;
+		}
+		// Compensate for the thinner coverage of filtered leaflet tips.
+		float cutoff = alpha_scissor_threshold * mix(1.0, 0.76, smoothstep(14.0, 90.0, camera_distance_meters));
+		if (use_alpha_scissor && texture_sample.a < cutoff)
 		{
 			discard;
 		}
@@ -141,7 +146,7 @@ void fragment()
 
 	vec3 shaded_albedo = texture_sample.rgb * base_color_tint.rgb;
 
-	// Warm organic per-tree variation so groves of Mango, Coconut & Betel feel naturally varied
+	// Use stable, subtle differences between neighbouring crowns.
 	vec3 per_tree_tint = vec3(1.0);
 	if (is_flower)
 	{
@@ -192,10 +197,10 @@ void fragment()
 		}
 	}
 
-	if (use_normal_texture)
+	if (use_normal_texture && camera_distance_meters < 52.0)
 	{
 		NORMAL_MAP = texture(normal_map, active_uv).rgb;
-		NORMAL_MAP_DEPTH = normal_strength;
+		NORMAL_MAP_DEPTH = normal_strength * (1.0 - smoothstep(16.0, 52.0, camera_distance_meters));
 	}
 
 	// Cavity ambient occlusion + micro-roughness variation across ridges vs deep bark cracks
