@@ -191,6 +191,9 @@ const CLINIC_WAITING_AREA_TEXTURE_FOLDER : String = "res://textures/buildings/cl
 const WHOLESALER_MAIN_STALL_MODEL_PATH : String = "res://models/buildings/wholesaler_main_stall/wholesaler_main_stall.glb"
 const WHOLESALER_MAIN_STALL_TEXTURE_FOLDER : String = "res://textures/buildings/wholesaler_main_stall/"
 
+const SECRET_BACKROOM_SHED_MODEL_PATH : String = "res://models/buildings/secret_backroom_shed/secret_backroom_shed.glb"
+const SECRET_BACKROOM_SHED_TEXTURE_FOLDER : String = "res://textures/buildings/secret_backroom_shed/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -224,6 +227,7 @@ const MEDICINE_STORAGE_SHED_PAD_ID : String = "B19"
 const VIP_CLINIC_WARD_PAD_ID : String = "B20"
 const CLINIC_WAITING_AREA_PAD_ID : String = "B21"
 const WHOLESALER_MAIN_STALL_PAD_ID : String = "B11"
+const SECRET_BACKROOM_SHED_PAD_ID : String = "B12"
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -254,6 +258,7 @@ var medicine_storage_shed_material_library : Dictionary = {}
 var vip_clinic_ward_material_library : Dictionary = {}
 var clinic_waiting_area_material_library : Dictionary = {}
 var wholesaler_main_stall_material_library : Dictionary = {}
+var secret_backroom_shed_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -274,6 +279,7 @@ var cached_medicine_storage_shed_scene : PackedScene = null
 var cached_vip_clinic_ward_scene : PackedScene = null
 var cached_clinic_waiting_area_scene : PackedScene = null
 var cached_wholesaler_main_stall_scene : PackedScene = null
+var cached_secret_backroom_shed_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -306,6 +312,7 @@ func rebuild_all_buildings():
 	build_vip_clinic_ward_material_library()
 	build_clinic_waiting_area_material_library()
 	build_wholesaler_main_stall_material_library()
+	build_secret_backroom_shed_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -589,6 +596,14 @@ func load_wholesaler_main_stall_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+func load_secret_backroom_shed_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = SECRET_BACKROOM_SHED_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing secret backroom shed texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -631,6 +646,8 @@ func load_building_model_scenes():
 		cached_clinic_waiting_area_scene = load(CLINIC_WAITING_AREA_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(WHOLESALER_MAIN_STALL_MODEL_PATH):
 		cached_wholesaler_main_stall_scene = load(WHOLESALER_MAIN_STALL_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(SECRET_BACKROOM_SHED_MODEL_PATH):
+		cached_secret_backroom_shed_scene = load(SECRET_BACKROOM_SHED_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -1050,6 +1067,8 @@ func populate_all_completed_buildings():
 			spawn_clinic_waiting_area(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == WHOLESALER_MAIN_STALL_PAD_ID:
 			spawn_wholesaler_main_stall(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == SECRET_BACKROOM_SHED_PAD_ID:
+			spawn_secret_backroom_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -5896,3 +5915,166 @@ func attach_wholesaler_main_stall_gameplay_collisions(stall_root : Node3D):
 
 	# 5. Overhead Main Gable & Veranda Awning Roof Cap
 	add_box_collider(collision_body, "B11_RoofCap_Solid", Vector3(21.90, 1.85, 9.20), Vector3(0.0, 4.10, 0.10))
+
+
+# ==============================================================================
+# BUILDING #20: B12 SECRET BACKROOM SHED ("প্রবেশ নিষেধ — গোপন গুদাম ঘর")
+# Clandestine hoarding shed tucked beside B11 with blue tarp lean-to, chained
+# padlocked door, oil drums, kerosene lantern & floor-to-ceiling grain sacks!
+# ==============================================================================
+func build_secret_backroom_shed_material_library():
+	secret_backroom_shed_material_library.clear()
+
+	var load_b12 : Callable = Callable(self, "load_secret_backroom_shed_texture")
+
+	# 1-8. Zero-VRAM Structural Material Reuse directly from B11 Wholesaler Main Stall!
+	secret_backroom_shed_material_library["Mat_B12_Teak_Frame"] = wholesaler_main_stall_material_library["Mat_B11_Teak_Frame"]
+	secret_backroom_shed_material_library["Mat_B12_Tin_Roof"] = wholesaler_main_stall_material_library["Mat_B11_Tin_Roof"]
+	secret_backroom_shed_material_library["Mat_B12_Tin_Wall"] = wholesaler_main_stall_material_library["Mat_B11_Tin_Wall"]
+	secret_backroom_shed_material_library["Mat_B12_Tin_Under"] = wholesaler_main_stall_material_library["Mat_B11_Tin_Under"]
+	secret_backroom_shed_material_library["Mat_B12_Bamboo_Post"] = wholesaler_main_stall_material_library["Mat_B11_Bamboo_Post"]
+	secret_backroom_shed_material_library["Mat_B12_Jute_Rope"] = wholesaler_main_stall_material_library["Mat_B11_Jute_Rope"]
+	secret_backroom_shed_material_library["Mat_B12_Dark_Iron"] = wholesaler_main_stall_material_library["Mat_B11_Dark_Iron"]
+	secret_backroom_shed_material_library["Mat_B12_Jute_Sack"] = wholesaler_main_stall_material_library["Mat_B11_Jute_Sack"]
+
+	# 9-11. ONLY 3 Lean New B12 PBR Materials (No-Entry Plank, Double-Sided Blue Tarp POM & Rusty 200L Oil Drum)!
+	secret_backroom_shed_material_library["Mat_B12_Sign_NoEntry"] = make_b01_pbr_material(
+		load_b12, "b12_sign_no_entry", 0.0, 0.90, false, 0.0, false, false
+	)
+	var tarp_mat : StandardMaterial3D = make_b01_pbr_material(
+		load_b12, "b12_blue_tarp", 0.0, 1.20, true, 0.022, true, true
+	)
+	tarp_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	secret_backroom_shed_material_library["Mat_B12_Blue_Tarp"] = tarp_mat
+
+	secret_backroom_shed_material_library["Mat_B12_Oil_Drum"] = make_b02_metallic_pbr_material(
+		load_b12, "b12_oil_drum", 1.15, Color(1.0, 1.0, 1.0, 1.0), false, 0.0, false
+	)
+
+	# 12-14. Padlock Brass, Hurricane Lantern Enamel & Warm Smuggler's Tungsten Glow
+	secret_backroom_shed_material_library["Mat_B12_Padlock_Brass"] = make_solid_standard_material(Color(0.68, 0.50, 0.21, 1.0), 0.86, 0.36)
+	secret_backroom_shed_material_library["Mat_B12_Lantern_Metal"] = make_solid_standard_material(Color(0.16, 0.23, 0.25, 1.0), 0.78, 0.44)
+	var warm_glow : StandardMaterial3D = StandardMaterial3D.new()
+	warm_glow.albedo_color = Color(1.0, 0.88, 0.58, 1.0)
+	warm_glow.roughness = 0.16
+	warm_glow.emission_enabled = true
+	warm_glow.emission = Color(1.0, 0.76, 0.34, 1.0)
+	warm_glow.emission_energy_multiplier = 4.2
+	secret_backroom_shed_material_library["Mat_B12_Warm_Bulb"] = warm_glow
+
+
+func spawn_secret_backroom_shed(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_secret_backroom_shed_scene == null:
+		push_warning("Secret Backroom Shed GLB not loaded: " + SECRET_BACKROOM_SHED_MODEL_PATH)
+		return
+
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var shed_root : Node3D = Node3D.new()
+	shed_root.name = "SecretBackroomShed_" + building_id
+	shed_root.position = Vector3(world_x, center_terrain_y + 0.015, world_z)
+	shed_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(shed_root)
+
+	var shed_model : Node = cached_secret_backroom_shed_scene.instantiate()
+	shed_root.add_child(shed_model)
+	apply_secret_backroom_shed_materials_recursively(shed_model)
+
+	# Warm moody tungsten light glowing from bare bulb inside the doorway + faint kerosene lantern glow!
+	var inside_bulb : OmniLight3D = OmniLight3D.new()
+	inside_bulb.name = "B12_SecretInteriorBulb_Light"
+	inside_bulb.position = Vector3(1.70, 2.38, -0.45)
+	inside_bulb.light_color = Color(1.0, 0.78, 0.42, 1.0)
+	inside_bulb.light_energy = 1.45
+	inside_bulb.omni_range = 6.8
+	inside_bulb.omni_attenuation = 1.50
+	inside_bulb.shadow_enabled = false
+	shed_root.add_child(inside_bulb)
+
+	var lantern_light : OmniLight3D = OmniLight3D.new()
+	lantern_light.name = "B12_KeroseneLantern_Light"
+	lantern_light.position = Vector3(-0.88, 0.70, 2.52)
+	lantern_light.light_color = Color(1.0, 0.72, 0.30, 1.0)
+	lantern_light.light_energy = 0.75
+	lantern_light.omni_range = 3.8
+	lantern_light.omni_attenuation = 1.65
+	lantern_light.shadow_enabled = false
+	shed_root.add_child(lantern_light)
+
+	if Engine.is_editor_hint() == false:
+		attach_secret_backroom_shed_gameplay_collisions(shed_root)
+
+
+func apply_secret_backroom_shed_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			for surface_index in range(mesh_resource.get_surface_count()):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_mat : Material = find_matching_secret_backroom_shed_material(slot_material_name)
+				if matched_mat != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_mat)
+				else:
+					push_warning("B12 SecretBackroomShed missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_secret_backroom_shed_materials_recursively(child_node)
+
+
+func find_matching_secret_backroom_shed_material(slot_material_name : String) -> Material:
+	var base_name : String = slot_material_name.split(".")[0]
+	for key in [slot_material_name, base_name]:
+		if secret_backroom_shed_material_library.has(key):
+			return secret_backroom_shed_material_library[key]
+		if wholesaler_main_stall_material_library.has(key):
+			return wholesaler_main_stall_material_library[key]
+		if medicine_storage_shed_material_library.has(key):
+			return medicine_storage_shed_material_library[key]
+	return null
+
+
+# Walkable gameplay collisions for B12: open doorway + timber entry stairs + planked interior floor (Y=0.52m)
+# + exterior hoarding stacks, oil drums, blue tarp loading deck & corrugated shed walls!
+func attach_secret_backroom_shed_gameplay_collisions(shed_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "SecretBackroomShed_StaticCollision"
+	shed_root.add_child(collision_body)
+
+	# 1. Walkable Planked Interior Shed Floor (top strictly at local Y = +0.52m!)
+	add_box_collider(collision_body, "B12_InteriorFloor_Deck", Vector3(8.52, 0.52, 4.32), Vector3(0.0, 0.26, -1.05))
+	# Low walkable timber pallet deck under blue tarp (top at Y = +0.155m)
+	add_box_collider(collision_body, "B12_TarpPallet_Deck", Vector3(4.12, 0.155, 2.00), Vector3(-2.30, 0.078, 2.25))
+
+	# 2. Walkable 2-Step Rough Timber Front Entry Stair Ramp leading cleanly into doorway (X=1.69, Z=1.10..1.85)
+	add_tilted_ramp_collider(collision_body, "B12_DoorEntry_Ramp", Vector3(1.72, 0.14, 0.88), Vector3(1.69, 0.24, 1.48), -28.0)
+
+	# 3. Corrugated Perimeter Walls (leaving doorway X=1.00..2.38 100% OPEN & walkable!)
+	add_box_collider(collision_body, "B12_FrontWall_Left", Vector3(5.22, 3.10, 0.24), Vector3(-1.60, 2.05, 1.10))
+	add_box_collider(collision_body, "B12_FrontWall_Right", Vector3(1.86, 3.10, 0.24), Vector3(3.29, 2.05, 1.10))
+	add_box_collider(collision_body, "B12_RearWall_Solid", Vector3(8.56, 2.45, 0.24), Vector3(0.0, 1.72, -3.20))
+	add_box_collider(collision_body, "B12_LeftWall_Solid", Vector3(0.24, 2.85, 4.36), Vector3(-4.20, 1.92, -1.05))
+	add_box_collider(collision_body, "B12_RightWall_Solid", Vector3(0.24, 2.85, 4.36), Vector3(4.20, 1.92, -1.05))
+
+	# 4. Outdoor & Indoor Hoarding Stacks, Oil Drums & Storage Rack
+	add_box_collider(collision_body, "B12_OutdoorSacks_Left", Vector3(2.45, 0.98, 1.28), Vector3(-2.70, 0.64, 2.15))
+	add_box_collider(collision_body, "B12_OutdoorCrates_Pallet", Vector3(1.22, 0.96, 1.05), Vector3(-0.62, 0.56, 2.35))
+	add_box_collider(collision_body, "B12_OutdoorSacks_Right", Vector3(1.55, 0.88, 1.25), Vector3(4.85, 0.44, 0.45))
+	add_box_collider(collision_body, "B12_OilDrum_Right", Vector3(0.68, 1.15, 0.68), Vector3(4.55, 0.58, 1.65))
+	add_box_collider(collision_body, "B12_OilDrum_Left", Vector3(0.68, 0.92, 0.68), Vector3(-4.82, 0.46, 1.95))
+	add_box_collider(collision_body, "B12_IndoorSacks_Rear", Vector3(4.60, 1.35, 1.35), Vector3(0.85, 1.18, -2.25))
+	add_box_collider(collision_body, "B12_IndoorSacks_Left", Vector3(1.65, 0.95, 1.35), Vector3(-2.90, 0.98, -0.45))
+
+	# 5. Overhead Sloping Roof Cap
+	add_box_collider(collision_body, "B12_RoofCap_Solid", Vector3(9.60, 0.95, 5.20), Vector3(0.0, 3.35, -1.05))
