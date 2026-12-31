@@ -203,6 +203,9 @@ const WHOLESALER_STATION_TEXTURE_FOLDER : String = "res://textures/buildings/who
 const WEIGHING_STATION_MODEL_PATH : String = "res://models/buildings/weighing_station/weighing_station.glb"
 const WEIGHING_STATION_TEXTURE_FOLDER : String = "res://textures/buildings/weighing_station/"
 
+const FISH_AND_VEG_SHOP_MODEL_PATH : String = "res://models/buildings/fish_and_vegetable_shop/fish_and_vegetable_shop.glb"
+const FISH_AND_VEG_SHOP_TEXTURE_FOLDER : String = "res://textures/buildings/fish_and_vegetable_shop/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -240,6 +243,7 @@ const SECRET_BACKROOM_SHED_PAD_ID : String = "B12"
 const RICE_AND_ONION_WAREHOUSE_PAD_ID : String = "B13"
 const WHOLESALER_STATION_PAD_ID : String = "B14A"
 const WEIGHING_STATION_PAD_ID : String = "B14B"
+const FISH_AND_VEG_SHOP_PAD_ID : String = "B15B"
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -274,6 +278,7 @@ var secret_backroom_shed_material_library : Dictionary = {}
 var rice_and_onion_warehouse_material_library : Dictionary = {}
 var wholesaler_station_material_library : Dictionary = {}
 var weighing_station_material_library : Dictionary = {}
+var fish_and_veg_shop_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -298,6 +303,7 @@ var cached_secret_backroom_shed_scene : PackedScene = null
 var cached_rice_and_onion_warehouse_scene : PackedScene = null
 var cached_wholesaler_station_scene : PackedScene = null
 var cached_weighing_station_scene : PackedScene = null
+var cached_fish_and_veg_shop_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -334,6 +340,7 @@ func rebuild_all_buildings():
 	build_rice_and_onion_warehouse_material_library()
 	build_wholesaler_station_material_library()
 	build_weighing_station_material_library()
+	build_fish_and_veg_shop_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -649,6 +656,14 @@ func load_weighing_station_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+func load_fish_and_veg_shop_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = FISH_AND_VEG_SHOP_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing fish and vegetable shop texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -699,6 +714,8 @@ func load_building_model_scenes():
 		cached_wholesaler_station_scene = load(WHOLESALER_STATION_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(WEIGHING_STATION_MODEL_PATH):
 		cached_weighing_station_scene = load(WEIGHING_STATION_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(FISH_AND_VEG_SHOP_MODEL_PATH):
+		cached_fish_and_veg_shop_scene = load(FISH_AND_VEG_SHOP_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -1126,6 +1143,8 @@ func populate_all_completed_buildings():
 			spawn_wholesaler_station(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == WEIGHING_STATION_PAD_ID:
 			spawn_weighing_station(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == FISH_AND_VEG_SHOP_PAD_ID:
+			spawn_fish_and_veg_shop(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -6671,3 +6690,261 @@ func attach_weighing_station_gameplay_collisions(ws_root : Node3D):
 
 	# 6. Overhead Mono-Pitch Roof & Veranda Awning Cap
 	add_box_collider(collision_body, "B14B_MainRoof_Cap", Vector3(8.20, 1.25, 7.80), Vector3(0.0, 3.80, 0.15))
+
+
+# ==============================================================================
+# BUILDING #24: B15B FISH & VEGETABLE SHOP ("তাজা মাছ ও সবজি বাজার")
+# 3-Bay Stepped Borak Bamboo Kathamo (Bay 1 Fish Stall with blue+green tarps,
+# curved Boti & POM Hilsha/small-fish trays; Bay 2 Taller Curved Dheu Tin Main
+# Veg Stall; Bay 3 Lower Rust-Orange Curved Dheu Tin Produce Extension) with
+# matte 3D sculpted vegetables, gourds, roof tires & roof-mounted Bengali signs!
+# ==============================================================================
+func build_fish_and_veg_shop_material_library():
+	fish_and_veg_shop_material_library.clear()
+
+	var load_b15b : Callable = Callable(self, "load_fish_and_veg_shop_texture")
+	var load_b12 : Callable = Callable(self, "load_secret_backroom_shed_texture")
+	var load_b19 : Callable = Callable(self, "load_medicine_storage_shed_texture")
+
+	# 1. Curved 76.2mm Sinusoidal Dheu Tin Roofs (Bay 2 standard + Bay 3 warm rust-orange!) & Kona Ridge Caps
+	var b15b_curved_tin : ShaderMaterial = homestead_material_library["Mat_Homestead_Tin_Curved_Geo"].duplicate() as ShaderMaterial
+	b15b_curved_tin.set_shader_parameter("enable_galvanized_backface", true)
+	b15b_curved_tin.set_shader_parameter("rust_coverage_amount", 0.56)
+	fish_and_veg_shop_material_library["Mat_Homestead_Tin_Curved_Geo"] = b15b_curved_tin
+	fish_and_veg_shop_material_library["Mat_Homestead_Tin_Flashing"] = homestead_material_library["Mat_Homestead_Tin_Flashing"]
+
+	var b15b_rust_tin : ShaderMaterial = b15b_curved_tin.duplicate() as ShaderMaterial
+	b15b_rust_tin.set_shader_parameter("rust_coverage_amount", 0.88)
+	b15b_rust_tin.set_shader_parameter("rust_warm_color", Color(0.56, 0.24, 0.10, 1.0))
+	b15b_rust_tin.set_shader_parameter("rust_dark_color", Color(0.32, 0.13, 0.05, 1.0))
+	b15b_rust_tin.set_shader_parameter("galvanized_zinc_tint", Color(0.68, 0.44, 0.28, 1.0))
+	fish_and_veg_shop_material_library["Mat_B15B_Tin_RustOrange"] = b15b_rust_tin
+
+	# 2. Zero-VRAM Reused Bamboo, Tarps, Dark Fish Counter Cloth & Iron Wire (double-sided tarps!)
+	var split_bamboo : StandardMaterial3D = bamboo_shed_material_library["Mat_B10_Bamboo_Golden"].duplicate() as StandardMaterial3D
+	split_bamboo.albedo_color = Color(0.74, 0.66, 0.56, 1.0)
+	fish_and_veg_shop_material_library["Mat_B15B_SplitBamboo_Woven"] = split_bamboo
+
+	var tarp_blue : StandardMaterial3D = StandardMaterial3D.new()
+	tarp_blue.albedo_texture = load_b12.call("b12_blue_tarp_albedo.png")
+	tarp_blue.albedo_color = Color(0.84, 0.86, 0.90, 1.0)
+	tarp_blue.normal_enabled = true
+	tarp_blue.normal_texture = load_b12.call("b12_blue_tarp_normal.png")
+	tarp_blue.normal_scale = 1.05
+	tarp_blue.roughness = 1.0
+	tarp_blue.roughness_texture = load_b12.call("b12_blue_tarp_roughness.png")
+	tarp_blue.metallic_specular = 0.22
+	tarp_blue.uv1_scale = Vector3(0.55, 0.55, 1.0)
+	tarp_blue.cull_mode = BaseMaterial3D.CULL_DISABLED
+	fish_and_veg_shop_material_library["Mat_B15B_Tarp_Blue"] = tarp_blue
+
+	var tarp_green : StandardMaterial3D = tarp_blue.duplicate() as StandardMaterial3D
+	tarp_green.albedo_texture = load_b19.call("b19_tent_canvas_albedo.png")
+	tarp_green.albedo_color = Color(0.30, 0.44, 0.28, 1.0)
+	tarp_green.normal_scale = 1.22
+	fish_and_veg_shop_material_library["Mat_B15B_Tarp_Green"] = tarp_green
+
+	var fish_cloth : StandardMaterial3D = tarp_blue.duplicate() as StandardMaterial3D
+	fish_cloth.albedo_texture = load_b19.call("b19_tent_canvas_albedo.png")
+	fish_cloth.albedo_color = Color(0.17, 0.20, 0.23, 1.0)
+	fish_cloth.roughness = 0.72
+	fish_cloth.metallic_specular = 0.28
+	fish_cloth.uv1_scale = Vector3(0.85, 0.85, 1.0)
+	fish_and_veg_shop_material_library["Mat_B15B_FishCloth_Dark"] = fish_cloth
+
+	fish_and_veg_shop_material_library["Mat_B15B_Dark_Iron"] = wholesaler_main_stall_material_library["Mat_B11_Dark_Iron"]
+	fish_and_veg_shop_material_library["Mat_Bucket_Bail_Steel"] = make_solid_standard_material(Color(0.68, 0.70, 0.72, 1.0), 0.85, 0.34)
+
+	# 3. Roof-Mounted Bengali Wooden Signs ("তাজা মাছ" & "টাটকা সবজি")
+	fish_and_veg_shop_material_library["Mat_B15B_Signs_FishVeg"] = make_b01_pbr_material(
+		load_b15b, "b15b_signs_fish_veg", 0.0, 0.90, false, 0.0, false, false
+	)
+
+	# 4. Hero Fish Trays (Deep Parallax Heightmap POM over real Hilsha/Rohu & small river fish!)
+	var fish_pom : StandardMaterial3D = StandardMaterial3D.new()
+	fish_pom.albedo_texture = load_b15b.call("b15b_fish_piles_pom_albedo.png")
+	fish_pom.normal_enabled = true
+	fish_pom.normal_texture = load_b15b.call("b15b_fish_piles_pom_normal.png")
+	fish_pom.normal_scale = 1.35
+	fish_pom.roughness = 1.0
+	fish_pom.roughness_texture = load_b15b.call("b15b_fish_piles_pom_roughness.png")
+	fish_pom.heightmap_enabled = true
+	fish_pom.heightmap_texture = load_b15b.call("b15b_fish_piles_pom_height.png")
+	fish_pom.heightmap_scale = 2.6
+	fish_pom.heightmap_deep_parallax = true
+	fish_pom.heightmap_min_layers = 6
+	fish_pom.heightmap_max_layers = 14
+	fish_pom.heightmap_flip_texture = true
+	fish_pom.metallic_specular = 0.42
+	fish_and_veg_shop_material_library["Mat_B15B_Fish_Piles_POM"] = fish_pom
+
+	# 5. Banana Leaf & Tamarind Chopping Block Atlas + Aluminum Trays + Forged Boti + Roof Tire
+	var leaf_block : StandardMaterial3D = make_b01_pbr_material(
+		load_b15b, "b15b_leaf_and_block", 0.0, 1.15, false, 0.0, false, false
+	)
+	leaf_block.cull_mode = BaseMaterial3D.CULL_DISABLED
+	leaf_block.metallic_specular = 0.24
+	fish_and_veg_shop_material_library["Mat_B15B_Leaf_And_Block"] = leaf_block
+
+	var alum_tray : StandardMaterial3D = make_solid_standard_material(Color(0.76, 0.78, 0.80, 1.0), 0.82, 0.34)
+	alum_tray.cull_mode = BaseMaterial3D.CULL_DISABLED
+	fish_and_veg_shop_material_library["Mat_B15B_Aluminum_Tray"] = alum_tray
+	fish_and_veg_shop_material_library["Mat_B15B_Boti_Steel"] = make_solid_standard_material(Color(0.18, 0.19, 0.21, 1.0), 0.82, 0.48)
+	fish_and_veg_shop_material_library["Mat_B15B_Boti_HonedEdge"] = make_solid_standard_material(Color(0.84, 0.86, 0.88, 1.0), 0.95, 0.18)
+
+	var rubber_tire : StandardMaterial3D = make_solid_standard_material(Color(0.12, 0.12, 0.13, 1.0), 0.0, 0.86)
+	rubber_tire.metallic_specular = 0.18
+	fish_and_veg_shop_material_library["Mat_B15B_Rubber_Tire"] = rubber_tire
+
+	# 6. Matte Organic 3D Sculpted Vegetable Skins (Tomatoes, Red Onions, Potatoes, Cabbages, Pumpkins & Lau!)
+	var veg_skins : StandardMaterial3D = make_b01_pbr_material(
+		load_b15b, "b15b_veg_piles_pom", 0.0, 1.10, false, 0.0, false, false
+	)
+	veg_skins.metallic_specular = 0.20
+	fish_and_veg_shop_material_library["Mat_B15B_Veg_Piles_POM"] = veg_skins
+
+	var cab_leaf : StandardMaterial3D = make_b01_pbr_material(
+		load_b15b, "b15b_cabbage_leaf", 0.0, 1.15, false, 0.0, false, false
+	)
+	cab_leaf.metallic_specular = 0.20
+	fish_and_veg_shop_material_library["Mat_B15B_Cabbage_Leaf"] = cab_leaf
+
+	var calyx_mat : StandardMaterial3D = make_solid_standard_material(Color(0.16, 0.32, 0.10, 1.0), 0.0, 0.84)
+	calyx_mat.metallic_specular = 0.18
+	fish_and_veg_shop_material_library["Mat_B15B_Veg_GreenCalyx"] = calyx_mat
+
+	var stem_mat : StandardMaterial3D = make_solid_standard_material(Color(0.28, 0.24, 0.14, 1.0), 0.0, 0.92)
+	stem_mat.metallic_specular = 0.15
+	fish_and_veg_shop_material_library["Mat_B15B_Veg_WoodyStem"] = stem_mat
+
+	var pmk_org : StandardMaterial3D = make_solid_standard_material(Color(0.76, 0.36, 0.07, 1.0), 0.0, 0.78)
+	pmk_org.metallic_specular = 0.22
+	fish_and_veg_shop_material_library["Mat_B15B_Pumpkin_Orange"] = pmk_org
+
+	var pmk_grn : StandardMaterial3D = make_solid_standard_material(Color(0.12, 0.26, 0.11, 1.0), 0.0, 0.76)
+	pmk_grn.metallic_specular = 0.22
+	fish_and_veg_shop_material_library["Mat_B15B_Pumpkin_Green"] = pmk_grn
+
+	var lau_mat : StandardMaterial3D = make_solid_standard_material(Color(0.36, 0.56, 0.18, 1.0), 0.0, 0.68)
+	lau_mat.metallic_specular = 0.24
+	fish_and_veg_shop_material_library["Mat_B15B_Bottlegourd_Lau"] = lau_mat
+
+	# 7. Warm Hanging Tungsten Market Bulbs
+	var warm_bulb : StandardMaterial3D = StandardMaterial3D.new()
+	warm_bulb.albedo_color = Color(1.0, 0.90, 0.64, 1.0)
+	warm_bulb.roughness = 0.16
+	warm_bulb.emission_enabled = true
+	warm_bulb.emission = Color(1.0, 0.78, 0.40, 1.0)
+	warm_bulb.emission_energy_multiplier = 4.5
+	fish_and_veg_shop_material_library["Mat_B15B_Warm_Bulb"] = warm_bulb
+
+
+func spawn_fish_and_veg_shop(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_fish_and_veg_shop_scene == null:
+		push_warning("Fish & Vegetable Shop GLB not loaded: " + FISH_AND_VEG_SHOP_MODEL_PATH)
+		return
+
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var fv_root : Node3D = Node3D.new()
+	fv_root.name = "FishAndVegShop_" + building_id
+	fv_root.position = Vector3(world_x, center_terrain_y + 0.008, world_z)
+	fv_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(fv_root)
+
+	var fv_model : Node = cached_fish_and_veg_shop_scene.instantiate()
+	fv_root.add_child(fv_model)
+	apply_fish_and_veg_shop_materials_recursively(fv_model)
+
+	# 3 Warm hanging market bulbs (1 per bay: Fish Stall, Main Veg Stall, Open Produce Bay)
+	var lamp_positions : Array = [
+		Vector3(-3.95, 2.08, 1.74),
+		Vector3( 0.32, 2.24, 1.74),
+		Vector3( 4.32, 2.04, 1.74)
+	]
+	for idx in range(lamp_positions.size()):
+		var lamp : OmniLight3D = OmniLight3D.new()
+		lamp.name = "B15B_MarketBulb_" + str(idx + 1)
+		lamp.position = lamp_positions[idx]
+		lamp.light_color = Color(1.0, 0.80, 0.44, 1.0)
+		lamp.light_energy = 1.15
+		lamp.omni_range = 6.2
+		lamp.omni_attenuation = 1.60
+		lamp.shadow_enabled = false
+		fv_root.add_child(lamp)
+
+	if Engine.is_editor_hint() == false:
+		attach_fish_and_veg_shop_gameplay_collisions(fv_root)
+
+
+func apply_fish_and_veg_shop_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			for surface_index in range(mesh_resource.get_surface_count()):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_mat : Material = find_matching_fish_and_veg_shop_material(slot_material_name)
+				if matched_mat != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_mat)
+				else:
+					push_warning("B15B FishAndVegShop missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_fish_and_veg_shop_materials_recursively(child_node)
+
+
+func find_matching_fish_and_veg_shop_material(slot_material_name : String) -> Material:
+	var base_name : String = slot_material_name.split(".")[0]
+	for key in [slot_material_name, base_name]:
+		if fish_and_veg_shop_material_library.has(key):
+			return fish_and_veg_shop_material_library[key]
+		if wholesaler_main_stall_material_library.has(key):
+			return wholesaler_main_stall_material_library[key]
+		if secret_backroom_shed_material_library.has(key):
+			return secret_backroom_shed_material_library[key]
+		if bamboo_shed_material_library.has(key):
+			return bamboo_shed_material_library[key]
+		if mixer_yard_material_library.has(key):
+			return mixer_yard_material_library[key]
+		if homestead_material_library.has(key):
+			return homestead_material_library[key]
+	return null
+
+
+# Simple, viva-friendly static collisions matching the 3-bay stalls, display benches & rear wall
+func attach_fish_and_veg_shop_gameplay_collisions(fv_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "FishAndVegShop_StaticCollision"
+	fv_root.add_child(collision_body)
+
+	# 1. Bay 1 (Fish Stall) bamboo fish macha counter + left-wing wooden bench + rear table
+	add_box_collider(collision_body, "B15B_Bay1_FishMacha",  Vector3(4.02, 0.92, 1.20), Vector3(-3.94, 0.46,  1.70))
+	add_box_collider(collision_body, "B15B_Bay1_LeftBench",  Vector3(0.76, 0.72, 2.24), Vector3(-6.47, 0.36,  0.55))
+	add_box_collider(collision_body, "B15B_Bay1_RearTable",  Vector3(1.32, 0.78, 0.78), Vector3(-2.80, 0.39, -1.07))
+
+	# 2. Bay 2 (Main Veg Stall) stepped display stands (keeping 44cm vendor aisle walkable!) + rear rack
+	add_box_collider(collision_body, "B15B_Bay2_LeftStand",  Vector3(1.64, 1.15, 2.20), Vector3(-0.82, 0.58,  1.49))
+	add_box_collider(collision_body, "B15B_Bay2_RightTable", Vector3(1.90, 1.15, 1.62), Vector3( 1.35, 0.58,  1.38))
+	add_box_collider(collision_body, "B15B_Bay2_RearRack",   Vector3(1.98, 2.05, 0.48), Vector3( 1.30, 1.02, -1.42))
+
+	# 3. Bay 3 (Open Produce Extension) wide 2-tier table + front jute sacks & crates
+	add_box_collider(collision_body, "B15B_Bay3_WideTable",  Vector3(3.26, 1.15, 1.82), Vector3( 4.35, 0.58,  1.24))
+	add_box_collider(collision_body, "B15B_Front_Sacks",     Vector3(1.25, 0.72, 0.85), Vector3( 3.18, 0.36,  2.52))
+	add_box_collider(collision_body, "B15B_Front_Crates",    Vector3(0.62, 0.62, 0.52), Vector3( 2.18, 0.31,  2.52))
+	add_box_collider(collision_body, "B15B_FarRight_Crate",  Vector3(0.62, 0.62, 0.52), Vector3( 5.58, 0.31,  2.48))
+
+	# 4. Rear split-bamboo & curved Dheu Tin wind-screen wall + 3-bay roof canopy cap
+	add_box_collider(collision_body, "B15B_Rear_Wall",       Vector3(8.18, 2.50, 0.22), Vector3( 0.12, 1.25, -1.76))
+	add_box_collider(collision_body, "B15B_Roof_CanopyCap",  Vector3(13.20, 1.28, 4.95), Vector3(0.00, 3.22,  0.05))
