@@ -209,6 +209,11 @@ const FISH_AND_VEG_SHOP_TEXTURE_FOLDER : String = "res://textures/buildings/fish
 const BAZAAR_OFFICE_MODEL_PATH : String = "res://models/buildings/bazaar_management_office/bazaar_management_office.glb"
 const BAZAAR_OFFICE_TEXTURE_FOLDER : String = "res://textures/buildings/bazaar_management_office/"
 
+const HAAT_CANOPY_PRODUCE_MODEL_PATH : String = "res://models/buildings/haat_central_canopies/haat_canopy_produce.glb"
+const HAAT_CANOPY_SPICES_MODEL_PATH : String = "res://models/buildings/haat_central_canopies/haat_canopy_spices_cloth.glb"
+const HAAT_CANOPY_POTTERY_MODEL_PATH : String = "res://models/buildings/haat_central_canopies/haat_canopy_pottery_grain.glb"
+const HAAT_CANOPY_TEXTURE_FOLDER : String = "res://textures/buildings/haat_central_canopies/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -248,6 +253,7 @@ const WHOLESALER_STATION_PAD_ID : String = "B14A"
 const WEIGHING_STATION_PAD_ID : String = "B14B"
 const FISH_AND_VEG_SHOP_PAD_ID : String = "B15B"
 const BAZAAR_OFFICE_PAD_ID : String = "B16"
+const HAAT_CENTRAL_CANOPY_PAD_IDS : Array = ["B15T1", "B15T2", "B15T3", "B15T4", "B15T5"]
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -284,6 +290,7 @@ var wholesaler_station_material_library : Dictionary = {}
 var weighing_station_material_library : Dictionary = {}
 var fish_and_veg_shop_material_library : Dictionary = {}
 var bazaar_office_material_library : Dictionary = {}
+var haat_central_canopy_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -310,6 +317,9 @@ var cached_wholesaler_station_scene : PackedScene = null
 var cached_weighing_station_scene : PackedScene = null
 var cached_fish_and_veg_shop_scene : PackedScene = null
 var cached_bazaar_office_scene : PackedScene = null
+var cached_haat_canopy_produce_scene : PackedScene = null
+var cached_haat_canopy_spices_scene : PackedScene = null
+var cached_haat_canopy_pottery_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -348,6 +358,7 @@ func rebuild_all_buildings():
 	build_weighing_station_material_library()
 	build_fish_and_veg_shop_material_library()
 	build_bazaar_office_material_library()
+	build_haat_central_canopy_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -679,6 +690,14 @@ func load_bazaar_office_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+func load_haat_canopy_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = HAAT_CANOPY_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing haat canopy texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -733,6 +752,12 @@ func load_building_model_scenes():
 		cached_fish_and_veg_shop_scene = load(FISH_AND_VEG_SHOP_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(BAZAAR_OFFICE_MODEL_PATH):
 		cached_bazaar_office_scene = load(BAZAAR_OFFICE_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(HAAT_CANOPY_PRODUCE_MODEL_PATH):
+		cached_haat_canopy_produce_scene = load(HAAT_CANOPY_PRODUCE_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(HAAT_CANOPY_SPICES_MODEL_PATH):
+		cached_haat_canopy_spices_scene = load(HAAT_CANOPY_SPICES_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(HAAT_CANOPY_POTTERY_MODEL_PATH):
+		cached_haat_canopy_pottery_scene = load(HAAT_CANOPY_POTTERY_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -1164,6 +1189,8 @@ func populate_all_completed_buildings():
 			spawn_fish_and_veg_shop(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == BAZAAR_OFFICE_PAD_ID:
 			spawn_bazaar_office(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id in HAAT_CENTRAL_CANOPY_PAD_IDS:
+			spawn_haat_central_canopy(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -7157,3 +7184,187 @@ func attach_bazaar_office_gameplay_collisions(bo_root : Node3D):
 
 	# 4. Overhead Stepped Gable + Veranda Roof Cap
 	add_box_collider(collision_body, "B16_Roof_CanopyCap",  Vector3(8.00, 1.55, 6.50), Vector3( 0.00, 3.45,  0.25))
+
+
+# ==============================================================================
+# BUILDING GROUP #26: B15T1-B15T5 HAAT CENTRAL CANOPIES ("হাট বাজার তাঁবু")
+# 5 Bustling Bamboo-and-Tarp Central Bazaar Stalls (3 West + 2 East facing across
+# the central Haat lane) with 3 distinct stall merchandise sets (3D Produce,
+# Spices & Checked Gamcha/Lungi Cloth, Hand-Fired Terracotta Pottery & Grain),
+# per-pad colorful weathered tarps, festive bunting & warm hanging market bulbs!
+# ==============================================================================
+func build_haat_central_canopy_material_library():
+	haat_central_canopy_material_library.clear()
+
+	var load_b15t : Callable = Callable(self, "load_haat_canopy_texture")
+	var load_b12 : Callable = Callable(self, "load_secret_backroom_shed_texture")
+	var load_b19 : Callable = Callable(self, "load_medicine_storage_shed_texture")
+
+	# 1. Single Tiny 512x512 Micro-Atlas (<0.25 MB BC7 VRAM!) for Gamcha, Lungi, Clay Pots & Granular Spices
+	var goods_base : StandardMaterial3D = make_b01_pbr_material(
+		load_b15t, "b15t_bazaar_goods_atlas", 0.0, 1.20, false, 0.0, false, false
+	)
+	goods_base.cull_mode = BaseMaterial3D.CULL_DISABLED  # Double-sided hanging gamchas & lungis!
+	goods_base.metallic_specular = 0.18
+	haat_central_canopy_material_library["Mat_B15T_BazaarGoods_Atlas"] = goods_base
+
+	var spice_colors : Dictionary = {
+		"Mat_B15T_Spice_Turmeric":   Color(0.94, 0.68, 0.08, 1.0),
+		"Mat_B15T_Spice_ChiliRed":   Color(0.74, 0.14, 0.08, 1.0),
+		"Mat_B15T_Spice_CuminOchre": Color(0.66, 0.48, 0.24, 1.0),
+		"Mat_B15T_Spice_MasoorDal":  Color(0.88, 0.42, 0.16, 1.0),
+	}
+	for spice_key in spice_colors.keys():
+		var sp_mat : StandardMaterial3D = goods_base.duplicate() as StandardMaterial3D
+		sp_mat.albedo_color = spice_colors[spice_key]
+		sp_mat.normal_scale = 1.35
+		sp_mat.metallic_specular = 0.12
+		haat_central_canopy_material_library[spice_key] = sp_mat
+
+	# 2. Zero-VRAM Base Creased Tarp Template (duplicated & tinted per stall B15T1..B15T5!)
+	var base_tarp : StandardMaterial3D = StandardMaterial3D.new()
+	base_tarp.albedo_texture = load_b19.call("b19_tent_canvas_albedo.png")
+	base_tarp.normal_enabled = true
+	base_tarp.normal_texture = load_b12.call("b12_blue_tarp_normal.png")
+	base_tarp.normal_scale = 1.22
+	base_tarp.roughness = 1.0
+	base_tarp.roughness_texture = load_b12.call("b12_blue_tarp_roughness.png")
+	base_tarp.metallic_specular = 0.22
+	base_tarp.uv1_scale = Vector3(0.55, 0.55, 1.0)
+	base_tarp.cull_mode = BaseMaterial3D.CULL_DISABLED
+	haat_central_canopy_material_library["Mat_B15T_Tarp_Primary"] = base_tarp
+	haat_central_canopy_material_library["Mat_B15T_Tarp_Secondary"] = base_tarp.duplicate()
+
+	# 3. Festive Double-Sided Cotton Bunting Pennants + Iron Wire + Warm Bulbs
+	for bunt_pair in [
+		["Mat_B15T_Bunting_Red",    Color(0.72, 0.16, 0.14, 1.0)],
+		["Mat_B15T_Bunting_Yellow", Color(0.84, 0.64, 0.14, 1.0)],
+		["Mat_B15T_Bunting_Teal",   Color(0.14, 0.48, 0.44, 1.0)],
+	]:
+		var bm : StandardMaterial3D = make_solid_standard_material(bunt_pair[1], 0.0, 0.88)
+		bm.cull_mode = BaseMaterial3D.CULL_DISABLED
+		bm.metallic_specular = 0.16
+		haat_central_canopy_material_library[bunt_pair[0]] = bm
+
+	haat_central_canopy_material_library["Mat_B15T_Dark_Iron"] = wholesaler_main_stall_material_library["Mat_B11_Dark_Iron"]
+	var warm_bulb : StandardMaterial3D = StandardMaterial3D.new()
+	warm_bulb.albedo_color = Color(1.0, 0.90, 0.64, 1.0)
+	warm_bulb.roughness = 0.16
+	warm_bulb.emission_enabled = true
+	warm_bulb.emission = Color(1.0, 0.78, 0.40, 1.0)
+	warm_bulb.emission_energy_multiplier = 4.5
+	haat_central_canopy_material_library["Mat_B15T_Warm_Bulb"] = warm_bulb
+
+
+func spawn_haat_central_canopy(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	# Per-stall merchandise archetype + distinct weathered rural Bangladeshi tarp colors!
+	var stall_configs : Dictionary = {
+		"B15T1": [cached_haat_canopy_produce_scene, Color(0.24, 0.42, 0.68, 1.0), Color(0.32, 0.46, 0.62, 1.0)],
+		"B15T2": [cached_haat_canopy_spices_scene,  Color(0.78, 0.44, 0.16, 1.0), Color(0.72, 0.54, 0.20, 1.0)],
+		"B15T3": [cached_haat_canopy_spices_scene,  Color(0.24, 0.44, 0.26, 1.0), Color(0.36, 0.48, 0.30, 1.0)],
+		"B15T4": [cached_haat_canopy_pottery_scene, Color(0.68, 0.26, 0.18, 1.0), Color(0.74, 0.42, 0.20, 1.0)],
+		"B15T5": [cached_haat_canopy_produce_scene, Color(0.22, 0.38, 0.60, 1.0), Color(0.28, 0.46, 0.28, 1.0)],
+	}
+	var cfg : Array = stall_configs.get(building_id, stall_configs["B15T1"])
+	var canopy_scene : PackedScene = cfg[0] as PackedScene
+	if canopy_scene == null:
+		push_warning("Haat Central Canopy GLB not loaded for: " + building_id)
+		return
+
+	var tarp_primary : StandardMaterial3D = haat_central_canopy_material_library["Mat_B15T_Tarp_Primary"].duplicate() as StandardMaterial3D
+	tarp_primary.albedo_color = cfg[1]
+	var tarp_secondary : StandardMaterial3D = haat_central_canopy_material_library["Mat_B15T_Tarp_Secondary"].duplicate() as StandardMaterial3D
+	tarp_secondary.albedo_color = cfg[2]
+
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var cn_root : Node3D = Node3D.new()
+	cn_root.name = "HaatCentralCanopy_" + building_id
+	cn_root.position = Vector3(world_x, center_terrain_y + 0.008, world_z)
+	cn_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(cn_root)
+
+	var cn_model : Node = canopy_scene.instantiate()
+	cn_root.add_child(cn_model)
+	apply_haat_canopy_materials_recursively(cn_model, tarp_primary, tarp_secondary)
+
+	# 1 Warm evening overhead market light centered under each canopy (low-end friendly!)
+	var lamp : OmniLight3D = OmniLight3D.new()
+	lamp.name = building_id + "_MarketBulb"
+	lamp.position = Vector3(0.0, 2.08, 1.55)
+	lamp.light_color = Color(1.0, 0.80, 0.44, 1.0)
+	lamp.light_energy = 1.15
+	lamp.omni_range = 6.2
+	lamp.omni_attenuation = 1.60
+	lamp.shadow_enabled = false
+	cn_root.add_child(lamp)
+
+	if Engine.is_editor_hint() == false:
+		attach_haat_canopy_gameplay_collisions(cn_root)
+
+
+func apply_haat_canopy_materials_recursively(current_node : Node, tarp_primary : Material, tarp_secondary : Material):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			for surface_index in range(mesh_resource.get_surface_count()):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var base_name : String = slot_material_name.split(".")[0]
+				var matched_mat : Material = null
+				if base_name == "Mat_B15T_Tarp_Primary":
+					matched_mat = tarp_primary
+				elif base_name == "Mat_B15T_Tarp_Secondary":
+					matched_mat = tarp_secondary
+				else:
+					matched_mat = find_matching_haat_canopy_material(slot_material_name)
+				if matched_mat != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_mat)
+				else:
+					push_warning("B15T HaatCanopy missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_haat_canopy_materials_recursively(child_node, tarp_primary, tarp_secondary)
+
+
+func find_matching_haat_canopy_material(slot_material_name : String) -> Material:
+	var base_name : String = slot_material_name.split(".")[0]
+	for key in [slot_material_name, base_name]:
+		if haat_central_canopy_material_library.has(key):
+			return haat_central_canopy_material_library[key]
+		if fish_and_veg_shop_material_library.has(key):
+			return fish_and_veg_shop_material_library[key]
+		if wholesaler_main_stall_material_library.has(key):
+			return wholesaler_main_stall_material_library[key]
+		if secret_backroom_shed_material_library.has(key):
+			return secret_backroom_shed_material_library[key]
+		if bamboo_shed_material_library.has(key):
+			return bamboo_shed_material_library[key]
+		if mixer_yard_material_library.has(key):
+			return mixer_yard_material_library[key]
+	return null
+
+
+# Simple walkable collisions around each central bazaar canopy (counters, rear screen & overhead tarp)
+func attach_haat_canopy_gameplay_collisions(cn_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "HaatCanopy_StaticCollision"
+	cn_root.add_child(collision_body)
+
+	add_box_collider(collision_body, "Canopy_FrontCounter",  Vector3(4.90, 0.96, 1.05), Vector3( 0.00, 0.48,  1.28))
+	add_box_collider(collision_body, "Canopy_FrontStepBench",Vector3(1.64, 0.68, 0.66), Vector3(-1.58, 0.34,  2.11))
+	add_box_collider(collision_body, "Canopy_FrontRightGoods",Vector3(1.30, 0.72, 0.78), Vector3( 1.85, 0.36,  2.24))
+	add_box_collider(collision_body, "Canopy_RearTable",     Vector3(1.84, 0.92, 0.92), Vector3( 1.48, 0.46, -1.06))
+	add_box_collider(collision_body, "Canopy_RearScreen",    Vector3(5.60, 1.12, 0.16), Vector3( 0.00, 0.56, -1.85))
+	add_box_collider(collision_body, "Canopy_TarpRoof",      Vector3(6.48, 1.05, 5.10), Vector3( 0.00, 2.95,  0.02))
