@@ -206,6 +206,9 @@ const WEIGHING_STATION_TEXTURE_FOLDER : String = "res://textures/buildings/weigh
 const FISH_AND_VEG_SHOP_MODEL_PATH : String = "res://models/buildings/fish_and_vegetable_shop/fish_and_vegetable_shop.glb"
 const FISH_AND_VEG_SHOP_TEXTURE_FOLDER : String = "res://textures/buildings/fish_and_vegetable_shop/"
 
+const BAZAAR_OFFICE_MODEL_PATH : String = "res://models/buildings/bazaar_management_office/bazaar_management_office.glb"
+const BAZAAR_OFFICE_TEXTURE_FOLDER : String = "res://textures/buildings/bazaar_management_office/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -244,6 +247,7 @@ const RICE_AND_ONION_WAREHOUSE_PAD_ID : String = "B13"
 const WHOLESALER_STATION_PAD_ID : String = "B14A"
 const WEIGHING_STATION_PAD_ID : String = "B14B"
 const FISH_AND_VEG_SHOP_PAD_ID : String = "B15B"
+const BAZAAR_OFFICE_PAD_ID : String = "B16"
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -279,6 +283,7 @@ var rice_and_onion_warehouse_material_library : Dictionary = {}
 var wholesaler_station_material_library : Dictionary = {}
 var weighing_station_material_library : Dictionary = {}
 var fish_and_veg_shop_material_library : Dictionary = {}
+var bazaar_office_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -304,6 +309,7 @@ var cached_rice_and_onion_warehouse_scene : PackedScene = null
 var cached_wholesaler_station_scene : PackedScene = null
 var cached_weighing_station_scene : PackedScene = null
 var cached_fish_and_veg_shop_scene : PackedScene = null
+var cached_bazaar_office_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -341,6 +347,7 @@ func rebuild_all_buildings():
 	build_wholesaler_station_material_library()
 	build_weighing_station_material_library()
 	build_fish_and_veg_shop_material_library()
+	build_bazaar_office_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -664,6 +671,14 @@ func load_fish_and_veg_shop_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+func load_bazaar_office_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = BAZAAR_OFFICE_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing bazaar office texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -716,6 +731,8 @@ func load_building_model_scenes():
 		cached_weighing_station_scene = load(WEIGHING_STATION_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(FISH_AND_VEG_SHOP_MODEL_PATH):
 		cached_fish_and_veg_shop_scene = load(FISH_AND_VEG_SHOP_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(BAZAAR_OFFICE_MODEL_PATH):
+		cached_bazaar_office_scene = load(BAZAAR_OFFICE_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -1145,6 +1162,8 @@ func populate_all_completed_buildings():
 			spawn_weighing_station(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == FISH_AND_VEG_SHOP_PAD_ID:
 			spawn_fish_and_veg_shop(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == BAZAAR_OFFICE_PAD_ID:
+			spawn_bazaar_office(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -6948,3 +6967,193 @@ func attach_fish_and_veg_shop_gameplay_collisions(fv_root : Node3D):
 	# 4. Rear split-bamboo & curved Dheu Tin wind-screen wall + 3-bay roof canopy cap
 	add_box_collider(collision_body, "B15B_Rear_Wall",       Vector3(8.18, 2.50, 0.22), Vector3( 0.12, 1.25, -1.76))
 	add_box_collider(collision_body, "B15B_Roof_CanopyCap",  Vector3(13.20, 1.28, 4.95), Vector3(0.00, 3.22,  0.05))
+
+
+# ==============================================================================
+# BUILDING #25: B16 BAZAAR MANAGEMENT OFFICE ("হাট-বাজার পরিচালনা কমিটি কার্যালয়")
+# Half-brick masonry + full-height corner brick pilasters, Sal timber Kathamo,
+# stepped paper-thin 76.2mm sinusoidal curved Dheu Tin gable + lean-to veranda,
+# roof-mounted Bengali fascia sign, veranda bench, cream monobloc plastic chairs,
+# glazed notice board, PDB electric meter box, bamboo Bangladesh flagpole, tall
+# rooftop PA horn megaphone & walk-in committee secretary office interior!
+# ==============================================================================
+func build_bazaar_office_material_library():
+	bazaar_office_material_library.clear()
+
+	var load_b16 : Callable = Callable(self, "load_bazaar_office_texture")
+	var load_b11 : Callable = Callable(self, "load_wholesaler_main_stall_texture")
+
+	# 1. Curved 76.2mm Sinusoidal Dheu Tin Roofs & Patchwork Oxidized Rust Side Sheets (Zero VRAM!)
+	var b16_curved_tin : ShaderMaterial = homestead_material_library["Mat_Homestead_Tin_Curved_Geo"].duplicate() as ShaderMaterial
+	b16_curved_tin.set_shader_parameter("enable_galvanized_backface", true)
+	b16_curved_tin.set_shader_parameter("rust_coverage_amount", 0.56)
+	bazaar_office_material_library["Mat_Homestead_Tin_Curved_Geo"] = b16_curved_tin
+	bazaar_office_material_library["Mat_Homestead_Tin_Flashing"] = homestead_material_library["Mat_Homestead_Tin_Flashing"]
+
+	var b16_rust_patch : ShaderMaterial = b16_curved_tin.duplicate() as ShaderMaterial
+	b16_rust_patch.set_shader_parameter("rust_coverage_amount", 0.90)
+	b16_rust_patch.set_shader_parameter("rust_warm_color", Color(0.46, 0.19, 0.08, 1.0))
+	b16_rust_patch.set_shader_parameter("rust_dark_color", Color(0.24, 0.10, 0.04, 1.0))
+	b16_rust_patch.set_shader_parameter("galvanized_zinc_tint", Color(0.55, 0.36, 0.24, 1.0))
+	bazaar_office_material_library["Mat_B16_Tin_RustPatch"] = b16_rust_patch
+
+	# 2. Zero-VRAM Reused Red Brick (Deep Parallax mortar), Concrete Plinth, Dark Sal Wood & Iron
+	bazaar_office_material_library["Mat_B16_Red_Brick"] = homestead_material_library["Mat_Homestead_Red_Brick"]
+	bazaar_office_material_library["Mat_B16_Concrete_Plinth"] = homestead_material_library["Mat_Homestead_Weathered_Concrete"]
+	bazaar_office_material_library["Mat_B16_Dark_Iron"] = wholesaler_main_stall_material_library["Mat_B11_Dark_Iron"]
+
+	var door_wood : StandardMaterial3D = wholesaler_main_stall_material_library["Mat_Haat_Sal_Timber"].duplicate() as StandardMaterial3D
+	door_wood.albedo_color = Color(0.66, 0.58, 0.50, 1.0)
+	bazaar_office_material_library["Mat_B16_Weathered_DoorWood"] = door_wood
+
+	var coir_mat : StandardMaterial3D = StandardMaterial3D.new()
+	coir_mat.albedo_texture = load_b11.call("b11_woven_basket_albedo.png")
+	coir_mat.albedo_color = Color(0.56, 0.40, 0.25, 1.0)
+	coir_mat.normal_enabled = true
+	coir_mat.normal_texture = load_b11.call("b11_woven_basket_normal.png")
+	coir_mat.normal_scale = 1.35
+	coir_mat.roughness = 1.0
+	coir_mat.roughness_texture = load_b11.call("b11_woven_basket_roughness.png")
+	coir_mat.metallic_specular = 0.14
+	coir_mat.uv1_scale = Vector3(2.6, 2.6, 1.0)
+	bazaar_office_material_library["Mat_B16_Coir_Doormat"] = coir_mat
+
+	# 3. ONLY 2 Tiny New Texture Sets (<0.6 MB VRAM!): Roof Signboard + 512x512 Flag & Meter Micro-Atlas
+	bazaar_office_material_library["Mat_B16_Sign_OfficeFascia"] = make_b01_pbr_material(
+		load_b16, "b16_sign_office_fascia", 0.0, 0.88, false, 0.0, false, false
+	)
+	var props_atlas : StandardMaterial3D = make_b01_pbr_material(
+		load_b16, "b16_props_atlas", 0.0, 1.05, false, 0.0, false, false
+	)
+	props_atlas.cull_mode = BaseMaterial3D.CULL_DISABLED  # Double-sided waving Bangladesh flag cloth!
+	props_atlas.metallic_specular = 0.26
+	bazaar_office_material_library["Mat_B16_Props_Atlas"] = props_atlas
+
+	# 4. Calibrated Solid Materials: Matte Cream Plastic Armchairs, Glazed Ceramic Insulators & Warm Bulbs
+	var cream_chair : StandardMaterial3D = make_solid_standard_material(Color(0.74, 0.70, 0.61, 1.0), 0.0, 0.54)
+	cream_chair.metallic_specular = 0.30
+	bazaar_office_material_library["Mat_B16_Plastic_CreamChair"] = cream_chair
+	bazaar_office_material_library["Mat_B16_Ceramic_Insulator"] = make_solid_standard_material(Color(0.86, 0.85, 0.82, 1.0), 0.0, 0.22)
+
+	var warm_bulb : StandardMaterial3D = StandardMaterial3D.new()
+	warm_bulb.albedo_color = Color(1.0, 0.90, 0.64, 1.0)
+	warm_bulb.roughness = 0.16
+	warm_bulb.emission_enabled = true
+	warm_bulb.emission = Color(1.0, 0.80, 0.42, 1.0)
+	warm_bulb.emission_energy_multiplier = 4.5
+	bazaar_office_material_library["Mat_B16_Warm_Bulb"] = warm_bulb
+
+
+func spawn_bazaar_office(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_bazaar_office_scene == null:
+		push_warning("Bazaar Management Office GLB not loaded: " + BAZAAR_OFFICE_MODEL_PATH)
+		return
+
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var bo_root : Node3D = Node3D.new()
+	bo_root.name = "BazaarOffice_" + building_id
+	bo_root.position = Vector3(world_x, center_terrain_y + 0.012, world_z)
+	bo_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(bo_root)
+
+	var bo_model : Node = cached_bazaar_office_scene.instantiate()
+	bo_root.add_child(bo_model)
+	apply_bazaar_office_materials_recursively(bo_model)
+
+	# 2 Warm tungsten bulbs: front veranda light (between window & open door) + interior office desk light!
+	var lamp_specs : Array = [
+		[Vector3(-0.96, 2.20,  1.78), 1.30, 7.0],
+		[Vector3( 0.00, 2.54, -0.55), 1.15, 6.2]
+	]
+	for idx in range(lamp_specs.size()):
+		var lamp : OmniLight3D = OmniLight3D.new()
+		lamp.name = "B16_OfficeLamp_" + str(idx + 1)
+		lamp.position = lamp_specs[idx][0]
+		lamp.light_color = Color(1.0, 0.80, 0.44, 1.0)
+		lamp.light_energy = lamp_specs[idx][1]
+		lamp.omni_range = lamp_specs[idx][2]
+		lamp.omni_attenuation = 1.55
+		lamp.shadow_enabled = false
+		bo_root.add_child(lamp)
+
+	if Engine.is_editor_hint() == false:
+		attach_bazaar_office_gameplay_collisions(bo_root)
+
+
+func apply_bazaar_office_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			for surface_index in range(mesh_resource.get_surface_count()):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_mat : Material = find_matching_bazaar_office_material(slot_material_name)
+				if matched_mat != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_mat)
+				else:
+					push_warning("B16 BazaarOffice missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_bazaar_office_materials_recursively(child_node)
+
+
+func find_matching_bazaar_office_material(slot_material_name : String) -> Material:
+	var base_name : String = slot_material_name.split(".")[0]
+	for key in [slot_material_name, base_name]:
+		if bazaar_office_material_library.has(key):
+			return bazaar_office_material_library[key]
+		if wholesaler_station_material_library.has(key):
+			return wholesaler_station_material_library[key]
+		if wholesaler_main_stall_material_library.has(key):
+			return wholesaler_main_stall_material_library[key]
+		if chairmans_office_material_library.has(key):
+			return chairmans_office_material_library[key]
+		if scrap_yard_material_library.has(key):
+			return scrap_yard_material_library[key]
+		if medicine_storage_shed_material_library.has(key):
+			return medicine_storage_shed_material_library[key]
+		if bamboo_shed_material_library.has(key):
+			return bamboo_shed_material_library[key]
+		if homestead_material_library.has(key):
+			return homestead_material_library[key]
+	return null
+
+
+# Simple, viva-friendly walkable collisions: concrete plinth (Y=0.24m), front entry step,
+# open walk-in doorway into the committee secretary room, veranda seating & perimeter walls!
+func attach_bazaar_office_gameplay_collisions(bo_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "BazaarOffice_StaticCollision"
+	bo_root.add_child(collision_body)
+
+	# 1. Walkable Concrete Foundation & Veranda Slab (top at local Y = +0.24m) + Front Entry Step
+	add_box_collider(collision_body, "B16_Plinth_Slab",  Vector3(7.50, 0.24, 5.70), Vector3( 0.00, 0.12,  0.20))
+	add_box_collider(collision_body, "B16_Front_Step",   Vector3(2.34, 0.12, 0.48), Vector3(-0.10, 0.06,  3.28))
+
+	# 2. Front Red-Brick Wall Split Cleanly Around Open Walk-In Doorway (X = -0.56 .. +0.50!)
+	add_box_collider(collision_body, "B16_FrontWall_Left",  Vector3(3.12, 2.60, 0.26), Vector3(-2.12, 1.54,  1.35))
+	add_box_collider(collision_body, "B16_FrontWall_Right", Vector3(3.18, 2.60, 0.26), Vector3( 2.09, 1.54,  1.35))
+	add_box_collider(collision_body, "B16_LeftWall_Solid",  Vector3(0.26, 2.70, 4.00), Vector3(-3.55, 1.59, -0.58))
+	add_box_collider(collision_body, "B16_RightWall_Solid", Vector3(0.26, 2.70, 4.00), Vector3( 3.55, 1.59, -0.58))
+	add_box_collider(collision_body, "B16_RearWall_Solid",  Vector3(7.30, 2.70, 0.26), Vector3( 0.00, 1.59, -2.50))
+
+	# 3. Veranda Seating & Interior Office Desk / Shelf (walkable all around the secretary desk!)
+	add_box_collider(collision_body, "B16_Veranda_Bench",   Vector3(1.66, 0.88, 0.62), Vector3(-2.04, 0.68,  1.86))
+	add_box_collider(collision_body, "B16_Veranda_Chairs",  Vector3(1.56, 0.84, 0.60), Vector3( 1.96, 0.66,  2.01))
+	add_box_collider(collision_body, "B16_Office_Desk",     Vector3(1.82, 0.88, 0.84), Vector3( 0.08, 0.68, -0.88))
+	add_box_collider(collision_body, "B16_Office_Shelf",    Vector3(1.32, 1.88, 0.46), Vector3( 2.38, 1.18, -2.14))
+
+	# 4. Overhead Stepped Gable + Veranda Roof Cap
+	add_box_collider(collision_body, "B16_Roof_CanopyCap",  Vector3(8.00, 1.55, 6.50), Vector3( 0.00, 3.45,  0.25))
