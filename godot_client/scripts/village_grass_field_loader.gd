@@ -1,308 +1,203 @@
 # File: godot_client/scripts/village_grass_field_loader.gd
-# Purpose: Live GPU heightmap-driven 3-ring ultra-dense short village grass streamer!
-#          Works seamlessly in BOTH the Godot Editor 3D viewport and live F5 gameplay:
-#          - Ring 0 Hero (0-14m): ~869 silky 3-segment curved blades & clover leaves per m^2!
-#          - Ring 1 Mid (10-35m): seamless dense short meadow cross-fade
-#          - Ring 2 Far (28-80m): seamless far carpet melting into Grass001 + Grass004 + Ground048
-#          All tiles snap to exact integer tile steps (ZERO swimming or pop-in, <250 KB VRAM!).
-
+# Reuse one patch grid per distance band. The GPU animates individual blades.
+# The CPU follows the camera in whole tiles and sends just two player positions.
 @tool
 extends Node3D
 
-const TERRAIN_HEIGHTS_BINARY_PATH : String = "res://textures/map_generated/terrain_heights_f32.bin"
-const TERRAIN_METADATA_JSON_PATH : String = "res://data/terrain_metadata.json"
-const GRASS_MASK_TEXTURE_PATH : String = "res://textures/map_generated/grass_mask.png"
-const TREE_TALL_GRASS_MASK_PATH : String = "res://textures/map_generated/tree_tall_grass_mask.png"
+const FIELD_PATH : String = "res://textures/map_generated/meadow_field.res"
+const MESH_PATH : String = "res://meshes/dense_short_turf_lod%d.res"
+const MATERIAL_PATH : String = "res://materials/village_dense_short_grass_lod%d.tres"
+const TILES_PER_SIDE : int = 5
+const NO_PLAYER : Vector3 = Vector3(0.0, -1000.0, 0.0)
 
-# Ring 0 (Hero Lush Close Carpet): 4x4 tiles of 7.2m x 7.2m (low-end optimized: 14x14 tufts/tile!)
-const RING_0_TILE_SIZE : float = 7.2
-const RING_0_GRID_PER_TILE : int = 14
-const RING_0_TILES_PER_AXIS : int = 4
+# Each band always has two complete tiles between the camera and its outer edge.
+# The four distances mark the start and end of the inward and outward fades.
+const NORMAL_TILE_WIDTHS : Array = [3.0, 8.0, 20.0]
+const NORMAL_GRID_COUNTS : Array = [9, 10, 12]
+const NORMAL_FADES : Array = [
+	Vector4(-2.0, -1.0, 4.1, 5.95),
+	Vector4(3.6, 5.4, 11.0, 15.95),
+	Vector4(9.8, 14.5, 26.0, 39.95)
+]
+const LOW_TILE_WIDTHS : Array = [2.25, 6.0, 15.0]
+const LOW_GRID_COUNTS : Array = [5, 6, 7]
+const LOW_FADES : Array = [
+	Vector4(-2.0, -1.0, 3.0, 4.45),
+	Vector4(2.6, 4.0, 8.0, 11.95),
+	Vector4(7.0, 10.5, 19.0, 29.95)
+]
 
-# Ring 1 (Mid-Near Meadow Carpet): 4x4 tiles of 18.0m x 18.0m (16x16 tufts/tile)
-const RING_1_TILE_SIZE : float = 18.0
-const RING_1_GRID_PER_TILE : int = 16
-const RING_1_TILES_PER_AXIS : int = 4
-
-# Ring 2 (Far Meadow Carpet): 4x4 tiles of 42.0m x 42.0m (12x12 tufts/tile)
-const RING_2_TILE_SIZE : float = 42.0
-const RING_2_GRID_PER_TILE : int = 12
-const RING_2_TILES_PER_AXIS : int = 4
-
+@export var player_path : NodePath = NodePath("../FirstPersonTestPlayer")
 @export var preview_in_editor : bool = false:
 	set(value):
 		preview_in_editor = value
 		if Engine.is_editor_hint() and is_inside_tree():
-			clear_existing_grass_children()
-			if preview_in_editor:
-				initialize_dense_short_grass_rings()
-				set_process(true)
-			else:
-				set_process(false)
+			refresh_field()
 
-var ring_containers : Array = [null, null, null]
-var ring_materials : Array = [null, null, null]
-var ring_tile_sizes : Array = [RING_0_TILE_SIZE, RING_1_TILE_SIZE, RING_2_TILE_SIZE]
-var ring_tile_counts : Array = [RING_0_TILES_PER_AXIS, RING_1_TILES_PER_AXIS, RING_2_TILES_PER_AXIS]
-var last_ring_anchors : Array = [Vector2(999999.0, 999999.0), Vector2(999999.0, 999999.0), Vector2(999999.0, 999999.0)]
+var player : CharacterBody3D
+var trail_position : Vector3 = NO_PLAYER
+var last_player_position : Vector3 = NO_PLAYER
+var low_quality : bool = false
+var ring_containers : Array[Node3D] = []
+var ring_materials : Array[ShaderMaterial] = []
+var tile_widths : Array = NORMAL_TILE_WIDTHS
+var fade_distances : Array = NORMAL_FADES
 
 
-# Build the lightweight GPU 3-ring tile cascades on scene startup (and optionally in Editor)
+# Locate the character separately from the camera. Free flight cannot bend grass.
 func _ready():
-	clear_existing_grass_children()
+	if not Engine.is_editor_hint():
+		player = get_node_or_null(player_path) as CharacterBody3D
+	refresh_field()
+
+
+# Rebuild only on a quality or editor preview change. All tiles share their grids.
+func refresh_field():
+	set_process(false)
+	for container in ring_containers:
+		remove_child(container)
+		container.queue_free()
+	ring_containers.clear()
+	ring_materials.clear()
+	last_player_position = NO_PLAYER
+	trail_position = NO_PLAYER
 	if Engine.is_editor_hint() and not preview_in_editor:
-		set_process(false)
 		return
-	initialize_dense_short_grass_rings()
+
+	var field : Texture2D = load(FIELD_PATH)
+	if field == null:
+		push_error("Missing meadow field. Run bake_village_grass.gd.")
+		return
+
+	# Shorter ranges and slightly wider blades keep the low tier filled at eye level.
+	var grid_counts : Array = NORMAL_GRID_COUNTS
+	tile_widths = NORMAL_TILE_WIDTHS
+	fade_distances = NORMAL_FADES
+	if low_quality:
+		grid_counts = LOW_GRID_COUNTS
+		tile_widths = LOW_TILE_WIDTHS
+		fade_distances = LOW_FADES
+
+	for level in range(3):
+		var mesh : Mesh = load(MESH_PATH % level)
+		var template : ShaderMaterial = load(MATERIAL_PATH % level)
+		if mesh == null or template == null:
+			push_error("Missing meadow patch or material at level " + str(level))
+			return
+		var material : ShaderMaterial = template.duplicate()
+		var spacing : float = tile_widths[level] / float(grid_counts[level])
+		material.set_shader_parameter("meadow_field", field)
+		material.set_shader_parameter("patch_size", spacing)
+		material.set_shader_parameter("fade_distances", fade_distances[level])
+		if low_quality:
+			material.set_shader_parameter("blade_width_scale", 1.28)
+		var grid : MultiMesh = create_patch_grid(mesh, grid_counts[level], spacing)
+		var container : Node3D = create_tile_container(level, grid, material, tile_widths[level])
+		add_child(container)
+		ring_containers.append(container)
+		ring_materials.append(material)
+
+	var camera : Camera3D = find_active_scene_camera()
+	if camera != null:
+		update_grass_rings_for_camera(camera)
 	set_process(true)
 
 
-func clear_existing_grass_children():
-	ring_containers = [null, null, null]
-	ring_materials = [null, null, null]
-	last_ring_anchors = [Vector2(999999.0, 999999.0), Vector2(999999.0, 999999.0), Vector2(999999.0, 999999.0)]
-	if get_child_count() > 0:
-		for child_idx in range(get_child_count() - 1, -1, -1):
-			var stale_child : Node = get_child(child_idx)
-			stale_child.queue_free()
+# Respond to F3 without disabling any band, including the grass at the player's feet.
+func set_low_end_grass_mode(enabled : bool):
+	if enabled != low_quality:
+		low_quality = enabled
+		refresh_field()
 
 
-# Low-end device optimization hook called by VillageLightingController [F3]
-func set_low_end_grass_mode(low_end : bool):
-	if ring_containers.size() > 0 and ring_containers[0] != null and is_instance_valid(ring_containers[0]):
-		ring_containers[0].visible = not low_end
+# Track the active view without rebuilding any grass while walking or turning.
+func _process(delta_seconds : float):
+	var camera : Camera3D = find_active_scene_camera()
+	if camera != null:
+		update_grass_rings_for_camera(camera)
+		update_player_bend(delta_seconds)
 
 
-# Track whichever 3D camera is active (Editor viewport camera OR live F5 game camera)
-func _process(_delta_seconds : float):
-	if ring_containers[0] == null:
-		return
-
-	var active_camera : Camera3D = find_active_scene_camera()
-	if active_camera != null:
-		update_grass_rings_for_camera(active_camera)
-
-
-# Safely retrieve either the active runtime Camera3D or the Godot Editor 3D viewport camera
+# Return the live camera or the first 3D editor viewport when preview is enabled.
 func find_active_scene_camera() -> Camera3D:
-	if Engine.is_editor_hint() == false:
-		var runtime_viewport : Viewport = get_viewport()
-		if runtime_viewport != null:
-			return runtime_viewport.get_camera_3d()
-		return null
-
+	if not Engine.is_editor_hint():
+		return get_viewport().get_camera_3d()
 	if Engine.has_singleton("EditorInterface"):
-		var editor_singleton : Object = Engine.get_singleton("EditorInterface")
-		if editor_singleton != null and editor_singleton.has_method("get_editor_viewport_3d"):
-			var editor_viewport : Variant = editor_singleton.call("get_editor_viewport_3d", 0)
-			if editor_viewport != null and editor_viewport.has_method("get_camera_3d"):
-				return editor_viewport.call("get_camera_3d")
-
+		var editor : Object = Engine.get_singleton("EditorInterface")
+		var viewport : Viewport = editor.call("get_editor_viewport_3d", 0)
+		if viewport != null:
+			return viewport.get_camera_3d()
 	return null
 
 
-# Public helper: snap all 3 dense short grass rings cleanly around any Camera3D focal target!
-func update_grass_rings_for_camera(active_camera : Camera3D):
-	if active_camera == null:
+# Move only by whole tile widths. A turn in place never changes any root positions.
+func update_grass_rings_for_camera(camera : Camera3D):
+	var eye : Vector3 = camera.global_position
+	for level in range(ring_containers.size()):
+		var container : Node3D = ring_containers[level]
+		var width : float = tile_widths[level]
+		container.visible = eye.y < fade_distances[level].w + 4.0
+		if container.visible:
+			var corner_x : float = (floorf(eye.x / width) - 2.0) * width
+			var corner_z : float = (floorf(eye.z / width) - 2.0) * width
+			var corner : Vector3 = Vector3(corner_x, 0.0, corner_z)
+			if container.position != corner:
+				container.position = corner
+
+
+# A short wake follows footsteps and relaxes when the player stops. Teleports
+# reset it immediately so a shortcut across the village never leaves a furrow.
+func update_player_bend(delta_seconds : float):
+	var feet : Vector3 = NO_PLAYER
+	if is_instance_valid(player) and player.is_physics_processing():
+		feet = player.global_position
+	if feet == last_player_position and feet == trail_position:
 		return
-
-	var camera_position : Vector3 = active_camera.global_position
-	var camera_forward : Vector3 = -active_camera.global_transform.basis.z
-	var flat_forward_xz : Vector2 = Vector2(camera_forward.x, camera_forward.z)
-	if flat_forward_xz.length() > 0.001:
-		flat_forward_xz = flat_forward_xz.normalized()
+	if feet.distance_squared_to(last_player_position) > 9.0:
+		trail_position = feet
 	else:
-		flat_forward_xz = Vector2(0.0, -1.0)
-
-	# At eye-level (Y <= 4.5m), bias focus ~5.5m ahead so ultra-dense Ring 0 covers from your feet out to ~19m!
-	# At elevated views (Y > 4.5m), aim focus directly at the ground patch you are inspecting!
-	var forward_focus_xz : Vector2 = Vector2(camera_position.x, camera_position.z) + (flat_forward_xz * 5.5)
-	var final_focus_xz : Vector2 = forward_focus_xz
-
-	if camera_position.y > 4.5 and camera_forward.y < -0.14:
-		var ray_distance : float = clamp(-camera_position.y / camera_forward.y, 0.0, 58.0)
-		var ground_hit : Vector3 = camera_position + (camera_forward * ray_distance)
-		var altitude_blend : float = clamp((camera_position.y - 4.5) / 10.0, 0.0, 1.0)
-		final_focus_xz = forward_focus_xz.lerp(Vector2(ground_hit.x, ground_hit.z), altitude_blend)
-
-	final_focus_xz.x = clamp(final_focus_xz.x, -184.0, 184.0)
-	final_focus_xz.y = clamp(final_focus_xz.y, -109.0, 109.0)
-
-	for ring_idx in range(3):
-		var mat_item : ShaderMaterial = ring_materials[ring_idx]
-		var ring_node : Node3D = ring_containers[ring_idx]
-		if mat_item != null:
-			mat_item.set_shader_parameter("grass_focus_world_xz", final_focus_xz)
-		if ring_node != null:
-			var tile_size : float = ring_tile_sizes[ring_idx]
-			var half_span : float = tile_size * float(ring_tile_counts[ring_idx]) * 0.5
-			var snap_x : float = floor((final_focus_xz.x - half_span) / tile_size) * tile_size
-			var snap_z : float = floor((final_focus_xz.y - half_span) / tile_size) * tile_size
-			var prev_anchor : Vector2 = last_ring_anchors[ring_idx]
-			if abs(snap_x - prev_anchor.x) > 0.01 or abs(snap_z - prev_anchor.y) > 0.01:
-				ring_node.position = Vector3(snap_x, 0.0, snap_z)
-				last_ring_anchors[ring_idx] = Vector2(snap_x, snap_z)
+		trail_position = trail_position.lerp(feet, 1.0 - exp(-6.0 * delta_seconds))
+		if trail_position.distance_squared_to(feet) < 0.0001:
+			trail_position = feet
+	last_player_position = feet
+	ring_materials[0].set_shader_parameter("player_feet", feet)
+	ring_materials[0].set_shader_parameter("player_trail", trail_position)
 
 
-# Load float32 heightmap texture & build the 3 shared GPU lattice MultiMesh tile rings
-func initialize_dense_short_grass_rings():
-	var height_texture : ImageTexture = build_float32_terrain_height_texture()
-	if height_texture == null:
-		push_warning("Dense short grass loader could not build terrain height texture.")
-		return
-
-	var grass_mask_texture : Texture2D = load_safe_texture(GRASS_MASK_TEXTURE_PATH)
-	var tree_tall_grass_mask : Texture2D = load_safe_texture(TREE_TALL_GRASS_MASK_PATH)
-	var mesh_paths : Array = [
-		"res://meshes/dense_short_turf_lod0.res",
-		"res://meshes/dense_short_turf_lod1.res",
-		"res://meshes/dense_short_turf_lod2.res"
-	]
-	var material_paths : Array = [
-		"res://materials/village_dense_short_grass_lod0.tres",
-		"res://materials/village_dense_short_grass_lod1.tres",
-		"res://materials/village_dense_short_grass_lod2.tres"
-	]
-	var ring_names : Array = [
-		"DenseShortGrass_Ring0_Hero",
-		"DenseShortGrass_Ring1_MidNear",
-		"DenseShortGrass_Ring2_Far"
-	]
-	var grid_counts : Array = [RING_0_GRID_PER_TILE, RING_1_GRID_PER_TILE, RING_2_GRID_PER_TILE]
-
-	var meta_dict : Dictionary = read_terrain_metadata()
-	var world_min_vec : Vector2 = Vector2(float(meta_dict.get("world_x_min", -190.0)), float(meta_dict.get("world_z_min", -115.0)))
-	var world_size_vec : Vector2 = Vector2(float(meta_dict.get("world_width_meters", 380.0)), float(meta_dict.get("world_depth_meters", 230.0)))
-	var grid_size_vec : Vector2 = Vector2(float(meta_dict.get("grid_columns", 381.0)), float(meta_dict.get("grid_rows", 231.0)))
-
-	for ring_idx in range(3):
-		var ring_mesh : Mesh = load(mesh_paths[ring_idx])
-		var ring_mat : ShaderMaterial = load(material_paths[ring_idx])
-		if ring_mesh == null or ring_mat == null:
-			push_warning("Missing dense short grass asset for ring " + str(ring_idx))
-			return
-
-		var tile_size : float = ring_tile_sizes[ring_idx]
-		var grid_n : int = grid_counts[ring_idx]
-		var spacing : float = tile_size / float(grid_n)
-
-		ring_mat.set_shader_parameter("terrain_height_texture", height_texture)
-		ring_mat.set_shader_parameter("grass_mask_texture", grass_mask_texture)
-		if tree_tall_grass_mask != null:
-			ring_mat.set_shader_parameter("tree_tall_grass_mask_texture", tree_tall_grass_mask)
-		ring_mat.set_shader_parameter("terrain_world_min", world_min_vec)
-		ring_mat.set_shader_parameter("terrain_world_size", world_size_vec)
-		ring_mat.set_shader_parameter("terrain_grid_size", grid_size_vec)
-		ring_mat.set_shader_parameter("instance_grid_spacing", spacing)
-		ring_materials[ring_idx] = ring_mat
-
-		var shared_mm : MultiMesh = create_lattice_tile_multimesh(ring_mesh, grid_n, spacing)
-		var ring_node : Node3D = build_tile_grid_container(ring_names[ring_idx], shared_mm, ring_mat, tile_size, ring_tile_counts[ring_idx])
-		add_child(ring_node)
-		ring_containers[ring_idx] = ring_node
-
-	var initial_camera : Camera3D = find_active_scene_camera()
-	if initial_camera != null:
-		update_grass_rings_for_camera(initial_camera)
-	else:
-		for ring_idx in range(3):
-			var half_span : float = ring_tile_sizes[ring_idx] * float(ring_tile_counts[ring_idx]) * 0.5
-			ring_containers[ring_idx].position = Vector3(-half_span, 0.0, -half_span)
+# Rotate square patches in quarter turns so their planted edges still meet.
+# Store both rotation components once, along with a subtle colour and length offset.
+func create_patch_grid(mesh : Mesh, count : int, spacing : float) -> MultiMesh:
+	var grid : MultiMesh = MultiMesh.new()
+	grid.transform_format = MultiMesh.TRANSFORM_3D
+	grid.use_custom_data = true
+	grid.mesh = mesh
+	grid.instance_count = count * count
+	var random : RandomNumberGenerator = RandomNumberGenerator.new()
+	random.seed = 1024 + count
+	for row in range(count):
+		for column in range(count):
+			var index : int = row * count + column
+			var center : Vector3 = Vector3(column + 0.5, 0.0, row + 0.5) * spacing
+			var rotation_angle : float = random.randi_range(0, 3) * PI * 0.5
+			grid.set_instance_transform(index, Transform3D(Basis.IDENTITY, center))
+			grid.set_instance_custom_data(index, Color(cos(rotation_angle), sin(rotation_angle), random.randf(), random.randf()))
+	return grid
 
 
-# Create a single identity-rotated lattice MultiMesh inside [0..tile_size] x [0..tile_size]
-func create_lattice_tile_multimesh(tuft_mesh : Mesh, grid_count : int, cell_spacing : float) -> MultiMesh:
-	var tile_multimesh : MultiMesh = MultiMesh.new()
-	tile_multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	tile_multimesh.mesh = tuft_mesh
-	tile_multimesh.instance_count = grid_count * grid_count
-
-	var instance_idx : int = 0
-	var tuft_basis : Basis = Basis.from_scale(Vector3(1.28, 1.06, 1.28))
-	for row_z in range(grid_count):
-		var local_z : float = (float(row_z) + 0.5) * cell_spacing
-		for col_x in range(grid_count):
-			var local_x : float = (float(col_x) + 0.5) * cell_spacing
-			tile_multimesh.set_instance_transform(instance_idx, Transform3D(tuft_basis, Vector3(local_x, 0.0, local_z)))
-			instance_idx = instance_idx + 1
-
-	return tile_multimesh
-
-
-# Create a 4x4 grid of frustum-culled MultiMeshInstance3D tiles with generous vertical custom AABBs
-func build_tile_grid_container(
-	container_name : String,
-	shared_multimesh : MultiMesh,
-	tile_material : ShaderMaterial,
-	tile_size : float,
-	tiles_per_axis : int
-) -> Node3D:
-	var ring_node : Node3D = Node3D.new()
-	ring_node.name = container_name
-
-	var safe_tile_aabb : AABB = AABB(Vector3(-1.5, -3.5, -1.5), Vector3(tile_size + 3.0, 7.5, tile_size + 3.0))
-
-	for tz in range(tiles_per_axis):
-		for tx in range(tiles_per_axis):
-			var tile_instance : MultiMeshInstance3D = MultiMeshInstance3D.new()
-			tile_instance.name = "Tile_" + str(tx) + "_" + str(tz)
-			tile_instance.position = Vector3(float(tx) * tile_size, 0.0, float(tz) * tile_size)
-			tile_instance.multimesh = shared_multimesh
-			tile_instance.material_override = tile_material
-			tile_instance.custom_aabb = safe_tile_aabb
-			tile_instance.extra_cull_margin = 2.5
-			tile_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			ring_node.add_child(tile_instance)
-
-	return ring_node
-
-
-# Load exact float32 terrain height values into a 381x231 Image.FORMAT_RF ImageTexture
-func build_float32_terrain_height_texture() -> ImageTexture:
-	if FileAccess.file_exists(TERRAIN_HEIGHTS_BINARY_PATH) == false:
-		return null
-
-	var meta_dict : Dictionary = read_terrain_metadata()
-	var grid_cols : int = int(meta_dict.get("grid_columns", 381))
-	var grid_rows : int = int(meta_dict.get("grid_rows", 231))
-
-	var height_file : FileAccess = FileAccess.open(TERRAIN_HEIGHTS_BINARY_PATH, FileAccess.READ)
-	if height_file == null:
-		return null
-	var raw_float_bytes : PackedByteArray = height_file.get_buffer(height_file.get_length())
-	height_file.close()
-
-	if raw_float_bytes.size() != (grid_cols * grid_rows * 4):
-		push_warning("Unexpected terrain_heights_f32.bin byte size: " + str(raw_float_bytes.size()))
-		return null
-
-	var float_image : Image = Image.create_from_data(grid_cols, grid_rows, false, Image.FORMAT_RF, raw_float_bytes)
-	return ImageTexture.create_from_image(float_image)
-
-
-# Read terrain_metadata.json helper
-func read_terrain_metadata() -> Dictionary:
-	if FileAccess.file_exists(TERRAIN_METADATA_JSON_PATH) == false:
-		return {}
-	var meta_file : FileAccess = FileAccess.open(TERRAIN_METADATA_JSON_PATH, FileAccess.READ)
-	var meta_text : String = meta_file.get_as_text()
-	meta_file.close()
-	var parsed_val : Variant = JSON.parse_string(meta_text)
-	if typeof(parsed_val) == TYPE_DICTIONARY:
-		return parsed_val
-	return {}
-
-
-# Load imported or raw disk texture safely
-func load_safe_texture(resource_path : String) -> Texture2D:
-	if ResourceLoader.exists(resource_path):
-		var loaded_res : Resource = load(resource_path)
-		if loaded_res is Texture2D:
-			return loaded_res
-	var abs_path : String = ProjectSettings.globalize_path(resource_path)
-	if FileAccess.file_exists(abs_path):
-		var img : Image = Image.load_from_file(abs_path)
-		if img != null:
-			img.generate_mipmaps()
-			return ImageTexture.create_from_image(img)
-	return null
+# Give each tile a separate culling box, including extra space for swaying tips.
+# Blades receive the environment's shadows without rendering extra shadow passes.
+func create_tile_container(level : int, grid : MultiMesh, material : ShaderMaterial, width : float) -> Node3D:
+	var container : Node3D = Node3D.new()
+	container.name = "MeadowBand" + str(level)
+	var bounds : AABB = AABB(Vector3(-0.75, -0.6, -0.75), Vector3(width + 1.5, 3.6, width + 1.5))
+	for row in range(TILES_PER_SIDE):
+		for column in range(TILES_PER_SIDE):
+			var tile : MultiMeshInstance3D = MultiMeshInstance3D.new()
+			tile.name = "Patch_%d_%d" % [column, row]
+			tile.position = Vector3(column * width, 0.0, row * width)
+			tile.multimesh = grid
+			tile.material_override = material
+			tile.custom_aabb = bounds
+			tile.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			container.add_child(tile)
+	return container

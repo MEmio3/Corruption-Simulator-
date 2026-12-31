@@ -1,36 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bt4jhjy6ps605"]
 
-[ext_resource type="Shader" uid="uid://cttoiaavjccaq" path="res://shaders/village_grass.gdshader" id="1_6vsag"]
-[ext_resource type="Texture2D" uid="uid://daufo0kimj5e7" path="res://textures/grass_packs/Grass1_Mat_diffuse.png" id="2_ydqgk"]
-[ext_resource type="Texture2D" uid="uid://da8bvyu4yoghx" path="res://textures/map_generated/grass_mask.png" id="3_5x0of"]
+[ext_resource type="Shader" uid="uid://cttoiaavjccaq" path="res://shaders/village_grass.gdshader" id="1_meadow"]
 
 [resource]
-render_priority = 0
-shader = ExtResource("1_6vsag")
-shader_parameter/grass_mask_texture = ExtResource("3_5x0of")
-shader_parameter/blade_albedo_texture = ExtResource("2_ydqgk")
-shader_parameter/terrain_world_min = Vector2(-190, -115)
-shader_parameter/terrain_world_size = Vector2(380, 230)
-shader_parameter/terrain_grid_size = Vector2(381, 231)
-shader_parameter/instance_grid_spacing = 0.47368421052631576
-shader_parameter/dirt_patch_coverage_strength = 0.86
-shader_parameter/grass_focus_world_xz = Vector2(-0.9538983, -1.7460995)
-shader_parameter/ring_inner_fade_start = 10.2
-shader_parameter/ring_inner_fade_end = 13.6
-shader_parameter/ring_outer_fade_start = 28.0
-shader_parameter/ring_outer_fade_end = 34.5
-shader_parameter/turf_root_color = Color(0.14, 0.22, 0.08, 1)
-shader_parameter/dirt_root_color = Color(0.24, 0.22, 0.14, 1)
-shader_parameter/deep_blade_mid_color = Color(0.22, 0.35, 0.11, 1)
-shader_parameter/sunlit_blade_mid_color = Color(0.32, 0.44, 0.15, 1)
-shader_parameter/sunlit_blade_tip_color = Color(0.48, 0.58, 0.21, 1)
-shader_parameter/warm_dry_tip_accent = Color(0.62, 0.58, 0.26, 1)
-shader_parameter/clover_broadleaf_color = Color(0.17, 0.3, 0.1, 1)
-shader_parameter/backlight_subsurface_color = Color(0.48, 0.6, 0.19, 1)
-shader_parameter/wind_direction_xz = Vector2(0.86, 0.51)
-shader_parameter/wind_wave_speed = 1.85
-shader_parameter/wind_gust_frequency = 0.095
-shader_parameter/wind_base_breeze_radians = 0.08
-shader_parameter/wind_gust_max_radians = 0.34
-shader_parameter/wind_micro_flutter_radians = 0.05
-shader_parameter/natural_meadow_groom_radians = 0.24
+shader = ExtResource("1_meadow")
+shader_parameter/nearby = false
