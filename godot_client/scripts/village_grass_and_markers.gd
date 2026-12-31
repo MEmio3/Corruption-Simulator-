@@ -32,6 +32,9 @@ func append_meadow_blade(
 				side_offset = 0.0
 			var point : Vector2 = center + across * half_width * side_offset
 			surface.set_color(variation)
+			# Store the centreline separately so a distance fade thins both
+			# edges equally without straightening or displacing the blade.
+			surface.set_custom(0, Color(center.x - root.x, center.y - root.y, 0.0, 0.0))
 			surface.set_uv(Vector2(side_offset, progress))
 			surface.set_uv2(root)
 			surface.add_vertex(Vector3(point.x, section_height, point.y))
@@ -53,15 +56,16 @@ func append_meadow_blade(
 func create_meadow_patch(detail_level : int) -> ArrayMesh:
 	var surface : SurfaceTool = SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	surface.set_custom_format(0, SurfaceTool.CUSTOM_RG_HALF)
 	var random : RandomNumberGenerator = RandomNumberGenerator.new()
 	random.seed = 370101 + detail_level
 	var cells_per_side : int = 10
-	var blade_width : float = 0.018
+	var blade_width : float = 0.022
 	if detail_level == 1:
-		blade_width = 0.039
+		blade_width = 0.047
 	elif detail_level == 2:
 		cells_per_side = 8
-		blade_width = 0.079
+		blade_width = 0.081
 
 	var next_index : int = 0
 	for row in range(cells_per_side):

@@ -61,8 +61,11 @@ void vertex()
 	float elevation = field.r * 3.2 - 1.0;
 	float altitude = max(CAMERA_POSITION_WORLD.y - elevation - 2.0, 0.0);
 	float distance_to_eye = length(vec3(root - CAMERA_POSITION_WORLD.xz, altitude));
-	float emerge = smoothstep(fade_distances.x, fade_distances.y, distance_to_eye);
-	float recede = 1.0 - smoothstep(fade_distances.z, fade_distances.w, distance_to_eye);
+	// Stagger the handover per blade. Only a small fraction of any ring
+	// is ever narrower than a pixel, even on a slow camera pan.
+	float offset = (COLOR.b - 0.5) * 0.56;
+	float emerge = smoothstep(0.28 + offset, 0.72 + offset, smoothstep(fade_distances.x, fade_distances.y, distance_to_eye));
+	float recede = 1.0 - smoothstep(0.28 + offset, 0.72 + offset, smoothstep(fade_distances.z, fade_distances.w, distance_to_eye));
 	float visible_width = emerge * recede * smoothstep(0.01, 0.36, field.g);
 	bool outside = any(greaterThan(abs(root), world_size * 0.5));
 
@@ -77,11 +80,13 @@ void vertex()
 	{
 		float progress = UV.y;
 		float growth = mix(0.14, 1.0, field.g);
+		float detail = 1.0 - smoothstep(1.2, 13.0, distance_to_eye);
 		float length_scale = (0.77 + field.a * 0.42 + INSTANCE_CUSTOM.w * 0.05) * growth;
 		float height = VERTEX.y * length_scale;
+		height = mix(0.375 * progress * length_scale, height, 0.55 + 0.45 * detail);
 		float gust = travelling_gust(root);
-		float flutter = sin(TIME * 4.6 + COLOR.b * 6.283185 + root.x * 1.7);
-		vec2 tilt = vec2(0.83, 0.56) * (0.055 + 0.41 * gust * gust + flutter * 0.038);
+		float flutter = sin(TIME * 3.9 + COLOR.b * 6.283185 + root.x * 1.7) * detail;
+		vec2 tilt = vec2(0.83, 0.56) * (0.055 + 0.37 * gust * gust + flutter * 0.025);
 		tilt += vec2(-0.56, 0.83) * (field.a - 0.5) * 0.31;
 		if (nearby)
 		{
@@ -91,22 +96,23 @@ void vertex()
 		// Bend progressively up the blade, keeping its base fixed in the soil.
 		vec2 sweep = tilt * progress;
 		float bend = min(dot(sweep, sweep), 1.0);
-		vec2 shape = turn * (VERTEX.xz - UV2);
-		shape *= mix(visible_width * blade_width_scale, growth, progress * progress);
+		vec2 centerline = CUSTOM0.xy;
+		vec2 edge = VERTEX.xz - UV2 - centerline;
+		vec2 shape = turn * (centerline * growth + edge * visible_width * blade_width_scale);
 		VERTEX.xz = local_root + shape + sweep * height * (1.0 - 0.20 * bend);
 		VERTEX.y = elevation - 0.016 + height * (1.0 - bend * 0.59);
 
 		// Cool and warm stands share a few fading tips and individual straw blades.
-		float warmth = field.b + (COLOR.g - 0.5) * 0.20 + (INSTANCE_CUSTOM.z - 0.5) * 0.06;
+		float warmth = field.b + ((COLOR.g - 0.5) * 0.12 + (INSTANCE_CUSTOM.z - 0.5) * 0.05) * detail;
 		vec3 body = mix(cool_leaf, olive_leaf, smoothstep(0.06, 0.72, warmth));
-		float straw = smoothstep(0.64, 1.0, warmth) * 0.78 + smoothstep(0.94, 1.0, COLOR.r) * 0.42;
+		float straw = smoothstep(0.62, 1.0, warmth) * 0.72 + smoothstep(0.94, 1.0, COLOR.r) * 0.24 * detail;
 		body = mix(body, dry_leaf, clamp(straw, 0.0, 1.0));
-		vec3 top = mix(body, tip_light, 0.28 + gust * 0.22);
-		vec3 shaded_root = body * 0.23;
+		vec3 top = mix(body, tip_light, (0.18 + gust * 0.15) * (0.56 + 0.44 * detail));
+		vec3 shaded_root = body * (0.57 - 0.24 * detail);
 		leaf_color = mix(shaded_root, body, smoothstep(0.0, 0.54, progress));
 		leaf_color = mix(leaf_color, top, smoothstep(0.50, 1.0, progress));
-		leaf_color *= (0.82 + COLOR.a * 0.32) * (0.92 + gust * 0.17);
-		vec2 leaf_normal = sweep * 0.62 + rotation * (COLOR.g - 0.5) * 0.35;
+		leaf_color *= (1.0 + (COLOR.a - 0.5) * 0.18 * detail) * (0.89 + gust * 0.20);
+		vec2 leaf_normal = mix(tilt * 0.26, sweep * 0.48, detail) + rotation * (COLOR.g - 0.5) * 0.15 * detail;
 		NORMAL = normalize(vec3(leaf_normal.x, 1.0, leaf_normal.y));
 	}
 }
@@ -119,7 +125,7 @@ void fragment()
 	{
 		NORMAL = -NORMAL;
 	}
-	float fold = 1.0 - 0.13 * abs(UV.x);
+	float fold = 1.0 - 0.067 * abs(UV.x);
 	ALBEDO = leaf_color * fold;
 	ROUGHNESS = 0.87;
 	SPECULAR = 0.0;

@@ -1,16 +1,16 @@
 // File: godot_client/shaders/dawson_oaks_grade.gdshader
 // Purpose: Applies warm dusty-rose/peach Dawson Oaks color grading, lifted plum shadows,
-//          subtle animated 35mm film grain, and a soft corner vignette over the 3D scene.
+//          and a soft corner vignette over the 3D scene.
 
 shader_type canvas_item;
 
-uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear;
 uniform float grading_blend_strength : hint_range(0.0, 1.0) = 1.0;
 
 uniform vec3 shadow_lift_color = vec3(0.048, 0.024, 0.034);
 uniform vec3 midtone_rose_tint = vec3(1.032, 0.975, 0.942);
 uniform vec3 highlight_peach_tint = vec3(1.048, 0.984, 0.905);
-uniform float film_grain_strength : hint_range(0.0, 0.08) = 0.017;
+uniform float film_grain_strength : hint_range(0.0, 0.08) = 0.0;
 uniform float vignette_strength : hint_range(0.0, 0.5) = 0.18;
 
 float calculate_film_grain_value(vec2 screen_coordinates, float current_time_seconds)
@@ -31,8 +31,11 @@ void fragment()
 	vec3 combined_color_tint = mix(midtone_rose_tint, highlight_peach_tint, highlight_weight);
 	graded_pixel_color = graded_pixel_color * combined_color_tint;
 
-	float grain_offset = calculate_film_grain_value(SCREEN_UV * 960.0, TIME) * film_grain_strength;
-	graded_pixel_color = graded_pixel_color + vec3(grain_offset);
+	if (film_grain_strength > 0.0)
+	{
+		float grain_offset = calculate_film_grain_value(SCREEN_UV * 960.0, TIME) * film_grain_strength;
+		graded_pixel_color += vec3(grain_offset);
+	}
 
 	vec2 centered_coordinates = SCREEN_UV - vec2(0.5, 0.5);
 	float radial_distance = length(centered_coordinates);

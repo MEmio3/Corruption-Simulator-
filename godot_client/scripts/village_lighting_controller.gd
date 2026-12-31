@@ -156,13 +156,26 @@ func cycle_quality_tier():
 func apply_quality_tier(tier_index : int):
 	current_quality_tier = clamp(tier_index, 0, 2)
 	var vp : Viewport = get_viewport()
-	var env : Environment = world_environment_node.environment if world_environment_node != null else null
+	var env : Environment = null
+	if world_environment_node != null:
+		env = world_environment_node.environment
+
+	# Accumulate fine moving silhouettes in the 3D view. Leave HUD text at
+	# native resolution and keep the cheaper single-frame filter on Low.
+	if vp != null:
+		vp.msaa_3d = Viewport.MSAA_DISABLED
+		vp.use_taa = current_quality_tier > 0 and RenderingServer.get_current_rendering_method() == "forward_plus"
+		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
+		if vp.use_taa:
+			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+	if env != null:
+		env.ssao_sharpness = 0.76
+		env.ssao_detail = 0.36
+		env.ssao_light_affect = 0.09
+		env.glow_bloom = 0.09
 
 	if current_quality_tier == 0:
-		# LOW: Maximum FPS for low-end / integrated GPU laptops (Intel UHD / Vega / 2GB GPU)
-		if vp != null:
-			vp.msaa_3d = Viewport.MSAA_DISABLED
-			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
+		# Low uses the depth haze and baked root shading alone.
 		if env != null:
 			env.ssao_enabled = false
 			env.volumetric_fog_enabled = false
@@ -175,15 +188,15 @@ func apply_quality_tier(tier_index : int):
 		if horizon_vista_node != null and horizon_vista_node.has_method("set_vista_tree_visibility_distance"):
 			horizon_vista_node.set_vista_tree_visibility_distance(290.0)
 	elif current_quality_tier == 2:
-		# HIGH: Richer volumetric fog, stronger SSAO, 2x MSAA + FXAA, long shadows
+		# High also samples the silhouettes of thin metal edges and palms.
 		if vp != null:
 			vp.msaa_3d = Viewport.MSAA_2X
-			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
 		if env != null:
+			RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_MEDIUM, true, 0.5, 2, 28.0, 55.0)
 			env.ssao_enabled = true
-			env.ssao_radius = 1.35
-			env.ssao_intensity = 1.55
-			env.ssao_power = 1.5
+			env.ssao_radius = 0.91
+			env.ssao_intensity = 1.35
+			env.ssao_power = 1.32
 			env.volumetric_fog_enabled = true
 			env.volumetric_fog_length = 260.0
 			env.glow_enabled = true
@@ -195,15 +208,13 @@ func apply_quality_tier(tier_index : int):
 		if horizon_vista_node != null and horizon_vista_node.has_method("set_vista_tree_visibility_distance"):
 			horizon_vista_node.set_vista_tree_visibility_distance(450.0)
 	else:
-		# MEDIUM (Default): Low-end-friendly sweet spot WITH Volumetric Fog + Half-Res SSAO + FXAA (no MSAA depth stall!)
-		if vp != null:
-			vp.msaa_3d = Viewport.MSAA_DISABLED
-			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
+		# Medium keeps soft contact shading close and uses temporal smoothing.
 		if env != null:
+			RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 16.0, 34.0)
 			env.ssao_enabled = true
-			env.ssao_radius = 1.15
-			env.ssao_intensity = 1.35
-			env.ssao_power = 1.45
+			env.ssao_radius = 0.78
+			env.ssao_intensity = 1.18
+			env.ssao_power = 1.23
 			env.volumetric_fog_enabled = true
 			env.volumetric_fog_length = 210.0
 			env.glow_enabled = true
@@ -234,12 +245,17 @@ func apply_lighting_phase(phase_number : int):
 	if env.sky != null and env.sky.sky_material is ShaderMaterial:
 		sky_shader_mat = env.sky.sky_material as ShaderMaterial
 
-	# CRITICAL: Keep fog_sky_affect subtle & volumetric_fog_sky_affect = 0 so our Dawson Oaks clouds stay crisp!
+	# Leave the player's immediate surroundings clear. In depth mode density
+	# is the maximum haze at the far end of the curve, not a per-metre rate.
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_DEPTH
-	env.fog_depth_begin = 95.0
-	env.fog_depth_end = 820.0
-	env.fog_density = 0.0024
+	env.fog_depth_begin = 11.0
+	env.fog_depth_end = 215.0
+	env.fog_depth_curve = 0.86
+	env.fog_density = 0.53
+	if current_quality_tier == 0:
+		env.fog_depth_end = 180.0
+		env.fog_density = 0.72
 	env.fog_sky_affect = 0.06
 
 	env.volumetric_fog_sky_affect = 0.0
@@ -264,12 +280,12 @@ func apply_lighting_phase(phase_number : int):
 		sun_directional_light.shadow_opacity = 0.78
 		env.fog_light_color = Color("#DFB9A2")
 		env.fog_sun_scatter = 0.40
-		env.volumetric_fog_density = 0.0040
+		env.volumetric_fog_density = 0.0033
 		env.volumetric_fog_albedo = Color("#EED2BE")
 		env.volumetric_fog_emission = Color("#3A2B24")
 		env.volumetric_fog_emission_energy = 0.04
 		env.ambient_light_color = Color("#D6B69E")
-		env.ambient_light_energy = 0.70
+		env.ambient_light_energy = 0.76
 		if sky_shader_mat != null:
 			sky_shader_mat.set_shader_parameter("sky_top_color", Color("#7E7678"))
 			sky_shader_mat.set_shader_parameter("sky_mid_color", Color("#C9AA9A"))
@@ -290,12 +306,12 @@ func apply_lighting_phase(phase_number : int):
 		sun_directional_light.shadow_opacity = 0.82
 		env.fog_light_color = Color("#C9897C")
 		env.fog_sun_scatter = 0.58
-		env.volumetric_fog_density = 0.0042
+		env.volumetric_fog_density = 0.0035
 		env.volumetric_fog_albedo = Color("#E6A492")
 		env.volumetric_fog_emission = Color("#422320")
 		env.volumetric_fog_emission_energy = 0.05
 		env.ambient_light_color = Color("#B57E74")
-		env.ambient_light_energy = 0.58
+		env.ambient_light_energy = 0.65
 		if sky_shader_mat != null:
 			sky_shader_mat.set_shader_parameter("sky_top_color", Color("#5C3F49"))
 			sky_shader_mat.set_shader_parameter("sky_mid_color", Color("#A66764"))
@@ -309,19 +325,19 @@ func apply_lighting_phase(phase_number : int):
 	else:
 		# Phase 2: Main Village Action (Signature Dawson Oaks Trailer Park Warm Dusty-Rose & Peach-Amber Look!)
 		sun_directional_light.rotation_degrees = Vector3(-22.0, -52.0, 0.0)
-		sun_directional_light.light_color = Color("#F6CE9B")
-		sun_directional_light.light_energy = 1.48
+		sun_directional_light.light_color = Color("#F8D5AC")
+		sun_directional_light.light_energy = 1.42
 		sun_directional_light.light_volumetric_fog_energy = 2.0
 		sun_directional_light.shadow_blur = 2.0
 		sun_directional_light.shadow_opacity = 0.72
-		env.fog_light_color = Color("#D4A694")
+		env.fog_light_color = Color("#E0C4AE")
 		env.fog_sun_scatter = 0.42
-		env.volumetric_fog_density = 0.0032
+		env.volumetric_fog_density = 0.0025
 		env.volumetric_fog_albedo = Color("#E6BEAA")
 		env.volumetric_fog_emission = Color("#342420")
 		env.volumetric_fog_emission_energy = 0.04
-		env.ambient_light_color = Color("#C49F87")
-		env.ambient_light_energy = 0.65
+		env.ambient_light_color = Color("#C2AEA0")
+		env.ambient_light_energy = 0.75
 		if sky_shader_mat != null:
 			sky_shader_mat.set_shader_parameter("sky_top_color", Color("#876D66"))
 			sky_shader_mat.set_shader_parameter("sky_mid_color", Color("#C49988"))

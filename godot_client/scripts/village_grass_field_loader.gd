@@ -13,17 +13,17 @@ const NO_PLAYER : Vector3 = Vector3(0.0, -1000.0, 0.0)
 # Each band always has two complete tiles between the camera and its outer edge.
 # The four distances mark the start and end of the inward and outward fades.
 const NORMAL_TILE_WIDTHS : Array = [3.0, 8.0, 20.0]
-const NORMAL_GRID_COUNTS : Array = [9, 10, 12]
+const NORMAL_GRID_COUNTS : Array = [8, 9, 12]
 const NORMAL_FADES : Array = [
-	Vector4(-2.0, -1.0, 4.1, 5.95),
-	Vector4(3.6, 5.4, 11.0, 15.95),
-	Vector4(9.8, 14.5, 26.0, 39.95)
+	Vector4(-2.0, -1.0, 2.9, 5.95),
+	Vector4(2.7, 5.7, 9.0, 15.95),
+	Vector4(8.5, 15.2, 26.0, 39.95)
 ]
 const LOW_TILE_WIDTHS : Array = [2.25, 6.0, 15.0]
 const LOW_GRID_COUNTS : Array = [5, 6, 7]
 const LOW_FADES : Array = [
-	Vector4(-2.0, -1.0, 3.0, 4.45),
-	Vector4(2.6, 4.0, 8.0, 11.95),
+	Vector4(-2.0, -1.0, 2.1, 4.45),
+	Vector4(1.95, 4.25, 7.3, 11.95),
 	Vector4(7.0, 10.5, 19.0, 29.95)
 ]
 
@@ -90,7 +90,7 @@ func refresh_field():
 		material.set_shader_parameter("patch_size", spacing)
 		material.set_shader_parameter("fade_distances", fade_distances[level])
 		if low_quality:
-			material.set_shader_parameter("blade_width_scale", 1.28)
+			material.set_shader_parameter("blade_width_scale", 1.17)
 		var grid : MultiMesh = create_patch_grid(mesh, grid_counts[level], spacing)
 		var container : Node3D = create_tile_container(level, grid, material, tile_widths[level])
 		add_child(container)
