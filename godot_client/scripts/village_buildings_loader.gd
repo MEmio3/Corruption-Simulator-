@@ -220,6 +220,9 @@ const VILLAGE_TEA_STALL_TEXTURE_FOLDER : String = "res://textures/buildings/vill
 const NORTH_BANK_BOATMAN_HUT_MODEL_PATH : String = "res://models/buildings/north_bank_boatman_hut/north_bank_boatman_hut.glb"
 const NORTH_BANK_BOATMAN_HUT_TEXTURE_FOLDER : String = "res://textures/buildings/north_bank_boatman_hut/"
 
+const THANA_LOCKUP_JAIL_MODEL_PATH : String = "res://models/buildings/thana_lockup_jail/thana_lockup_jail.glb"
+const THANA_LOCKUP_JAIL_TEXTURE_FOLDER : String = "res://textures/buildings/thana_lockup/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -229,6 +232,7 @@ const PRESS_BOOTH_CANVAS_SHADER_PATH : String = "res://shaders/pressbooth_woven_
 const GHAT_WET_TIMBER_SHADER_PATH : String = "res://shaders/ghat_wet_timber.gdshader"
 const BRIDGE_WET_CONCRETE_SHADER_PATH : String = "res://shaders/bridge_wet_concrete.gdshader"
 const WEATHERED_CONCRETE_SHADER_PATH : String = "res://shaders/village_weathered_concrete.gdshader"
+const FLAG_WIND_WAVE_SHADER_PATH : String = "res://shaders/flag_wind_wave.gdshader"
 
 # Blueprint IDs for all 11 residential Village Homesteads across South Bari and East Bari
 const VILLAGE_HOMESTEAD_PAD_IDS : Array = [
@@ -262,6 +266,7 @@ const BAZAAR_OFFICE_PAD_ID : String = "B16"
 const HAAT_CENTRAL_CANOPY_PAD_IDS : Array = ["B15T1", "B15T2", "B15T3", "B15T4", "B15T5"]
 const VILLAGE_TEA_STALL_PAD_ID : String = "B17"
 const NORTH_BANK_BOATMAN_HUT_PAD_ID : String = "B27"
+const THANA_LOCKUP_JAIL_PAD_ID : String = "B22B"
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -301,6 +306,7 @@ var bazaar_office_material_library : Dictionary = {}
 var haat_central_canopy_material_library : Dictionary = {}
 var village_tea_stall_material_library : Dictionary = {}
 var north_bank_boatman_hut_material_library : Dictionary = {}
+var thana_lockup_jail_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -332,6 +338,7 @@ var cached_haat_canopy_spices_scene : PackedScene = null
 var cached_haat_canopy_pottery_scene : PackedScene = null
 var cached_village_tea_stall_scene : PackedScene = null
 var cached_north_bank_boatman_hut_scene : PackedScene = null
+var cached_thana_lockup_jail_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -373,6 +380,7 @@ func rebuild_all_buildings():
 	build_haat_central_canopy_material_library()
 	build_village_tea_stall_material_library()
 	build_north_bank_boatman_hut_material_library()
+	build_thana_lockup_jail_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -728,6 +736,14 @@ func load_north_bank_boatman_hut_texture(texture_filename : String) -> Texture2D
 	return load(full_texture_path) as Texture2D
 
 
+func load_thana_lockup_jail_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = THANA_LOCKUP_JAIL_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing thana lockup jail texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -792,6 +808,8 @@ func load_building_model_scenes():
 		cached_village_tea_stall_scene = load(VILLAGE_TEA_STALL_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(NORTH_BANK_BOATMAN_HUT_MODEL_PATH):
 		cached_north_bank_boatman_hut_scene = load(NORTH_BANK_BOATMAN_HUT_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(THANA_LOCKUP_JAIL_MODEL_PATH):
+		cached_thana_lockup_jail_scene = load(THANA_LOCKUP_JAIL_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -1229,6 +1247,8 @@ func populate_all_completed_buildings():
 			spawn_village_tea_stall(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == NORTH_BANK_BOATMAN_HUT_PAD_ID:
 			spawn_north_bank_boatman_hut(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == THANA_LOCKUP_JAIL_PAD_ID:
+			spawn_thana_lockup_jail(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -3829,9 +3849,17 @@ func build_chairmans_office_material_library():
 	chairmans_office_material_library["Mat_B01_Civic_Brick"] = make_b01_pbr_material(
 		load_bldg, "b01_civic_brick", 0.0, 1.12, true, 1.30, true, true, Color(0.95, 0.91, 0.88, 1.0)
 	)
-	chairmans_office_material_library["Mat_B01_Plinth_Concrete"] = make_b01_pbr_material(
-		load_bldg, "b01_plinth_concrete", 0.0, 0.88, false, 0.0, false, true
-	)
+	var seamless_concrete : StandardMaterial3D = StandardMaterial3D.new()
+	seamless_concrete.albedo_texture = load_homestead_texture("concrete_floor_albedo.png")
+	seamless_concrete.albedo_color = Color(0.90, 0.87, 0.82, 1.0)
+	seamless_concrete.roughness = 0.92
+	seamless_concrete.roughness_texture = load_homestead_texture("concrete_floor_roughness.png")
+	seamless_concrete.normal_enabled = true
+	seamless_concrete.normal_texture = load_homestead_texture("concrete_floor_normal_gl.png")
+	seamless_concrete.normal_scale = 0.85
+	seamless_concrete.uv1_triplanar = true
+	seamless_concrete.uv1_scale = Vector3(0.32, 0.32, 0.32)
+	chairmans_office_material_library["Mat_B01_Plinth_Concrete"] = seamless_concrete
 	chairmans_office_material_library["Mat_B01_Veranda_Floor"] = make_b01_pbr_material(
 		load_bldg, "b01_veranda_floor", 0.0, 0.72, false, 0.0, false, true
 	)
@@ -4122,9 +4150,7 @@ func build_govt_treasury_vault_material_library():
 	govt_treasury_vault_material_library["Mat_B02_Vault_Brick"] = make_b01_pbr_material(
 		load_b01, "b01_civic_brick", 0.0, 1.12, true, 1.30, true, true, Color(0.95, 0.91, 0.88, 1.0)
 	)
-	govt_treasury_vault_material_library["Mat_B02_Plinth_Concrete"] = make_b01_pbr_material(
-		load_b01, "b01_plinth_concrete", 0.0, 0.88, false, 0.0, false, true
-	)
+	govt_treasury_vault_material_library["Mat_B02_Plinth_Concrete"] = chairmans_office_material_library["Mat_B01_Plinth_Concrete"]
 	govt_treasury_vault_material_library["Mat_B02_Weathered_Plaster"] = make_b01_pbr_material(
 		load_b01, "b01_weathered_plaster", 0.0, 0.78, false, 0.0, false, true
 	)
@@ -4354,9 +4380,7 @@ func build_vip_fish_pond_pavilion_material_library():
 	vip_fish_pond_pavilion_material_library["Mat_B03_Pavilion_Brick"] = make_b01_pbr_material(
 		load_b01, "b01_civic_brick", 0.0, 1.15, true, 1.30, true, true, Color(0.95, 0.92, 0.89, 1.0)
 	)
-	vip_fish_pond_pavilion_material_library["Mat_B03_Ghat_Concrete"] = make_b01_pbr_material(
-		load_b01, "b01_plinth_concrete", 0.0, 0.92, false, 0.0, false, true
-	)
+	vip_fish_pond_pavilion_material_library["Mat_B03_Ghat_Concrete"] = chairmans_office_material_library["Mat_B01_Plinth_Concrete"]
 	vip_fish_pond_pavilion_material_library["Mat_B03_Coping_Plaster"] = make_b01_pbr_material(
 		load_b01, "b01_weathered_plaster", 0.0, 0.80, false, 0.0, false, true, Color(0.96, 0.95, 0.93, 1.0)
 	)
@@ -4688,10 +4712,16 @@ func build_welcome_gate_arch_material_library():
 	marigold_g.cull_mode = BaseMaterial3D.CULL_DISABLED
 	welcome_gate_arch_material_library["Mat_B04_Marigold_Gold"] = marigold_g
 
-	var flag_mat : StandardMaterial3D = make_b01_pbr_material(
-		load_b04, "b04_civic_flag", 0.0, 0.95, false, 0.0, false, false
-	)
-	flag_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var flag_shader : Shader = load(FLAG_WIND_WAVE_SHADER_PATH) as Shader
+	var flag_mat : ShaderMaterial = ShaderMaterial.new()
+	flag_mat.shader = flag_shader
+	flag_mat.set_shader_parameter("albedo_texture", load_b04.call("b04_civic_flag_albedo.png"))
+	flag_mat.set_shader_parameter("normal_texture", load_b04.call("b04_civic_flag_normal.png"))
+	flag_mat.set_shader_parameter("roughness_texture", load_b04.call("b04_civic_flag_roughness.png"))
+	flag_mat.set_shader_parameter("fly_direction_xz", Vector2(0.80, -0.60))
+	flag_mat.set_shader_parameter("wind_speed", 3.2)
+	flag_mat.set_shader_parameter("wave_amplitude", 0.085)
+	flag_mat.set_shader_parameter("phase_offset", 0.0)
 	welcome_gate_arch_material_library["Mat_B04_Civic_Flag"] = flag_mat
 
 	# 13-16. Razor-Sharp DirectWrite Bengali Signboards, Engraved Black-Granite Plaque & Budget Notice Sheet
@@ -5891,9 +5921,7 @@ func build_wholesaler_main_stall_material_library():
 	wholesaler_main_stall_material_library["Mat_B11_Brick_Plinth"] = make_b01_pbr_material(
 		load_b01, "b01_civic_brick", 0.0, 1.15, true, 1.25, true, true, Color(0.95, 0.90, 0.86, 1.0)
 	)
-	wholesaler_main_stall_material_library["Mat_B11_Concrete_Floor"] = make_b01_pbr_material(
-		load_b01, "b01_plinth_concrete", 0.0, 0.92, false, 0.0, false, true
-	)
+	wholesaler_main_stall_material_library["Mat_B11_Concrete_Floor"] = chairmans_office_material_library["Mat_B01_Plinth_Concrete"]
 	wholesaler_main_stall_material_library["Mat_B11_Teak_Frame"] = make_b01_pbr_material(
 		load_b11, "haat_weathered_sal_timber", 0.0, 1.15, true, 0.020, true, true, Color(0.94, 0.90, 0.84, 1.0)
 	)
@@ -5915,6 +5943,18 @@ func build_wholesaler_main_stall_material_library():
 	wholesaler_main_stall_material_library["Mat_B11_Tin_Under"] = make_b11_gl_pbr_material(
 		load_b09, "scrap_yard_roof_under", true, false, 0.80
 	)
+	# Remodeled B11 Authentic Curved 76.2mm Sinusoidal Dheu Tin (+ galvanized underside!) & Rust Patch Accents!
+	var b11_curved_tin : ShaderMaterial = homestead_material_library["Mat_Homestead_Tin_Curved_Geo"].duplicate() as ShaderMaterial
+	b11_curved_tin.set_shader_parameter("enable_galvanized_backface", true)
+	b11_curved_tin.set_shader_parameter("rust_coverage_amount", 0.44)
+	wholesaler_main_stall_material_library["Mat_Homestead_Tin_Curved_Geo"] = b11_curved_tin
+	wholesaler_main_stall_material_library["Mat_Homestead_Tin_Flashing"] = homestead_material_library["Mat_Homestead_Tin_Flashing"]
+	var b11_rust_patch : ShaderMaterial = b11_curved_tin.duplicate() as ShaderMaterial
+	b11_rust_patch.set_shader_parameter("rust_coverage_amount", 0.90)
+	b11_rust_patch.set_shader_parameter("rust_warm_color", Color(0.46, 0.19, 0.08, 1.0))
+	b11_rust_patch.set_shader_parameter("rust_dark_color", Color(0.24, 0.10, 0.04, 1.0))
+	b11_rust_patch.set_shader_parameter("galvanized_zinc_tint", Color(0.55, 0.36, 0.24, 1.0))
+	wholesaler_main_stall_material_library["Mat_B11_Tin_RustPatch"] = b11_rust_patch
 	wholesaler_main_stall_material_library["Mat_B11_Bamboo_Post"] = make_b11_gl_pbr_material(
 		load_b10, "b10_bamboo_golden", false, true, 1.05, 0.022
 	)
@@ -5993,21 +6033,6 @@ func spawn_wholesaler_main_stall(
 	stall_root.add_child(stall_model)
 	apply_wholesaler_main_stall_materials_recursively(stall_model)
 
-	# 2 Soft shadowless warm tungsten Arat lights under the veranda & interior ceiling
-	for light_spec in [
-		["B11_AratLight_Left", Vector3(-4.80, 2.55, 0.80)],
-		["B11_AratLight_Right", Vector3(4.80, 2.55, 0.80)],
-	]:
-		var warm_omni : OmniLight3D = OmniLight3D.new()
-		warm_omni.name = light_spec[0]
-		warm_omni.position = light_spec[1]
-		warm_omni.light_color = Color(1.0, 0.88, 0.66, 1.0)
-		warm_omni.light_energy = 1.15
-		warm_omni.omni_range = 8.5
-		warm_omni.omni_attenuation = 1.45
-		warm_omni.shadow_enabled = false
-		stall_root.add_child(warm_omni)
-
 	if Engine.is_editor_hint() == false:
 		attach_wholesaler_main_stall_gameplay_collisions(stall_root)
 
@@ -6038,49 +6063,58 @@ func find_matching_wholesaler_main_stall_material(slot_material_name : String) -
 	for key in [slot_material_name, base_name]:
 		if wholesaler_main_stall_material_library.has(key):
 			return wholesaler_main_stall_material_library[key]
+		if wholesaler_station_material_library.has(key):
+			return wholesaler_station_material_library[key]
+		if rice_and_onion_warehouse_material_library.has(key):
+			return rice_and_onion_warehouse_material_library[key]
 		if scrap_yard_material_library.has(key):
 			return scrap_yard_material_library[key]
 		if mixer_yard_material_library.has(key):
 			return mixer_yard_material_library[key]
+		if scrap_yard_material_library.has(key):
+			return scrap_yard_material_library[key]
 		if chairmans_office_material_library.has(key):
 			return chairmans_office_material_library[key]
 		if medicine_storage_shed_material_library.has(key):
 			return medicine_storage_shed_material_library[key]
+		if homestead_material_library.has(key):
+			return homestead_material_library[key]
 	return null
 
 
-# Walkable gameplay collisions for B11: raised concrete Arat deck (Y=0.52), twin front timber steps,
-# corrugated perimeter walls, stacked jute sacks, gaddi desk, rear storage racks, platform scale & front crates!
+# Walkable gameplay collisions for B11: raised concrete Arat deck (Y=0.52), twin front brick stairs,
+# corrugated perimeter walls, stacked jute sacks, gaddi desk, rear storage racks, ledger cabinet & platform scale!
 func attach_wholesaler_main_stall_gameplay_collisions(stall_root : Node3D):
 	var collision_body : StaticBody3D = StaticBody3D.new()
 	collision_body.name = "WholesalerMainStall_StaticCollision"
 	stall_root.add_child(collision_body)
 
 	# 1. Walkable Raised Brick/Concrete Arat Deck (top strictly at local Y = +0.52m!)
-	add_box_collider(collision_body, "B11_AratDeck_Floor", Vector3(21.36, 0.52, 8.56), Vector3(0.0, 0.26, 0.0))
+	add_box_collider(collision_body, "B11_AratDeck_Floor", Vector3(21.48, 0.52, 8.58), Vector3(0.0, 0.26, 0.0))
 
-	# 2. Twin Walkable Front Timber Stairways (Godot Z=+4.20..+4.92, rising toward -Z!)
-	add_tilted_ramp_collider(collision_body, "B11_LeftStairs_Ramp", Vector3(2.45, 0.14, 0.90), Vector3(-4.20, 0.24, 4.58), -27.0)
-	add_tilted_ramp_collider(collision_body, "B11_RightStairs_Ramp", Vector3(2.45, 0.14, 0.90), Vector3(4.20, 0.24, 4.58), -27.0)
+	# 2. Twin Walkable Front 3-Riser Brick Stairways (Godot Z=+4.25..+5.18, rising toward -Z!)
+	add_tilted_ramp_collider(collision_body, "B11_LeftStairs_Ramp", Vector3(3.30, 0.14, 0.98), Vector3(-4.00, 0.24, 4.70), -27.0)
+	add_tilted_ramp_collider(collision_body, "B11_RightStairs_Ramp", Vector3(3.30, 0.14, 0.98), Vector3(4.00, 0.24, 4.70), -27.0)
 
 	# 3. Rear & Left/Right Corrugated Tin Walls (front veranda & hall stay 100% OPEN & walkable!)
-	add_box_collider(collision_body, "B11_RearWall_Solid", Vector3(20.70, 3.10, 0.26), Vector3(0.0, 2.05, -4.08))
-	add_box_collider(collision_body, "B11_LeftWall_Solid", Vector3(0.26, 3.10, 5.90), Vector3(-10.28, 2.05, -1.18))
-	add_box_collider(collision_body, "B11_RightWall_Solid", Vector3(0.26, 3.10, 5.90), Vector3(10.28, 2.05, -1.18))
+	add_box_collider(collision_body, "B11_RearWall_Solid", Vector3(20.30, 3.30, 0.24), Vector3(0.0, 2.15, -4.04))
+	add_box_collider(collision_body, "B11_LeftWall_Solid", Vector3(0.24, 3.30, 5.75), Vector3(-10.12, 2.15, -1.19))
+	add_box_collider(collision_body, "B11_RightWall_Solid", Vector3(0.24, 3.30, 5.75), Vector3(10.12, 2.15, -1.19))
 
-	# 4. Major Interior Props (Grain Sack Pyramids, Gaddi Counter, Rear Racks, Platform Scale, Chalkboard & Front Crates)
+	# 4. Major Interior Props (Grain Sack Pyramids, Gaddi Counter, Rear Racks, Ledger Cabinet, Platform Scale & Chalkboard)
 	add_box_collider(collision_body, "B11_Sacks_LeftBack", Vector3(3.10, 1.45, 1.85), Vector3(-7.75, 1.24, -2.55))
 	add_box_collider(collision_body, "B11_Sacks_LeftFront", Vector3(2.15, 1.05, 1.55), Vector3(-7.55, 1.04, 0.35))
 	add_box_collider(collision_body, "B11_Sacks_CenterBack", Vector3(2.85, 1.45, 1.75), Vector3(-2.55, 1.24, -2.55))
 	add_box_collider(collision_body, "B11_GaddiCounter_Solid", Vector3(1.98, 0.98, 0.86), Vector3(5.55, 1.01, 0.35))
 	add_box_collider(collision_body, "B11_RearRacks_Solid", Vector3(6.10, 2.30, 0.72), Vector3(6.50, 1.67, -3.58))
+	add_box_collider(collision_body, "B11_LedgerCabinet_Solid", Vector3(1.36, 1.90, 0.50), Vector3(2.55, 1.47, -3.62))
 	add_box_collider(collision_body, "B11_PlatformScale_Solid", Vector3(0.85, 1.15, 0.95), Vector3(1.35, 1.10, 0.30))
 	add_box_collider(collision_body, "B11_PriceChalkboard_Solid", Vector3(0.75, 1.22, 0.56), Vector3(8.20, 1.13, 2.85))
-	add_box_collider(collision_body, "B11_FrontCrates_Pallet", Vector3(1.42, 0.76, 0.88), Vector3(8.35, 0.38, 4.75))
+	add_box_collider(collision_body, "B11_Handtruck_Solid", Vector3(0.75, 1.35, 0.70), Vector3(8.55, 1.20, 2.05))
 	add_box_collider(collision_body, "B11_CustomerBench_Solid", Vector3(1.95, 0.88, 0.65), Vector3(-8.75, 0.96, 3.10))
 
-	# 5. Overhead Main Gable & Veranda Awning Roof Cap
-	add_box_collider(collision_body, "B11_RoofCap_Solid", Vector3(21.90, 1.85, 9.20), Vector3(0.0, 4.10, 0.10))
+	# 5. Overhead Main Gable, Clerestory Monitor & Veranda Awning Roof Cap
+	add_box_collider(collision_body, "B11_RoofCap_Solid", Vector3(21.40, 2.60, 9.60), Vector3(0.0, 4.45, 0.05))
 
 
 # ==============================================================================
@@ -6152,27 +6186,6 @@ func spawn_secret_backroom_shed(
 	var shed_model : Node = cached_secret_backroom_shed_scene.instantiate()
 	shed_root.add_child(shed_model)
 	apply_secret_backroom_shed_materials_recursively(shed_model)
-
-	# Warm moody tungsten light glowing from bare bulb inside the doorway + faint kerosene lantern glow!
-	var inside_bulb : OmniLight3D = OmniLight3D.new()
-	inside_bulb.name = "B12_SecretInteriorBulb_Light"
-	inside_bulb.position = Vector3(1.70, 2.38, -0.45)
-	inside_bulb.light_color = Color(1.0, 0.78, 0.42, 1.0)
-	inside_bulb.light_energy = 1.45
-	inside_bulb.omni_range = 6.8
-	inside_bulb.omni_attenuation = 1.50
-	inside_bulb.shadow_enabled = false
-	shed_root.add_child(inside_bulb)
-
-	var lantern_light : OmniLight3D = OmniLight3D.new()
-	lantern_light.name = "B12_KeroseneLantern_Light"
-	lantern_light.position = Vector3(-0.88, 0.70, 2.52)
-	lantern_light.light_color = Color(1.0, 0.72, 0.30, 1.0)
-	lantern_light.light_energy = 0.75
-	lantern_light.omni_range = 3.8
-	lantern_light.omni_attenuation = 1.65
-	lantern_light.shadow_enabled = false
-	shed_root.add_child(lantern_light)
 
 	if Engine.is_editor_hint() == false:
 		attach_secret_backroom_shed_gameplay_collisions(shed_root)
@@ -6318,23 +6331,6 @@ func spawn_rice_and_onion_warehouse(
 	wh_root.add_child(wh_model)
 	apply_rice_and_onion_warehouse_materials_recursively(wh_model)
 
-	# Warm overhead tungsten glow under both loading doorways + interior central godown aisle
-	var lamp_positions : Array = [
-		Vector3(-3.35, 2.66, 2.92),
-		Vector3( 3.55, 2.66, 2.92),
-		Vector3( 0.00, 3.00, -0.40)
-	]
-	for idx in range(lamp_positions.size()):
-		var lamp : OmniLight3D = OmniLight3D.new()
-		lamp.name = "B13_WarehouseLamp_" + str(idx + 1)
-		lamp.position = lamp_positions[idx]
-		lamp.light_color = Color(1.0, 0.82, 0.48, 1.0)
-		lamp.light_energy = 1.40 if idx < 2 else 1.25
-		lamp.omni_range = 7.5
-		lamp.omni_attenuation = 1.50
-		lamp.shadow_enabled = false
-		wh_root.add_child(lamp)
-
 	if Engine.is_editor_hint() == false:
 		attach_rice_and_onion_warehouse_gameplay_collisions(wh_root)
 
@@ -6411,8 +6407,6 @@ func attach_rice_and_onion_warehouse_gameplay_collisions(wh_root : Node3D):
 	add_box_collider(collision_body, "B13_LeftPallets_Box",    Vector3(1.45, 1.25, 1.10), Vector3(-6.68, 1.26,  3.35))
 	add_box_collider(collision_body, "B13_RightPallets_Box",   Vector3(1.55, 1.20, 1.15), Vector3( 6.45, 1.24,  3.35))
 	add_box_collider(collision_body, "B13_ExtLeftSacks_Box",   Vector3(1.15, 0.95, 1.95), Vector3(-8.35, 0.48,  3.15))
-	add_box_collider(collision_body, "B13_CargoVan_01_Box",    Vector3(2.75, 1.18, 1.22), Vector3(-0.35, 0.59,  5.55))
-	add_box_collider(collision_body, "B13_CargoVan_02_Box",    Vector3(2.75, 1.28, 1.22), Vector3( 3.10, 0.64,  5.90))
 
 	# 6. Overhead Monitor Roof & Veranda Awning Cap
 	add_box_collider(collision_body, "B13_MainRoof_Cap", Vector3(16.20, 1.65, 9.20), Vector3(0.0, 4.25, -0.35))
@@ -6509,24 +6503,6 @@ func spawn_wholesaler_station(
 	st_root.add_child(st_model)
 	apply_wholesaler_station_materials_recursively(st_model)
 
-	# Warm evening accounting-station bulbs illuminating the open veranda & Halkhata desk
-	var lamp_positions : Array = [
-		Vector3(-2.35, 2.46,  1.78),
-		Vector3( 0.00, 2.46,  1.78),
-		Vector3( 2.35, 2.46,  1.78),
-		Vector3(-0.20, 2.52, -0.90)
-	]
-	for idx in range(lamp_positions.size()):
-		var lamp : OmniLight3D = OmniLight3D.new()
-		lamp.name = "B14A_StationLamp_" + str(idx + 1)
-		lamp.position = lamp_positions[idx]
-		lamp.light_color = Color(1.0, 0.82, 0.48, 1.0)
-		lamp.light_energy = 1.25 if idx == 1 else 0.90
-		lamp.omni_range = 6.8
-		lamp.omni_attenuation = 1.55
-		lamp.shadow_enabled = false
-		st_root.add_child(lamp)
-
 	if Engine.is_editor_hint() == false:
 		attach_wholesaler_station_gameplay_collisions(st_root)
 
@@ -6597,8 +6573,7 @@ func attach_wholesaler_station_gameplay_collisions(st_root : Node3D):
 	add_box_collider(collision_body, "B14A_LedgerShelf_Box",    Vector3(1.32, 1.90, 0.48), Vector3( 2.65, 1.51, -2.76))
 	add_box_collider(collision_body, "B14A_InteriorSacks_Box",  Vector3(1.65, 0.95, 1.65), Vector3(-2.78, 1.04, -2.25))
 
-	# 5. Exterior Loading Apron Props (Cargo Van, Left/Right Sack Pallets, Blue Crates & Wooden Hand-Truck!)
-	add_box_collider(collision_body, "B14A_CargoVan_Box",       Vector3(2.75, 1.15, 1.25), Vector3(-6.75, 0.58,  2.35))
+	# 5. Exterior Loading Apron Props (Left/Right Sack Pallets, Blue Crates & Wooden Hand-Truck!)
 	add_box_collider(collision_body, "B14A_LeftSackPallets",    Vector3(2.85, 0.90, 1.35), Vector3(-5.80, 0.45,  0.35))
 	add_box_collider(collision_body, "B14A_FrontBlueCrates",    Vector3(0.75, 0.72, 0.65), Vector3(-4.65, 0.36,  2.45))
 	add_box_collider(collision_body, "B14A_RightHandtruck_Box", Vector3(0.72, 1.28, 0.68), Vector3( 4.48, 0.64,  3.22))
@@ -6678,23 +6653,6 @@ func spawn_weighing_station(
 	var ws_model : Node = cached_weighing_station_scene.instantiate()
 	ws_root.add_child(ws_model)
 	apply_weighing_station_materials_recursively(ws_model)
-
-	# Warm evening weighing-bay bulbs illuminating the 3 scales, cast-iron weights & hidden cheat magnet
-	var lamp_positions : Array = [
-		Vector3(-1.35, 2.50,  0.38),
-		Vector3( 1.25, 2.50, -0.75),
-		Vector3( 0.25, 2.48,  2.15)
-	]
-	for idx in range(lamp_positions.size()):
-		var lamp : OmniLight3D = OmniLight3D.new()
-		lamp.name = "B14B_WeighingLamp_" + str(idx + 1)
-		lamp.position = lamp_positions[idx]
-		lamp.light_color = Color(1.0, 0.82, 0.48, 1.0)
-		lamp.light_energy = 1.20 if idx < 2 else 0.85
-		lamp.omni_range = 6.8
-		lamp.omni_attenuation = 1.55
-		lamp.shadow_enabled = false
-		ws_root.add_child(lamp)
 
 	if Engine.is_editor_hint() == false:
 		attach_weighing_station_gameplay_collisions(ws_root)
@@ -6947,23 +6905,6 @@ func spawn_fish_and_veg_shop(
 	fv_root.add_child(fv_model)
 	apply_fish_and_veg_shop_materials_recursively(fv_model)
 
-	# 3 Warm hanging market bulbs (1 per bay: Fish Stall, Main Veg Stall, Open Produce Bay)
-	var lamp_positions : Array = [
-		Vector3(-3.95, 2.08, 1.74),
-		Vector3( 0.32, 2.24, 1.74),
-		Vector3( 4.32, 2.04, 1.74)
-	]
-	for idx in range(lamp_positions.size()):
-		var lamp : OmniLight3D = OmniLight3D.new()
-		lamp.name = "B15B_MarketBulb_" + str(idx + 1)
-		lamp.position = lamp_positions[idx]
-		lamp.light_color = Color(1.0, 0.80, 0.44, 1.0)
-		lamp.light_energy = 1.15
-		lamp.omni_range = 6.2
-		lamp.omni_attenuation = 1.60
-		lamp.shadow_enabled = false
-		fv_root.add_child(lamp)
-
 	if Engine.is_editor_hint() == false:
 		attach_fish_and_veg_shop_gameplay_collisions(fv_root)
 
@@ -7002,6 +6943,8 @@ func find_matching_fish_and_veg_shop_material(slot_material_name : String) -> Ma
 			return bamboo_shed_material_library[key]
 		if mixer_yard_material_library.has(key):
 			return mixer_yard_material_library[key]
+		if scrap_yard_material_library.has(key):
+			return scrap_yard_material_library[key]
 		if homestead_material_library.has(key):
 			return homestead_material_library[key]
 	return null
@@ -7090,9 +7033,21 @@ func build_bazaar_office_material_library():
 	var props_atlas : StandardMaterial3D = make_b01_pbr_material(
 		load_b16, "b16_props_atlas", 0.0, 1.05, false, 0.0, false, false
 	)
-	props_atlas.cull_mode = BaseMaterial3D.CULL_DISABLED  # Double-sided waving Bangladesh flag cloth!
+	props_atlas.cull_mode = BaseMaterial3D.CULL_DISABLED
 	props_atlas.metallic_specular = 0.26
 	bazaar_office_material_library["Mat_B16_Props_Atlas"] = props_atlas
+
+	# Dedicated wind-animated waving Bangladesh flag cloth shader for B16 flagpole!
+	var b16_flag_mat : ShaderMaterial = ShaderMaterial.new()
+	b16_flag_mat.shader = load(FLAG_WIND_WAVE_SHADER_PATH) as Shader
+	b16_flag_mat.set_shader_parameter("albedo_texture", load_b16.call("b16_props_atlas_albedo.png"))
+	b16_flag_mat.set_shader_parameter("normal_texture", load_b16.call("b16_props_atlas_normal.png"))
+	b16_flag_mat.set_shader_parameter("roughness_texture", load_b16.call("b16_props_atlas_roughness.png"))
+	b16_flag_mat.set_shader_parameter("fly_direction_xz", Vector2(1.0, 0.0))
+	b16_flag_mat.set_shader_parameter("wind_speed", 3.5)
+	b16_flag_mat.set_shader_parameter("wave_amplitude", 0.080)
+	b16_flag_mat.set_shader_parameter("phase_offset", 1.7)
+	bazaar_office_material_library["Mat_B16_Waving_Flag"] = b16_flag_mat
 
 	# 4. Calibrated Solid Materials: Matte Cream Plastic Armchairs, Glazed Ceramic Insulators & Warm Bulbs
 	var cream_chair : StandardMaterial3D = make_solid_standard_material(Color(0.74, 0.70, 0.61, 1.0), 0.0, 0.54)
@@ -7133,22 +7088,6 @@ func spawn_bazaar_office(
 	bo_root.add_child(bo_model)
 	apply_bazaar_office_materials_recursively(bo_model)
 
-	# 2 Warm tungsten bulbs: front veranda light (between window & open door) + interior office desk light!
-	var lamp_specs : Array = [
-		[Vector3(-0.96, 2.20,  1.78), 1.30, 7.0],
-		[Vector3( 0.00, 2.54, -0.55), 1.15, 6.2]
-	]
-	for idx in range(lamp_specs.size()):
-		var lamp : OmniLight3D = OmniLight3D.new()
-		lamp.name = "B16_OfficeLamp_" + str(idx + 1)
-		lamp.position = lamp_specs[idx][0]
-		lamp.light_color = Color(1.0, 0.80, 0.44, 1.0)
-		lamp.light_energy = lamp_specs[idx][1]
-		lamp.omni_range = lamp_specs[idx][2]
-		lamp.omni_attenuation = 1.55
-		lamp.shadow_enabled = false
-		bo_root.add_child(lamp)
-
 	if Engine.is_editor_hint() == false:
 		attach_bazaar_office_gameplay_collisions(bo_root)
 
@@ -7161,6 +7100,9 @@ func apply_bazaar_office_materials_recursively(current_node : Node):
 			for surface_index in range(mesh_resource.get_surface_count()):
 				var original_material : Material = mesh_resource.surface_get_material(surface_index)
 				if original_material == null:
+					continue
+				if mesh_instance.name == "B16_BangladeshFlag_Cloth":
+					mesh_instance.set_surface_override_material(surface_index, bazaar_office_material_library["Mat_B16_Waving_Flag"])
 					continue
 				var slot_material_name : String = original_material.resource_name
 				var matched_mat : Material = find_matching_bazaar_office_material(slot_material_name)
@@ -7216,7 +7158,6 @@ func attach_bazaar_office_gameplay_collisions(bo_root : Node3D):
 
 	# 3. Veranda Seating & Interior Office Desk / Shelf (walkable all around the secretary desk!)
 	add_box_collider(collision_body, "B16_Veranda_Bench",   Vector3(1.66, 0.88, 0.62), Vector3(-2.04, 0.68,  1.86))
-	add_box_collider(collision_body, "B16_Veranda_Chairs",  Vector3(1.56, 0.84, 0.60), Vector3( 1.96, 0.66,  2.01))
 	add_box_collider(collision_body, "B16_Office_Desk",     Vector3(1.82, 0.88, 0.84), Vector3( 0.08, 0.68, -0.88))
 	add_box_collider(collision_body, "B16_Office_Shelf",    Vector3(1.32, 1.88, 0.46), Vector3( 2.38, 1.18, -2.14))
 
@@ -7333,17 +7274,6 @@ func spawn_haat_central_canopy(
 	cn_root.add_child(cn_model)
 	apply_haat_canopy_materials_recursively(cn_model, tarp_primary, tarp_secondary)
 
-	# 1 Warm evening overhead market light centered under each canopy (low-end friendly!)
-	var lamp : OmniLight3D = OmniLight3D.new()
-	lamp.name = building_id + "_MarketBulb"
-	lamp.position = Vector3(0.0, 2.08, 1.55)
-	lamp.light_color = Color(1.0, 0.80, 0.44, 1.0)
-	lamp.light_energy = 1.15
-	lamp.omni_range = 6.2
-	lamp.omni_attenuation = 1.60
-	lamp.shadow_enabled = false
-	cn_root.add_child(lamp)
-
 	if Engine.is_editor_hint() == false:
 		attach_haat_canopy_gameplay_collisions(cn_root)
 
@@ -7391,6 +7321,8 @@ func find_matching_haat_canopy_material(slot_material_name : String) -> Material
 			return bamboo_shed_material_library[key]
 		if mixer_yard_material_library.has(key):
 			return mixer_yard_material_library[key]
+		if scrap_yard_material_library.has(key):
+			return scrap_yard_material_library[key]
 	return null
 
 
@@ -7533,22 +7465,6 @@ func spawn_village_tea_stall(
 	ts_root.add_child(ts_model)
 	apply_village_tea_stall_materials_recursively(ts_model)
 
-	# Warm low-end gossip veranda bulbs + counter showcase overhead bulb (shadow-free!)
-	for lamp_spec in [
-		["B17_VerandaLeftBulb",  Vector3(-2.15, 2.08,  1.78), Color(1.0, 0.82, 0.46, 1.0), 1.20, 6.2],
-		["B17_VerandaRightBulb", Vector3( 2.15, 2.08,  1.78), Color(1.0, 0.82, 0.46, 1.0), 1.20, 6.2],
-		["B17_CounterLampBulb",  Vector3(-1.05, 2.26,  0.32), Color(1.0, 0.84, 0.50, 1.0), 1.30, 5.4],
-	]:
-		var lamp : OmniLight3D = OmniLight3D.new()
-		lamp.name = lamp_spec[0]
-		lamp.position = lamp_spec[1]
-		lamp.light_color = lamp_spec[2]
-		lamp.light_energy = lamp_spec[3]
-		lamp.omni_range = lamp_spec[4]
-		lamp.omni_attenuation = 1.65
-		lamp.shadow_enabled = false
-		ts_root.add_child(lamp)
-
 	if Engine.is_editor_hint() == false:
 		attach_village_tea_stall_gameplay_collisions(ts_root)
 
@@ -7591,6 +7507,8 @@ func find_matching_village_tea_stall_material(slot_material_name : String) -> Ma
 			return scrap_yard_material_library[key]
 		if mixer_yard_material_library.has(key):
 			return mixer_yard_material_library[key]
+		if scrap_yard_material_library.has(key):
+			return scrap_yard_material_library[key]
 		if homestead_material_library.has(key):
 			return homestead_material_library[key]
 	return null
@@ -7764,6 +7682,8 @@ func find_matching_north_bank_boatman_hut_material(slot_material_name : String) 
 			return scrap_yard_material_library[key]
 		if mixer_yard_material_library.has(key):
 			return mixer_yard_material_library[key]
+		if scrap_yard_material_library.has(key):
+			return scrap_yard_material_library[key]
 		if homestead_material_library.has(key):
 			return homestead_material_library[key]
 	return null
@@ -7800,3 +7720,183 @@ func attach_north_bank_boatman_hut_gameplay_collisions(bh_root : Node3D):
 
 	# 5. Stepped Main Gable & Front Veranda Roof Cap
 	add_box_collider(collision_body, "B27_Roof_CanopyCap",   Vector3(7.00, 1.40, 5.90), Vector3( 0.00, 3.25,  0.14))
+
+
+# ==============================================================================
+# BUILDING #29: B22B THANA LOCKUP JAIL CELL ("থানা হাজতখানা")
+# Placed beside B22 Police Checkpost (14.2, 10.4) for the Police OC role:
+# flood-safe red-brick plinth, seamless concrete slab, police navy dado +
+# weathered limewash plaster walls, high barred ventilation windows, flat RCC
+# roof parapet, Bengali police pediment sign, heavy forged-iron cell bars, and
+# a 3-part functional swinging gate (padlock + sliding bolt + hinged door)!
+# ==============================================================================
+func build_thana_lockup_jail_material_library():
+	thana_lockup_jail_material_library.clear()
+
+	var load_b01 : Callable = Callable(self, "load_chairmans_office_texture")
+	var load_jail : Callable = Callable(self, "load_thana_lockup_jail_texture")
+
+	# 1. Zero-VRAM Shared Masonry, Seamless Concrete, Police Curb, Iron, Brass, Steel, Timber & Hero Bucket!
+	thana_lockup_jail_material_library["Mat_Jail_Brick_Plinth"] = homestead_material_library["Mat_Homestead_Red_Brick"]
+	thana_lockup_jail_material_library["Mat_Jail_Concrete_Floor"] = chairmans_office_material_library["Mat_B01_Plinth_Concrete"]
+	thana_lockup_jail_material_library["Mat_Checkpost_Curb_Striped"] = checkpost_material_library["Mat_Checkpost_Curb_Striped"]
+
+	var jail_plaster : StandardMaterial3D = make_b01_pbr_material(
+		load_b01, "b01_weathered_plaster", 0.0, 0.95, false, 0.0, false, true, Color(0.95, 0.93, 0.88, 1.0)
+	)
+	jail_plaster.uv1_triplanar = true
+	jail_plaster.uv1_scale = Vector3(0.45, 0.45, 0.45)
+	thana_lockup_jail_material_library["Mat_Jail_Lime_Plaster"] = jail_plaster
+
+	var jail_dado : StandardMaterial3D = jail_plaster.duplicate() as StandardMaterial3D
+	jail_dado.albedo_color = Color(0.14, 0.24, 0.38, 1.0)
+	jail_dado.roughness = 0.80
+	thana_lockup_jail_material_library["Mat_Jail_Police_BlueDado"] = jail_dado
+
+	var jail_trim : StandardMaterial3D = chairmans_office_material_library["Mat_B01_Plinth_Concrete"].duplicate() as StandardMaterial3D
+	jail_trim.albedo_color = Color(0.94, 0.92, 0.88, 1.0)
+	thana_lockup_jail_material_library["Mat_Jail_Cement_Trim"] = jail_trim
+
+	# 2. Crisp 1024x256 Bengali Police Lockup Header Signboard ("থানা হাজতখানা")
+	var sign_mat : StandardMaterial3D = StandardMaterial3D.new()
+	sign_mat.albedo_texture = load_jail.call("thana_lockup_sign_albedo.png")
+	sign_mat.roughness = 0.42
+	sign_mat.metallic = 0.08
+	sign_mat.clearcoat_enabled = true
+	sign_mat.clearcoat = 0.25
+	thana_lockup_jail_material_library["Mat_Jail_Sign_Header"] = sign_mat
+
+
+func spawn_thana_lockup_jail(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_thana_lockup_jail_scene == null:
+		push_warning("Thana Lockup Jail GLB not loaded: " + THANA_LOCKUP_JAIL_MODEL_PATH)
+		return
+
+	var center_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var sample_ne : float = sample_terrain_height_at_world_xz(world_x + 2.4, world_z - 2.0)
+	var sample_nw : float = sample_terrain_height_at_world_xz(world_x - 2.4, world_z - 2.0)
+	var sample_se : float = sample_terrain_height_at_world_xz(world_x + 2.4, world_z + 2.0)
+	var sample_sw : float = sample_terrain_height_at_world_xz(world_x - 2.4, world_z + 2.0)
+	var grounded_y : float = min(center_y, min(min(sample_ne, sample_nw), min(sample_se, sample_sw))) + 0.02
+
+	var jail_root : Node3D = Node3D.new()
+	jail_root.name = "ThanaLockupJail_" + building_id
+	jail_root.position = Vector3(world_x, grounded_y, world_z)
+	jail_root.rotation = Vector3(0.0, deg_to_rad(godot_yaw_degrees), 0.0)
+	parent_folder.add_child(jail_root)
+
+	var jail_model : Node = cached_thana_lockup_jail_scene.instantiate()
+	jail_root.add_child(jail_model)
+	apply_thana_lockup_jail_materials_recursively(jail_model)
+
+	if Engine.is_editor_hint() == false:
+		attach_thana_lockup_jail_gameplay_collisions(jail_root, jail_model)
+
+
+func apply_thana_lockup_jail_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			for surface_index in range(mesh_resource.get_surface_count()):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_mat : Material = find_matching_thana_lockup_jail_material(slot_material_name)
+				if matched_mat != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_mat)
+				else:
+					push_warning("B22B ThanaLockupJail missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_thana_lockup_jail_materials_recursively(child_node)
+
+
+func find_matching_thana_lockup_jail_material(slot_material_name : String) -> Material:
+	var base_name : String = slot_material_name.split(".")[0]
+	for key in [slot_material_name, base_name]:
+		if thana_lockup_jail_material_library.has(key):
+			return thana_lockup_jail_material_library[key]
+		if wholesaler_main_stall_material_library.has(key):
+			return wholesaler_main_stall_material_library[key]
+		if mixer_yard_material_library.has(key):
+			return mixer_yard_material_library[key]
+		if scrap_yard_material_library.has(key):
+			return scrap_yard_material_library[key]
+		if checkpost_material_library.has(key):
+			return checkpost_material_library[key]
+		if chairmans_office_material_library.has(key):
+			return chairmans_office_material_library[key]
+		if homestead_material_library.has(key):
+			return homestead_material_library[key]
+	return null
+
+
+# Walkable cell floor, front step, solid walls, fixed left/right iron grills (open 1.10m gate doorway!),
+# interior Chouki bench, AND a moving collider attached directly to ThanaJail_CellGate_Pivot!
+func attach_thana_lockup_jail_gameplay_collisions(jail_root : Node3D, jail_model : Node):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "ThanaLockupJail_StaticCollision"
+	jail_root.add_child(collision_body)
+
+	# 1. Walkable Raised Concrete Cell Floor (top strictly Y = +0.32m!) & Front Step (Blender -Y -> Godot +Z!)
+	add_box_collider(collision_body, "Jail_Plinth_Slab",    Vector3(4.88, 0.32, 3.92), Vector3(0.00, 0.16,  0.00))
+	add_box_collider(collision_body, "Jail_Front_Step",     Vector3(2.20, 0.17, 0.50), Vector3(0.00, 0.085, 2.17))
+
+	# 2. Thick Masonry Cell Walls (Rear, Left, Right) + Front Porch Columns
+	add_box_collider(collision_body, "Jail_Rear_Wall",      Vector3(4.60, 2.85, 0.30), Vector3( 0.00, 1.74, -1.69))
+	add_box_collider(collision_body, "Jail_Left_Wall",      Vector3(0.30, 2.85, 2.75), Vector3(-2.16, 1.74, -0.32))
+	add_box_collider(collision_body, "Jail_Right_Wall",     Vector3(0.30, 2.85, 2.75), Vector3( 2.16, 1.74, -0.32))
+	add_box_collider(collision_body, "Jail_Porch_ColL",     Vector3(0.30, 2.85, 0.30), Vector3(-2.14, 1.74,  1.70))
+	add_box_collider(collision_body, "Jail_Porch_ColR",     Vector3(0.30, 2.85, 0.30), Vector3( 2.14, 1.74,  1.70))
+
+	# 3. Fixed Left & Right Forged-Iron Cell Grills (leaving center doorway X=-0.55..+0.55 open when gate swings!)
+	add_box_collider(collision_body, "Jail_FixedBars_Left", Vector3(1.52, 2.80, 0.14), Vector3(-1.31, 1.72,  0.90))
+	add_box_collider(collision_body, "Jail_FixedBars_Right",Vector3(1.52, 2.80, 0.14), Vector3( 1.31, 1.72,  0.90))
+	add_box_collider(collision_body, "Jail_Transom_Top",    Vector3(1.16, 0.68, 0.14), Vector3( 0.00, 2.76,  0.90))
+
+	# 4. Interior Wooden Prisoner Chouki Bench & Overhead Flat RCC Roof Slab Cap
+	add_box_collider(collision_body, "Jail_Interior_Chouki",Vector3(1.94, 0.48, 0.74), Vector3(-0.95, 0.56, -1.12))
+	add_box_collider(collision_body, "Jail_Roof_SlabCap",   Vector3(5.44, 1.15, 4.50), Vector3( 0.00, 3.70,  0.02))
+
+	# 5. Moving Gate Door Collider attached directly to ThanaJail_CellGate_Pivot (opens physically with gate!)
+	var gate_pivot : Node3D = jail_model.find_child("ThanaJail_CellGate_Pivot", true, false) as Node3D
+	if gate_pivot != null:
+		var gate_body : StaticBody3D = StaticBody3D.new()
+		gate_body.name = "ThanaJail_CellGate_Collision"
+		gate_pivot.add_child(gate_body)
+		# Local to gate hinge pivot: door leaf spans local X = 0.00..1.08, Y = 0.02..2.08, Z = -0.042
+		add_box_collider(gate_body, "Jail_SwingingGate_Door", Vector3(1.08, 2.08, 0.10), Vector3(0.54, 1.05, -0.042))
+
+
+# Functional 3-step Jail Unlock / Lock Animation (Padlock -> Sliding Bolt -> Swinging Hinged Gate!)
+func animate_thana_jail_gate(jail_root : Node3D, open_gate : bool):
+	if jail_root == null:
+		return
+	var gate_pivot : Node3D = jail_root.find_child("ThanaJail_CellGate_Pivot", true, false) as Node3D
+	var slide_bolt : Node3D = jail_root.find_child("ThanaJail_SlideBolt_Move", true, false) as Node3D
+	var brass_lock : Node3D = jail_root.find_child("ThanaJail_BrassPadlock_Anim", true, false) as Node3D
+	if gate_pivot == null:
+		return
+	var tw : Tween = jail_root.create_tween()
+	if open_gate:
+		if brass_lock != null:
+			brass_lock.visible = false
+		if slide_bolt != null:
+			tw.tween_property(slide_bolt, "position:x", -0.105, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		# Blender Z-yaw -98 deg exports to Godot Y-yaw -98 deg -> swings gate cleanly OUTWARD onto veranda!
+		tw.tween_property(gate_pivot, "rotation_degrees:y", -98.0, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	else:
+		tw.tween_property(gate_pivot, "rotation_degrees:y", 0.0, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		if slide_bolt != null:
+			tw.tween_property(slide_bolt, "position:x", 0.0, 0.20).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		if brass_lock != null:
+			tw.tween_callback(func(): brass_lock.visible = true)

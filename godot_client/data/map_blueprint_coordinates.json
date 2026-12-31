@@ -233,20 +233,20 @@
       "name": "Village Haat Central Open Plaza",
       "poly": [
         [
-          -132.1,
-          25.5
+          -124.5,
+          23.7
         ],
         [
-          -84.4,
-          0.1
+          -91.0,
+          5.9
         ],
         [
-          -64.7,
-          37.2
+          -72.5,
+          40.8
         ],
         [
-          -112.4,
-          62.6
+          -106.0,
+          58.6
         ]
       ]
     },
@@ -1202,12 +1202,12 @@
       "entry_exit": "Leaves Haat Courtyard cleanly between Main Stall & Wholesaler Station -> South Ferry Ghat",
       "points": [
         [
-          -88.7,
-          9.2
+          -93.7,
+          13.0
         ],
         [
-          -97.1,
-          -6.7
+          -97.0,
+          -0.6
         ],
         [
           -82,
@@ -1680,8 +1680,8 @@
       "zone": "Village Haat",
       "zcol": "#2B8556",
       "owner": "Wholesaler",
-      "x": -131.3,
-      "z": 20.5,
+      "x": -125.7,
+      "z": 22.3,
       "w": 11.0,
       "d": 7.5,
       "h": 3.8,
@@ -1697,8 +1697,8 @@
       "zone": "Village Haat",
       "zcol": "#2B8556",
       "owner": "Wholesaler",
-      "x": -110.2,
-      "z": 9.3,
+      "x": -109.8,
+      "z": 13.1,
       "w": 22.0,
       "d": 9.0,
       "h": 4.5,
@@ -1714,8 +1714,8 @@
       "zone": "Village Haat",
       "zcol": "#2B8556",
       "owner": "Wholesaler",
-      "x": -128.1,
-      "z": 41.5,
+      "x": -120.0,
+      "z": 37.2,
       "w": 16.0,
       "d": 9.0,
       "h": 4.8,
@@ -1731,8 +1731,8 @@
       "zone": "Village Haat",
       "zcol": "#2B8556",
       "owner": "Village Haat",
-      "x": -118.7,
-      "z": 59.2,
+      "x": -111.0,
+      "z": 51.9,
       "w": 14.0,
       "d": 8.5,
       "h": 3.6,
@@ -1748,8 +1748,8 @@
       "zone": "Village Haat",
       "zcol": "#2B8556",
       "owner": "Wholesaler",
-      "x": -75.3,
-      "z": 8.9,
+      "x": -83.8,
+      "z": 15.8,
       "w": 18.0,
       "d": 8.5,
       "h": 4.2,
@@ -1765,8 +1765,8 @@
       "zone": "Village Haat",
       "zcol": "#2B8556",
       "owner": "Wholesaler",
-      "x": -66.3,
-      "z": 25.6,
+      "x": -77.4,
+      "z": 28.3,
       "w": 10.0,
       "d": 7.5,
       "h": 3.8,
@@ -1782,8 +1782,8 @@
       "zone": "Village Haat",
       "zcol": "#2B8556",
       "owner": "Chairman/Wholesaler",
-      "x": -97.7,
-      "z": 60.4,
+      "x": -96.3,
+      "z": 56.3,
       "w": 12.0,
       "d": 7.5,
       "h": 4.0,
@@ -1799,8 +1799,8 @@
       "zone": "Village Haat",
       "zcol": "#2B8556",
       "owner": "Shared Gossip",
-      "x": -68.5,
-      "z": 44.9,
+      "x": -78.3,
+      "z": 43.1,
       "w": 11.0,
       "d": 7.5,
       "h": 3.5,
@@ -1996,6 +1996,23 @@
       "w": 8.5,
       "d": 6.0,
       "h": 3.6,
+      "rot": 12.0,
+      "shape": "rect",
+      "facing_direction": "S"
+    },
+    {
+      "id": "B22B",
+      "num": 29,
+      "name": "Thana Lockup Jail Cell",
+      "bengali": "থানা হাজতখানা",
+      "zone": "Investigation",
+      "zcol": "#78449C",
+      "owner": "Police Officer",
+      "x": 15.3,
+      "z": 13.0,
+      "w": 5.4,
+      "d": 4.6,
+      "h": 4.4,
       "rot": 12.0,
       "shape": "rect",
       "facing_direction": "S"
@@ -2592,8 +2609,8 @@
       "id": "P_TW1",
       "type": "tubewell",
       "name": "Tea Stall Tube Well",
-      "x": -59.3,
-      "z": 38.9,
+      "x": -72.2,
+      "z": 39.8,
       "asset": "assets/models_3d/roadside_props/godot_ready/TubeWell.gltf"
     },
     {
@@ -2640,8 +2657,8 @@
       "id": "P_NB3",
       "type": "notice_board",
       "name": "Haat Official Price Board",
-      "x": -106.4,
-      "z": 16.3,
+      "x": -106.6,
+      "z": 19.2,
       "asset": "assets/models_3d/roadside_props/godot_ready/NoticeFrame.gltf"
     },
     {
@@ -2662,8 +2679,8 @@
       "id": "S03",
       "type": "stash",
       "name": "Tea Stall Rear Stash (Wholesaler)",
-      "x": -61.8,
-      "z": 47.0
+      "x": -76.0,
+      "z": 47.5
     },
     {
       "id": "S04",

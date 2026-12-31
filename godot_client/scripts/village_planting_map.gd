@@ -160,6 +160,8 @@ func trace_entrance(building : Node3D):
 		trace_path(start + forward * 1.9, Vector2(3.5, 21.0), 0.91)
 	elif name.begins_with("PoliceCheckpost_"):
 		trace_path(start + forward * 1.7, Vector2(20.0, 22.0), 1.1)
+	elif name.begins_with("ThanaLockupJail_"):
+		trace_path(start + forward * 2.1, Vector2(13.8, 22.0), 1.15)
 	elif name.begins_with("BambooHarvestShed_"):
 		trace_path(start + forward * 2.8, start + forward * 5.6, 1.0)
 	elif name.begins_with("FishAndVegShop_"):

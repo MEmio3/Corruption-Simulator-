@@ -169,15 +169,21 @@ func apply_quality_tier(tier_index : int):
 		if vp.use_taa:
 			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
 	if env != null:
+		# Unreal-Engine-style sky hemisphere bounce & subtle sky specular reflections on all tiers!
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+		env.ambient_light_sky_contribution = 0.72
+		env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 		env.ssao_sharpness = 0.76
 		env.ssao_detail = 0.36
 		env.ssao_light_affect = 0.09
 		env.glow_bloom = 0.09
 
 	if current_quality_tier == 0:
-		# Low uses the depth haze and baked root shading alone.
+		# Low uses depth haze + zero-cost sky hemisphere bounce & sky reflections.
 		if env != null:
 			env.ssao_enabled = false
+			env.ssil_enabled = false
+			env.ssr_enabled = false
 			env.volumetric_fog_enabled = false
 			env.glow_enabled = false
 		if sun_directional_light != null:
@@ -188,7 +194,7 @@ func apply_quality_tier(tier_index : int):
 		if horizon_vista_node != null and horizon_vista_node.has_method("set_vista_tree_visibility_distance"):
 			horizon_vista_node.set_vista_tree_visibility_distance(290.0)
 	elif current_quality_tier == 2:
-		# High also samples the silhouettes of thin metal edges and palms.
+		# High enables medium SSIL indirect bounce + crisp SSR reflections + 2x MSAA.
 		if vp != null:
 			vp.msaa_3d = Viewport.MSAA_2X
 		if env != null:
@@ -197,6 +203,17 @@ func apply_quality_tier(tier_index : int):
 			env.ssao_radius = 0.91
 			env.ssao_intensity = 1.35
 			env.ssao_power = 1.32
+			RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_MEDIUM, true, 0.5, 4, 65.0, 320.0)
+			env.ssil_enabled = true
+			env.ssil_radius = 5.0
+			env.ssil_intensity = 0.92
+			env.ssil_sharpness = 0.92
+			env.ssil_normal_rejection = 1.0
+			env.ssr_enabled = true
+			env.ssr_max_steps = 36
+			env.ssr_fade_in = 0.20
+			env.ssr_fade_out = 2.2
+			env.ssr_depth_tolerance = 0.22
 			env.volumetric_fog_enabled = true
 			env.volumetric_fog_length = 260.0
 			env.glow_enabled = true
@@ -208,13 +225,24 @@ func apply_quality_tier(tier_index : int):
 		if horizon_vista_node != null and horizon_vista_node.has_method("set_vista_tree_visibility_distance"):
 			horizon_vista_node.set_vista_tree_visibility_distance(450.0)
 	else:
-		# Medium keeps soft contact shading close and uses temporal smoothing.
+		# Medium balances crisp Unreal-style diffuse light bounce (half-res SSIL) + subtle SSR + SSAO.
 		if env != null:
 			RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 16.0, 34.0)
 			env.ssao_enabled = true
 			env.ssao_radius = 0.78
 			env.ssao_intensity = 1.18
 			env.ssao_power = 1.23
+			RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_LOW, true, 0.5, 4, 50.0, 260.0)
+			env.ssil_enabled = true
+			env.ssil_radius = 4.2
+			env.ssil_intensity = 0.78
+			env.ssil_sharpness = 0.90
+			env.ssil_normal_rejection = 1.0
+			env.ssr_enabled = true
+			env.ssr_max_steps = 20
+			env.ssr_fade_in = 0.25
+			env.ssr_fade_out = 2.0
+			env.ssr_depth_tolerance = 0.25
 			env.volumetric_fog_enabled = true
 			env.volumetric_fog_length = 210.0
 			env.glow_enabled = true

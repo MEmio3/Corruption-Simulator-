@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://scripts/first_person_test_controller.gd" id="20_fpctl"]
 [ext_resource type="Material" path="res://materials/bengal_village_sky_material.tres" id="21_bsky"]
 [ext_resource type="Script" path="res://scripts/village_horizon_vista_loader.gd" id="22_hvst"]
+[ext_resource type="Script" path="res://scripts/village_market_villagers.gd" id="23_vmvg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_am4tt"]
 sky_top_color = Color(0.60784316, 0.4862745, 0.42352942, 1)
@@ -734,3 +735,6 @@ world_environment_path = NodePath("../DawsonOaksWorldEnvironment")
 ground_markers_root_path = NodePath("../GroundLayoutMarkers")
 status_banner_label_path = NodePath("../InspectorHudLayer/TopStatusPanel/InspectorStatusLabel")
 start_active_on_play = true
+
+[node name="VillageMarketVillagers" type="Node3D" parent="."]
+script = ExtResource("23_vmvg")
