@@ -200,6 +200,9 @@ const RICE_AND_ONION_WAREHOUSE_TEXTURE_FOLDER : String = "res://textures/buildin
 const WHOLESALER_STATION_MODEL_PATH : String = "res://models/buildings/wholesaler_station/wholesaler_station.glb"
 const WHOLESALER_STATION_TEXTURE_FOLDER : String = "res://textures/buildings/wholesaler_station/"
 
+const WEIGHING_STATION_MODEL_PATH : String = "res://models/buildings/weighing_station/weighing_station.glb"
+const WEIGHING_STATION_TEXTURE_FOLDER : String = "res://textures/buildings/weighing_station/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -236,6 +239,7 @@ const WHOLESALER_MAIN_STALL_PAD_ID : String = "B11"
 const SECRET_BACKROOM_SHED_PAD_ID : String = "B12"
 const RICE_AND_ONION_WAREHOUSE_PAD_ID : String = "B13"
 const WHOLESALER_STATION_PAD_ID : String = "B14A"
+const WEIGHING_STATION_PAD_ID : String = "B14B"
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -269,6 +273,7 @@ var wholesaler_main_stall_material_library : Dictionary = {}
 var secret_backroom_shed_material_library : Dictionary = {}
 var rice_and_onion_warehouse_material_library : Dictionary = {}
 var wholesaler_station_material_library : Dictionary = {}
+var weighing_station_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -292,6 +297,7 @@ var cached_wholesaler_main_stall_scene : PackedScene = null
 var cached_secret_backroom_shed_scene : PackedScene = null
 var cached_rice_and_onion_warehouse_scene : PackedScene = null
 var cached_wholesaler_station_scene : PackedScene = null
+var cached_weighing_station_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -327,6 +333,7 @@ func rebuild_all_buildings():
 	build_secret_backroom_shed_material_library()
 	build_rice_and_onion_warehouse_material_library()
 	build_wholesaler_station_material_library()
+	build_weighing_station_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -634,6 +641,14 @@ func load_wholesaler_station_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+func load_weighing_station_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = WEIGHING_STATION_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing weighing station texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -682,6 +697,8 @@ func load_building_model_scenes():
 		cached_rice_and_onion_warehouse_scene = load(RICE_AND_ONION_WAREHOUSE_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(WHOLESALER_STATION_MODEL_PATH):
 		cached_wholesaler_station_scene = load(WHOLESALER_STATION_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(WEIGHING_STATION_MODEL_PATH):
+		cached_weighing_station_scene = load(WEIGHING_STATION_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -1107,6 +1124,8 @@ func populate_all_completed_buildings():
 			spawn_rice_and_onion_warehouse(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == WHOLESALER_STATION_PAD_ID:
 			spawn_wholesaler_station(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == WEIGHING_STATION_PAD_ID:
+			spawn_weighing_station(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -6484,3 +6503,171 @@ func attach_wholesaler_station_gameplay_collisions(st_root : Node3D):
 
 	# 6. Overhead Mono-Pitch Roof & Veranda Awning Cap
 	add_box_collider(collision_body, "B14A_MainRoof_Cap", Vector3(8.60, 1.15, 7.90), Vector3(0.0, 3.65, 0.15))
+
+
+# ==============================================================================
+# BUILDING #23: B14B WEIGHING STATION ("ওজন ও পরিমাপ কেন্দ্র" — Magnet Scale)
+# Twin sibling standing beside B14A: Kathamo-first Sal/Raw-Plank timber frame,
+# paper-thin 76.2mm sinusoidal curved Dheu Tin roof & walls, roof-mounted Bengali
+# banner, 300kg Foundry Platform Scale, 50kg Hanging Dial Scale & Giant Rigged
+# Forged-Iron Balance Scale with hidden continuous Red Horseshoe Cheat Magnet!
+# ==============================================================================
+func build_weighing_station_material_library():
+	weighing_station_material_library.clear()
+
+	var load_b14b : Callable = Callable(self, "load_weighing_station_texture")
+
+	# 1. Zero-VRAM Reuse of Project Curved Sinusoidal Dheu Tin (+ galvanized backface!) & Kona Flashings
+	var b14b_curved_tin : ShaderMaterial = homestead_material_library["Mat_Homestead_Tin_Curved_Geo"].duplicate() as ShaderMaterial
+	b14b_curved_tin.set_shader_parameter("enable_galvanized_backface", true)
+	b14b_curved_tin.set_shader_parameter("rust_coverage_amount", 0.52)
+	weighing_station_material_library["Mat_Homestead_Tin_Curved_Geo"] = b14b_curved_tin
+	weighing_station_material_library["Mat_Homestead_Tin_Flashing"] = homestead_material_library["Mat_Homestead_Tin_Flashing"]
+
+	# 2. Zero-VRAM Reuse of Brick Plinth, Concrete Deck, Iron Hardware & Cast-Iron Batkhara Weights
+	weighing_station_material_library["Mat_B14B_Brick_Plinth"] = chairmans_office_material_library["Mat_B01_Civic_Brick"]
+	weighing_station_material_library["Mat_B14B_Concrete_Deck"] = chairmans_office_material_library["Mat_B01_Plinth_Concrete"]
+	weighing_station_material_library["Mat_B14B_Dark_Iron"] = wholesaler_main_stall_material_library["Mat_B11_Dark_Iron"]
+
+	var cast_iron_weights : StandardMaterial3D = wholesaler_main_stall_material_library["Mat_B11_Dark_Iron"].duplicate() as StandardMaterial3D
+	cast_iron_weights.albedo_color = Color(0.56, 0.56, 0.58, 1.0)
+	cast_iron_weights.metallic = 0.80
+	cast_iron_weights.roughness = 0.60
+	weighing_station_material_library["Mat_B14B_CastIron_Weights"] = cast_iron_weights
+
+	# 3. ONLY 1 New Texture Set (~0.3 MB VRAM!): Roof-Mounted Bengali Weighing Station Banner
+	weighing_station_material_library["Mat_B14B_Sign_Weighing"] = make_b01_pbr_material(
+		load_b14b, "b14b_sign_weighing_fascia", 0.0, 0.85, false, 0.0, false, false
+	)
+
+	# 4. Cheat Horseshoe Magnet Enamel Red + Brushed Steel Pole Tips + Warm Emissive Tungsten Bulbs
+	weighing_station_material_library["Mat_B14B_Magnet_Red"] = make_solid_standard_material(Color(0.76, 0.08, 0.06, 1.0), 0.12, 0.28)
+	weighing_station_material_library["Mat_B14B_Magnet_Chrome"] = make_solid_standard_material(Color(0.84, 0.86, 0.88, 1.0), 0.92, 0.20)
+	var warm_bulb : StandardMaterial3D = StandardMaterial3D.new()
+	warm_bulb.albedo_color = Color(1.0, 0.90, 0.65, 1.0)
+	warm_bulb.roughness = 0.18
+	warm_bulb.emission_enabled = true
+	warm_bulb.emission = Color(1.0, 0.80, 0.44, 1.0)
+	warm_bulb.emission_energy_multiplier = 4.2
+	weighing_station_material_library["Mat_B14B_Warm_Bulb"] = warm_bulb
+
+
+func spawn_weighing_station(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_weighing_station_scene == null:
+		push_warning("Weighing Station GLB not loaded: " + WEIGHING_STATION_MODEL_PATH)
+		return
+
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var ws_root : Node3D = Node3D.new()
+	ws_root.name = "WeighingStation_" + building_id
+	ws_root.position = Vector3(world_x, center_terrain_y + 0.015, world_z)
+	ws_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(ws_root)
+
+	var ws_model : Node = cached_weighing_station_scene.instantiate()
+	ws_root.add_child(ws_model)
+	apply_weighing_station_materials_recursively(ws_model)
+
+	# Warm evening weighing-bay bulbs illuminating the 3 scales, cast-iron weights & hidden cheat magnet
+	var lamp_positions : Array = [
+		Vector3(-1.35, 2.50,  0.38),
+		Vector3( 1.25, 2.50, -0.75),
+		Vector3( 0.25, 2.48,  2.15)
+	]
+	for idx in range(lamp_positions.size()):
+		var lamp : OmniLight3D = OmniLight3D.new()
+		lamp.name = "B14B_WeighingLamp_" + str(idx + 1)
+		lamp.position = lamp_positions[idx]
+		lamp.light_color = Color(1.0, 0.82, 0.48, 1.0)
+		lamp.light_energy = 1.20 if idx < 2 else 0.85
+		lamp.omni_range = 6.8
+		lamp.omni_attenuation = 1.55
+		lamp.shadow_enabled = false
+		ws_root.add_child(lamp)
+
+	if Engine.is_editor_hint() == false:
+		attach_weighing_station_gameplay_collisions(ws_root)
+
+
+func apply_weighing_station_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			for surface_index in range(mesh_resource.get_surface_count()):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_mat : Material = find_matching_weighing_station_material(slot_material_name)
+				if matched_mat != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_mat)
+				else:
+					push_warning("B14B WeighingStation missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_weighing_station_materials_recursively(child_node)
+
+
+func find_matching_weighing_station_material(slot_material_name : String) -> Material:
+	var base_name : String = slot_material_name.split(".")[0]
+	for key in [slot_material_name, base_name]:
+		if weighing_station_material_library.has(key):
+			return weighing_station_material_library[key]
+		if wholesaler_station_material_library.has(key):
+			return wholesaler_station_material_library[key]
+		if rice_and_onion_warehouse_material_library.has(key):
+			return rice_and_onion_warehouse_material_library[key]
+		if wholesaler_main_stall_material_library.has(key):
+			return wholesaler_main_stall_material_library[key]
+		if secret_backroom_shed_material_library.has(key):
+			return secret_backroom_shed_material_library[key]
+		if scrap_yard_material_library.has(key):
+			return scrap_yard_material_library[key]
+		if chairmans_office_material_library.has(key):
+			return chairmans_office_material_library[key]
+		if homestead_material_library.has(key):
+			return homestead_material_library[key]
+	return null
+
+
+# Walkable gameplay collisions for B14B: raised brick plinth (Y=0.56m), centered 2-step brick stair ramp,
+# open storefront with unobstructed walk-up inspection right under the rigged magnet balance scale!
+func attach_weighing_station_gameplay_collisions(ws_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "WeighingStation_StaticCollision"
+	ws_root.add_child(collision_body)
+
+	# 1. Walkable Brick & Concrete Weighing Plinth Deck (top strictly at local Y = +0.56m)
+	add_box_collider(collision_body, "B14B_Plinth_Slab", Vector3(7.40, 0.56, 6.80), Vector3(0.0, 0.28, 0.0))
+
+	# 2. Walkable Centered 2-Step Red-Brick Front Stair Ramp (X = -0.25, Z = +3.40..+4.11)
+	add_tilted_ramp_collider(collision_body, "B14B_FrontStair_Ramp", Vector3(2.86, 0.16, 0.90), Vector3(-0.25, 0.26, 3.75), -34.0)
+
+	# 3. Corrugated Perimeter Walls (Front Storefront 100% OPEN & walkable!)
+	add_box_collider(collision_body, "B14B_RearWall_Solid",  Vector3(7.40, 2.55, 0.22), Vector3( 0.00, 1.84, -3.25))
+	add_box_collider(collision_body, "B14B_LeftWall_Solid",  Vector3(0.22, 3.25, 4.90), Vector3(-3.60, 2.18, -0.80))
+	add_box_collider(collision_body, "B14B_RightWall_Solid", Vector3(0.22, 3.25, 4.90), Vector3( 3.60, 2.18, -0.80))
+
+	# 4. Interior Scales, Weight Bench & Sack Stacks (leaving clear path to inspect cheat magnet under right pan!)
+	add_box_collider(collision_body, "B14B_PlatformScale_Box", Vector3(0.86, 1.18, 0.98), Vector3(-2.10, 1.15,  0.58))
+	add_box_collider(collision_body, "B14B_WeightBench_Box",   Vector3(1.32, 0.62, 0.56), Vector3( 1.22, 0.86,  1.04))
+	add_box_collider(collision_body, "B14B_OnionAndOpenSacks", Vector3(1.95, 0.65, 1.05), Vector3( 2.15, 0.88, -0.49))
+	add_box_collider(collision_body, "B14B_RearSacks_Left",    Vector3(2.25, 0.95, 1.05), Vector3(-2.01, 1.04, -1.90))
+	add_box_collider(collision_body, "B14B_RearSacks_Right",   Vector3(2.95, 1.10, 1.12), Vector3( 1.48, 1.11, -1.85))
+
+	# 5. Exterior Right Loading Apron (Raw-Plank Rice Pallet & Blue Onion Crate)
+	add_box_collider(collision_body, "B14B_ExtRightPallet",    Vector3(1.30, 0.72, 1.12), Vector3( 4.65, 0.36, -0.25))
+	add_box_collider(collision_body, "B14B_ExtRightCrate",     Vector3(0.66, 0.34, 0.54), Vector3( 4.42, 0.17,  1.55))
+
+	# 6. Overhead Mono-Pitch Roof & Veranda Awning Cap
+	add_box_collider(collision_body, "B14B_MainRoof_Cap", Vector3(8.20, 1.25, 7.80), Vector3(0.0, 3.80, 0.15))
