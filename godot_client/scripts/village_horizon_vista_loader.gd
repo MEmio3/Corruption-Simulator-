@@ -22,15 +22,10 @@ const HALF_X : float = 190.0
 const HALF_Z : float = 115.0
 const RIVER_WATER_Y : float = -0.72
 
-# Lightweight crisp small-leaf village species already loaded in VRAM (avoids mega-poly mango glTFs on far outer belt!)
+# Approved outer horizon tree species (coconut palms only until new candidate species are approved)
 const HORIZON_SPECIES_WEIGHTS : Array = [
-	{"id": "indian_banyan", "w": 20},
-	{"id": "neem", "w": 22},
-	{"id": "tamarind", "w": 18},
-	{"id": "jackfruit", "w": 14},
-	{"id": "village_bamboo", "w": 12},
-	{"id": "coconut_palm_a", "w": 12},
-	{"id": "betel_palm", "w": 14}
+	{"id": "coconut_palm_a", "w": 55},
+	{"id": "coconut_palm_b", "w": 45}
 ]
 
 @export var preview_in_editor : bool = false:

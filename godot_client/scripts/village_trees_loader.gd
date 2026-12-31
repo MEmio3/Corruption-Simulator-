@@ -12,6 +12,12 @@ const TREE_CATALOG_PATH : String = "res://data/tree_species_catalog.json"
 const TREE_LAYOUT_PATH : String = "res://data/village_trees_layout.json"
 const HERO_TEXTURE_DIR : String = "res://textures/hero_trees"
 
+# Whitelist of user-approved species currently active on the map (coconut palms only until new trees are approved)
+const APPROVED_TREE_SPECIES : Array = [
+	"coconut_palm_a",
+	"coconut_palm_b"
+]
+
 # Tight 10x6 spatial chunks (~38m x 38m sectors) so Hero small-leaf LOD0 stays crisp out to 66m
 # while trees behind or far from the camera are cleanly frustum-culled for low-end GPUs!
 const WORLD_X_MIN : float = -190.0
@@ -80,6 +86,8 @@ func load_and_populate_village_trees():
 	for tree_idx in range(all_trees_list.size()):
 		var entry : Dictionary = all_trees_list[tree_idx]
 		var species_id : String = str(entry["species"])
+		if APPROVED_TREE_SPECIES.has(species_id) == false:
+			continue
 		if catalog_dict.has(species_id) == false:
 			continue
 
