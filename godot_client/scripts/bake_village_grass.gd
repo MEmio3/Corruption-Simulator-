@@ -1,10 +1,10 @@
 # File: godot_client/scripts/bake_village_grass.gd
-# Rebuild just the grass data after changing the heights, planting mask or blades.
+# Rebuild ground coverage after changing the paths, foundations, heights or blades.
 # Run from godot_client with Godot --headless --script res://scripts/bake_village_grass.gd.
 extends SceneTree
 
 
-# Check the terrain before writing the four generated grass resources.
+# Check the terrain before writing the field, dirt tracks and blade patches.
 func _initialize():
 	var terrain : VillageTerrainAndRoads = VillageTerrainAndRoads.new()
 	if not terrain.load_terrain_height_data():

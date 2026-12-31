@@ -6,7 +6,6 @@
 [ext_resource type="Material" path="res://materials/main_crisscross_brick_road_pom.tres" id="4_ewntm"]
 [ext_resource type="ArrayMesh" path="res://meshes/maincrisscrossbrickroad_pom_mesh.res" id="5_t4i7t"]
 [ext_resource type="Shape3D" path="res://meshes/maincrisscrossbrickroad_pom_collision.res" id="6_d7ksv"]
-[ext_resource type="Material" path="res://materials/collector_dirt_road_pom.tres" id="7_7cj60"]
 [ext_resource type="ArrayMesh" path="res://meshes/collectordirtroadsandmarketplaza_pom_mesh.res" id="8_kr0vr"]
 [ext_resource type="Shape3D" path="res://meshes/collectordirtroadsandmarketplaza_pom_collision.res" id="9_7r8tf"]
 [ext_resource type="Material" path="res://materials/concrete_courtyard_pom.tres" id="10_w40x4"]
@@ -190,7 +189,7 @@ mesh = ExtResource("5_t4i7t")
 shape = ExtResource("6_d7ksv")
 
 [node name="CollectorDirtRoadsAndMarketPlaza_POM" type="MeshInstance3D" parent="RoadsAndCourtyards" unique_id=342997658]
-material_override = ExtResource("7_7cj60")
+material_override = ExtResource("1_6a3ut")
 mesh = ExtResource("8_kr0vr")
 
 [node name="CollectorDirtRoadsAndMarketPlaza_POM_col" type="StaticBody3D" parent="RoadsAndCourtyards/CollectorDirtRoadsAndMarketPlaza_POM" unique_id=1204318246]

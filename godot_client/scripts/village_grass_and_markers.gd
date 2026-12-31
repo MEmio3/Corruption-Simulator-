@@ -5,6 +5,7 @@ extends RefCounted
 class_name VillageGrassAndMarkers
 
 const FIELD_TEXTURE_PATH : String = "res://textures/map_generated/meadow_field.res"
+const ROAD_WEAR_PATH : String = "res://textures/map_generated/road_wear.res"
 const PATCH_MESH_PATH : String = "res://meshes/dense_short_turf_lod%d.res"
 
 
@@ -117,13 +118,14 @@ func sample_field_height(terrain : VillageTerrainAndRoads, column : float, row :
 # Bake elevation, growth, leaf colour and height variation together. One texture
 # lookup then replaces per-vertex noise and multiple terrain samples in play.
 func bake_meadow_field(terrain : VillageTerrainAndRoads) -> Error:
-	var mask : Image = Image.new()
-	var mask_bytes : PackedByteArray = FileAccess.get_file_as_bytes("res://textures/map_generated/grass_mask.png")
-	if mask.load_png_from_buffer(mask_bytes) != OK:
-		return ERR_FILE_CORRUPT
-	var width : int = mask.get_width()
-	var depth : int = mask.get_height()
+	var plan = preload("res://scripts/village_planting_map.gd").new()
+	var result : Error = plan.build(terrain)
+	if result != OK:
+		return result
+	var width : int = plan.sample_count.x - 1
+	var depth : int = plan.sample_count.y - 1
 	var field : Image = Image.create_empty(width + 1, depth + 1, false, Image.FORMAT_RGBA8)
+	var tracks : Image = Image.create_empty(width + 1, depth + 1, false, Image.FORMAT_R8)
 	var noise : FastNoiseLite = FastNoiseLite.new()
 	noise.seed = 603
 	noise.frequency = 1.0
@@ -136,18 +138,29 @@ func bake_meadow_field(terrain : VillageTerrainAndRoads) -> Error:
 			var world_x : float = lerpf(terrain.world_x_min, terrain.world_x_max, float(column) / width)
 			var height : float = sample_field_height(terrain, grid_column, grid_row)
 
-			# Mask roads, buildings and water. Only the worn edges get shorter blades.
-			var coverage : float = mask.get_pixel(mini(column, width - 1), mini(row, depth - 1)).r
-			var growth : float = smoothstep(0.20, 0.92, coverage) * smoothstep(-0.40, -0.12, height)
+			# Break up the verge and wall edges, keeping fully clear areas clear.
+			var index : int = row * plan.sample_count.x + column
+			var coverage : float = plan.growth[index]
 			var broad : float = noise.get_noise_2d(world_x * 0.065, world_z * 0.065)
 			var patch : float = noise.get_noise_2d(world_x * 0.30, world_z * 0.30)
 			var fine : float = noise.get_noise_2d(world_x * 0.92, world_z * 0.92)
+			var edge : float = (fine * 2.2 + patch * 1.4) * coverage * (1.0 - coverage)
+			var growth : float = clampf(coverage + edge, 0.0, 1.0) * smoothstep(-0.36, -0.09, height)
 			var warmth : float = clampf(0.48 + broad * 0.60 + patch * 0.36 + fine * 0.14, 0.0, 1.0)
 			var length_mix : float = clampf(0.54 - broad * 0.16 + patch * 0.42 + fine * 0.38, 0.0, 1.0)
 
 			# Dry land spans -1 to 2.2 metres. Quantisation error stays under 7 mm.
 			var elevation : float = clampf((height + 1.0) / 3.2, 0.0, 1.0)
 			field.set_pixel(column, row, Color(elevation, growth, warmth, length_mix))
+			if plan.wheel_marks[index] > 0.0:
+				var wear : float = plan.wheel_marks[index] * clampf(0.65 + patch * 0.40 + fine * 0.37, 0.0, 1.0)
+				tracks.set_pixel(column, row, Color(wear, 0.0, 0.0))
+
+	# Store the winding tracks separately. Only the soil shader samples them.
+	var wear_texture : ImageTexture = ImageTexture.create_from_image(tracks)
+	result = ResourceSaver.save(wear_texture, ROAD_WEAR_PATH, ResourceSaver.FLAG_COMPRESS)
+	if result != OK:
+		return result
 	var texture : ImageTexture = ImageTexture.create_from_image(field)
 	return ResourceSaver.save(texture, FIELD_TEXTURE_PATH, ResourceSaver.FLAG_COMPRESS)
 

@@ -54,7 +54,7 @@ func _initialize():
 	# Save reusable editable .tres PBR/POM materials so they can be tweaked cleanly in Godot Inspector!
 	save_editable_materials(terrain_node, roads_root, water_root)
 
-	# 6. Scatter 3-Ring Dense Short Grass Field, High-Detail Village Forest, Shoreline Reeds & Stones, & Ground Markers
+	# 6. Attach the animated meadow, trees, shoreline reeds, stones and markers.
 	var grass_and_markers_builder : VillageGrassAndMarkers = VillageGrassAndMarkers.new()
 	var grass_field_root : Node3D = grass_and_markers_builder.build_village_grass_multimesh(scene_root, terrain_and_roads_builder)
 	var trees_builder = preload("res://scripts/village_trees_builder.gd").new()
@@ -115,6 +115,7 @@ func _initialize():
 	lighting_controller.set("sun_directional_light_path", NodePath("../DawsonOaksSunLight"))
 	lighting_controller.set("world_environment_path", NodePath("../DawsonOaksWorldEnvironment"))
 	lighting_controller.set("grading_overlay_rect_path", NodePath("../DawsonOaksGradingLayer/DawsonOaksColorGradeRect"))
+	lighting_controller.set("grass_field_path", NodePath("../RealisticVillageGrassField"))
 	scene_root.add_child(lighting_controller)
 
 	var inspector_camera : Camera3D = Camera3D.new()
@@ -243,13 +244,12 @@ func save_editable_materials(terrain_node : MeshInstance3D, roads_root : Node3D,
 			ResourceSaver.save(terrain_node.mesh, "res://meshes/village_terrain_mesh.res")
 			terrain_node.mesh = load("res://meshes/village_terrain_mesh.res")
 		save_trimesh_collision_as_binary(terrain_node, "res://meshes/village_terrain_collision.res")
-		if terrain_node.material_override != null:
-			ResourceSaver.save(terrain_node.material_override, "res://materials/village_terrain_material.tres")
-			terrain_node.material_override = load("res://materials/village_terrain_material.tres")
 
+	# Keep the authored ground references intact. The dirt road and terrain
+	# deliberately share a single instance of the same soil material.
 	var material_map : Dictionary = {
 		"MainCrisscrossBrickRoad_POM": "res://materials/main_crisscross_brick_road_pom.tres",
-		"CollectorDirtRoadsAndMarketPlaza_POM": "res://materials/collector_dirt_road_pom.tres",
+		"CollectorDirtRoadsAndMarketPlaza_POM": "res://materials/village_terrain_material.tres",
 		"ConcreteCivicCourtyards_POM": "res://materials/concrete_courtyard_pom.tres"
 	}
 	for node_name in material_map.keys():
@@ -262,7 +262,8 @@ func save_editable_materials(terrain_node : MeshInstance3D, roads_root : Node3D,
 			save_trimesh_collision_as_binary(mesh_child, "res://meshes/" + node_name.to_lower() + "_collision.res")
 			if mesh_child.material_override != null:
 				var target_path : String = material_map[node_name]
-				ResourceSaver.save(mesh_child.material_override, target_path)
+				if mesh_child.material_override.resource_path.is_empty():
+					ResourceSaver.save(mesh_child.material_override, target_path)
 				mesh_child.material_override = load(target_path)
 
 	var river_child : MeshInstance3D = water_root.get_node_or_null("VillageRiverWater")

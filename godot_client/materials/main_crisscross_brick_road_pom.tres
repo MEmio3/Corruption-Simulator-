@@ -1,26 +1,28 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://2c3qj3sma7m"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://2c3qj3sma7m"]
 
-[ext_resource type="Texture2D" uid="uid://dql80g83bau1n" path="res://textures/polyhaven/herringbone_brick_03/albedo.jpg" id="1_h1rb0"]
-[ext_resource type="Texture2D" uid="uid://dbagb2o6rwg2s" path="res://textures/polyhaven/herringbone_brick_03/ao.png" id="2_wjbxe"]
-[ext_resource type="Texture2D" uid="uid://6wyj4efn7j4e" path="res://textures/polyhaven/herringbone_brick_03/height_pom.png" id="3_m33x2"]
-[ext_resource type="Texture2D" uid="uid://cw0xg4bqeql0b" path="res://textures/polyhaven/herringbone_brick_03/normal.png" id="4_fwqww"]
-[ext_resource type="Texture2D" uid="uid://mb85l8n37kce" path="res://textures/polyhaven/herringbone_brick_03/roughness.png" id="5_eoh38"]
+[ext_resource type="Shader" path="res://shaders/village_brick_road.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://textures/map_generated/meadow_field.res" id="2_meadow_field"]
+[ext_resource type="Texture2D" path="res://textures/map_generated/road_wear.res" id="3_road_wear"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/dirt_floor/albedo.jpg" id="4_earth_albedo_texture"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/dirt_floor/normal.png" id="5_earth_normal_texture"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/dirt_floor/roughness.png" id="6_earth_roughness_texture"]
+[ext_resource type="Texture2D" path="res://textures/ambientcg/Ground048/albedo.jpg" id="7_under_dirt_albedo_texture"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/albedo.jpg" id="8_brick_albedo"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/normal.png" id="9_brick_normal"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/height_pom.png" id="10_brick_depth"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/roughness.png" id="11_brick_roughness"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/ao.png" id="12_brick_occlusion"]
 
 [resource]
-albedo_color = Color(1.04, 0.92, 0.84, 1)
-albedo_texture = ExtResource("1_h1rb0")
-roughness = 0.9
-roughness_texture = ExtResource("5_eoh38")
-normal_enabled = true
-normal_scale = 0.95
-normal_texture = ExtResource("4_fwqww")
-ao_enabled = true
-ao_light_affect = 0.45
-ao_texture = ExtResource("2_wjbxe")
-heightmap_enabled = true
-heightmap_scale = 1.25
-heightmap_deep_parallax = true
-heightmap_min_layers = 4
-heightmap_max_layers = 8
-heightmap_texture = ExtResource("3_m33x2")
-texture_filter = 5
+shader = ExtResource("1_shader")
+shader_parameter/meadow_field = ExtResource("2_meadow_field")
+shader_parameter/road_wear = ExtResource("3_road_wear")
+shader_parameter/earth_albedo_texture = ExtResource("4_earth_albedo_texture")
+shader_parameter/earth_normal_texture = ExtResource("5_earth_normal_texture")
+shader_parameter/earth_roughness_texture = ExtResource("6_earth_roughness_texture")
+shader_parameter/under_dirt_albedo_texture = ExtResource("7_under_dirt_albedo_texture")
+shader_parameter/brick_albedo = ExtResource("8_brick_albedo")
+shader_parameter/brick_normal = ExtResource("9_brick_normal")
+shader_parameter/brick_depth = ExtResource("10_brick_depth")
+shader_parameter/brick_roughness = ExtResource("11_brick_roughness")
+shader_parameter/brick_occlusion = ExtResource("12_brick_occlusion")

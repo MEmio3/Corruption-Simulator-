@@ -1,6 +1,6 @@
 # File: godot_client/scripts/village_terrain_and_roads.gd
-# Purpose: Builds the sculpted 380m x 230m Village_Map_corruption terrain mesh, crisscross red brick
-#          arterial road (with Godot 4 Deep POM), weathered concrete plazas, dirt collector
+# Purpose: Builds the sculpted 380m x 230m Village_Map_corruption terrain mesh, brick
+#          arterial road, weathered concrete plazas, dirt collector
 #          roads, seamless market/compound courtyards, and wide animated Village River + 5 ponds.
 
 extends RefCounted
@@ -158,7 +158,7 @@ func sample_catmull_rom_spline(control_points : Array, samples_per_segment : int
 	return sampled_points
 
 
-# Build the main sculpted 380m x 230m terrain MeshInstance3D with 4-biome PBR shader + collision
+# Build the sculpted terrain with continuous ground shading and matching collision.
 func build_sculpted_terrain_node(parent_node : Node3D) -> MeshInstance3D:
 	var surface_tool : SurfaceTool = SurfaceTool.new()
 	surface_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -195,41 +195,9 @@ func build_sculpted_terrain_node(parent_node : Node3D) -> MeshInstance3D:
 	surface_tool.generate_tangents()
 	var terrain_array_mesh : ArrayMesh = surface_tool.commit()
 
-	var terrain_shader : Shader = load("res://shaders/village_terrain.gdshader")
-	var terrain_material : ShaderMaterial = ShaderMaterial.new()
-	terrain_material.shader = terrain_shader
-	terrain_material.set_shader_parameter("biome_splatmap_texture", load_texture_resource("res://textures/map_generated/terrain_splatmap.png"))
-
-	terrain_material.set_shader_parameter("grass_albedo_texture", load_texture_resource("res://textures/ambientcg/Grass001/albedo.jpg"))
-	terrain_material.set_shader_parameter("grass_normal_texture", load_texture_resource("res://textures/ambientcg/Grass001/normal.jpg"))
-	terrain_material.set_shader_parameter("grass_roughness_texture", load_texture_resource("res://textures/ambientcg/Grass001/roughness.jpg"))
-	terrain_material.set_shader_parameter("grass_height_texture", load_texture_resource("res://textures/ambientcg/Grass001/height.jpg"))
-
-	terrain_material.set_shader_parameter("meadow_detail_albedo_texture", load_texture_resource("res://textures/ambientcg/Grass004/albedo.jpg"))
-	terrain_material.set_shader_parameter("meadow_detail_normal_texture", load_texture_resource("res://textures/ambientcg/Grass004/normal.jpg"))
-	terrain_material.set_shader_parameter("meadow_detail_roughness_texture", load_texture_resource("res://textures/ambientcg/Grass004/roughness.jpg"))
-	terrain_material.set_shader_parameter("meadow_detail_height_texture", load_texture_resource("res://textures/ambientcg/Grass004/height.jpg"))
-
-	terrain_material.set_shader_parameter("under_dirt_albedo_texture", load_texture_resource("res://textures/ambientcg/Ground048/albedo.jpg"))
-	terrain_material.set_shader_parameter("under_dirt_normal_texture", load_texture_resource("res://textures/ambientcg/Ground048/normal.jpg"))
-	terrain_material.set_shader_parameter("under_dirt_roughness_texture", load_texture_resource("res://textures/ambientcg/Ground048/roughness.jpg"))
-	terrain_material.set_shader_parameter("under_dirt_height_texture", load_texture_resource("res://textures/ambientcg/Ground048/height.jpg"))
-
-	terrain_material.set_shader_parameter("sand_albedo_texture", load_texture_resource("res://textures/polyhaven/ganges_river_pebbles/albedo.jpg"))
-	terrain_material.set_shader_parameter("sand_normal_texture", load_texture_resource("res://textures/polyhaven/ganges_river_pebbles/normal.png"))
-	terrain_material.set_shader_parameter("sand_roughness_texture", load_texture_resource("res://textures/polyhaven/ganges_river_pebbles/roughness.png"))
-	terrain_material.set_shader_parameter("sand_height_texture", load_texture_resource("res://textures/polyhaven/ganges_river_pebbles/height_pom.png"))
+	# Share the authored material with the dirt ribbons and plaza triangles.
+	var terrain_material : ShaderMaterial = load("res://materials/village_terrain_material.tres")
 	terrain_material.set_shader_parameter("river_water_level_y", river_water_level_y)
-
-	terrain_material.set_shader_parameter("mud_albedo_texture", load_texture_resource("res://textures/polyhaven/brown_mud_02/albedo.jpg"))
-	terrain_material.set_shader_parameter("mud_normal_texture", load_texture_resource("res://textures/polyhaven/brown_mud_02/normal.png"))
-	terrain_material.set_shader_parameter("mud_roughness_texture", load_texture_resource("res://textures/polyhaven/brown_mud_02/roughness.png"))
-	terrain_material.set_shader_parameter("mud_height_texture", load_texture_resource("res://textures/polyhaven/brown_mud_02/height_pom.png"))
-
-	terrain_material.set_shader_parameter("earth_albedo_texture", load_texture_resource("res://textures/polyhaven/dirt_floor/albedo.jpg"))
-	terrain_material.set_shader_parameter("earth_normal_texture", load_texture_resource("res://textures/polyhaven/dirt_floor/normal.png"))
-	terrain_material.set_shader_parameter("earth_roughness_texture", load_texture_resource("res://textures/polyhaven/dirt_floor/roughness.png"))
-	terrain_material.set_shader_parameter("earth_height_texture", load_texture_resource("res://textures/polyhaven/dirt_floor/height_pom.png"))
 
 	var terrain_mesh_instance : MeshInstance3D = MeshInstance3D.new()
 	terrain_mesh_instance.name = "VillageTerrainMesh"
@@ -697,16 +665,10 @@ func build_roads_and_courtyards(parent_node : Node3D, map_blueprint : Dictionary
 
 	brick_road_surface.generate_normals()
 	brick_road_surface.generate_tangents()
-	var brick_material : StandardMaterial3D = create_pbr_pom_material(
-		"herringbone_brick_03",
-		Color(1.06, 0.92, 0.84, 1.0),
-		1.40,
-		0.90,
-		true,
-		3.2,
-		16,
-		32
-	)
+	# The brick shader uses lateral UVs for the dusty edge and world coordinates for soil.
+	var brick_material : ShaderMaterial = load("res://materials/main_crisscross_brick_road_pom.tres")
+	brick_material.set_shader_parameter("half_width", main_brick_half_width)
+
 	var brick_road_node : MeshInstance3D = MeshInstance3D.new()
 	brick_road_node.name = "MainCrisscrossBrickRoad_POM"
 	brick_road_node.mesh = brick_road_surface.commit()
@@ -716,16 +678,9 @@ func build_roads_and_courtyards(parent_node : Node3D, map_blueprint : Dictionary
 
 	dirt_road_surface.generate_normals()
 	dirt_road_surface.generate_tangents()
-	var dirt_material : StandardMaterial3D = create_pbr_pom_material(
-		"dirt_floor",
-		Color(0.96, 0.88, 0.72, 1.0),
-		1.25,
-		0.95,
-		true,
-		1.8,
-		8,
-		16
-	)
+	# Identical texel scale, tint and lighting on both sides of every intersection.
+	var dirt_material : ShaderMaterial = load("res://materials/village_terrain_material.tres")
+
 	var dirt_road_node : MeshInstance3D = MeshInstance3D.new()
 	dirt_road_node.name = "CollectorDirtRoadsAndMarketPlaza_POM"
 	dirt_road_node.mesh = dirt_road_surface.commit()
