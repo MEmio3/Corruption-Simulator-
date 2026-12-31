@@ -6,6 +6,7 @@ extends SceneTree
 const RoadProfile = preload("res://scripts/village_road_profile.gd")
 const PaverBatches = preload("res://scripts/village_paver_batches.gd")
 const Roadworks = preload("res://scripts/village_roadworks.gd")
+const RoadsideFences = preload("res://scripts/village_roadside_fences.gd")
 const SCENE_PATH : String = "res://scenes/village_concrete_road.scn"
 const SHOULDER_STEPS : int = 5
 const COURSES_PER_BATCH : int = 52
@@ -66,6 +67,10 @@ func build_road(route : Dictionary) -> Error:
 		var equipment : Roadworks = Roadworks.new()
 		for site in profile.works:
 			equipment.add_site(road, profile, paving, site)
+		var fences : RoadsideFences = RoadsideFences.new()
+		var fence_status : Error = fences.build_bank(road, profile, bank == 0)
+		if fence_status != OK:
+			return fence_status
 	add_roadbed()
 	var packed : PackedScene = PackedScene.new()
 	var result : Error = packed.pack(road)

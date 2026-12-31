@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/village_roadside_tin.gdshader" id="1_tin"]
+[ext_resource type="Texture2D" path="res://textures/buildings/bamboo_harvest_shed/b10_roof_tin_albedo.png" id="2_roof"]
+[ext_resource type="Texture2D" path="res://textures/buildings/vip_fish_pond_pavilion/b03_rusty_roof_tin_albedo.png" id="3_rust"]
+[ext_resource type="Texture2D" path="res://textures/buildings/bamboo_harvest_shed/b10_bamboo_golden_albedo.png" id="4_bamboo"]
+[ext_resource type="Texture2D" path="res://textures/buildings/bamboo_harvest_shed/b10_jute_rope_albedo.png" id="5_jute"]
+
+[resource]
+shader = ExtResource("1_tin")
+shader_parameter/roof = ExtResource("2_roof")
+shader_parameter/oxidized = ExtResource("3_rust")
+shader_parameter/bamboo = ExtResource("4_bamboo")
+shader_parameter/jute = ExtResource("5_jute")
