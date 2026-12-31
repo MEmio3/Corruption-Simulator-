@@ -214,6 +214,9 @@ const HAAT_CANOPY_SPICES_MODEL_PATH : String = "res://models/buildings/haat_cent
 const HAAT_CANOPY_POTTERY_MODEL_PATH : String = "res://models/buildings/haat_central_canopies/haat_canopy_pottery_grain.glb"
 const HAAT_CANOPY_TEXTURE_FOLDER : String = "res://textures/buildings/haat_central_canopies/"
 
+const VILLAGE_TEA_STALL_MODEL_PATH : String = "res://models/buildings/village_tea_stall/village_tea_stall.glb"
+const VILLAGE_TEA_STALL_TEXTURE_FOLDER : String = "res://textures/buildings/village_tea_stall/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -254,6 +257,7 @@ const WEIGHING_STATION_PAD_ID : String = "B14B"
 const FISH_AND_VEG_SHOP_PAD_ID : String = "B15B"
 const BAZAAR_OFFICE_PAD_ID : String = "B16"
 const HAAT_CENTRAL_CANOPY_PAD_IDS : Array = ["B15T1", "B15T2", "B15T3", "B15T4", "B15T5"]
+const VILLAGE_TEA_STALL_PAD_ID : String = "B17"
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -291,6 +295,7 @@ var weighing_station_material_library : Dictionary = {}
 var fish_and_veg_shop_material_library : Dictionary = {}
 var bazaar_office_material_library : Dictionary = {}
 var haat_central_canopy_material_library : Dictionary = {}
+var village_tea_stall_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -320,6 +325,7 @@ var cached_bazaar_office_scene : PackedScene = null
 var cached_haat_canopy_produce_scene : PackedScene = null
 var cached_haat_canopy_spices_scene : PackedScene = null
 var cached_haat_canopy_pottery_scene : PackedScene = null
+var cached_village_tea_stall_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -359,6 +365,7 @@ func rebuild_all_buildings():
 	build_fish_and_veg_shop_material_library()
 	build_bazaar_office_material_library()
 	build_haat_central_canopy_material_library()
+	build_village_tea_stall_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -698,6 +705,14 @@ func load_haat_canopy_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+func load_village_tea_stall_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = VILLAGE_TEA_STALL_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing village tea stall texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -758,6 +773,8 @@ func load_building_model_scenes():
 		cached_haat_canopy_spices_scene = load(HAAT_CANOPY_SPICES_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(HAAT_CANOPY_POTTERY_MODEL_PATH):
 		cached_haat_canopy_pottery_scene = load(HAAT_CANOPY_POTTERY_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(VILLAGE_TEA_STALL_MODEL_PATH):
+		cached_village_tea_stall_scene = load(VILLAGE_TEA_STALL_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -1191,6 +1208,8 @@ func populate_all_completed_buildings():
 			spawn_bazaar_office(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id in HAAT_CENTRAL_CANOPY_PAD_IDS:
 			spawn_haat_central_canopy(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == VILLAGE_TEA_STALL_PAD_ID:
+			spawn_village_tea_stall(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -7368,3 +7387,219 @@ func attach_haat_canopy_gameplay_collisions(cn_root : Node3D):
 	add_box_collider(collision_body, "Canopy_RearTable",     Vector3(1.84, 0.92, 0.92), Vector3( 1.48, 0.46, -1.06))
 	add_box_collider(collision_body, "Canopy_RearScreen",    Vector3(5.60, 1.12, 0.16), Vector3( 0.00, 0.56, -1.85))
 	add_box_collider(collision_body, "Canopy_TarpRoof",      Vector3(6.48, 1.05, 5.10), Vector3( 0.00, 2.95,  0.02))
+
+
+# ==============================================================================
+# BUILDING #27: B17 VILLAGE TEA STALL ("মামা-ভাগিনা চা স্টল" — Gossip Hub!)
+# Final building of the Village Haat: red-brick plinth & step, Sal Kathamo,
+# stepped paper-thin 76.2mm sinusoidal curved Dheu Tin gable + veranda awning,
+# roof-mounted bottle-green Bengali tea-stall sign, soot-blackened mud Chula
+# stove with glowing embers, tall tea kettle & milk pan, glass bakery snack case
+# & Boyam jars, steaming milk-tea cup trays, stocked 4-tier rear shelves, open
+# gossip veranda benches/tables/chairs & festive post-to-post bunting!
+# ==============================================================================
+func build_village_tea_stall_material_library():
+	village_tea_stall_material_library.clear()
+
+	var load_b17 : Callable = Callable(self, "load_village_tea_stall_texture")
+
+	# 1. Zero-VRAM Reused Curved Dheu Tin, Rust Patch, Red Brick, Concrete, Iron & Satin Stainless!
+	village_tea_stall_material_library["Mat_Homestead_Tin_Curved_Geo"] = bazaar_office_material_library["Mat_Homestead_Tin_Curved_Geo"]
+	village_tea_stall_material_library["Mat_B17_Tin_RustPatch"] = bazaar_office_material_library["Mat_B16_Tin_RustPatch"]
+	village_tea_stall_material_library["Mat_Homestead_Tin_Flashing"] = homestead_material_library["Mat_Homestead_Tin_Flashing"]
+	village_tea_stall_material_library["Mat_B17_Brick_Plinth"] = homestead_material_library["Mat_Homestead_Red_Brick"]
+	village_tea_stall_material_library["Mat_B17_Concrete_Deck"] = homestead_material_library["Mat_Homestead_Weathered_Concrete"]
+	village_tea_stall_material_library["Mat_B17_Dark_Iron"] = wholesaler_main_stall_material_library["Mat_B11_Dark_Iron"]
+	village_tea_stall_material_library["Mat_B17_Stove_Stainless"] = scrap_yard_material_library["Mat_Cashbox_Satin_Chrome"]
+
+	# 2. Compact Hero Texture Sets (BC7 VRAM-compressed): Roof Sign, Spun Kettle Alum, Bakery Atlas & Bengali Tin Labels!
+	village_tea_stall_material_library["Mat_B17_Sign_TeaStallFascia"] = make_b01_pbr_material(
+		load_b17, "b17_sign_teastall_fascia", 0.0, 0.88, false, 0.0, false, false
+	)
+	var kettle_alum : StandardMaterial3D = StandardMaterial3D.new()
+	kettle_alum.albedo_texture = load_b17.call("b17_kettle_aluminum_albedo.png")
+	kettle_alum.metallic = 1.0
+	kettle_alum.metallic_texture = load_b17.call("b17_kettle_aluminum_metallic.png")
+	kettle_alum.roughness = 1.0
+	kettle_alum.roughness_texture = load_b17.call("b17_kettle_aluminum_roughness.png")
+	kettle_alum.normal_enabled = true
+	kettle_alum.normal_texture = load_b17.call("b17_kettle_aluminum_normal.png")
+	kettle_alum.normal_scale = 1.00
+	kettle_alum.metallic_specular = 0.62
+	village_tea_stall_material_library["Mat_B17_Hammered_Alum"] = kettle_alum
+
+	var bakery_mat : StandardMaterial3D = make_b01_pbr_material(
+		load_b17, "b17_bakery_snacks", 0.0, 1.15, false, 0.0, false, false
+	)
+	bakery_mat.metallic_specular = 0.30
+	village_tea_stall_material_library["Mat_B17_Bakery_Snacks"] = bakery_mat
+
+	var tin_labels_mat : StandardMaterial3D = make_b01_pbr_material(
+		load_b17, "b17_tea_tins_labels", 0.0, 0.85, false, 0.0, false, false
+	)
+	tin_labels_mat.metallic_specular = 0.42
+	village_tea_stall_material_library["Mat_B17_Tin_Labels"] = tin_labels_mat
+
+	# 3. Clean Zero-VRAM Solid PBR Materials for Gas Stove Hardware, Porcelain Tea Service, Glass & Toffees!
+	village_tea_stall_material_library["Mat_B17_CastIron_Grate"] = make_solid_standard_material(Color(0.085, 0.085, 0.090, 1.0), 0.72, 0.68)
+	village_tea_stall_material_library["Mat_B17_Brass_Burner"] = make_solid_standard_material(Color(0.72, 0.54, 0.22, 1.0), 0.88, 0.34)
+	village_tea_stall_material_library["Mat_B17_Bakelite_Grip"] = make_solid_standard_material(Color(0.06, 0.055, 0.055, 1.0), 0.05, 0.34)
+	village_tea_stall_material_library["Mat_B17_Brushed_Steel"] = make_solid_standard_material(Color(0.72, 0.74, 0.76, 1.0), 0.90, 0.28)
+
+	var cup_mat : StandardMaterial3D = make_solid_standard_material(Color(0.94, 0.93, 0.89, 1.0), 0.0, 0.14)
+	cup_mat.metallic_specular = 0.65
+	village_tea_stall_material_library["Mat_B17_Ceramic_Cup"] = cup_mat
+
+	var milktea_mat : StandardMaterial3D = make_solid_standard_material(Color(0.64, 0.36, 0.14, 1.0), 0.0, 0.10)
+	milktea_mat.metallic_specular = 0.68
+	village_tea_stall_material_library["Mat_B17_MilkTea_Liquid"] = milktea_mat
+
+	var milk_mat : StandardMaterial3D = make_solid_standard_material(Color(0.95, 0.91, 0.80, 1.0), 0.0, 0.18)
+	milk_mat.metallic_specular = 0.52
+	village_tea_stall_material_library["Mat_B17_Boiling_Milk"] = milk_mat
+
+	var display_glass : StandardMaterial3D = StandardMaterial3D.new()
+	display_glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	display_glass.cull_mode = BaseMaterial3D.CULL_DISABLED
+	display_glass.albedo_color = Color(0.82, 0.93, 0.96, 0.16)
+	display_glass.roughness = 0.05
+	display_glass.metallic_specular = 0.88
+	village_tea_stall_material_library["Mat_B17_Display_Glass"] = display_glass
+
+	village_tea_stall_material_library["Mat_B17_JarLid_Red"] = make_solid_standard_material(Color(0.72, 0.13, 0.11, 1.0), 0.0, 0.40)
+	village_tea_stall_material_library["Mat_B17_JarLid_Blue"] = make_solid_standard_material(Color(0.13, 0.34, 0.66, 1.0), 0.0, 0.40)
+	village_tea_stall_material_library["Mat_B17_JarLid_Yellow"] = make_solid_standard_material(Color(0.84, 0.62, 0.10, 1.0), 0.0, 0.40)
+	village_tea_stall_material_library["Mat_B17_Toffee_Red"] = make_solid_standard_material(Color(0.78, 0.14, 0.16, 1.0), 0.35, 0.22)
+	village_tea_stall_material_library["Mat_B17_Toffee_Green"] = make_solid_standard_material(Color(0.14, 0.56, 0.26, 1.0), 0.35, 0.22)
+	village_tea_stall_material_library["Mat_B17_Toffee_Gold"] = make_solid_standard_material(Color(0.88, 0.62, 0.10, 1.0), 0.45, 0.20)
+
+	var gas_flame : StandardMaterial3D = StandardMaterial3D.new()
+	gas_flame.albedo_color = Color(0.24, 0.70, 1.00, 1.0)
+	gas_flame.roughness = 0.20
+	gas_flame.emission_enabled = true
+	gas_flame.emission = Color(0.14, 0.58, 1.00, 1.0)
+	gas_flame.emission_energy_multiplier = 4.2
+	village_tea_stall_material_library["Mat_B17_GasFlame_Blue"] = gas_flame
+
+	var warm_bulb : StandardMaterial3D = StandardMaterial3D.new()
+	warm_bulb.albedo_color = Color(1.0, 0.90, 0.64, 1.0)
+	warm_bulb.roughness = 0.16
+	warm_bulb.emission_enabled = true
+	warm_bulb.emission = Color(1.0, 0.80, 0.42, 1.0)
+	warm_bulb.emission_energy_multiplier = 4.5
+	village_tea_stall_material_library["Mat_B17_Warm_Bulb"] = warm_bulb
+
+
+func spawn_village_tea_stall(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_village_tea_stall_scene == null:
+		push_warning("Village Tea Stall GLB not loaded: " + VILLAGE_TEA_STALL_MODEL_PATH)
+		return
+
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var ts_root : Node3D = Node3D.new()
+	ts_root.name = "VillageTeaStall_" + building_id
+	ts_root.position = Vector3(world_x, center_terrain_y + 0.015, world_z)
+	ts_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(ts_root)
+
+	var ts_model : Node = cached_village_tea_stall_scene.instantiate()
+	ts_root.add_child(ts_model)
+	apply_village_tea_stall_materials_recursively(ts_model)
+
+	# Warm low-end gossip veranda bulbs + counter showcase overhead bulb (shadow-free!)
+	for lamp_spec in [
+		["B17_VerandaLeftBulb",  Vector3(-2.15, 2.08,  1.78), Color(1.0, 0.82, 0.46, 1.0), 1.20, 6.2],
+		["B17_VerandaRightBulb", Vector3( 2.15, 2.08,  1.78), Color(1.0, 0.82, 0.46, 1.0), 1.20, 6.2],
+		["B17_CounterLampBulb",  Vector3(-1.05, 2.26,  0.32), Color(1.0, 0.84, 0.50, 1.0), 1.30, 5.4],
+	]:
+		var lamp : OmniLight3D = OmniLight3D.new()
+		lamp.name = lamp_spec[0]
+		lamp.position = lamp_spec[1]
+		lamp.light_color = lamp_spec[2]
+		lamp.light_energy = lamp_spec[3]
+		lamp.omni_range = lamp_spec[4]
+		lamp.omni_attenuation = 1.65
+		lamp.shadow_enabled = false
+		ts_root.add_child(lamp)
+
+	if Engine.is_editor_hint() == false:
+		attach_village_tea_stall_gameplay_collisions(ts_root)
+
+
+func apply_village_tea_stall_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			for surface_index in range(mesh_resource.get_surface_count()):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_mat : Material = find_matching_village_tea_stall_material(slot_material_name)
+				if matched_mat != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_mat)
+				else:
+					push_warning("B17 VillageTeaStall missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_village_tea_stall_materials_recursively(child_node)
+
+
+func find_matching_village_tea_stall_material(slot_material_name : String) -> Material:
+	var base_name : String = slot_material_name.split(".")[0]
+	for key in [slot_material_name, base_name]:
+		if village_tea_stall_material_library.has(key):
+			return village_tea_stall_material_library[key]
+		if haat_central_canopy_material_library.has(key):
+			return haat_central_canopy_material_library[key]
+		if bazaar_office_material_library.has(key):
+			return bazaar_office_material_library[key]
+		if fish_and_veg_shop_material_library.has(key):
+			return fish_and_veg_shop_material_library[key]
+		if wholesaler_main_stall_material_library.has(key):
+			return wholesaler_main_stall_material_library[key]
+		if scrap_yard_material_library.has(key):
+			return scrap_yard_material_library[key]
+		if mixer_yard_material_library.has(key):
+			return mixer_yard_material_library[key]
+		if homestead_material_library.has(key):
+			return homestead_material_library[key]
+	return null
+
+
+# Simple, viva-friendly walkable collisions: raised concrete plinth (Y=0.24m), centered front brick step,
+# serving counter (leaving wide right-side walk-in staff doorway open!), veranda gossip groups & walls!
+func attach_village_tea_stall_gameplay_collisions(ts_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "VillageTeaStall_StaticCollision"
+	ts_root.add_child(collision_body)
+
+	# 1. Walkable Concrete Deck (top Y = +0.24m) & Wide Centered Front Brick Entry Step (Y = +0.12m)
+	add_box_collider(collision_body, "B17_Plinth_Slab",      Vector3(8.20, 0.24, 5.80), Vector3( 0.00, 0.12,  0.00))
+	add_box_collider(collision_body, "B17_Front_BrickStep",  Vector3(3.60, 0.12, 0.48), Vector3( 0.00, 0.06,  3.14))
+
+	# 2. Front Serving Counter (leaves right staff doorway X=+1.98..+3.72 completely walk-in!)
+	add_box_collider(collision_body, "B17_Serving_Counter",  Vector3(5.56, 0.88, 0.82), Vector3(-0.94, 0.68,  0.43))
+
+	# 3. Veranda Gossip Tables & Benches (keeps wide 2.84m central walk-up aisle completely clear!)
+	add_box_collider(collision_body, "B17_Gossip_LeftGroup", Vector3(1.68, 0.78, 1.54), Vector3(-2.25, 0.63,  1.82))
+	add_box_collider(collision_body, "B17_Gossip_RightGroup",Vector3(1.68, 0.78, 1.54), Vector3( 2.25, 0.63,  1.82))
+
+	# 4. Rear 4-Tier Supply Shelf Rack & Left/Right/Rear Shop Perimeter Walls
+	add_box_collider(collision_body, "B17_Rear_ShelfRack",   Vector3(5.36, 2.00, 0.48), Vector3(-0.82, 1.24, -2.34))
+	add_box_collider(collision_body, "B17_Left_Wall",        Vector3(0.24, 2.60, 3.30), Vector3(-3.88, 1.54, -1.05))
+	add_box_collider(collision_body, "B17_Right_Wall",       Vector3(0.24, 2.60, 3.30), Vector3( 3.88, 1.54, -1.05))
+	add_box_collider(collision_body, "B17_Rear_Wall",        Vector3(7.90, 2.60, 0.24), Vector3( 0.00, 1.54, -2.68))
+
+	# 5. Stepped Main Gable & Front Veranda Roof Cap
+	add_box_collider(collision_body, "B17_Roof_CanopyCap",   Vector3(8.60, 1.45, 6.72), Vector3( 0.00, 3.32,  0.14))
