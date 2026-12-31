@@ -217,6 +217,9 @@ const HAAT_CANOPY_TEXTURE_FOLDER : String = "res://textures/buildings/haat_centr
 const VILLAGE_TEA_STALL_MODEL_PATH : String = "res://models/buildings/village_tea_stall/village_tea_stall.glb"
 const VILLAGE_TEA_STALL_TEXTURE_FOLDER : String = "res://textures/buildings/village_tea_stall/"
 
+const NORTH_BANK_BOATMAN_HUT_MODEL_PATH : String = "res://models/buildings/north_bank_boatman_hut/north_bank_boatman_hut.glb"
+const NORTH_BANK_BOATMAN_HUT_TEXTURE_FOLDER : String = "res://textures/buildings/north_bank_boatman_hut/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -258,6 +261,7 @@ const FISH_AND_VEG_SHOP_PAD_ID : String = "B15B"
 const BAZAAR_OFFICE_PAD_ID : String = "B16"
 const HAAT_CENTRAL_CANOPY_PAD_IDS : Array = ["B15T1", "B15T2", "B15T3", "B15T4", "B15T5"]
 const VILLAGE_TEA_STALL_PAD_ID : String = "B17"
+const NORTH_BANK_BOATMAN_HUT_PAD_ID : String = "B27"
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -296,6 +300,7 @@ var fish_and_veg_shop_material_library : Dictionary = {}
 var bazaar_office_material_library : Dictionary = {}
 var haat_central_canopy_material_library : Dictionary = {}
 var village_tea_stall_material_library : Dictionary = {}
+var north_bank_boatman_hut_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -326,6 +331,7 @@ var cached_haat_canopy_produce_scene : PackedScene = null
 var cached_haat_canopy_spices_scene : PackedScene = null
 var cached_haat_canopy_pottery_scene : PackedScene = null
 var cached_village_tea_stall_scene : PackedScene = null
+var cached_north_bank_boatman_hut_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -366,6 +372,7 @@ func rebuild_all_buildings():
 	build_bazaar_office_material_library()
 	build_haat_central_canopy_material_library()
 	build_village_tea_stall_material_library()
+	build_north_bank_boatman_hut_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -713,6 +720,14 @@ func load_village_tea_stall_texture(texture_filename : String) -> Texture2D:
 	return load(full_texture_path) as Texture2D
 
 
+func load_north_bank_boatman_hut_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = NORTH_BANK_BOATMAN_HUT_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing north bank boatman hut texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -775,6 +790,8 @@ func load_building_model_scenes():
 		cached_haat_canopy_pottery_scene = load(HAAT_CANOPY_POTTERY_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(VILLAGE_TEA_STALL_MODEL_PATH):
 		cached_village_tea_stall_scene = load(VILLAGE_TEA_STALL_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(NORTH_BANK_BOATMAN_HUT_MODEL_PATH):
+		cached_north_bank_boatman_hut_scene = load(NORTH_BANK_BOATMAN_HUT_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -1210,6 +1227,8 @@ func populate_all_completed_buildings():
 			spawn_haat_central_canopy(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == VILLAGE_TEA_STALL_PAD_ID:
 			spawn_village_tea_stall(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == NORTH_BANK_BOATMAN_HUT_PAD_ID:
+			spawn_north_bank_boatman_hut(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -7603,3 +7622,181 @@ func attach_village_tea_stall_gameplay_collisions(ts_root : Node3D):
 
 	# 5. Stepped Main Gable & Front Veranda Roof Cap
 	add_box_collider(collision_body, "B17_Roof_CanopyCap",   Vector3(8.60, 1.45, 6.72), Vector3( 0.00, 3.32,  0.14))
+
+
+# ==============================================================================
+# BUILDING #28 (FINAL BUILDING — 42 / 42!): B27 NORTH BANK BOATMAN'S HUT
+# ("উত্তর পাড় মাঝির ঘর") — Riverbank flood-safe brick plinth, Sal Kathamo,
+# woven bamboo (চাঁচ) walls, bamboo veranda guardrails, outward-propped shutters,
+# curved 76.2mm Dheu Tin gable & awning roof, roof-mounted ferry sign, hand-carved
+# wooden Boitha oars & bamboo Logi pole, Sal mooring post & coiled jute rope,
+# Chouki cot with flat Nakshi Kantha quilt, bamboo fish traps & cast-net rack!
+# ==============================================================================
+func build_north_bank_boatman_hut_material_library():
+	north_bank_boatman_hut_material_library.clear()
+
+	var load_b27 : Callable = Callable(self, "load_north_bank_boatman_hut_texture")
+	var load_b11 : Callable = Callable(self, "load_wholesaler_main_stall_texture")
+
+	# 1. Zero-VRAM Reused Curved Dheu Tin, Rust Patch, Red Brick, Concrete, Iron & Woven Bamboo!
+	north_bank_boatman_hut_material_library["Mat_Homestead_Tin_Curved_Geo"] = bazaar_office_material_library["Mat_Homestead_Tin_Curved_Geo"]
+	north_bank_boatman_hut_material_library["Mat_B27_Tin_RustPatch"] = bazaar_office_material_library["Mat_B16_Tin_RustPatch"]
+	north_bank_boatman_hut_material_library["Mat_Homestead_Tin_Flashing"] = homestead_material_library["Mat_Homestead_Tin_Flashing"]
+	north_bank_boatman_hut_material_library["Mat_B27_Brick_Plinth"] = homestead_material_library["Mat_Homestead_Red_Brick"]
+	north_bank_boatman_hut_material_library["Mat_B27_Riverbank_Deck"] = homestead_material_library["Mat_Homestead_Weathered_Concrete"]
+	north_bank_boatman_hut_material_library["Mat_B27_Dark_Iron"] = wholesaler_main_stall_material_library["Mat_B11_Dark_Iron"]
+
+	var woven_chach : StandardMaterial3D = StandardMaterial3D.new()
+	woven_chach.albedo_texture = load_b11.call("b11_woven_basket_albedo.png")
+	woven_chach.albedo_color = Color(0.74, 0.64, 0.49, 1.0)
+	woven_chach.normal_enabled = true
+	woven_chach.normal_texture = load_b11.call("b11_woven_basket_normal.png")
+	woven_chach.normal_scale = 1.42
+	woven_chach.roughness = 1.0
+	woven_chach.roughness_texture = load_b11.call("b11_woven_basket_roughness.png")
+	woven_chach.metallic_specular = 0.16
+	woven_chach.uv1_scale = Vector3(1.65, 1.65, 1.0)
+	north_bank_boatman_hut_material_library["Mat_B27_WovenBamboo_Chach"] = woven_chach
+
+	# 2. ONLY 2 Compact New BC7 Texture Sets (<0.5 MB VRAM!): Riverbank Sign + Oar/Kantha Atlas
+	north_bank_boatman_hut_material_library["Mat_B27_Sign_BoatmanFascia"] = make_b01_pbr_material(
+		load_b27, "b27_sign_boatman_fascia", 0.0, 0.88, false, 0.0, false, false
+	)
+	var gear_atlas : StandardMaterial3D = make_b01_pbr_material(
+		load_b27, "b27_boatman_gear_atlas", 0.0, 1.15, false, 0.0, false, false
+	)
+	gear_atlas.metallic_specular = 0.22
+	north_bank_boatman_hut_material_library["Mat_B27_BoatmanGear_Atlas"] = gear_atlas
+
+	# 3. Clean Zero-VRAM Solids for Cotton Bolster & Warm Tungsten Bulbs
+	north_bank_boatman_hut_material_library["Mat_B27_Bolster_Cotton"] = make_solid_standard_material(Color(0.82, 0.76, 0.64, 1.0), 0.0, 0.90)
+	var warm_bulb : StandardMaterial3D = StandardMaterial3D.new()
+	warm_bulb.albedo_color = Color(1.0, 0.90, 0.64, 1.0)
+	warm_bulb.roughness = 0.16
+	warm_bulb.emission_enabled = true
+	warm_bulb.emission = Color(1.0, 0.80, 0.42, 1.0)
+	warm_bulb.emission_energy_multiplier = 4.5
+	north_bank_boatman_hut_material_library["Mat_B27_Warm_Bulb"] = warm_bulb
+
+
+func spawn_north_bank_boatman_hut(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_north_bank_boatman_hut_scene == null:
+		push_warning("North Bank Boatman Hut GLB not loaded: " + NORTH_BANK_BOATMAN_HUT_MODEL_PATH)
+		return
+
+	# Sample footprint center & corners so the flood-safe -0.45m brick skirt never floats on the north riverbank!
+	var center_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var grounded_y : float = center_y + 0.015
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var bh_root : Node3D = Node3D.new()
+	bh_root.name = "NorthBankBoatmanHut_" + building_id
+	bh_root.position = Vector3(world_x, grounded_y, world_z)
+	bh_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(bh_root)
+
+	var bh_model : Node = cached_north_bank_boatman_hut_scene.instantiate()
+	bh_root.add_child(bh_model)
+	apply_north_bank_boatman_hut_materials_recursively(bh_model)
+
+	# 2 Warm low-end shadow-free hanging rural bulbs (river-facing veranda porch + inside room!)
+	for lamp_spec in [
+		["B27_VerandaPorchBulb", Vector3(0.00, 1.98,  1.62), Color(1.0, 0.82, 0.46, 1.0), 1.25, 6.4],
+		["B27_InteriorRoomBulb", Vector3(0.00, 2.28, -0.72), Color(1.0, 0.80, 0.42, 1.0), 1.15, 5.2],
+	]:
+		var lamp : OmniLight3D = OmniLight3D.new()
+		lamp.name = lamp_spec[0]
+		lamp.position = lamp_spec[1]
+		lamp.light_color = lamp_spec[2]
+		lamp.light_energy = lamp_spec[3]
+		lamp.omni_range = lamp_spec[4]
+		lamp.omni_attenuation = 1.65
+		lamp.shadow_enabled = false
+		bh_root.add_child(lamp)
+
+	if Engine.is_editor_hint() == false:
+		attach_north_bank_boatman_hut_gameplay_collisions(bh_root)
+
+
+func apply_north_bank_boatman_hut_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			for surface_index in range(mesh_resource.get_surface_count()):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_mat : Material = find_matching_north_bank_boatman_hut_material(slot_material_name)
+				if matched_mat != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_mat)
+				else:
+					push_warning("B27 NorthBankBoatmanHut missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_north_bank_boatman_hut_materials_recursively(child_node)
+
+
+func find_matching_north_bank_boatman_hut_material(slot_material_name : String) -> Material:
+	var base_name : String = slot_material_name.split(".")[0]
+	for key in [slot_material_name, base_name]:
+		if north_bank_boatman_hut_material_library.has(key):
+			return north_bank_boatman_hut_material_library[key]
+		if vip_fish_pond_pavilion_material_library.has(key):
+			return vip_fish_pond_pavilion_material_library[key]
+		if chairmans_office_material_library.has(key):
+			return chairmans_office_material_library[key]
+		if haat_central_canopy_material_library.has(key):
+			return haat_central_canopy_material_library[key]
+		if wholesaler_main_stall_material_library.has(key):
+			return wholesaler_main_stall_material_library[key]
+		if bamboo_shed_material_library.has(key):
+			return bamboo_shed_material_library[key]
+		if scrap_yard_material_library.has(key):
+			return scrap_yard_material_library[key]
+		if mixer_yard_material_library.has(key):
+			return mixer_yard_material_library[key]
+		if homestead_material_library.has(key):
+			return homestead_material_library[key]
+	return null
+
+
+# Simple, viva-friendly walkable collisions: raised flood-safe brick deck (Y=0.34m), 2 front steps,
+# open walk-in front doorway, bamboo veranda railings, interior Chouki cot & side fish-net rack!
+func attach_north_bank_boatman_hut_gameplay_collisions(bh_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "NorthBankBoatmanHut_StaticCollision"
+	bh_root.add_child(collision_body)
+
+	# 1. Walkable Flood-Safe Riverbank Plinth (top Y = +0.34m) & 2 Front River-Facing Brick Steps
+	add_box_collider(collision_body, "B27_Plinth_Slab",      Vector3(6.60, 0.34, 5.00), Vector3( 0.00, 0.17,  0.00))
+	add_box_collider(collision_body, "B27_FrontStep_Upper",  Vector3(2.20, 0.20, 0.36), Vector3( 0.00, 0.10,  2.68))
+	add_box_collider(collision_body, "B27_FrontStep_Lower",  Vector3(2.20, 0.08, 0.34), Vector3( 0.00, 0.04,  2.98))
+
+	# 2. Front Woven Bamboo Wall Split Around Walk-In Open Doorway (X = -0.58 .. +0.58!)
+	add_box_collider(collision_body, "B27_FrontWall_Left",   Vector3(2.50, 2.35, 0.20), Vector3(-1.82, 1.52,  0.80))
+	add_box_collider(collision_body, "B27_FrontWall_Right",  Vector3(2.50, 2.35, 0.20), Vector3( 1.82, 1.52,  0.80))
+	add_box_collider(collision_body, "B27_LeftWall_Solid",   Vector3(0.24, 2.40, 3.15), Vector3(-3.08, 1.54, -0.72))
+	add_box_collider(collision_body, "B27_RightWall_Solid",  Vector3(0.24, 2.40, 3.15), Vector3( 3.08, 1.54, -0.72))
+	add_box_collider(collision_body, "B27_RearWall_Solid",   Vector3(6.30, 2.40, 0.24), Vector3( 0.00, 1.54, -2.28))
+
+	# 3. Veranda Bamboo Guardrails (leaving center entry X = -1.08 .. +1.08 clear!) & Veranda Bench
+	add_box_collider(collision_body, "B27_VerRail_FrontL",   Vector3(2.00, 0.72, 0.12), Vector3(-2.06, 0.70,  2.36))
+	add_box_collider(collision_body, "B27_VerRail_FrontR",   Vector3(2.00, 0.72, 0.12), Vector3( 2.06, 0.70,  2.36))
+	add_box_collider(collision_body, "B27_Veranda_Bench",    Vector3(1.52, 0.84, 0.56), Vector3( 1.96, 0.76,  1.42))
+
+	# 4. Interior Boatman's Wooden Chouki Cot & Exterior Cast-Net Drying Rack + Mooring Post
+	add_box_collider(collision_body, "B27_Interior_Chouki",  Vector3(1.80, 0.52, 0.88), Vector3( 1.88, 0.60, -1.56))
+	add_box_collider(collision_body, "B27_Exterior_NetRack", Vector3(0.75, 1.80, 1.85), Vector3(-4.05, 0.90,  0.30))
+	add_box_collider(collision_body, "B27_Mooring_Post",     Vector3(0.65, 0.76, 0.55), Vector3( 2.35, 0.38,  3.15))
+
+	# 5. Stepped Main Gable & Front Veranda Roof Cap
+	add_box_collider(collision_body, "B27_Roof_CanopyCap",   Vector3(7.00, 1.40, 5.90), Vector3( 0.00, 3.25,  0.14))
