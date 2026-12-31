@@ -197,6 +197,9 @@ const SECRET_BACKROOM_SHED_TEXTURE_FOLDER : String = "res://textures/buildings/s
 const RICE_AND_ONION_WAREHOUSE_MODEL_PATH : String = "res://models/buildings/rice_and_onion_warehouse/rice_and_onion_warehouse.glb"
 const RICE_AND_ONION_WAREHOUSE_TEXTURE_FOLDER : String = "res://textures/buildings/rice_and_onion_warehouse/"
 
+const WHOLESALER_STATION_MODEL_PATH : String = "res://models/buildings/wholesaler_station/wholesaler_station.glb"
+const WHOLESALER_STATION_TEXTURE_FOLDER : String = "res://textures/buildings/wholesaler_station/"
+
 const TIN_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_pom.gdshader"
 const TIN_CURVED_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved.gdshader"
 const TIN_CURVED_PLUS_POM_SHADER_PATH : String = "res://shaders/village_corrugated_tin_curved_plus_pom.gdshader"
@@ -232,6 +235,7 @@ const CLINIC_WAITING_AREA_PAD_ID : String = "B21"
 const WHOLESALER_MAIN_STALL_PAD_ID : String = "B11"
 const SECRET_BACKROOM_SHED_PAD_ID : String = "B12"
 const RICE_AND_ONION_WAREHOUSE_PAD_ID : String = "B13"
+const WHOLESALER_STATION_PAD_ID : String = "B14A"
 
 @export var preview_in_editor : bool = false:
 	set(value):
@@ -264,6 +268,7 @@ var clinic_waiting_area_material_library : Dictionary = {}
 var wholesaler_main_stall_material_library : Dictionary = {}
 var secret_backroom_shed_material_library : Dictionary = {}
 var rice_and_onion_warehouse_material_library : Dictionary = {}
+var wholesaler_station_material_library : Dictionary = {}
 var cached_homestead_pom_scene : PackedScene = null
 var cached_homestead_curved_scene : PackedScene = null
 var cached_checkpost_scene : PackedScene = null
@@ -286,6 +291,7 @@ var cached_clinic_waiting_area_scene : PackedScene = null
 var cached_wholesaler_main_stall_scene : PackedScene = null
 var cached_secret_backroom_shed_scene : PackedScene = null
 var cached_rice_and_onion_warehouse_scene : PackedScene = null
+var cached_wholesaler_station_scene : PackedScene = null
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -320,6 +326,7 @@ func rebuild_all_buildings():
 	build_wholesaler_main_stall_material_library()
 	build_secret_backroom_shed_material_library()
 	build_rice_and_onion_warehouse_material_library()
+	build_wholesaler_station_material_library()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
 
@@ -619,6 +626,14 @@ func load_rice_and_onion_warehouse_texture(texture_filename : String) -> Texture
 	return load(full_texture_path) as Texture2D
 
 
+func load_wholesaler_station_texture(texture_filename : String) -> Texture2D:
+	var full_texture_path : String = WHOLESALER_STATION_TEXTURE_FOLDER + texture_filename
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning("Missing wholesaler station texture: " + full_texture_path)
+		return null
+	return load(full_texture_path) as Texture2D
+
+
 # Preload the reusable GLB scenes once for fast instantiation across the village
 func load_building_model_scenes():
 	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
@@ -665,6 +680,8 @@ func load_building_model_scenes():
 		cached_secret_backroom_shed_scene = load(SECRET_BACKROOM_SHED_MODEL_PATH) as PackedScene
 	if ResourceLoader.exists(RICE_AND_ONION_WAREHOUSE_MODEL_PATH):
 		cached_rice_and_onion_warehouse_scene = load(RICE_AND_ONION_WAREHOUSE_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(WHOLESALER_STATION_MODEL_PATH):
+		cached_wholesaler_station_scene = load(WHOLESALER_STATION_MODEL_PATH) as PackedScene
 
 
 # Build calibrated Hybrid Homestead PBR materials and shaders with per-house monsoon rust variation
@@ -1088,6 +1105,8 @@ func populate_all_completed_buildings():
 			spawn_secret_backroom_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 		elif building_id == RICE_AND_ONION_WAREHOUSE_PAD_ID:
 			spawn_rice_and_onion_warehouse(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+		elif building_id == WHOLESALER_STATION_PAD_ID:
+			spawn_wholesaler_station(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad
@@ -5079,7 +5098,7 @@ func build_medicine_storage_shed_material_library():
 		load_b19, "b19_corrugated_roof", 0.56, 0.85, false, 0.0, false, true
 	)
 	medicine_storage_shed_material_library["Mat_B19_Pallet_Wood"] = make_b01_pbr_material(
-		load_b19, "b19_pallet_wood", 0.0, 0.95, false, 0.0, false, true
+		Callable(self, "load_wholesaler_main_stall_texture"), "haat_raw_pallet_planks", 0.0, 1.05, true, 0.018, true, true, Color(0.95, 0.91, 0.85, 1.0)
 	)
 
 	# 8-11. Molded Satin uPVC Doors/Windows & WHO Vaccine Cold-Box Polymer (sharing B18 uPVC maps — zero extra VRAM!)
@@ -5754,7 +5773,13 @@ func build_wholesaler_main_stall_material_library():
 		load_b01, "b01_plinth_concrete", 0.0, 0.92, false, 0.0, false, true
 	)
 	wholesaler_main_stall_material_library["Mat_B11_Teak_Frame"] = make_b01_pbr_material(
-		load_b01, "b01_civic_teak_wood", 0.0, 0.96, true, 0.90, false, true, Color(0.86, 0.80, 0.72, 1.0)
+		load_b11, "haat_weathered_sal_timber", 0.0, 1.15, true, 0.020, true, true, Color(0.94, 0.90, 0.84, 1.0)
+	)
+	wholesaler_main_stall_material_library["Mat_Haat_Sal_Timber"] = make_b01_pbr_material(
+		load_b11, "haat_weathered_sal_timber", 0.0, 1.15, true, 0.020, true, true, Color(0.90, 0.86, 0.81, 1.0)
+	)
+	wholesaler_main_stall_material_library["Mat_Haat_Raw_Plank"] = make_b01_pbr_material(
+		load_b11, "haat_raw_pallet_planks", 0.0, 1.10, true, 0.018, true, true, Color(0.92, 0.88, 0.82, 1.0)
 	)
 	wholesaler_main_stall_material_library["Mat_B11_Dark_Iron"] = make_b01_pbr_material(
 		load_b01, "b01_grill_iron", 0.82, 0.95, false, 0.0, false, true
@@ -6269,3 +6294,193 @@ func attach_rice_and_onion_warehouse_gameplay_collisions(wh_root : Node3D):
 
 	# 6. Overhead Monitor Roof & Veranda Awning Cap
 	add_box_collider(collision_body, "B13_MainRoof_Cap", Vector3(16.20, 1.65, 9.20), Vector3(0.0, 4.25, -0.35))
+
+
+# ==============================================================================
+# BUILDING #22: B14A WHOLESALER'S STATION ("মেসার্স পাইকারি হিসাব ও আড়ৎ স্টেশন")
+# Follows exact village_homestead Kathamo-first + thin curved sinusoidal Dheu Tin
+# workflow, with roof-mounted Bengali banner, 4 varied photogrammetry woods,
+# textured Halkhata ledgers & kraft archive boxes, wooden sack hand-truck & cargo van!
+# ==============================================================================
+func build_wholesaler_station_material_library():
+	wholesaler_station_material_library.clear()
+
+	var load_b14a : Callable = Callable(self, "load_wholesaler_station_texture")
+	var load_home : Callable = Callable(self, "load_homestead_texture")
+
+	# 1. Zero-VRAM Reuse of Project Curved Sinusoidal Dheu Tin (+ galvanized backface!) & Kona Flashings!
+	var b14a_curved_tin : ShaderMaterial = homestead_material_library["Mat_Homestead_Tin_Curved_Geo"].duplicate() as ShaderMaterial
+	b14a_curved_tin.set_shader_parameter("enable_galvanized_backface", true)
+	b14a_curved_tin.set_shader_parameter("rust_coverage_amount", 0.56)
+	wholesaler_station_material_library["Mat_Homestead_Tin_Curved_Geo"] = b14a_curved_tin
+	wholesaler_station_material_library["Mat_Homestead_Tin_Flashing"] = homestead_material_library["Mat_Homestead_Tin_Flashing"]
+
+	# 2. Structural Brick, Concrete, Iron, Sacks & 4 Varied Matte Photogrammetry Wood Species (ZERO dark red mahogany!)
+	wholesaler_station_material_library["Mat_B14A_Brick_Plinth"] = chairmans_office_material_library["Mat_B01_Civic_Brick"]
+	wholesaler_station_material_library["Mat_B14A_Concrete_Deck"] = chairmans_office_material_library["Mat_B01_Plinth_Concrete"]
+	wholesaler_station_material_library["Mat_B14A_Dark_Iron"] = wholesaler_main_stall_material_library["Mat_B11_Dark_Iron"]
+	wholesaler_station_material_library["Mat_B14A_Jute_Sack"] = wholesaler_main_stall_material_library["Mat_B11_Jute_Sack"]
+	wholesaler_station_material_library["Mat_Haat_Sal_Timber"] = wholesaler_main_stall_material_library["Mat_Haat_Sal_Timber"]
+	wholesaler_station_material_library["Mat_Haat_Raw_Plank"] = wholesaler_main_stall_material_library["Mat_Haat_Raw_Plank"]
+	wholesaler_station_material_library["Mat_Haat_Seasoned_Oak"] = chairmans_office_material_library["Mat_B01_Bench_Hardwood"]
+
+	var weathered_board : StandardMaterial3D = StandardMaterial3D.new()
+	weathered_board.albedo_texture = load_home.call("wood_planks_albedo.png")
+	weathered_board.albedo_color = Color(0.86, 0.81, 0.75, 1.0)
+	weathered_board.roughness = 1.0
+	weathered_board.roughness_texture = load_home.call("wood_planks_roughness.png")
+	weathered_board.normal_enabled = true
+	weathered_board.normal_texture = load_home.call("wood_planks_normal_gl.png")
+	weathered_board.normal_scale = 1.12
+	weathered_board.heightmap_enabled = true
+	weathered_board.heightmap_texture = load_home.call("wood_planks_height.png")
+	weathered_board.heightmap_scale = 0.018
+	weathered_board.heightmap_deep_parallax = true
+	wholesaler_station_material_library["Mat_Haat_Weathered_Board"] = weathered_board
+
+	# 3. 4 Crisp B14A Bengali Print Textures (Roof Banner, Wall Ledgers, Book Spines/Carton Labels & Open Spread!)
+	wholesaler_station_material_library["Mat_B14A_Sign_Fascia"] = make_b01_pbr_material(
+		load_b14a, "b14a_sign_station_fascia", 0.0, 0.85, false, 0.0, false, false
+	)
+	wholesaler_station_material_library["Mat_B14A_Wall_Ledgers"] = make_b01_pbr_material(
+		load_b14a, "b14a_wall_ledgers", 0.0, 0.75, false, 0.0, false, false
+	)
+	wholesaler_station_material_library["Mat_B14A_Books_And_Labels_Atlas"] = make_b01_pbr_material(
+		load_b14a, "b14a_books_and_cartons_atlas", 0.0, 0.88, false, 0.0, false, false
+	)
+	wholesaler_station_material_library["Mat_B14A_Open_Ledger_Spread"] = make_b01_pbr_material(
+		load_b14a, "b14a_open_ledger_spread", 0.0, 0.72, false, 0.0, false, false
+	)
+
+	# 4. Packing Tape & Warm Tungsten Overhead Lamp Bulbs
+	wholesaler_station_material_library["Mat_B14A_Packing_Tape"] = make_solid_standard_material(Color(0.56, 0.44, 0.28, 1.0), 0.0, 0.42)
+	var warm_bulb : StandardMaterial3D = StandardMaterial3D.new()
+	warm_bulb.albedo_color = Color(1.0, 0.90, 0.65, 1.0)
+	warm_bulb.roughness = 0.18
+	warm_bulb.emission_enabled = true
+	warm_bulb.emission = Color(1.0, 0.80, 0.44, 1.0)
+	warm_bulb.emission_energy_multiplier = 4.2
+	wholesaler_station_material_library["Mat_B14A_Warm_Bulb"] = warm_bulb
+
+
+func spawn_wholesaler_station(
+	parent_folder : Node3D,
+	building_id : String,
+	world_x : float,
+	world_z : float,
+	godot_yaw_degrees : float
+):
+	if cached_wholesaler_station_scene == null:
+		push_warning("Wholesaler Station GLB not loaded: " + WHOLESALER_STATION_MODEL_PATH)
+		return
+
+	var center_terrain_y : float = sample_terrain_height_at_world_xz(world_x, world_z)
+	var yaw_radians : float = deg_to_rad(godot_yaw_degrees)
+
+	var st_root : Node3D = Node3D.new()
+	st_root.name = "WholesalerStation_" + building_id
+	st_root.position = Vector3(world_x, center_terrain_y + 0.015, world_z)
+	st_root.rotation = Vector3(0.0, yaw_radians, 0.0)
+	parent_folder.add_child(st_root)
+
+	var st_model : Node = cached_wholesaler_station_scene.instantiate()
+	st_root.add_child(st_model)
+	apply_wholesaler_station_materials_recursively(st_model)
+
+	# Warm evening accounting-station bulbs illuminating the open veranda & Halkhata desk
+	var lamp_positions : Array = [
+		Vector3(-2.35, 2.46,  1.78),
+		Vector3( 0.00, 2.46,  1.78),
+		Vector3( 2.35, 2.46,  1.78),
+		Vector3(-0.20, 2.52, -0.90)
+	]
+	for idx in range(lamp_positions.size()):
+		var lamp : OmniLight3D = OmniLight3D.new()
+		lamp.name = "B14A_StationLamp_" + str(idx + 1)
+		lamp.position = lamp_positions[idx]
+		lamp.light_color = Color(1.0, 0.82, 0.48, 1.0)
+		lamp.light_energy = 1.25 if idx == 1 else 0.90
+		lamp.omni_range = 6.8
+		lamp.omni_attenuation = 1.55
+		lamp.shadow_enabled = false
+		st_root.add_child(lamp)
+
+	if Engine.is_editor_hint() == false:
+		attach_wholesaler_station_gameplay_collisions(st_root)
+
+
+func apply_wholesaler_station_materials_recursively(current_node : Node):
+	if current_node is MeshInstance3D:
+		var mesh_instance : MeshInstance3D = current_node
+		var mesh_resource : Mesh = mesh_instance.mesh
+		if mesh_resource != null:
+			for surface_index in range(mesh_resource.get_surface_count()):
+				var original_material : Material = mesh_resource.surface_get_material(surface_index)
+				if original_material == null:
+					continue
+				var slot_material_name : String = original_material.resource_name
+				var matched_mat : Material = find_matching_wholesaler_station_material(slot_material_name)
+				if matched_mat != null:
+					mesh_instance.set_surface_override_material(surface_index, matched_mat)
+				else:
+					push_warning("B14A WholesalerStation missing material override for slot: " + slot_material_name)
+			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+	for child_node in current_node.get_children():
+		apply_wholesaler_station_materials_recursively(child_node)
+
+
+func find_matching_wholesaler_station_material(slot_material_name : String) -> Material:
+	var base_name : String = slot_material_name.split(".")[0]
+	for key in [slot_material_name, base_name]:
+		if wholesaler_station_material_library.has(key):
+			return wholesaler_station_material_library[key]
+		if rice_and_onion_warehouse_material_library.has(key):
+			return rice_and_onion_warehouse_material_library[key]
+		if wholesaler_main_stall_material_library.has(key):
+			return wholesaler_main_stall_material_library[key]
+		if secret_backroom_shed_material_library.has(key):
+			return secret_backroom_shed_material_library[key]
+		if medicine_storage_shed_material_library.has(key):
+			return medicine_storage_shed_material_library[key]
+		if scrap_yard_material_library.has(key):
+			return scrap_yard_material_library[key]
+		if chairmans_office_material_library.has(key):
+			return chairmans_office_material_library[key]
+		if homestead_material_library.has(key):
+			return homestead_material_library[key]
+	return null
+
+
+# Walkable gameplay collisions for B14A: brick plinth deck (Y=0.56m), centered 2-step stair ramp,
+# wide open storefront interior, accounting desk & ledger shelf, hand-truck, cargo van & pallets!
+func attach_wholesaler_station_gameplay_collisions(st_root : Node3D):
+	var collision_body : StaticBody3D = StaticBody3D.new()
+	collision_body.name = "WholesalerStation_StaticCollision"
+	st_root.add_child(collision_body)
+
+	# 1. Walkable Brick & Concrete Loading Plinth Deck (top strictly at local Y = +0.56m)
+	add_box_collider(collision_body, "B14A_Plinth_Slab", Vector3(7.80, 0.56, 6.90), Vector3(0.0, 0.28, 0.0))
+
+	# 2. Walkable Centered 2-Step Red-Brick Front Stair Ramp (X = -0.35, Z = +3.45..+4.16)
+	add_tilted_ramp_collider(collision_body, "B14A_FrontStair_Ramp", Vector3(2.83, 0.16, 0.90), Vector3(-0.35, 0.26, 3.80), -34.0)
+
+	# 3. Corrugated Perimeter Walls (Front Storefront 100% OPEN & walkable!)
+	add_box_collider(collision_body, "B14A_RearWall_Solid",  Vector3(7.80, 2.55, 0.22), Vector3( 0.00, 1.84, -3.30))
+	add_box_collider(collision_body, "B14A_LeftWall_Solid",  Vector3(0.22, 3.10, 4.90), Vector3(-3.78, 2.11, -0.88))
+	add_box_collider(collision_body, "B14A_RightWall_Solid", Vector3(0.22, 3.10, 4.90), Vector3( 3.78, 2.11, -0.88))
+
+	# 4. Interior Furniture & Grain Reserve (walkable around desk, chair & shelf!)
+	add_box_collider(collision_body, "B14A_AccountingDesk_Box", Vector3(1.90, 0.85, 0.90), Vector3(-0.35, 0.98,  0.35))
+	add_box_collider(collision_body, "B14A_LedgerShelf_Box",    Vector3(1.32, 1.90, 0.48), Vector3( 2.65, 1.51, -2.76))
+	add_box_collider(collision_body, "B14A_InteriorSacks_Box",  Vector3(1.65, 0.95, 1.65), Vector3(-2.78, 1.04, -2.25))
+
+	# 5. Exterior Loading Apron Props (Cargo Van, Left/Right Sack Pallets, Blue Crates & Wooden Hand-Truck!)
+	add_box_collider(collision_body, "B14A_CargoVan_Box",       Vector3(2.75, 1.15, 1.25), Vector3(-6.75, 0.58,  2.35))
+	add_box_collider(collision_body, "B14A_LeftSackPallets",    Vector3(2.85, 0.90, 1.35), Vector3(-5.80, 0.45,  0.35))
+	add_box_collider(collision_body, "B14A_FrontBlueCrates",    Vector3(0.75, 0.72, 0.65), Vector3(-4.65, 0.36,  2.45))
+	add_box_collider(collision_body, "B14A_RightHandtruck_Box", Vector3(0.72, 1.28, 0.68), Vector3( 4.48, 0.64,  3.22))
+	add_box_collider(collision_body, "B14A_RightSackPallet",    Vector3(1.55, 0.88, 1.25), Vector3( 4.95, 0.44, -0.55))
+
+	# 6. Overhead Mono-Pitch Roof & Veranda Awning Cap
+	add_box_collider(collision_body, "B14A_MainRoof_Cap", Vector3(8.60, 1.15, 7.90), Vector3(0.0, 3.65, 0.15))
