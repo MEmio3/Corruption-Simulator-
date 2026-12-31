@@ -1,13 +1,13 @@
 # CORRUPTION SIMULATOR: VILLAGE EDITION
 ## Master Game Design, Architectural World, Asset Catalog, Database & Engineering Documentation
 
-> **Canonical Edition:** Village Edition — *Village_Map_corruption (Village River Village)*
+> **Canonical Edition:** Village Edition — *Village_Map_corruption*
 > **Course & Project:** CSE370 Database Systems Course Project — *Corruption Simulator: Multiplayer Game Management & Scoring System*
-> **Match Duration:** **15 Minutes (900 Seconds)** — 3 Full Days (`4:40` per Day) + `1:00` Opening Day Bridge Test & Judgment Day Finale
-> **Game Modes:** 5-Player Solo Mode (`SOLO_5P`: 4 Crooks vs. 1 Reporter) & 5v5 Cross-Village Team Mode (`TEAM_5V5`: Village A & Village B)
-> **Technology Stack:** **Godot 4** (`GDScript`) · **Python 3 + Flask** (Simple Beginner Backend & Standalone Web Admin Console) · **MySQL 8.x ONLY via Raw SQL (`mysql-connector-python` — STRICTLY NO ORM!)** · **Python `smtplib`** (Email OTP & Password Reset) · **Blender 4.x** (3D Models)
+> **Match Duration:** **15 Minutes (900 Seconds)** — 3 Escalating Quota Cycles (`4:30` = `270s` per Cycle) + `1:30` Opening Day Cargo Truck Bridge Test & Scoreboard Finale
+> **Game Modes:** **Single-Village 5-Player Match** (`PRIVATE_ROOM`: Play with friends via join code & `PUBLIC_RANDOM`: Quick-match online with random players; 1–4P auto-scaled practice supported — **no 5v5**)
+> **Technology Stack:** **Godot 4** (`GDScript`) · **Python 3 + Flask** (Simple Beginner Backend & Standalone Web Admin Console) · **MySQL 8.x ONLY via Raw SQL (`mysql-connector-python` — STRICTLY NO ORM!)** · **Python `smtplib`** (Email OTP & Password Reset) · **Blender 5.x** (3D Models)
 > **Visual & Lighting Reference:** *Dawson Oaks Trailer Park* warm dusty-rose / peach-amber late-afternoon color grade, lifted plum-brown shadows, soft halation, and subtle 35mm film grain.
-> **Document Version:** 3.0 — Complete Single-Source-of-Truth Rebuild Bible (Designed so any human developer or AI assistant can build the entire game, backend, database, and web admin console from top to bottom without missing a single detail.)
+> **Document Version:** 4.0 — Quota-Driven Circular Economy, Police Officer & 9-Judge Audited Edition (Zero changes to the 11 core CSE370 3NF tables, ER diagram, or 13 official SQL features.)
 
 ---
 
@@ -15,14 +15,14 @@
 
 - [PART I — Executive Vision, Framework Stack & Reconciliation Audit](#part-i--executive-vision-framework-stack--reconciliation-audit)
 - [PART II — Coding Style Constitution, Beginner Simplicity & Strict Database Abstraction](#part-ii--coding-style-constitution-beginner-simplicity--strict-database-abstraction)
-- [PART III — Complete 15-Minute Match Structure, Dynamic Economy Scaling & Game Modes](#part-iii--complete-15-minute-match-structure-dynamic-economy-scaling--game-modes)
-- [PART IV — Connected Village Economy & Inter-Role Financial Pipeline](#part-iv--connected-village-economy--inter-role-financial-pipeline)
-- [PART V — Core Shared Gameplay Systems (Button Phone, Witness Stealth & Gossip, Heat/Raids, Stashes & Vespa Vehicles)](#part-v--core-shared-gameplay-systems-button-phone-witness-stealth--gossip-heatraids-stashes--vespa-vehicles)
-- [PART VI — Role #1: Politician / Local Chairman (Union Parishad Chairman)](#part-vi--role-1-politician--local-chairman-union-parishad-chairman)
-- [PART VII — Role #2: Construction Worker / Constructor (Nirman Shromik / Mistri)](#part-vii--role-2-construction-worker--constructor-nirman-shromik--mistri)
-- [PART VIII — Role #3: Wholesaler (Paikar / Material Supplier & Village Haat Broker)](#part-viii--role-3-wholesaler-paikar--material-supplier--village-haat-broker)
-- [PART IX — Role #4: Clinic Worker / Village Clinic Officer (Compounder / Medical Staff)](#part-ix--role-4-clinic-worker--village-clinic-officer-compounder--medical-staff)
-- [PART X — Role #5: News Reporter (Sangbadik / Investigative Journalist & Anomaly Hunter)](#part-x--role-5-news-reporter-sangbadik--investigative-journalist--anomaly-hunter)
+- [PART III — Complete 15-Minute Quota Match Structure, Circular Economy Math & Game Modes](#part-iii--complete-15-minute-quota-match-structure-circular-economy-math--game-modes)
+- [PART IV — Interlocked Circular Village Economy & Zero-Contradiction Incentives](#part-iv--interlocked-circular-village-economy--zero-contradiction-incentives)
+- [PART V — Core Shared Gameplay Systems (Smartphone Opening, Red-Outlined Photo Evidence, Repeat-Offender Heat, Stashes & Paid Ferry)](#part-v--core-shared-gameplay-systems-smartphone-opening-red-outlined-photo-evidence-repeat-offender-heat-stashes--paid-ferry)
+- [PART VI — Role #1: Politician / Local Chairman (Union Parishad Boss)](#part-vi--role-1-politician--local-chairman-union-parishad-boss)
+- [PART VII — Role #2: Construction Worker / Contractor (Nirman Shromik / Mistri)](#part-vii--role-2-construction-worker--contractor-nirman-shromik--mistri)
+- [PART VIII — Role #3: Wholesaler (Paikar / Village Haat & Black-Market Supplier)](#part-viii--role-3-wholesaler-paikar--village-haat--black-market-supplier)
+- [PART IX — Role #4: Police Officer (Thana OC — Jail, 10s Pistol Chase, Chanda & Gush)](#part-ix--role-4-police-officer-thana-oc--jail-10s-pistol-chase-chanda--gush)
+- [PART X — Role #5: Press Reporter (Sangbadik / Red-Outlined Photo Investigator)](#part-x--role-5-press-reporter-sangbadik--red-outlined-photo-investigator)
 - [PART XI — Non-Player Characters (NPCs), AI Patrols & Opening Day Bridge Test Simulation](#part-xi--non-player-characters-npcs-ai-patrols--opening-day-bridge-test-simulation)
 - [PART XII — Master Architectural Map (GTA Vice City Style), Dimensions, Fences, Vegetation & Props](#part-xii--master-architectural-map-gta-vice-city-style-dimensions-fences-vegetation--props)
 - [PART XIII — Complete Visual Asset & 3D Model Catalog (Every File Indexed & Explained)](#part-xiii--complete-visual-asset--3d-model-catalog-every-file-indexed--explained)
@@ -37,27 +37,28 @@
 # PART I — Executive Vision, Framework Stack & Reconciliation Audit
 
 ## 1.1 High-Concept Pitch
-**Corruption Simulator: Village Edition** is a **15-minute, 5-player (and 5v5 Team Mode) third-person slapstick cartoon stealth-and-social-satire party game** set inside a single lively rural Bangladeshi riverside union: **Village_Map_corruption (Village River Village)**.
+**Corruption Simulator: Village Edition** is a **15-minute, 5-player single-village Lethal Company-style Quota Corruption party game** set inside a lively rural Bangladeshi riverside union: **Village_Map_corruption** (`380 m × 230 m`).
 
-Four players assume tightly interconnected civic and commercial village roles:
-1. **Politician (Local Union Parishad Chairman / Neta / VIP)** — controls the hidden Union Treasury Ledger, Skim Slider, Bazaar Tax %, Daily Village Upgrades, and political patronage.
-2. **Construction Worker (Constructor / Nirman Shromik / Mistri)** — builds the 5-section Village Bridge mega-project plus side jobs (VIP Clinic Ward, Wholesaler's Secret Backroom Shed, Chairman's Upgrade, Road Pothole Patches), deciding between honest structural steel or painted green bamboo, watered cement, and stolen rebar.
-3. **Wholesaler (Paikar / Village Haat & Material Supplier)** — controls both the Village Haat marketplace (rice, onions, milk, oil, weighing scales, Secret Backroom Shed) and construction supply logistics (cement dilution with stone ash, magnet-rigged scales, rust-painted scrap rebar, ghost delivery challans, riverboat fencing).
-4. **Clinic Worker (Village Clinic Officer / Compounder)** — runs the Union Health Clinic, Waiting Area, Water-Syrup & ORS Tent, and VIP Clinic Ward, balancing public Village Health against dyed sugar-water syrup dilution, expiry-date foil scraping, candy-pill swaps, fake patient queues, ghost-patient register padding, inflated Clinic Expense Boards, and fencing government medicine crates.
+Inside every match, `TEAM` divides the 5 players into two opposing sides (preserving the exact 3NF schema with zero 5v5 confusion):
+- **`team_no = 1` — Corruption Syndicate (3 Players):**
+  1. **Politician / Chairman (`চেয়ারম্যান` — `B01` Union Parishad)** — receives a **wide randomized Government Ministry Grant** on his smartphone each cycle (`36k–56k` C1, `46k–68k` C2, `58k–84k` C3; only Chairman sees the exact number!), wires bKash work funds to the Contractor (`45%` hard floor), runs physical Fake Relief Vouchers at `B02` Treasury Vault, collects Bazaar Tax at `B16`, cools Syndicate Heat with rallies at `B04`, buys Dalal spy pings, and bails jailed teammates out of `B22`.
+  2. **Construction Worker / Contractor (`ঠিকাদার` — `B06` Supply Depot, North Bank)** — spawns across the river with `B05` Bridge **UNBUILT**. Spends his Work Fund on expensive clean materials (`B07`/`B08`) OR cheap corrupt Bamboo/Scrap bought via the **Middleman Boy (`দালাল ছেলে`)** at `B09`/`B10` (rotating money straight into the Wholesaler's pocket!). Pockets unspent Work Fund as personal profit while assembling **4 modular animated pieces** each cycle (**Bridge `B05` → Arterial Road → Health Clinic `B18` Renovation**).
+  3. **Wholesaler (`আড়তদার` — Village Haat Market)** — spawns outside in the Haat plaza guided to `B14B` Weighing Station. Sells to visiting NPC shoppers and snaps a hidden red horseshoe magnet under the scale during their `2.2–3.5 s` look-away window, earns market rotation cash from Contractor's Bamboo/Scrap purchases, buys out independent Haat shops (`B11`, `B13`, `B15B`) to starve the Police Officer's `চাঁদা` turf, and can snap a quick red-outlined phone leak photo if he catches Police taking `চাঁদা`!
+- **`team_no = 2` — Village Authorities (2 Independent Rivals):**
+  4. **Police Officer (`পুলিশ অফিসার / Thana OC` — `B22` Police Checkpost + Thana Lockup Jail `হাজতখানা`)** *(replaces legacy Clinic Worker; `B18` Clinic stays as visual showpiece & Cycle 3 renovation site)* — chases his own **Dynamic Personal Quota (`18k–24k → 22k–28k → 26k–34k BDT`)**. Farms `চাঁদা` (`2,200 BDT`) from unowned NPC Haat shops, legally confronts suspects at `Heat ≥ 40` (or caught red-handed) for surrender/jail, accepts **`ঘুষ`** bribes (`+22 Heat`), or unlocks his **Service Revolver for `10.0 s`** (`6` rounds, `3 hits` = Downed → Jail!) if a suspect chooses to **FLEE!**
+  5. **Press Reporter (`সাংবাদিক` — `B23` Press Tent)** — roams the village independently (paying **`500 BDT` South→North Ferry fare** at `B24`; return trip free) with a DSLR camera that highlights active illegal objects/acts in a **red outline**. Publishes public **Breaking News** (plain JSON, zero image uploads) slashing target cash with **Repeat-Offender escalation (`1st / 2nd / 3rd+`)** and spiking Heat into Police warrant range — and lands **`2×` Double-Busts** on corrupt Police!
 
-The fifth player is the **News Reporter (Sangbadik / Investigative Journalist & Anomaly Hunter)** — roaming Village_Map_corruption with an analog button phone, 4-tool inspection kit (Camera, Tap Hammer, Pocket Scale & Thermometer, Price & Invoice Clipboard), press vest/civilian *gamcha* disguise, and broadsheet layout desk to catch scams red-handed, publish exposés at Notice Board Plaza, trigger Police/Audit busts — or turn rogue into a *Catch-and-Kill* blackmail extortionist.
-
-Every scam happens **physically on the open 320m × 220m village map**. Crooks must conceal dirty actions from wandering NPC villagers' vision cones, balance greed against Heat and structural collapse, ride vintage teal Vespa scooters or push rattling wheelbarrows down stealth dirt backpaths, and bank bulging Pocket Cash inside Hidden Stashes before the sunset bell rings — while watching whether the Chairman is greedily starving them of grant money and whether the Reporter is hiding behind a bamboo clump with a telephoto lens.
+Every action happens physically in 1st-person 3D across the `380 m × 230 m` village. The 3 Syndicate crooks must fill `TEAM.vault_cash` past **unpredictable randomized Cycle Quotas (`41k–61k → 50k–72k → 70k–96k BDT`, tied to the rolled Ministry Grant!)** — honest play (`~32k–38k`) always fails, mathematically forcing corruption, paranoia, betrayals, and hilarious 10-second pistol chases!
 
 ---
 
 ## 1.2 Five Core Design Pillars
 
-1. **Zero Magic Money:** Every single Bangladeshi Taka (`BDT` / `Tk`) flows through one closed, interconnected village economy connecting the Union Treasury, Material Supply Depot, Village Haat, Union Health Clinic, Scrap Dealer Jetty, and private Hidden Stashes.
-2. **Hidden & Dynamic Budgets:** No match ever uses memorized constant totals. Every match rolls a randomized hidden Union Treasury Pool; only the Local Chairman reads the exact ledger figure while other players deduce greed from Morning Radio hints, dripping briefcases, and Notice Board invoices.
-3. **Earned Stealth & Investigative Counterplay:** NPC villagers never spam random accusations. They only gossip if they directly witness a dirty action (inside a `100°` vision cone over a `1.5s` grace window) OR suffer a delayed bad experience (watery milk, 600g short-weighed rice, sugar-water syrup, wobbling bridge). Likewise, the Reporter suffers real penalties (`25s` Hammer Lockout and `-10%` Exposé Meter) for blindly chipping honest concrete, and workers pay a `15%` false-report fine if they falsely snitch on a fair Chairman.
-4. **Lighthearted Slapstick Satire:** Pure playful comedy with chunky cartoon characters, wobbling bamboo-reinforced bridges, exploding plaster dust, fake patients caught eating *jhalmuri* behind the clinic's back, and chaotic Vespa getaways. Zero violence, zero gore, zero weapons, zero real-world political figures.
-5. **Strict Database Abstraction & Beginner Engineering Craft:** Powered by a real CSE370 3NF MySQL relational database and decoupled Python Flask backend with a standalone browser-based Admin Console — yet **zero** SQL queries, table names, or technical course terminology ever leak into the Godot game UI.
+1. **Interlocked Circular Economy (Zero Isolated Players):** Ministry Treasury → Politician bKash → Contractor Supply Spend → Wholesaler Middleman Rotation → Wholesaler Shop Buyouts (starving Police `চাঁদা`) & Bazaar Tax (flowing back to Politician) → Syndicate Quota Vault & `ঘুষ` Bribes!
+2. **Quota Pressure Forces Corruption:** Honest work across the 3 Syndicate roles (`32.5k / 35.4k / 38.5k`) ALWAYS fails the Cycle Quotas (`45k / 52k / 75k`), and Police NPC `চাঁদা` alone (`19.4k / 16.3k / 10.2k`) ALWAYS fails Police's Personal Quota (`20k / 24k / 28k`) — guaranteeing constant visible crime and chases!
+3. **Zero Incentive Contradictions (9-Judge Audited):** Splitting `team_no = 1` (3 Syndicate crooks sharing Quota) vs. `team_no = 2` (Police & Reporter as independent rivals) ensures Police genuinely wants to arrest/shoot crooks, Wholesaler genuinely wants to starve & snitch on corrupt Police, and Reporter eagerly busts ALL FOUR!
+4. **Simple, Readable 3D Visuals & Animations:** Modular `Tween` build animations (`B05` Bridge starts unbuilt → 4 pieces), visible corrupt cart color & `6 s` tarp, physical magnet snap (`weigh_scale_magnet.glb`), red-outlined camera target glow (plain JSON, no image transfers), iron-barred Thana Jail, and 10 s pistol chase.
+5. **Strict CSE370 Database Discipline:** Zero changes to the 11 core 3NF tables, 3 support tables, ER diagram, or 13 official SQL features. **MySQL 8.x ONLY via raw `mysql-connector-python` (STRICTLY NO ORM)** — zero SQL/schema text ever exposed in Godot UI.
 
 ---
 
@@ -81,10 +82,10 @@ During the full audit of the 8 original source documents (`docs/source_pdfs/01�
 | # | Historical Issue Found Across Old Files | Canonical Resolution Adopted in This Rebuild |
 | :--- | :--- | :--- |
 | **1** | Old `System_Architecture_Documentation.docx` and role PDFs mentioned *Unreal Engine / C++ (`int32`, `TArray`, `FString`)*, *FastAPI/Node.js*, and *React/Next.js*. | Unified 100% onto **Godot 4 (`GDScript`) + Python `Flask` + `MySQL 8.x` (Raw `mysql-connector-python`, STRICTLY NO ORM!) + Vanilla HTML/CSS/JS Web Admin Console**. All state variables rewritten into clean full-word GDScript names. |
-| **2** | Old GDD & Architecture set match length to `~11–12 minutes` (`3 Days × 3:30 + 0:30 finale`). | Extended to **EXACTLY 15:00 minutes (900 seconds)**: **3 Days × 4:40 (`280s` each) + 1:00 (`60s`) Opening Day Bridge Test & Judgment Day Finale**. |
-| **3** | Old `Project Features.pdf` (early proposal) listed `12 roles`, `6 rounds`, `2–8 players`; Village Edition GDD, 5 Role PDFs, `mapAI.jpeg`, and 3NF schema specify `5 Village Roles`, `3 Days`, `5P Solo & 5v5 Team Mode`. | Canonical gameplay is **5 Village Roles** over **3 Days (15 min)** in `SOLO_5P` (with optional AI bots for 1–4 humans) and `TEAM_5V5`, while preserving **all 13 CSE370 Project Features** cleanly (`ROLE` table stays data-driven so Admin can add extra roles anytime). |
-| **4** | Village GDD used `Tk 30–80 Lakh` randomized Treasury pools while individual Role PDFs used `500–15,000 BDT` task payouts and `100,000 BDT` grant tranches. | Unified with a single **Dynamic Treasury Pool (`300,000 – 800,000 BDT` base; `100,000 BDT` reference tranche)** scaled dynamically by `treasury_scale_multiplier` (`0.75×` to `2.00×`), keeping all role BDT tables 100% accurate and proportional! |
-| **5** | GDD treated Reporter purely as a righteous Anomaly Hunter (100% Exposé win) while Reporter PDF added *Catch-and-Kill* extortion & Press Credibility. | Unified cleanly: in Solo Mode, Reporter has **Dual Win Paths** — (A) Immediate Truth Victory at `100% Exposé Meter` (5 busts across `≥ 3` crooks, Credibility `≥ 50%`), OR (B) Shadow Extortion Wealth Victory competing on total Hidden Cash at `15:00`! In `5v5`, Away Reporter focuses on Exposé Bounties. |
+| **2** | Old GDD set match length to `~11–12 min` and v3.0 used `3 × 4:40` Days with 5-section Bridge & 5v5 Team Mode. | Refined to **EXACTLY 15:00 minutes (900 seconds)**: **3 Escalating Quota Cycles × `4:30` (`270s` each) + `1:30` (`90s`) Opening Day Cargo Truck Bridge Test & Clean Scoreboard Finale**. 5v5 two-team PvP is **canceled**; replaced by **Single-Village 5-Player Match** (`PRIVATE_ROOM` / `PUBLIC_RANDOM`) with `B05` Bridge split into **4 modular animated sections**. |
+| **3** | Old prototype listed `12 roles` / `Clinic Worker` + `B03` VIP Pond Laundromat mission. | **Clinic Worker role replaced by Role #4: Police Officer (`Thana OC`)** with Thana Lockup Jail (`হাজতখানা`), `10 s` Service Pistol Chase, `ঘুষ` bribes & Haat `চাঁদা` extortion. `B18` Health Clinic remains on map as a visual showpiece & Cycle 3 Contractor renovation project; **`B03` VIP Fish Pond is visual scenery only (no mission)**. Zero changes to the 11 core 3NF tables or ER diagram! |
+| **4** | Old docs mixed `Tk 30–80 Lakh` totals with `500–15,000 BDT` payouts and left Wholesaler/Contractor isolated. | Unified onto a **Python-verified Circular Economy with Unpredictable Random Rolls (`random.randint()`)**: Ministry Grant rolls widely each cycle (`36k–56k` C1, `46k–68k` C2, `58k–84k` C3 — only Chairman sees the exact grant!), Syndicate Quota scales dynamically (`rolled_grant + 5k / +4k / +12k` → `41k–61k / 50k–72k / 70k–96k`), Police Quota scales dynamically (`18k–24k / 22k–28k / 26k–34k`), Contractor pockets unspent Work Fund by buying Bamboo/Scrap via Wholesaler's Middleman Boy (`100%` rotates to Wholesaler!), and Wholesaler buys Haat shops (`14k/22k/30k`) starving Police `চাঁদা`! |
+| **5** | Old Reporter workflow risked over-complex 4-tool minigames, newspaper printing, and forced Reporter-to-Police reporting. | Streamlined into **Red-Outlined Snapshot Photo** (pure visual glow + plain JSON event, zero image transfers/printing!) + **Public Breaking News** (District Name + Repeat-Offender escalation `1st/2nd/3rd+` via SQL `COUNT(*)` on `ACTS`) so Police hunts independently and Reporter busts all 4 roles including `2×` Double-Busts on corrupt Police! |
 | **6** | Old Login page accepted any fake email string without verification and lacked a Forgot Password button. | Upgraded with **6-Digit Email OTP Sign-Up Verification**, automatic **"Thank You for Creating an Account"** Welcome Email, and a **"FORGOT PASSWORD?"** button at the bottom of the Login form with OTP reset flow. |
 | **7** | Old project mixed town names (*Shalikhpur* vs. *Village_Map_corruption* vs. *Village River Village*). | Canonical name locked to **Village_Map_corruption**, matching 100% of Bengali signboards in the 64 concept art images and all 5 Role PDFs. |
 | **8** | Missing standalone concept art for **Village Tea Stall**, **Medicine Storage Shed**, **Cement Mixers Yard**, and **Welcome Gate/Notice Plaza**, plus 3D `.blend` character rigs for 4 of the 5 playable roles (all 5 character 2D turnaround sets, including the Reporter, are now complete!). | Explicitly cataloged in **Part XIII (Section 13.5 Missing Asset Production Checklist)** with exact visual/metric specifications so 3D artists can model the remaining meshes seamlessly. |
@@ -130,7 +131,7 @@ E:\0_correption_redo\
     ├── project.godot                  (1440×810 canvas_items stretch, Autoloads: GameSession, NetworkManager)
     ├── scenes\
     │   ├── auth\login_screen.tscn     (Home, Login, Sign Up, OTP Verification, Forgot Password Reset)
-    │   ├── lobby\match_lobby.tscn     (Solo 5P / Team 5v5 / Practice Room + Join Code + 5 Seat Roster)
+    │   ├── lobby\match_lobby.tscn     (Private Room / Public Random / Practice Room + Join Code + 5 Seat Roster)
     │   ├── world\village_union_world.tscn (320m×220m village built 1:1 from map_blueprint_coordinates.json)
     │   └── ui\gameplay_hud.tscn       (15:00 Timer, Vice City Minimap, Role Meters, Button Phone, Minigames)
     └── scripts\                       (Small modular beginner-commented GDScript controllers)
@@ -138,274 +139,164 @@ E:\0_correption_redo\
 
 ---
 
-# PART III — Complete 15-Minute Match Structure, Dynamic Economy Scaling & Game Modes
+# PART III — Complete 15-Minute Quota Match Structure, Circular Economy Math & Game Modes
 
-## 3.1 The 15-Minute Match Loop (900 Seconds Total)
-The match length is extended from the older 12-minute prototype to **exactly 15:00 minutes (900 seconds)** so all five players have generous breathing room to run multi-site schemes, ride Vespas across the village, set up stakeouts, execute phone stings, bluff at the Notice Board, and stage dramatic sunset cash dashes without feeling rushed.
+## 3.1 The 15-Minute Quota Match Loop (900 Seconds Total)
+Inspired by *Lethal Company*'s quota pressure, every match runs **15:00 minutes (900 seconds)** across **3 Escalating Quota Cycles (`4:30 = 270 s` each)** plus a **`1:30 (90 s)` Opening Day Cargo Truck Bridge Test & Clean Scoreboard Finale**.
 
 ```mermaid
 flowchart LR
-    D1["DAY 1 (0:00 - 4:40)<br/>Calm Village Morning<br/>30% Treasury | 1.0x Demand<br/>Bridge Stage 1 (Piers)"]
-    --> D2["DAY 2 (4:40 - 9:20)<br/>Haat Day & Monsoon<br/>30% Treasury | 1.25x Demand<br/>Bridge Stage 2 (Span)"]
-    --> D3["DAY 3 (9:20 - 14:00)<br/>Opening Eve Rush<br/>40% Treasury | 1.5x Scam Payouts<br/>Bridge Stage 3 (Finish & Plaster)"]
-    --> FIN["FINALE (14:00 - 15:00)<br/>0:30 Loaded Cargo Truck Bridge Test<br/>0:30 Judgment Day Tally & Podium"]
+    C1["CYCLE 1 (0:00 - 4:30)<br/>Project: Village Bridge B05 (4 Stages)<br/>Random Grant: 36k-56k | Quota: 41k-61k<br/>Police Quota: 18k-24k"]
+    --> C2["CYCLE 2 (4:30 - 9:00)<br/>Project: Village Arterial Road (4 Zones)<br/>Random Grant: 46k-68k | Quota: 50k-72k<br/>Police Quota: 22k-28k"]
+    --> C3["CYCLE 3 (9:00 - 13:30)<br/>Project: Health Clinic B18 (4 Wings)<br/>Random Grant: 58k-84k | Quota: 70k-96k<br/>Police Quota: 26k-34k"]
+    --> FIN["FINALE (13:30 - 15:00)<br/>0:45 Loaded Cargo Truck Bridge Test<br/>0:45 Clean Scoreboard & Leaderboard"]
 ```
 
-### Exact Per-Day Breakdown (4 Minutes 40 Seconds = `280 Seconds` per Day)
+### Exact Per-Cycle Breakdown (`4:30 = 270 Seconds` per Cycle)
 
-| Sub-Phase | Clock Window Inside Day | Duration | Lighting & Atmosphere Shift | Gameplay Rules & Events |
-| :--- | :--- | :--- | :--- | :--- |
-| **Phase 1: Morning Broadcast & Grant Release** | `0:00 – 0:30` | `30 sec` | Warm golden-peach morning haze (`Sun Elev 26°`) | Bazaar Management Office PA horn & village radio announce the **Treasury Tier Hint** and today's **Daily Bulletin Event**. The **Local Chairman** opens the Union Treasury Ledger, picks 1 of 3 **Daily Village Upgrades**, drags the **Skim Slider (`0–70%`)** for Bridge & Health Grants, and sets the **Bazaar Tax (`0–70%`)**. **Anti-Hoarding Rule:** If Chairman does not sign by `0:30`, the server auto-releases grants at a `50%` split so no worker is ever starved out! |
-| **Phase 2: Main Village Action** | `0:30 – 4:00` | `210 sec` (`3m 30s`) | Sun-baked warm Dawson Oaks late-afternoon (`Sun Elev 22°`, dusty-rose haze) | Full open-map action across all 5 zones! Constructor hauls steel/bamboo/cement across 5 job sites; Wholesaler stocks Haat, cuts cement, rigs scales, hoards in Secret Backroom; Clinic Worker triages patients, dilutes syrup, scrapes foil, hires fake patients; Chairman sweeps campaign trails, alters Expense Board, launders cash at VIP Pond; Reporter hunts anomalies, uses 4-Tool Kit, prints exposés, or runs Catch-and-Kill stings. Workers may file **1 Unfair Cut / Tax Police Snitch per Day**. |
-| **Phase 3: Sunset Banking Dash ("Last Bell")** | `4:00 – 4:40` | `40 sec` | Deep rose-pink & warm apricot sunset (`Sun Elev 12°`, stronger halation & shadow length) | Village dusk bell tolls! Warning banner flashes on HUD. All crooks carrying bulging **Pocket Cash** (which visibly drops Taka notes while sprinting!) must sprint or ride a Vespa to their **Hidden Stash** and hold `E` for `4.0 seconds` to bank cash safely before the Day locks at `4:40`. Unbanked Pocket Cash carries over into the next Day — staying vulnerable to Reporter busts and Police raids! |
+| Sub-Phase | Clock Window | Duration | What Happens on Screen |
+| :--- | :---: | :---: | :--- |
+| **Phase 1: Synchronized Phone Opening** | `0:00 – 0:20` | `20 sec` | **Everyone starts on their Smartphone!** Politician (`B01`) reads the randomized Ministry Grant SMS and has **20.0 s** to type/slide the bKash Work Fund to Contractor (**`45%` hard floor**; auto-sends **`60%` to Contractor / `40%` kept** at `0 s` if AFK). Contractor (`B06` North Bank) reads baked-in Chairman chat while scouting depot prices (`B07`/`B09`/`B10`). Wholesaler spawns **outside in Haat Plaza (`PL_HAAT`)** with golden floor arrows to `B14B` and pulsing `"ভাড়া হবে"` shop tags. Police (`B22`) gets Thana HQ dispatch; Reporter (`B23`) receives `500 BDT` Ferry cash & leads. |
+| **Phase 2: Active Village Schemes & Chases** | `0:20 – 3:50` | `210 sec` | Full 1st-person 3D play across `380 m × 230 m`: Contractor hauls 4 modular pieces (Bridge → Road → Clinic) buying Clean materials (`B07`) or Corrupt Bamboo/Scrap via the **Middleman Boy (`দালাল ছেলে`)** (`B09`/`B10`); Wholesaler runs NPC look-away magnet scams (`B14B`), buys Haat shops (`B11`/`B13`/`B15B`), and films corrupt Police (`[T]`); Politician runs `B02` vouchers, `B16` Bazaar tax, `B04` Heat-wipe rallies, `B22` Jail bailouts & Dalal pings; Police farms unowned NPC `চাঁদা`, arrests `Heat ≥ 40` crooks, accepts `ঘুষ`, or launches **`10.0 s` Pistol Chases**; Reporter hunts ALL 4 with Red-Outlined camera snaps & paid `B24` Ferry raids! |
+| **Phase 3: Sunset Vault Banking Dash** | `3:50 – 4:30` | `40 sec` | Dusk bell rings! Syndicate crooks sprint to Hidden Stashes (`S01–S05`) or Vault (`B02`/`B16`) to bank Pocket Cash (`10%` laundering fee) into **`TEAM.vault_cash`** (`team_no = 1`) before `4:30`. If Syndicate misses Quota → **Reporter wins immediately!** If `< 4` project pieces built → Emergency Crew auto-patches overnight with flimsy bamboo (`+5%` integrity) at **`-8,000 BDT` Late Penalty** per missing piece so Cycle 2 never softlocks. |
 
-### Full 15:00 Match Scaling Schedule
+### Full 3-Cycle Unpredictable Random Economy & Balance Table (`random.randint()` — Never Predictable!)
+At the start of every match and cycle, Flask rolls a fresh random **Ministry Grant** (saved in `GAME_MATCH.treasury_total` & `PROJECT.budget`) so **no two matches ever share the same budget or quota!** **Only the Politician sees the exact grant figure on his phone**; everyone else hears only a vague Morning Radio tier hint (*"Tight Austerity Season!" / "Standard Development Fund!" / "Mega Dhaka Package!"*), keeping Contractor guessing how hard Chairman skimmed him!
 
-| Match Segment | Global Match Clock | Treasury Wave Released | Village Condition & Multipliers | Key Structural & Gameplay Milestones |
-| :--- | :--- | :--- | :--- | :--- |
-| **Day 1** | `0:00 – 4:40` | **30%** of Hidden Match Pool | **Calm Village Morning** (`1.0×` market & clinic demand) | Bridge Stage 1 (Foundations & South/North Piers `BR1–BR2`) opens. Clinic Main Building & Village Haat open at baseline rates. Wholesaler may hire Constructor to construct the **Secret Backroom Shed**. |
-| **Day 2** | `4:40 – 9:20` | **30%** of Hidden Match Pool | **Haat Day & Monsoon Rain** (`1.25×` market & clinic patient flow; muddy dirt paths slow wheelbarrows & add Vespa drift) | Crowded Village Haat with +40% NPC villager foot traffic (higher witness risk + richer sales!). Bridge Stage 2 (Center Span & North Pier `BR3–BR4`) opens. Clinic Officer may hire Constructor to build the **VIP Clinic Ward**. Random Daily Event fires. |
-| **Day 3** | `9:20 – 14:00` | **40%** of Hidden Match Pool | **Opening Day Eve Sprint** (`1.5×` scam payouts & urgent construction deadlines) | Bridge Stage 3 (Final Deck, Approaches & Mandatory Plaster Finish `BR5`) must be completed. Final Chairman Village Upgrade ribbon-cutting! High-stakes Reporter ambush window as crooks rush to launder/bank their largest hauls. |
-| **Opening Day Bridge Test** | `14:00 – 14:30` | Finale Resolution | **Ceremonial Truck Crossing** (Cinematic multi-angle camera lock on `B05`) | At `14:00`, a heavily loaded yellow Bangladeshi cargo lorry drives onto the Village Bridge (`BR1 -> BR5`). **If Bridge Strength `≥ 60%`**: Bridge holds firm; villagers cheer; Constructor & Chairman earn a **+15% Reputation Bonus** into their Hidden Stash! **If Bridge Strength `< 60%`**: Bridge cracks, wobbles, and **collapses like a biscuit** into Village River (slapstick splash + dust cloud); Constructor & Chairman suffer a **-25% Scandal Fine** from their Stash! (If `< 35%`, collapse begins catastrophically on Pier 2!). |
-| **Judgment Day Tally & Podium** | `14:30 – 15:00` | Final Database Sync | **Scoreboard, Awards & Titles** | All Hidden Stashes unsealed; Exposé Meter & Credibility tallied; **Corruption Score** calculated; Judgment Day Titles awarded; Final SQL Checkpoint updates `MATCH`, `ROUND`, `JOINS`, and `PLAYER`. |
+| Cycle (`ROUND`) | Public Works Project (`PROJECT`) | Random Ministry Grant *(Only Chairman Sees Exact!)* | 4× Clean vs. 4× Corrupt Cost | Honest Ceiling | **Dynamic Syndicate Quota (`team_no=1`)** | Police `চাঁদা` Only *(Unowned Shops)* | **Dynamic Police Quota** |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Cycle 1 (`0:00–4:30`)** | **Village Bridge (`B05`)** *(starts UNBUILT → 4 stages)* | **`36,000 – 56,000 BDT`** | `34k` vs `8k` | `~32.5k` *(FAIL)* | **`rolled_grant + 5,000`** (`41k – 61k`) | `19.4k` *(5 shops)* | **`18,000 – 24,000 BDT`** |
+| **Cycle 2 (`4:30–9:00`)** | **Village Arterial Road** *(4 pothole zones)* | **`46,000 – 68,000 BDT`** | `42k` vs `10k` | `~35.4k` *(FAIL)* | **`rolled_grant + 4,000`** (`50k – 72k`) | `16.3k` *(4 shops)* | **`22,000 – 28,000 BDT`** |
+| **Cycle 3 (`9:00–13:30`)** | **Health Clinic (`B18`)** *(showpiece; 4 wings)* | **`58,000 – 84,000 BDT`** | `52k` vs `12k` | `~38.5k` *(FAIL)* | **`rolled_grant + 12,000`** (`70k – 96k`) | `10.2k` *(2 shops)* | **`26,000 – 34,000 BDT`** |
+| **Finale (`13:30–15:00`)** | **Cargo Truck Bridge Test & Clean Scoreboard** | — | — | — | `≥ 60%` Bridge = `+15%`; `< 60%` = `-25%` | — | Ranked via `JOINS.final_score` |
 
----
-
-## 3.2 Dynamic Hidden Treasury, Skim Slider & Bazaar Tax System
-
-### Randomized Match Pool & Unified Scaling Math
-At `0:00` (match start), the authoritative match server rolls a secret randomized `treasury_total` inside the `MATCH` table:
-- **Base Dynamic Range:** **`300,000 BDT` to `800,000 BDT`** (displayed optionally in traditional Bangladeshi Lakhs as `Tk 3.0 Lakh – Tk 8.0 Lakh`, or scaled `10×` in "Grand Budget Display Mode" as `Tk 30 Lakh – Tk 80 Lakh`).
-- **Dynamic Scaling Multiplier (`treasury_scale_multiplier`):** Computed once at match start as `treasury_total / 500000.0` (yielding `0.60×` in a Tight Budget match up to `1.60×` in a Mega Development Package match).
-- **What Scales Proportionally:** Daily grant tranches (`Day 1: 30%`, `Day 2: 30%`, `Day 3: 40%`), official material costs, market stall base profits, and project invoice baselines multiply by `treasury_scale_multiplier`, preventing players from ever memorizing static spreadsheets!
-- **Secret Treasury Ledger Access:** **ONLY the Local Chairman** can inspect the exact `treasury_total` inside the Union Treasury Ledger (`B01` / `B02`). All other players hear only the Morning Radio tier announcement:
-  - `300,000 – 449,999 BDT` -> *"Tight austerity season in the village — stretch every brick!"*
-  - `450,000 – 649,999 BDT` -> *"Standard Union Development Tranche approved by Dhaka!"*
-  - `650,000 – 800,000 BDT` -> *"MEGA DEVELOPMENT PACKAGE! Rivers of Taka flowing into Village_Map_corruption!"*
-
-### Chairman's Grant Skim Slider (`0% – 70%`) & Bazaar Tax Percentage (`0% – 70%`)
-Before signing the daily **Bridge Grant** (to Constructor) and **Health Grant** (to Clinic Worker), and setting the **Bazaar Tax %** (auto-deducted from Wholesaler stall revenue), the Chairman slides their cut between `0%` and `70%`. A **Hard Floor of `30%`** ensures no worker is ever soft-locked with `0 BDT`.
-
-| Chairman's Cut / Bazaar Tax % | Worker / Wholesaler Keeps | Risk Tier | Gameplay Effect, Tells & Domino Chain |
-| :--- | :--- | :--- | :--- |
-| **`0% – 49%`** | `51% – 100%` | **Safe Zone** | Enough capital to work honestly or skim lightly. **Chairman is 100% IMMUNE to an Unfair Cut / Unfair Tax Police Snitch.** |
-| **`50% – 64%`** | `36% – 50%` | **Danger Zone** | Chairman Heat climbs noticeably (`+18` Heat). Worker/Wholesaler margins are squeezed hard — **Chairman is now VULNERABLE to a verified Police Snitch!** |
-| **`65% – 70%` (Extortion Cap)** | `30% – 35%` (Hard Floor) | **Extreme Greed** | Massive immediate Chairman payout, severe Heat spike (`+35` Heat). **Physical Visual Tell:** Chairman's leather briefcase visibly bulges and drips Taka notes while sprinting! Forces workers into desperate bamboo/sugar-water scams AND grants them a huge compensation payout if they successfully snitch! |
-
-### The "Unfair Cut / Unfair Tax" Police Snitch Mechanic
-- **Frequency:** Once per Day (`Days 1, 2, 3`), the **Construction Worker**, **Clinic Worker**, or **Wholesaler** may run to the **Police Checkpost & Audit Booth (`B22`)** and interact with the Police Hotline (`E`) to file an **Unfair Cut / Unfair Tax Report** against the Chairman.
-- **How Workers Deduce Greed (Zero Blind Guessing):** Combine (1) Morning Radio Treasury Tier Hint + (2) Size of grant envelope actually received + (3) Chairman ordering a "Large" Upgrade while delivering a tiny grant + (4) Visually spotting the Chairman's cash-dripping briefcase (`≥ 65%` skim).
-- **Outcome A — Verified Bust (Chairman took `≥ 50%`):**
-  1. An **Audit Squad** immediately hits the Chairman (live alert sent to all HUDs and the Reporter!).
-  2. Chairman loses **100% of unbanked Pocket Cash** (plus a **10% Hidden Stash Fine** if skim was `65%–70%`).
-  3. Chairman freezes in a **10-second slapstick Panic Excuse Animation** (`Anim_Panic_Excuse_Loop`).
-  4. The snitching worker receives **25% of the skimmed money** directly as whistleblower compensation!
-  5. Logged into SQL `ACTS` (`action_type = 'UNFAIR_CUT_SNITCH'`, `success = TRUE`).
-- **Outcome B — False Accusation (Chairman took `< 50%`):**
-  1. Audit clears the Chairman publicly over the village loudspeaker.
-  2. The snitching worker immediately pays a **15% Cash Fine** and receives a loud flashing **"TROUBLEMAKER" beacon** above their head for **20 seconds**, drawing the News Reporter straight to their work zone!
-  3. Logged into SQL `ACTS` (`action_type = 'UNFAIR_CUT_SNITCH'`, `success = FALSE`).
+- **Zero Softlock Across Entire Random Range:** Even at the absolute lowest Tight Austerity roll (`36,000 BDT` × `45%` floor = `16,200 BDT` to Contractor), Contractor still easily affords `1 Clean + 3 Corrupt` (`14.5k`) or `4 Corrupt` (`8k`)!
+- **1–4 Player Practice / CSE370 Viva Demo Auto-Scale:** Quotas automatically multiply by `human_syndicate_count / 3` so the full loop is effortlessly playable on 1–2 laptops!
 
 ---
 
-## 3.3 Daily Bulletin Random Events Pool (Logged in `ROUND.daily_event`)
-One random event rolls at the start of each Day (enabled/disabled by `GAME_ADMIN` in the Web Admin Console for future matches):
+## 3.2 Game Modes, `TEAM` Mapping & Zero-Contradiction Win Conditions
 
-1. **Calm Village Morning (Default Day 1):** Standard `1.0×` demand, clear golden-peach visibility, standard patrol speed.
-2. **Haat Day & Monsoon Rain (Default Day 2):** `+40%` villagers pack the Village Haat; `+25%` market & clinic revenue; muddy dirt footpaths reduce wheelbarrow speed by `-15%` and add comedic Vespa skid physics; bridge wet-cement curing slows by `+2s`.
-3. **Onion & Rice Crisis:** Official Haat market demand doubles (`2.0×`) for onions and rice — massive opportunity for Wholesaler's Secret Backroom *Hoard & Hike* scam, while Reporter gets double Exposé bonus on market price-gouging!
-4. **Village Flu & Heatwave Surge:** Clinic waiting room fills with `+50%` real sick NPCs coughing and shivering (`102°F`), creating intense pressure on ORS/syrup supplies and easier camouflage for Clinic Worker scams.
-5. **Surprise District Audit:** Police Checkpost inspections tighten (vision cone expands from `12m` to `16m`, mandatory wheelbarrow tarp checks at `B22`), raising bribe rates by `+25%` while slowing reckless smugglers.
-6. **VIP Minister Ribbon Tour:** Chairman's Staged Ribbon-Cutting Public Approval bonuses increase by `+50%`, and villagers gather heavily around Notice Board Plaza (`B04`), leaving riverbank backpaths quieter!
-7. **Festival & Exam Season:** Distracted villagers spend longer chatting at the Village Tea Stall (`B17`), amplifying gossip spread radius by `+30%` while lowering homestead eyewitness alerts.
+Two-team `5v5` PvP is **permanently canceled**. Every match takes place inside **one single village (up to 5 players)** while preserving 100% of the 3NF `GAME_MATCH`, `TEAM`, and `JOINS` schema:
 
----
+### `GAME_MATCH.mode` Values (Room Entry Type Only)
+- **`'PRIVATE_ROOM'`:** Play together with friends in **one room** via unique `join_code` (or 1–4P practice).
+- **`'PUBLIC_RANDOM'`:** Matchmake online with random players into **one village** (up to 5 players).
 
-## 3.4 Game Modes, Win Conditions & Scoring Formulas
+### How `TEAM` Works Inside Every 5-Player Match (`0` Schema Changes!)
+All 5 players sit in the same room during `'LOBBY'`; when the match starts, the server deals the 5 distinct `ROLE` rows and assigns each player's `JOINS.team_no` atomically:
 
-### Mode A: 5-Player Solo Mode (`SOLO_5P`)
-- **Cast:** 4 Crooks (**Politician/Chairman**, **Construction Worker**, **Wholesaler**, **Clinic Worker**) vs. 1 **News Reporter** in one instance of the village. (Supports `1–4` human players + AI bots in **Solo Practice / Custom Match** so the game is always playable and demo-ready for CSE370 viva!)
-- **How Anyone Wins (Solo Mode):**
-  1. **News Reporter — Immediate Truth Victory:** Wins *immediately* mid-match upon reaching **`100% Exposé Meter`** (requires **5 verified Breaking News busts** across **at least 3 different crooks**, with `Press Credibility ≥ 50%`) before `14:00`!
-  2. **Crook Victory (or Shadow Extortion Reporter Victory):** If the Reporter does not hit `100%` Exposé before Opening Day resolves (`14:30`), every player's **Final Corruption Score** is calculated:
-     - `final_score = hidden_stash_taka + laundered_wealth_taka + opening_day_bridge_bonus - opening_day_scandal_fine`
-     - **Important:** Unbanked `pocket_cash_taka` still sitting in pockets at `14:00` does **NOT** count toward `final_score` (forcing intense Sunset Banking Dashes!).
-     - **Reporter Shadow Extortion Path:** If the Reporter chose *Catch-and-Kill* hush money instead of publishing, their stashed/editorial cash competes directly in the `final_score` ranking!
-     - **Highest `final_score` wins `final_rank = 1`!**
-     - **Tie-Breaker:** (1) Fewest times busted by Reporter/Police -> (2) Lowest final `heat` -> (3) Earliest last stash timestamp.
-
-### Mode B: 5v5 Cross-Village "Away Reporter" Team Mode (`TEAM_5V5`)
-- **Simultaneous Dual-Village Architecture:** Two identical instances of the village run concurrently (`Village A` and `Village B`) on the same 15:00 clock:
-  - **Village A:** Hosts **Team A's 4 Crooks** + **Team B's 1 Away Reporter**.
-  - **Village B:** Hosts **Team B's 4 Crooks** + **Team A's 1 Away Reporter**.
-  - Every single one of the 10 players stays 100% active at all times!
-- **Shared Team Vault (`TEAM.vault_cash`):** All 4 Crooks on a team bank their Hidden Stashes into ONE shared Team Vault. Because they share wealth, the Chairman strategically funds teammates (often setting low Skim % to maximize team build speed & safety) while defending against the enemy Away Reporter!
-- **Away Reporter Bounties:** Every verified Breaking News bust landed by an Away Reporter (1) wipes `100%` of the enemy crook's unbanked Pocket Cash, (2) deducts a **10% Scandal Fine** from the rival `TEAM.vault_cash`, and (3) wires a **Bounty Bonus (`15,000 BDT × scale`)** directly into their own team's `TEAM.vault_cash`!
-- **Optional Daily Swap:** During the brief 5-second intermission between Days, squads may rotate which teammate deploys as the Away Reporter.
-- **Team Win Condition:** After both bridges undergo the Opening Day Truck Test (`14:00–14:30`), the team with the highest `TEAM.vault_cash` wins!
-
-### Judgment Day Titles (Awarded Automatically & Saved to Player Profile)
-- **Mastermind of the village** — Overall Match Winner (`final_rank = 1`).
-- **The Bamboo Architect** — Constructor who passed Opening Day (`≥ 60%`) while sneaking at least 1 bamboo section past the Reporter!
-- **Biscuit Bridge Legend** — Constructor or Chairman whose bridge collapsed catastrophically (`< 35%`) during the Opening Day truck crossing.
-- **Ghost Baron** — Crook who finished with `0` busts and `< 25%` final Heat.
-- **Pulitzer of the Paddocks** — Reporter who achieved an Immediate Truth Victory (`100%` Exposé across `≥ 4` different crooks).
-- **Catch-and-Kill Kingpin** — Reporter who burned `≥ 2` verified exposés for hush money.
-- **Miracle Compounder** — Clinic Worker who banked `≥ 60,000 BDT` while keeping `Village Health ≥ 70%`.
-- **Magnet Maestro** — Wholesaler who rigged scales `≥ 5` times without ever getting caught by the Pocket Scale.
+| `team_no` | `team_name` | Roles Assigned | What `TEAM.vault_cash` Stores | Win Condition |
+| :---: | :--- | :--- | :--- | :--- |
+| **`1`** | **`Corruption Syndicate`** | **Politician**, **Contractor**, **Wholesaler** *(3 players)* | **Shared Syndicate Quota Vault** (banked dirty Taka after `10%` laundering fee) | Must beat all 3 Cycle Quotas (`45k → 52k → 75k`). Missing ANY Quota = **instant Syndicate loss!** If all 3 pass, ranked `#1–#3` by personal wealth (`JOINS.final_score`). |
+| **`2`** | **`Village Authorities`** | **Police Officer**, **Press Reporter** *(2 independent rivals)* | **Total Exposed / Seized Taka** (slashed by Reporter busts + Police seizures) | **Independent Victory:** Neither loses when Syndicate misses Quota! **Police** wins by beating his **Personal Quota (`20k → 24k → 28k`)** via seizures/`ঘুষ`/`চাঁদা` without getting busted. **Reporter** wins immediately on ANY Syndicate Quota failure, OR at `15:00` by hitting **`150+` Evidence Points** (`PLAYS.expose_meter`) / top Exposed Taka! |
 
 ---
 
-# PART IV — Connected Village Economy & Inter-Role Financial Pipeline
+## 3.3 Daily Bulletin Random Events Pool (Logged in `ROUND.daily_event` — Feature #11)
+One non-repeating event rolls at the start of each Cycle (`WHERE daily_event NOT IN (SELECT daily_event FROM ROUND WHERE match_id = %s ...)`):
+1. **Calm Village Morning (Default Cycle 1):** Baseline `1.0×` payouts & clear visibility.
+2. **Haat Day & Monsoon Rain:** `+30%` Haat NPC shopper frequency; slick muddy roads (`-10%` loaded cart speed).
+3. **Onion & Rice Shortage:** Wholesaler NPC magnet payouts `+25%`; Reporter Haat bust bonus `+25%`.
+4. **Surprise District Audit:** All illegal actions generate `+20%` Heat; Police arrest threshold drops to `Heat ≥ 35`.
+5. **Ministerial Visit:** Politician's `B04` Rally cools `-30` Heat (up from `-20`) and `B02` fake vouchers pay `+25%`.
+6. **Festival Day:** Village Tea Stall & Haat plazas bustle; Ferry crossing (`B24`) runs at half price (`250 BDT`).
 
-## 4.1 The "Zero Magic Money" Circular Economy Flow
+---
+
+# PART IV — Interlocked Circular Village Economy & Zero-Contradiction Incentives
+
+## 4.1 Closed-Loop Circular Taka Pipeline (Every Role Connected!)
 
 ```mermaid
 flowchart TD
-    TREASURY["Union Government Treasury Vault (B02)<br/>Hidden Dynamic Pool: 300k - 800k BDT"]
-    CHAIR["Politician / Chairman (B01, B03)<br/>Sets Skim Slider 0-70% & Bazaar Tax 0-70%"]
-    CONST["Construction Worker (B05-B08, B10)<br/>Bridge, VIP Ward, Backroom Shed, Upgrades"]
-    WHOLE["Wholesaler (B11-B16, B09)<br/>Village Haat Stalls & Supply Depot / Scrap Jetty"]
-    CLINIC["Clinic Worker (B18-B21)<br/>Clinic Main, Water-Syrup Tent, VIP Ward"]
-    REP["News Reporter (B23, B04)<br/>City Editor Bounties OR Catch-and-Kill Hush Money"]
-    SCRAP["Scrap Dealer River Barge (B09)<br/>Off-Map Black Market Export & Fencing"]
-    STASH["Hidden Stashes & VIP Pond Laundromat<br/>(Safe Banked Wealth = Win Score)"]
+    GOV["Govt Ministry Treasury<br/>Randomized Grant: 38k-68k"]
+    POL["1. Politician (B01)<br/>20s bKash Skim (45% Floor)<br/>B02 Vouchers | B16 Tax | B04 Rally"]
+    CON["2. Contractor (B06 North Bank)<br/>Spends Work Fund on 4 Pieces<br/>Keeps Unspent Fund as Profit!"]
+    WHO["3. Wholesaler (Haat Market)<br/>NPC Magnet Scam | Buys Out Shops<br/>Snaps Police Chanda Leaks [T]"]
+    POLICE["4. Police OC (B22 + Jail)<br/>Unowned NPC Chanda | Heat>=40 Arrests<br/>Gush Bribes | 10s Pistol Chase"]
+    REP["5. Press Reporter (B23)<br/>Red-Outlined Photo | Paid Ferry (500)<br/>Public Breaking News | 2x Police Bust"]
+    VAULT["Syndicate Quota Vault (TEAM.vault_cash)<br/>10% Laundering Fee | 45k / 52k / 75k"]
 
-    TREASURY -->|"Daily Tranche (30% / 30% / 40%)"| CHAIR
-    CHAIR -->|"Bridge Grant (minus Skim %)<br/>+ Daily Upgrade Order"| CONST
-    CHAIR -->|"Health Grant (minus Skim %)<br/>+ Emergency Surge Grant"| CLINIC
-    WHOLE -->|"Auto Daily Bazaar Tax %<br/>+ Ghost Challan Kickbacks"| CHAIR
-    WHOLE <-->|"Pays to Build Backroom Shed<br/>Buys Stolen Steel / Sells Paint & Tools"| CONST
-    CLINIC <-->|"Buys Cheap Pillows/Curtains<br/>Sells Stolen Govt Medicine Crates"| WHOLE
-    CLINIC -->|"Hires to Build VIP Clinic Ward<br/>(Optional Tin-Shed Skim)"| CONST
-    CONST -->|"Fences Stolen Steel/Cement"| SCRAP
-    WHOLE -->|"Exports Double-Dip Rebar"| SCRAP
-    CLINIC -->|"Fences Stolen Antibiotics"| SCRAP
-    CHAIR & CONST & WHOLE & CLINIC -->|"4s Hold Banking /<br/>VIP Pond Laundering (-10%)"| STASH
-    CHAIR & CONST & WHOLE & CLINIC -.->|"Hush Money / Retainers OR<br/>Bust Fines -> Editor Bounties"| REP
+    GOV -->|"Cycle Grant"| POL
+    POL -->|"bKash Work Fund (45-100%)"| CON
+    CON -->|"Middleman Boy: 100% Bamboo/Scrap<br/>+ 15% Clean Wholesale Cut"| WHO
+    WHO -->|"Auto Bazaar Tax (10-35%)"| POL
+    WHO -->|"Buys Haat Shops (14k/22k/30k)<br/>SHRINKS Police NPC Chanda!"| POLICE
+    POL & CON & WHO -->|"Bank Cash (-10% Fee)"| VAULT
+    POL & CON & WHO -.->|"Gush Bribes / Seizures"| POLICE
+    WHO -.->|"[T] Red-Outline Leak Photo -> B23"| REP
+    REP -.->|"Breaking News (+Heat -> 40+)<br/>& 2x Double-Bust on Police!"| POLICE
 ```
 
-## 4.2 Every Inter-Role Economic Dependency (Exact Gameplay Hooks)
+## 4.2 Complete Inter-Role Dependency Matrix
 
-| Connection | Money & Favor Flow | Cooperative Profit | Betrayal / Sabotage Tension |
-| :--- | :--- | :--- | :--- |
-| **Chairman → Construction Worker** | Releases Daily Bridge Grant (minus `0–70%` Skim) & orders 1 funny Village Upgrade per Day (Golden Gate / VIP Fish Pond / Giant Statue). | Low skim (`20–35%`) lets Constructor build cleanly and earn both of them the Opening Day `+15%` Reputation Bonus. | Extreme skim (`≥ 50%`) lets Constructor file an Unfair Cut Police Snitch, or forces bamboo framing that risks collapsing the Chairman's bridge! |
-| **Chairman → Clinic Worker** | Releases Daily Health Grant (minus `0–70%` Skim) & approves Emergency Surge Grants when `≥ 5` patients fill the waiting room; pays hush money for Clinic Expense Board sign-off. | Coordinated Expense Board inflation (`100×` pillow pricing) + Surge Grant scams enrich both roles fast. | Clinic Worker can photograph the real delivery slip next to the Chairman's chalked Expense Board and sell it to the Reporter to clear their own shelf shortages! |
-| **Wholesaler → Chairman** | Pays daily Bazaar Tax % automatically from Village Haat stall sales; splits Ghost Challan profits on phantom cement deliveries. | Chairman protects Wholesaler's exclusive Depot Supply License and ignores inflated Haat prices. | Extortion Bazaar Tax (`≥ 50%`) lets Wholesaler trigger an Unfair Tax Audit Raid against the Chairman. |
-| **Wholesaler ↔ Construction Worker** | Wholesaler pays Constructor (`3,000 BDT`) to construct the **Secret Backroom Shed (`B12`)** needed to hoard rice/onion sacks; Constructor buys grey paint, hacksaws, and rubber tires OR sells stolen rebar/cement at the Scrap Jetty (`B09`). | Infinite Double-Dip Rebar Loop: Constructor steals Depot steel -> sells to Wholesaler at jetty -> Wholesaler cleans serials & resells to Depot! | Wholesaler can rig the jetty scale (`-30%`) to short-change the Worker, or tip off Police via Burner SIM right after buying stolen rebar. |
-| **Clinic Worker ↔ Wholesaler** | Clinic Worker buys cheap pillows/curtains (`200 BDT`) from Wholesaler to overbill as `20,000 BDT` on the Expense Board, and fences real "NOT FOR SALE" government medicine crates to Wholesaler for black-market resale. | Massive off-book cash liquidity for both without leaving digital Mobile Wallet traces. | Stamped government cartons found in Wholesaler's Backroom Shed implicate both if the Reporter peeks inside! |
-| **Clinic Worker → Construction Worker** | Hires Constructor to build the **VIP Clinic Ward (`B20`)**; provides field bandaging (`+60` stamina) and forged 3-day Sick-Leave Certificates (`300–500 BDT`). | Both can skim the VIP Ward budget by erecting a cheap hollow-brick/tin shell and splitting the leftover grant! | If Clinic Worker serves dyed sugar-water syrup, Constructor gets only `+15` stamina and may collapse or snitch! |
-| **All 4 Crooks ↔ News Reporter** | Crooks either dodge the Reporter, pay Catch-and-Kill retainers (`1,200–5,000 BDT`), or leak Burner SIM tips framing rival crooks! | Strategic leaks let one crook wipe out a rival's bulging Pocket Cash right before Sunset Banking Dash! | Reporter can pocket a tip, secretly photograph the snitch too, and bust BOTH crooks for `+40%` Exposé Meter! |
-
-## 4.3 Three-Tier Money Security Model (Shared Across All 5 Roles)
-
-1. **Tier 1 — Pocket / Dirty Physical Cash (`pocket_cash_taka`):**
-   - All newly skimmed grants, illegal counter fees, cash envelopes, and scrap-jetty payouts enter Pocket Cash first.
-   - **High Risk & Physical Visual Tell:** Once `pocket_cash_taka` exceeds `15,000 BDT` (scaled), the player's character model displays **bulging pockets / overflowing briefcase** and periodically flutters loose Taka bank notes onto the ground while sprinting!
-   - **Confiscation:** `100%` wiped upon a verified Reporter Breaking News Bust, Police Unfair-Cut Audit Raid, or Checkpost arrest! Does **NOT** count toward end-of-match victory if unbanked at `14:00`.
-2. **Tier 2 — Button Phone Mobile Wallet (`mobile_wallet_taka`):**
-   - Receives official stipends, Union tender transfers, and City Editor editorial wires.
-   - **Medium Risk:** Immune to roadside physical muggings or quick pat-downs, **but creates a permanent forensic ledger**. If Mobile Wallet income wildly exceeds official daily stipends during a High-Heat Audit (`> 60%`), Auditors freeze excess unexplained transfers!
-3. **Tier 3 — Hidden Safe Stash / Laundered Wealth / Team Vault (`hidden_stash_taka`):**
-   - Permanently secured wealth counting 100% toward the final Victory Score!
-   - Requires physically traveling to your role's Hidden Stash (`S01–S05` on the map) and **holding `E` for `4.0 seconds`** (playing a distinct stashing animation & sound tell; vulnerable to ambush during the 4 seconds!).
-   - For the **Politician**, banking dirty cash at the **VIP Fish Pond Laundromat (`S01`)** incurs a `10%` bookkeeping laundering fee in exchange for converting dirty cash into clean auditable Aquaculture Profit!
-
-## 4.4 Role Wealth Parity Target (15-Minute Balance Guideline)
-Every one of the four Crook roles is tuned so a skilled player executing honest work + smart mid-risk scams earns **`20% – 26%` of total village wealth** across the 15-minute match (`~90,000 – 160,000 BDT` banked on a standard `500,000 BDT` match pool), guaranteeing that **any role can win Solo Mode** through strategy rather than role luck.
-
----
-
-# PART V — Core Shared Gameplay Systems (Button Phone, Witness Stealth & Gossip, Heat/Raids, Stashes & Vespa Vehicles)
-
-## 5.1 The Analog Button Phone (Feature Phone) System
-Every single one of the 5 playable roles in the village carries an indestructible physical-keypad feature phone (classic Nokia-style handset). It serves as the unified diegetic communication, economy, stealth-evidence, and whistleblowing hub.
-
-### Universal Phone Capabilities
-| Feature / App | Keybind | Gameplay Function | Evidence / Stealth Liability |
-| :--- | :--- | :--- | :--- |
-| **Equip / Put Away Handset** | `Tab` or `P` | Raises the physical handset into the character's hand (diegetic green/cyan backlit LCD overlay on bottom-right screen). | Emits a pale cyan light pool on the character's face at dusk/sunset (`4:00–4:40` each Day) and inside unlit sheds. |
-| **Voice Calls & Quick-Pings** | `1–6` in Phone Menu | Direct voice or instant preset transactional quick-pings to other roles & NPCs (e.g., *"Auditor at checkpost!"*, *"Boat docking at jetty"*, *"Meet at VIP Pond"*). | Speaking loudly or pacing during calls can be overheard by a Reporter using Pocket Dictaphone (`5m`, or `10m` upgraded). |
-| **SMS Inbox & Burner SIM** | Phone Menu | Receives official grant notices, Contractor job quotas, Scrap Dealer rates, informant tips, and blackmail demands. **Burner SIM (`600 BDT`)** sends anonymous leaks/stings with zero sender ID. | Unpurged shady SMS threads on primary SIM **immediately spike Heat / Scandal (`+25%`)** if Police frisk the player and audit their phone! Holding `Delete` for `1.5s` clears a thread. |
-| **Mobile Wallet** | Phone Menu | Stores clean official wages, Union tenders, and editorial bounties. Safe from roadside muggings. | Creates a permanent auditable digital trail exposed during deep High-Heat audits (`> 60%`). |
-| **0.3MP Pinhole Camera** | `RMB` / Camera App | Captures photographic evidence of crimes (bamboo rebar, Expense Board chalking, briefcase payoffs, scrap rebar loading). | **Default Hardware Tell:** Loud mechanical **SHUTTER CLICK** audible within `15m` + bright **1-frame white camera flash** that instantly alerts facing guards/players! (Reporter can buy *Silent-Shutter Mod* for `700 BDT`). |
-| **Covert Voice Recorder** | `T` / Recorder App | Records nearby spoken bribes or illegal build directives (`6s` uninterrupted recording within `5m`). | Shows a subtle pulsing red dot on screen; usable as blackmail leverage or Reporter corroboration. |
-| **Ringtone vs. Silent Mode** | `M` while Phone Open | **Ringtone ON:** Loud polyphonic chirp prevents missed alerts/boat dockings. **Silent Mode ON:** Complete stealth (zero keypad beeps or ringtones), but requires manually glancing at the screen. | Loud ringtone while hiding behind fences, bamboo groves, or cutting cement bags **instantly blows stealth cover within `15m`**! |
-| **Battery & Charging** | Automatic Drain (`0–100%`) | Calls, camera flashes, optical zoom, and flashlight drain battery. At `0%`, phone shuts off until charged (`5s` hold at wall socket). | **Fixed Charging Outlets on Map:** VIP Fish Pond Pavilion (`B03`), Clinic Main Counter (`B18`), VIP Clinic Nurse Station (`B20`), Tool & Plastering Shed (`B08`), Material Supply Depot Desk (`B06`), Reporter Press Tent (`B23`), Waiting Area (`B21`), and all Village Homesteads (`B25A–C`, `B26A–D`). |
-
----
-
-## 5.2 Witness Sight & Bad Experience Gossip System (Zero Random Chatter)
-
-Villagers in the village **never** spam unprompted gossip. The village remains peaceful unless a crook slips up and activates one of **two strict deterministic triggers**:
-
-### Trigger A — Direct Sight ("Caught in the Act")
-Implemented in Godot via a lightweight, beginner-friendly 3-step check inside the NPC villager controller (`scripts/npc_villager_witness.gd`):
-1. **Dirty Action Flag (`is_doing_dirty_action`):** Set to `true` **ONLY** while a crook is visibly carrying illicit/fake items (green bamboo, painted rods with wet drips, bulging cash briefcase `≥ 65%` skim, uncovered "NOT FOR SALE" medicine crate, stolen rebar) OR holding `E` on an active scam minigame. Honest actions NEVER trigger this flag.
-2. **Distance + `100°` Vision Cone + Single Line-of-Sight Raycast:**
-   - Check all awake NPC villagers within **`12.0m – 15.0m`** (`16.0m` during Surprise Audit event).
-   - Compute angle between the villager's forward facing vector and direction to the crook. Must be within **`±50°` (`100°` total front vision cone)**.
-   - Fire a single Godot `PhysicsRayQueryParameters3D` raycast from villager eyes (`Y + 1.55m`) to crook chest (`Y + 1.25m`). **Red-brick compound walls (`F01`), corrugated tin fences (`F02`), whitewashed clinic walls (`F05`), building meshes, and dense Mango/Bamboo trunks block line of sight!** (Low wooden rails & woven bamboo fences allow partial visibility!).
-3. **`1.5-Second` Grace Window (`witness_timer_seconds`):**
-   - While unbroken sight holds, `witness_timer_seconds` increments smoothly toward `1.5s`.
-   - **Crook HUD Warning:** A subtle **blinking yellow Eye Icon** pops onto the crook's HUD the moment a villager starts filling the timer, giving the crook a fair `1.5s` window to cancel the action or duck behind a wall, tin fence, or tree!
-   - If `witness_timer_seconds >= 1.5s`: The villager pops a cartoon **`?` -> `!`** overhead icon, gasps audibly, walks briskly toward the **Village Tea Stall (`B17`)**, another villager, or the **News Reporter**, and emits a gossip clue!
-
-### Trigger B — Bad Experience (Delayed Post-Transaction Tell)
-Even if a crook hid behind a wall with `100%` stealth, a villager who **consumes or interacts with a fraudulent product** discovers the scam `5–10 seconds` later and starts complaining publicly:
-
-| Role | Direct Sight Gossip Triggers (Must Hide Behind Cover!) | Delayed Bad Experience Gossip Triggers |
+| Link | Exact Mechanism | Why Both Players Care |
 | :--- | :--- | :--- |
-| **Politician (Chairman)** | Seen accepting a fat kickback envelope, skimming the ribbon-cutting event box, wiping/writing on the Clinic Expense Board, or sprinting with a cash-dripping briefcase (`≥ 65%` skim). | Villagers compare a tiny waist-high Village Upgrade against a massive *"LARGE"* invoice on Notice Board Plaza (`B04`), or riot over missing clinic medicine caused by a starved budget. |
-| **Construction Worker** | Seen carrying bright green bamboo toward concrete forms, painting bamboo rods grey (`15s` wet paint drip trail!), watering down cement (`10s` jelly wobble!), prying the Depot rear tin panel, or sneaking steel off-site. | Villager crosses a heavily compromised Village Bridge section (`2+` fake sections built!) and feels a specific pier dip/shake with a puff of cement dust! |
-| **Wholesaler** | Seen snapping a Red Magnet under the scale pan, scooping white pebbles/sand into rice, cutting cement sacks with ash, pouring water into milk cans, scraping oil expiry stickers, rust-painting rebar, or hiding sacks in the Secret Backroom Shed (`B12`). | Customer walks away from the Haat complaining aloud: *"This milk is watery!"*, *"Pebbles in my rice!"*, *"Only 600 grams for a full kilo!"*, or *"Robbery prices on the board!"* |
-| **Clinic Worker** | Seen decanting government syrup at the sink/tap, mixing crimson food dye into sugar-water, scraping expiry foil with a razor, swapping pills for candy, paying an idle NPC to fake-cough, editing the Expense Board, or smuggling medicine crates. | Sick patient tastes watery sugar-syrup or chalk candy pills (`+15` stamina cough emote!), villager gasps at a `Tk 20,000` pillow on the Expense Board, or a bored Fake Patient slips up munching *jhalmuri*! |
+| **Politician → Contractor** | `20 s` smartphone bKash transfer (`45%` floor, `60%/40%` auto-send). | If Chairman sends bare `45%` (`~18k`), Contractor **cannot afford 4 Clean pieces (`34k`)** — mathematically forcing corrupt Bamboo/Scrap! |
+| **Contractor → Wholesaler** | Contractor CANNOT buy Bamboo/Scrap alone — pays the **Middleman Boy (`দালাল ছেলে`)** at `B09`/`B10` (`3.0 s` handover). **`100%` of Bamboo/Scrap (`2k–3k`) + `15%` of Clean Rod** rotates straight into Wholesaler's `pocket_cash`! | Eliminates isolated players; Wholesaler can even toggle a markup price (`2k → 3.5k`), risking Contractor resentment! |
+| **Wholesaler → Politician** | Politician's Bazaar Tax (`10%–35%`) flows automatically into **`B16` Bazaar Management Office Safe** (Politician walks to `B16` to collect). | Gives Politician real street presence and gives Wholesaler a sink. |
+| **Wholesaler → Police** | Haat starts with **5 independent NPC shops** paying Police `2,200 BDT` `চাঁদা` each. Every shop Wholesaler buys (`14k / 22k / 30k`) flips to **Wholesaler-Owned** — **permanently cutting off Police's NPC `চাঁদা` there!** | Starves Police from `19.4k` down to `10.2k` by Cycle 3, forcing Police into high-stakes arrests & `10 s` pistol chases! |
+| **Wholesaler → Reporter → Police** | If Wholesaler sees Police taking `চাঁদা` within `15 m`, Wholesaler takes a `0.5 s` **Red-Outlined Phone Snap (`[T]`)** (`1×` / cycle) → lands in Reporter's Phone Drafts wherever Reporter is → Reporter freely chooses when to publish at `B23` (`-10k` fine + `15 s` Police Badge Suspended!). | Zero "NPC Reporter teleport" plot hole; Police gets a `"Someone filmed you!"` warning; Wholesaler protects his Syndicate with zero quota harm! |
+| **Reporter ↔ Police (Independent)** | **No "Report to Police" button.** Reporter publishes **Breaking News** (District Name + `+30/+40/+50 Heat`), pushing crooks past `Heat ≥ 40` so Police independently hunts them for seizures/`ঘুষ` — while Reporter still hunts Police for **`2×` Double-Busts**! | Zero forced teaming, 100% organic cat-and-mouse chaos! |
 
-### Anti-Spam Gossip Cooldown Rule
-- Each NPC villager gossips **ONCE** per witnessed or experienced incident (displaying a directional comic speech bubble for **`15 seconds`** near the Tea Stall `B17`, another villager, or the Reporter).
-- Afterward, that villager enters a **`30–45 second` personal cooldown** so the map never floods with noisy text clutter.
-
----
-
-## 5.3 Heat / Scandal Tiers, Reporter Busts & Anti-Camping Rules
-
-Every Crook tracks a **`0.0 – 100.0` Heat / Scandal Meter** (synced to `PLAYS.heat` at Day End and logged on every `ACTS.heat_delta`):
-
-| Heat / Scandal Range | Status Tier | World & NPC Consequences |
-| :--- | :--- | :--- |
-| **`0% – 25%`** | **Clean / Respected** | Police guards salute or wave you past the Checkpost (`B22`); Reporters only request routine quotes. |
-| **`26% – 60%`** | **Watched / Rumors** | Checkpost guards perform spot inspections on wheelbarrows/handcarts/hampers; Auditors spot-check scales, syrup jugs, and chalk boards. |
-| **`61% – 85%`** | **Suspect / Active Audit** | Mandatory Checkpost pat-downs & phone SIM 2 / SMS log audits; full physical stock counts; Public Approval / Village Health drains continuously; Contractor/Depot Clerk refuse cheap bribes. |
-| **`86% – 100%`** | **Busted / Raid Warrant** | Active Police Audit pursuit; unbanked Pocket Cash & illicit inventory confiscated; `10-second` Panic/Detention lockout; assets at main workspace temporarily sealed. |
-
-### Reporter "BREAKING NEWS!" Bust Mechanics & Anti-Camping Protection
-- **Uploading Verified Proof:** After photographing an active crime or chipped fake structure (Validity `≥ 80%`), the Reporter holds `E` for `3.0 seconds` at the **Reporter Press Tent (`B23`)** or via mobile press wire to publish **"BREAKING NEWS!"**
-- **Bust Effect on Target Crook:**
-  1. Wipes **`100%` of the crook's unbanked Pocket Cash** immediately!
-  2. Locks the crook in a **`10-second` slapstick Panic Excuse Animation** (`Anim_Panic_Excuse_Loop` — waving hands frantically yelling *"Fake news! Opposition conspiracy!"*).
-  3. Adds **`+20%` to the Reporter's Exposé Meter** (and deducts `10%` from rival Team Vault + grants Bounty Bonus in `5v5` mode).
-- **Anti-Camping Rule (Preventing Targeting One Player All Match):**
-  - Busting the **exact same crook twice in a row** yields only **`+10%` Exposé Meter** instead of `+20%`.
-  - To trigger an Immediate Truth Victory (`100%` Exposé Meter), the Reporter **MUST land verified busts across at least 3 different crooks**!
+## 4.3 Three-Tier Cash Security Model (Unchanged SQL Columns!)
+1. **Pocket Cash (`PLAYS.pocket_cash`):** Dirty unbanked cash — seizable on Police arrest (`45% / 70% / 100%`), dropped on pistol hits (`10% / 15%`), and slashed by Reporter busts!
+2. **Hidden Stash (`PLAYS.hidden_cash`):** Raid-proof personal cash banked via `4.0 s` Hold `[E]` at Hidden Stashes (`S01–S05`) — counts toward individual rank (`JOINS.final_score`).
+3. **Syndicate Quota Vault (`TEAM.vault_cash`):** Syndicate crooks deposit Pocket Cash at `B02` / `B16` / Stashes (paying a **`10%` off-book laundering fee**, preserving Feature #9 without needing the canceled `B03` VIP Pond mission!).
 
 ---
 
-## 5.4 Vintage Teal Vespa Scooter Vehicle Mechanics (`vespa_scooter.gltf`)
+# PART V — Core Shared Gameplay Systems (Smartphone Opening, Red-Outlined Photo Evidence, Repeat-Offender Heat, Stashes & Paid Ferry)
 
-Four drivable vintage teal **Vespa Scooters** (`assets/models_3d/vehicles/vespa_scooter/vespa_scooter.gltf`) are parked at strategic civic hubs on the 320m × 220m map (`V01` Union Parishad, `V02` Reporter Press Tent, `V03` Village Haat Bazaar Office, `V04` Clinic Main Driveway):
+## 5.1 Diegetic Smartphone UI (All 5 Players)
+Every player carries a sleek bottom-right smartphone (`[P]` toggle) with zero bloat:
+- **Politician:** Ministry Grant SMS + `20 s` bKash slider (`45%` floor) + Dalal `6 s` Reporter Radar Ping (`1,500 BDT`, `40 s` cd) + Remote Jail Bailout.
+- **Contractor:** Baked-in Chairman intro chat + live bKash arrival ping + Work Fund vs. Personal Profit tracker.
+- **Wholesaler:** Market onboarding alerts + Middleman Bamboo sales pings (`"+2,000 BDT!"`) + **`[T]` `0.5 s` Red-Outlined Leak Snap** (when Police grabs `চাঁদা` within `15 m`).
+- **Police Officer:** Thana HQ dispatch + Personal Quota tracker + Public Breaking News district banners.
+- **Press Reporter:** Editor SMS + Travel Cash balance (`500 BDT` Ferry fare) + Leaked Photo Drafts inbox (publishable at `B23`).
 
-| Parameter | Value | Gameplay Behavior & Comic Polish |
-| :--- | :--- | :--- |
-| **Mount / Dismount** | Press `E` within `2.2m` | Smooth `0.6s` hop-on animation; player sits upright with hands gripping handlebars. Any player may borrow any unattended Vespa! |
-| **Top Speed / Acceleration** | `13.5 m/s` on brick roads (`9.5 m/s` on dirt trails) | Doubles traversal speed (`3.5×` walk speed, `2.1×` sprint speed), letting the Reporter intercept across Village River in `~12 seconds` or crooks race to Hidden Stashes during the 40s Sunset Dash! |
-| **Carry Restriction** | Pockets & Small Props ONLY | Players **cannot** drive a Vespa while pushing a Wheelbarrow, Handcart, or carrying heavy shoulder loads (cement bag / rebar bundle / bamboo bundle / heavy laundry hamper) — keeps hauling high-tension! |
-| **Audio & Visual Stealth Tell** | Classic 2-stroke *"putt-putt-BRAAAP!"* engine (`22m` hearing radius) + pale exhaust puff VFX | High visibility and loud engine sound immediately alert nearby players & Checkpost guards; horn (`H`) makes villagers jump aside comically! |
-| **Monsoon Day 2 Physics** | `-20%` traction on wet dirt backpaths | Tight turns on muddy Day 2 trails trigger hilarious mild rear-wheel fishtail skids kicking up mud droplets! |
-| **Dusk Headlight** | Auto-enables during Sunset Banking Dash (`4:00–4:40`) | Casts a warm amber `SpotLight3D` cone along the dark dusty-rose brick road. |
+## 5.2 Red-Outlined Snapshot Photo Mechanic (Simple, Zero Image Uploads!)
+To keep the game super fun, clear, and simple to build & network over raw MySQL:
+- **Live Red Outline Shader/Brackets:** Aiming Reporter's DSLR Camera (`[RMB]`) or Wholesaler's `[T]` Phone Snap automatically draws a **bold Red Outline** around any active illegal tell in line-of-sight (`25 m` DSLR / `15 m` Phone):
+  1. Uncovered Corrupt Pushcart (orange scrap / green bamboo) or `3.0 s` Middleman Boy handover.
+  2. Red horseshoe magnet (`weigh_scale_magnet.glb`) hanging under Wholesaler's scale pan.
+  3. Politician carrying glowing Red Relief Voucher (`B01→B02`) or cash-dripping briefcase (`≥ 45%` skim).
+  4. Police taking NPC `চাঁদা` (`3.5 s`) or accepting `ঘুষ` (`0.8 s` envelope — **`2×` Double-Bust!**).
+- **Zero File/Blob Sync:** Clicking `[LMB]` plays a flash + *CLICK!* (`15 m` audible tell), validates the raycast on the server, and sends ONE plain JSON event to Flask → MySQL (`ACTS`, `PLAYS`, `TEAM`, `NOTIFICATION`). **No JPEG/PNG files are saved or uploaded!**
+- **False Snap Penalty:** Snapping clean work = `-10` Evidence Points + `10 s` camera jam.
+- **Anti-Camping Rule:** Same target in the same cycle drops `100% → 60% → 25%` reward + `30 s` grace immunity after being busted.
+
+## 5.3 Repeat-Offender Escalation Table (`ACTS` `COUNT(*)` — 0 Schema Change!)
+Whenever a player gets caught by the Reporter OR arrested/shot down by the Police, Flask queries their prior busts in the current match (`SELECT COUNT(*) FROM ACTS WHERE target_id = %s AND match_id = %s AND action_type IN ('REPORTER_PHOTO_BUST','POLICE_ARREST_JAIL','POLICE_SHOOT_ARREST') AND success = TRUE;`) and escalates punishment:
+
+| Times Caught in Match | Reporter Cash Fine | Reporter Heat Spike | Police Jail Duration | Police Cash Seizure | `ঘুষ` (Bribe) Bailout Cost |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **1st Catch (`#1`)** | **`-10,000 BDT`** | `+30 Heat` | **`25 s`** Jail | `45%` Pocket Cash | `30%` *(min `5,000 BDT`)* |
+| **2nd Catch (`#2` — Repeat!)** | **`-18,000 BDT`** | `+40 Heat` | **`40 s`** Jail | `70%` Pocket Cash | `50%` *(min `9,000 BDT`)* |
+| **3rd+ Catch (`#3+` — Wanted!)** | **`-26,000 BDT`** | `+50 Heat` | **`55 s`** Jail | **`100%` Pocket Cash** | `65%` *(min `14,000 BDT`)* |
+
+*(Protected by `30 s` post-bust & `25 s` post-jail grace immunity so no player can ever be chain-locked!)*
+
+## 5.4 Paid Ferry Boat (`B24`) & River Current Guard
+- **Strong River Current (`Cycle 1`):** While `B05` Bridge is unbuilt, an invisible `Area3D` river pushback stops swimming (`"স্রোত খুব বেশি! খেয়া নৌকা বা ব্রিজ ব্যবহার করুন!"`), forcing real river crossings via `B24` Ferry (`4.5 s` smooth boat glide Tween between South Dock `(-62, -18)` and North Dock `(-62, -38)`).
+- **Ferry Pricing (Zero-Strand Proof):**
+  - **Reporter South → North:** Costs **`500 BDT`** (Reporter starts with `500 BDT` = 1 ticket, and earns `+500 BDT` per verified bust, `+1,000 BDT` on Police `2×` Double-Bust; if broke at `0 BDT`, he MUST bust South Bank targets first!).
+  - **Reporter North → South (Return):** **FREE** so a broke Reporter can never be stranded on the North Bank!
+  - **Contractor & Village Officials:** Ride on a **Worker/Official Pass** (FREE `4.5 s` glide — slow & visible) so a jailed Contractor released on the South Bank can always get back to `B06` Supply Depot!
+- **Cycles 2 & 3:** Once `B05` Bridge is built at the end of Cycle 1, everyone can walk/sprint across the river freely!
+
+## 5.5 Clean 1st-Person Viewmodels & Lightweight 3D Animation Standard
+To guarantee smooth 60 FPS performance and clean, viva-explainable GDScript without heavy Blender skeletal mocap:
+- **1st-Person Viewmodels (`Camera3D → ViewmodelPivot`):** Simple Godot `Tween` animations for Smartphone, Pushcart Handles (Clean Grey vs. Corrupt Orange/Green + `[H]` Tarp), Detached Red Magnet, Police Service Revolver (holstered → `0.15 s` snap-up on Flee → recoil kick → auto-holster at `10 s`), and Reporter DSLR Camera (`[RMB]` viewfinder).
+- **3rd-Person Avatars & NPCs:** One clean stylized low-poly villager mesh with 5 instantly readable role outfits (readable from `40 m`) animated via lightweight procedural sinusoidal walk swing, `90°` fall Tween on 3rd pistol hit, and parabolic flying gold envelope Tween for `ঘুষ`/`চাঁদা`.
+- **Map Building Scenery Notes:** `B03` VIP Fish Pond Pavilion is **visual scenery only (no mission)**. `B18` Union Health Clinic is a **visual showpiece & Cycle 3 Contractor renovation target** (no playable Clinic Worker role).
+- **Optional Vintage Vespas:** Parked at civic hubs as optional fast traversal (`13.5 m/s`, disabled while pushing a cart or fleeing a `10 s` Police pistol chase!).
 
 ---
 
-# PART VI — Role #1: Politician / Local Chairman (Union Parishad Chairman)
+# PART VI — Role #1: Politician / Local Chairman (Union Parishad Boss)
 
 ## 6.1 Character Visual Reference & Model Specification
 
@@ -413,142 +304,43 @@ Four drivable vintage teal **Vespa Scooters** (`assets/models_3d/vehicles/vespa_
 | :---: | :---: | :---: |
 | ![Politician Front A-Pose](../assets/characters/politician_chairman/politician_front_apose.png) | ![Politician Body Turnaround](../assets/characters/politician_chairman/politician_body_turnaround.png) | ![Politician Head Turnaround](../assets/characters/politician_chairman/politician_head_turnaround.png) |
 
-- **Asset Files:**
-  - `assets/characters/politician_chairman/politician_front_apose.png` (`1728×2304` — front A-pose modeling & rigging reference)
-  - `assets/characters/politician_chairman/politician_body_turnaround.png` (`2688×1512` — 6-view body orthographic sheet: Front, Left, Right, Back, Top, Bottom)
-  - `assets/characters/politician_chairman/politician_head_turnaround.png` (`2688×1512` — 6-view head sculpt sheet derived from `base_head_turnaround.png`)
-- **Visual Design & Silhouette:** Rotund, proud cartoon silhouette (`height ~1.76m`); wears an ironed off-white traditional Bangladeshi **Panjabi & pajama trousers**, a dark olive-green sleeveless **waistcoat (neta vest)**, brown leather dress sandals, gold analog wristwatch, slicked-back black hair, heavy expressive arched eyebrows, broad chubby jaw, and smug grin. Optional tinted sunglasses prop toggle during Ribbon-Cutting & Campaign Strides.
+- **Silhouette & Outfit (`40 m` Readable):** Crisp white **Panjabi & pajama**, dark olive/black **Mujib Coat / Neta vest**, gold wristwatch, and leather Taka briefcase.
+- **Team Assignment:** `team_no = 1` (**Corruption Syndicate** — shares Cycle Quotas `45k → 52k → 75k BDT` with Contractor & Wholesaler; competes individually for `#1` personal wealth!).
 
-## 6.2 Role Overview, Core Fantasy & Tension
-- **Role Name:** Politician (Local Union Parishad Chairman / Neta / VIP)
-- **Primary Hubs:** Union Parishad Complex — Chairman's Office (`B01`), Govt Treasury Vault (`B02`), VIP Fish Pond (`B03`), Welcome Gate & Notice Board Plaza (`B04`).
-- **Core Fantasy:** You are the undisputed political patron of the village. Every Taka of government development funding for the Village Bridge, VIP Clinic Ward, and Union Health Clinic flows through your official rubber stamp and signature. You never touch a trowel, carry bricks, or inhale cement dust. Instead, you secretly drag the Skim Slider on daily grants, squeeze Bazaar Tax from the Wholesaler, order oversized ceremonial Village Upgrades while secretly funding tiny waist-high versions, alter chalk numbers on the Clinic Expense Board, funnel physical dirty cash through your private **VIP Fish Pond Laundromat**, buy off Police Auditors and Reporters, and ruthlessly plant contraband to frame Construction Workers when scandals erupt!
-- **Core Tension:** **Public Approval (`≥ 55%` Electoral Survival)** vs. **Personal Greed (Skimmed Taka & Laundered Wealth)** vs. **Scandal & Police Audit Exposure (`0–100%`)**. Starving sites degrades bridge strength and causes clinic riots; allocating `100%` honestly keeps approval high but leaves your vault empty!
-- **Win / Progression Goals:** Amass top clean laundered Taka in the VIP Fish Pond safe (`S01`, base target `200,000 BDT × scale`), maintain Public Approval above `55%`, keep Scandal below `85%`, and survive Opening Day without bridge collapse penalties or Police Unfair-Cut busts.
+## 6.2 Opening Experience (`0:00–0:20`) & 4 Active Physical Loops
+Spawns inside **`B01` Chairman's Office (`X=-7.3, Z=59.9`)** at his desk. To make playing Politician genuinely exciting and essential throughout all 15 minutes, he acts as the **Syndicate Boss, Money Runner, Heat Cleaner & Spy Commander**:
 
-## 6.3 Chairman's Dual-SIM Button Phone System
-Kept in a worn leather belt holster or crisp Panjabi chest pocket:
-- **SIM 1 (Official Union Line):** Receives ministerial grant notices, clinic supply petitions, and official Auditor schedules. Zero legal risk if inspected.
-- **SIM 2 (Syndicate / Kickback Line):** Routes Contractor kickbacks, Scrap Dealer black-market steel dividends, and black-bag payoffs. **If seized or audited while active or unpurged, Scandal spikes `+25%` immediately!**
-- **Burner SIM (Scapegoat Line):** Single-use consumable SIM (`600 BDT`) used to send anonymous tips to the Reporter framing Construction Workers or Wholesalers for material theft.
-- **VIP Direct Dial & Priority Pings:** Non-negotiable pings to Contractor/Worker, Auditor, Depot Clerk, Scrap Dealer, Clinic Worker, and Reporter (*"Meet at VIP Fish Pond immediately"*, *"Inflate Clinic Expense Board"*, *"Delay inspection 10 minutes"*, *"Pave my private pond dock"*).
-- **SMS Broadcast (Propaganda Blast):** Bulk village SMS (*"Free cold syrup courtesy of your Chairman!"*, *"Opposition bridge slander refuted!"*) granting temporary Public Approval surges.
-- **Digital Wallet & Grant Allocation App:** Signs daily Bridge & Health grants via the `0–70%` Skim Slider and diverts ghost-worker wages.
-- **0.3MP Camera & Voice Recorder:** Captures staged selfies with smiling clinic patients OR covertly records Police Officers/Contractors accepting bribes for blackmail leverage!
-- **Tactical Audio/Battery:** Blaring brass VIP ringtone asserts status in plazas, but ringing on SIM 2 near the Press Tent (`B23`) or Police Checkpost (`B22`) reveals illicit caller IDs! Recharge at VIP Fish Pond Pavilion (`B03`), Clinic desk (`B18`), or Notice Board station (`B04`).
+1. **Opening `20 s` Ministry Grant & bKash Skim (Cycles 1, 2, 3):**
+   - Phone lights up with a **wide randomized Government Ministry SMS** (`36k–56k` C1, `46k–68k` C2, `58k–84k` C3 — **only Chairman sees the exact rolled figure**; others only hear Tight/Standard/Mega tier hints!).
+   - Has **`20.0 s`** to slide/type the bKash Work Fund sent to Contractor (**`45%` hard minimum floor** so Contractor is never softlocked; auto-sends **`60%` Contractor / `40%` Chairman** at `0 s` if AFK).
+   - **Visual Tell:** Skimming `≥ 45%` causes his leather briefcase to **visibly drip fluttering 1000-BDT notes** for `25 s` (Reporter Red-Outline photo target!).
+2. **Physical Fake Relief Voucher Runs (`B01` → `B02` Treasury Vault `27.5 m` & `B16` Bazaar Tax `90.4 m`):**
+   - Grabs a **glowing Red Relief File** at `B01` desk → physically walks `27.5 m` outside across the plaza to **`B02` Govt Treasury Vault** to cash it (**`+6,000 BDT`**, `+12 Heat`, `35 s` cd).
+   - Sets **Bazaar Tax (`10%–35%`)** on Wholesaler revenue and walks `90.4 m` to **`B16` Bazaar Management Office Safe** to physically collect accumulated tax (**`~5,000 BDT`**, `+10 Heat`).
+   - *Note:* `B03` VIP Fish Pond Pavilion inside the compound is **visual scenery ONLY (no mission)**.
+3. **Political Rally Heat Wipe (`B04` Welcome Gate, `29 m` South, `60 s` cd):**
+   - Walks to `B04` and holds `[E]` for `4.0 s` (megaphone speech animation) → **wipes `-20 Heat` from himself AND `-12 Heat` from Syndicate teammates within `30 m`!** Teammates sprint to Chairman's speech to cool below `Heat 40` before Police catches them!
+4. **Dalal Spy Ping & Jail Bailout (`B22` Police Checkpost, `56.2 m` North):**
+   - **Dalal Radar Ping (`1,500 BDT`, `40 s` cd on Phone):** Pings the **Reporter's live location for `6 s`** for the whole Syndicate (`"সাংবাদিক এখন খেয়া ঘাটে!"`), giving Contractor & Wholesaler time to hide!
+   - **Thana Jail Bailout:** Sprints `7.5 s` to **`B22` Thana Lockup (`হাজতখানা`)** (or pays via phone) to hand Police **`ঘুষ`** (`30% / 50% / 65%` Repeat-Offender tier) and spring jailed teammates before the Quota bell!
 
-## 6.4 End-to-End Daily Workflow (7-Step Chairman Loop)
-1. **Morning Grant Reception & Skim Allocation (`0:00–0:30`):** Read exact secret Treasury wave inside Chairman's Office (`B01`) / Govt Treasury Vault (`B02`); pick 1 of 3 Daily Village Upgrades (**Golden Welcome Gate**, **VIP Fish Pond Expansion**, or **Giant Chairman Statue** in Small/Medium/Large); drag **Skim Slider (`0–70%`)** on Bridge & Health grants and set **Bazaar Tax % (`0–70%`)** before the 30s auto-release!
-2. **The Campaign Stride (Route A — High Visibility):** Stride solemnly past Welcome Gate (`B04`), Notice Board Plaza, Clinic Main (`B18`), and Waiting Area (`B21`), greeting villagers, distributing charity envelopes, and slapping full-color propaganda posters over critical press notices.
-3. **Backroom Collusion & Kickback Extraction (Routes B & C):** Duck down secluded footpaths or ride Teal Vespa (`V01`) to collect cash kickback envelopes from the Construction Worker/Contractor at the Bridge (`B05`), Wholesaler at Depot (`B06`), or Scrap Dealer at the Riverside Jetty (`B09`).
-4. **Ledger Cooking & Voucher Forgery:** Visit the **Clinic Expense Board (`B21`)** to wipe old chalk tallies and write inflated figures; stamp doctored carbon delivery vouchers at Material Supply Depot (`B06`) and insert **Ghost-Worker names** (`600 BDT/ghost/day`) onto public rosters.
-5. **VIP Fish Pond Laundering (`B03` / `S01`):** Funnel dirty briefcase cash into the sub-floor iron vault under the VIP Fish Pond pavilion as *"Commercial Fingerling Sales"* (cleans cash at a `10%` bookkeeping fee over 1 shift cycle into audit-proof Laundered Wealth!), and toss fish feed pellets as innocent cover!
-6. **Crisis Intervention & Scapegoating:** Intercept Auditors with reclassification bribes (`3,000–6,000 BDT`), buy Reporter advertising retainers (`2,500–5,000 BDT`), rip exposés off Notice Board Plaza, or plant marked Depot rebar inside a worker's wheelbarrow to frame them!
-7. **Sunset Reconciliation (`4:00–4:40`):** Race back to VIP Fish Pond safe (`S01`) to bank bulging Pocket Cash, switch phone back to SIM 1, wipe SIM 2 call/SMS logs, and review Public Approval before the bell rings.
-
-## 6.5 Chairman's 4 Map Navigation Routes
-- **Route A — The Campaign Trail (Main Brick Road — High Visibility):** Welcome Gate (`B04`) -> Notice Board Plaza -> Clinic Main (`B18`) -> Waiting Area & Expense Board (`B21`) -> VIP Clinic Ward (`B20`) -> Village Bridge (`B05`). Generates passive Public Approval; crosses Reporter (`B23`) & Police Checkpost (`B22`) LOS — NEVER carry a dripping briefcase here!
-- **Route B — The Kickback Loop (Work-Site Corridor — Medium Visibility):** Material Supply Depot (`B06`) -> Cement Mixers & Rebar Yard (`B07`) -> Tool & Plastering Shed (`B08`) -> Village Bridge (`B05`). Supervises builds and collects kickbacks; vulnerable to workers snapping covert phone photos!
-- **Route C — The Dirty Money Riverbank (Stealth Backpath — Low Visibility):** VIP Fish Pond (`B03`) -> East Homesteads (`B26`) / Ferry (`B24`) -> Bamboo Harvest Grove (`B10`) -> Scrap Dealer Yard Jetty (`B09`). Concealed from Checkpost; high-value scandal photo if Reporter catches your crisp white Panjabi emerging from the Scrap Yard!
-- **Route D — The Damage Control Triangle:** Notice Board Plaza (`B04`) <-> Police Checkpost (`B22`) <-> Reporter Press Tent (`B23`). Fast intercept loop for bribing Auditors or silencing breaking stories.
-
-## 6.6 Complete Chairman Powers, Income Streams & Money Sinks
-
-### Chairman Political Powers & Scams
-1. **Skim Slider (`0–70%`) on Bridge & Health Grants** (see Section 3.2).
-2. **Bazaar Tax Squeeze (`0–70%`) on Wholesaler Stall Sales** (auto-deducted each sale).
-3. **Size-Swap Upgrade Overbilling:** Post a *"LARGE"* invoice (`Giant Chairman Statue` / `Golden Welcome Gate` / `VIP Pond Pavilion`) on Notice Board Plaza (`B04`) while funding only a *"SMALL"* waist-high build — pocketing the budget gap! (Reporter catches by comparing Clipboard against the tiny physical upgrade!)
-4. **Ribbon-Cutting Ceremony Skim:** Stage premature inaugurations at Village Bridge (`B05`) or VIP Clinic Ward (`B20`) with the Reporter for `+15% to +25%` Public Approval + temporary *"Official PR Buff"* delaying critical press, while skimming the ceremonial event donation box!
-5. **Clinic Expense Board Chalk Inflation:** Alter chalk tallies at `B21` (e.g., chalking `60` bags of cement when `20` arrived; `25,000 BDT` for `4,000 BDT` tents). Must sync forged Depot vouchers or leave chalk-dust evidence!
-6. **Ghost-Worker Payroll Scam:** Add phantom laborer names to Depot (`B06`) & Notice Board (`B04`) rosters to pocket `600 BDT/ghost/day` — exposed if an Auditor runs a physical site headcount!
-7. **VIP Fish Pond Estate Diversion:** Divert municipal bricks/labor to upgrade VIP Fish Pond (`Level 1 -> 3`), expanding shift laundering ceilings and installing an iron-latched concrete safe!
-
-### Chairman Income Table (Base BDT × `treasury_scale_multiplier`)
-| Income Source | Type | Payout Range (BDT) | Location / Trigger | Risk Level |
-| :--- | :--- | :--- | :--- | :--- |
-| Official Chairman Stipend | Legit | `1,200 / day` | Union Parishad Grant via Mobile Wallet | Zero Risk |
-| Fish Pond Harvest Dividends | Clean / Laundered | `1,500 – 3,500 / cycle` | VIP Fish Pond (`B03`, scales with Levels 1–3) | Low (Auditable) |
-| Direct Grant Skimming | Illicit | `5,000 – 15,000 / tranche` | Button Phone Grant App / Treasury Vault (`B02`) | Medium–High |
-| Contractor / Worker Kickback | Illicit | `3,000 – 8,000 / phase` | VIP Pond (`B03`) or Bridge (`B05`) Handover | High |
-| Ghost-Worker Payroll Skim | Illicit | `600 / ghost / day` | Notice Board Roster (`B04`) / Depot (`B06`) | Medium |
-| Expense Board Line Padding | Illicit | `2,000 – 5,000 / cycle` | Clinic Expense Board (`B21`) | High |
-| Bulk Scrap Diversion Royalty | Illicit | `2,500 – 6,000 / barge` | Scrap Dealer Yard Jetty (`B09`) | Very High |
-| Commercial Permit / Bazaar Tax | Gray / Illicit | `800 – 2,000 / vendor` | Village Haat (`B16`) / Homesteads (`B25–26`) | Medium |
-
-### Chairman Expenditures & Money Sinks
-- **Populist Patronage & Vote Buying:** Waiting Area Syrup Drive (`1,500 BDT` -> `+12%` Approval); Homestead Charity Envelopes (`2,000 BDT` -> `+15%` Approval & suppresses villager tips); Propaganda Banners & Posters (`1,000 BDT` -> `+8%` Approval & covers active exposés).
-- **Institutional Payoffs & Suppression:** Auditor Reclassification Payoff (`3,000–6,000 BDT` converts Structural Failure to clerical note); Reporter Retainer (`2,500–5,000 BDT` spikes story for 1 cycle); Depot Clerk Voucher Fee (`1,000 BDT`); Laborer Silence Payoff (`800–1,500 BDT`); Ministerial Auditor Reassignment (`8,000+ BDT` pauses field audits for 1 full Day!).
-- **Security & Estate Upgrades:** VIP Attendant / Bodyguard Retainer (blocks casual Police frisks & slows Reporter camera lock); Encrypted Dual-SIM Terminal (`1,500 BDT` PIN-locks SIM 2); VIP Fish Pond Upgrades (`4,000–10,000 BDT` Levels 2 & 3).
-
-## 6.7 Scapegoat Framing System, Concealment & Social Matrix
-- **Physical Concealment:** Sub-Floor Safe (`B03`), hiding forged manifests inside Clinic Medical Filing System (`B18`), layering glossy posters over Notice Board exposés (`B04`), dual-entry pocket notebook vs. clean Depot ledger (`B06`), ordering mandatory rapid plaster coats over bamboo pillars, and locking phone to SIM 1 + deleting SIM 2 logs.
-- **3-Phase Scapegoat Framing System:**
-  1. *Fabricate / Compromise:* Crouch (`Hold E 2.0s`) to plant marked Depot rebar or forged slips inside a targeted worker's wheelbarrow (`Anim_Plant_Evidence_Crouch`), alter Depot sign-out ledger, or bank counter-blackmail recordings on SIM 1.
-  2. *Execute Hit:* Call Police Checkpost (`B22`) on SIM 1 to direct an inspection straight to the planted wheelbarrow -> **drops Chairman Scandal `-35%` and raises Public Approval `+10%`**! Or leak anonymous Burner SIM smear to Press Tent (`B23`).
-  3. *Backfire Risk:* Framing an operative who holds an audio recording of your kickback triggers a retaliatory front-page leak causing **double Scandal exposure** and crashing Public Approval!
-- **Social Matrix:** Co-ops with Construction Worker (50/50 skim splits, off-book Pond paving), Wholesaler (Ghost Challans), Clinic Worker (Expense Board hush money), Police/Auditor (bribe envelopes), Reporter (puff pieces/retainers), and Scrap Dealer (untaxed barge cash) — while every single partner can betray him via phone recordings, Unfair-Cut snitches, or interrogation flips!
-
-## 6.8 Chairman Controls, Minigames, State Variables & Animation Checklist
-
-### Interactive Minigames & Visual Tells
-- **Chalk Alteration Minigame (`B21` Expense Board):** Press `E` -> drag line-item inflation sliders without entering the red *Plausibility Hazard Zone* -> press `Space`. Emits chalk dust VFX & audible scratch SFX (`Anim_Wipe_Write_Chalkboard`).
-- **Seal Alignment Minigame (`B06` Depot / `B04` Notice Board):** Align wooden Union Parishad seal over 3 duplicate vouchers and click `LMB` inside moving green zones (`Anim_Stamp_Official_Seal`, audible wooden `THUMP-CLACK!`).
-- **Aquaculture Ledger Laundering (`B03` VIP Pond):** Hold `E` (`3.0s`) at sub-floor hatch -> stashes Taka bricks (`Anim_Open_Pond_Vault`, `Anim_Stash_Cash_Briefcase`) -> tosses fish pellets (`Anim_Toss_Fish_Feed`) as cover!
-- **Populist Speech Cadence (`B04` / `B21`):** Press `[1]` Promise Infrastructure, `[2]` Denounce Opposition, `[3]` Announce Subsidies in rhythm with crowd cheer meters.
-- **Ceremonial Ribbon-Cutting (`B05` / `B20`):** Hold `LMB` with golden shears (`Anim_Cut_Ribbon_Snip`, camera flash VFX & crowd applause even if bamboo pokes underneath!).
-- **Payoff Calibration Minigame (`B22` / `B23`):** Slide bribe offer past target's hidden greed threshold; lowballing triggers instant refusal & `+15%` Scandal!
-- **Overstuffed Briefcase Tell:** At `≥ 65%` skim or high Pocket Cash, Taka edges peek through the briefcase seam and flutter behind when sprinting!
-
-### Godot 4 GDScript State Variables (Full Descriptive Style)
+### Godot 4 GDScript State Variables (Simple & Viva-Clear)
 ```gdscript
-# Politician (Chairman) runtime state variables (kept in Match Server RAM; synced at checkpoints)
-var public_approval_percent = 65.0          # Range 0.0 to 100.0 (Re-election survival >= 55.0)
-var chairman_scandal_heat = 0.0             # Range 0.0 to 100.0 (Raid warrant at >= 85.0)
-var official_union_budget_taka = 100000     # Current day's auditable grant pool
-var dirty_pocket_cash_taka = 0              # Physical unbanked briefcase cash (seizable)
-var laundered_pond_wealth_taka = 0          # Clean aquaculture wealth (counts toward win)
-var active_sim_card_slot = 1                # 1 = Official SIM, 2 = Syndicate SIM, 3 = Burner SIM
-var phone_battery_percent = 100.0           # Drains on calls/broadcasts; recharge at stations
-var is_phone_silent_mode = false            # Mutes loud brass ringtone for stealth
-var syndicate_sim_call_logs = []            # Incriminating SIM 2 log entries (must purge!)
-var blackmail_leverage_records = []         # Recorded payoffs against Police/Workers/Wholesaler
-var ghost_worker_payroll_count = 0          # Phantom workers generating 600 BDT/day each
-var vip_pond_upgrade_level = 1              # Level 1 to 3 (raises daily laundering ceiling)
-var current_bridge_skim_percent = 0         # 0 to 70% cut taken from Constructor grant
-var current_clinic_skim_percent = 0         # 0 to 70% cut taken from Clinic grant
-var current_bazaar_tax_percent = 10         # 0 to 70% automatic tax on Wholesaler sales
-var active_pr_buff_timer_seconds = 0.0      # Delays critical media stories after ribbon-cutting
-var active_audit_pause_timer_seconds = 0.0  # Freezes field audits after Ministerial Reassignment
-var current_scapegoat_target_player_id = -1 # Targeted subordinate for planted contraband framing
+# Politician (Chairman) runtime state variables
+var pocket_cash_taka = 0
+var hidden_stash_taka = 0
+var heat_level = 0.0                          # >= 40.0 makes Chairman legally arrestable by Police!
+var current_cycle_grant_taka = 42000
+var current_bazaar_tax_percent = 20           # 10% to 35% siphoned from Wholesaler into B16 Safe
+var is_carrying_red_voucher_file = false      # Red-Outline camera target between B01 and B02!
+var is_briefcase_dripping_cash = false        # True for 25s when skim >= 45%
+var dalal_ping_cooldown_seconds = 0.0         # 40.0s cooldown
+var rally_heat_wipe_cooldown_seconds = 0.0    # 60.0s cooldown at B04 Welcome Gate
 ```
-
-### Complete Chairman Production Animation & Audio Checklist (20 Clips)
-| # | Animation Clip Name | Action / Gameplay Task | Blend & Mode | Attached Prop(s) | Key Audio & Visual Tells |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `Anim_VIP_Walk_Dignified` | Authoritative stroll; hands behind spine | Full-Body · Loop | Gold Watch | Crisp leather sandal steps |
-| 2 | `Anim_VIP_Idle_Fan_Newspaper` | Fanning face & adjusting sunglasses | Full-Body · Loop | Folded Gazette, Shades | Soft paper swoosh SFX |
-| 3 | `Anim_Carry_Briefcase_Walk` | Walking carrying bulging cash briefcase | Upper-Body · Loop | Leather Briefcase | Leather creak; dripping Taka VFX at `≥65%` |
-| 4 | `Anim_Wipe_Write_Chalkboard` | Doctoring Clinic Expense Board (`B21`) | Full-Body · Loop | Damp Rag, Chalk Stick | Chalk scratch SFX, white dust puff VFX |
-| 5 | `Anim_Stamp_Official_Seal` | Stamping forged Depot delivery vouchers | Upper-Body · `1.2s` | Wooden Seal, Ink Pad | Solid wooden `THUMP-CLACK` SFX |
-| 6 | `Anim_Sign_Ledger_VIP` | Signing doctored accounts & ghost rosters | Upper-Body · `1.5s` | Ink Pen, Paper Ledger | Sharp fountain pen scratch SFX |
-| 7 | `Anim_Open_Pond_Vault` | Unlocking VIP Pond sub-floor safe (`B03`) | Full-Body Crouch · `2.0s` | Iron Hatch, Brass Key | Heavy iron latch `CLANK` SFX |
-| 8 | `Anim_Stash_Cash_Briefcase` | Stacking bound Taka bricks into safe | Full-Body Crouch · `1.8s` | Bound Taka Bricks | Dense currency stack thud SFX |
-| 9 | `Anim_Toss_Fish_Feed` | Scattering aquaculture pellets as cover | Upper-Body · Loop | Feed Scoop | Water splash SFX, feeding ripple VFX |
-| 10 | `Anim_VIP_Wave_Crowd` | Waving to constituents along Route A | Upper-Body · `2.0s` | None | Distant crowd murmurs & cheers |
-| 11 | `Anim_Speech_Point_Dramatic` | Delivering populist campaign speech | Full-Body · Loop | Handheld Mic | Resonant PA speech cadence audio |
-| 12 | `Anim_Cut_Ribbon_Snip` | Slashing red inauguration ribbon | Full-Body · `2.2s` | Golden Shears, Ribbon | Metal `SNIP` SFX, camera flash VFX, applause |
-| 13 | `Anim_Handout_Cash_Patronizing` | Paternal shoulder pat + voter cash slip | Upper-Body · `1.8s` | Folded Bank Notes | Quiet paper slide SFX, voter thanks |
-| 14 | `Anim_Rip_Slap_Poster` | Tearing press exposé & pasting flyer (`B04`) | Full-Body · `2.5s` | Color Poster, Brush | Paper tear SFX + wet paste slap SFX |
-| 15 | `Anim_Bribe_Envelope_VIP` | Passing sealed cash envelope to official | Upper-Body · `1.8s` | Brown Envelope | Paper rustle + smug shoulder pat |
-| 16 | `Anim_Plant_Evidence_Crouch` | Planting marked rebar/slip in wheelbarrow | Full-Body Crouch · `2.0s` | Marked Rebar / Slip | Furtive rustle, nervous head scan |
-| 17 | `Anim_Phone_VIP_Pace_Call` | Pacing & gesturing on VIP phone call | Full-Body · Loop | Button Phone | Authoritative voice lines |
-| 18 | `Anim_Phone_Shielded_Type` | Shielding keypad to delete SIM 2 logs | Upper-Body · Loop | Button Phone | Keypad click SFX, cyan screen glow |
-| 19 | `Anim_Phone_VIP_Selfie` | Staged propaganda selfie with patients | Upper-Body · `1.5s` | Button Phone | Shutter click SFX, white flash VFX |
-| 20 | `Anim_Phone_Table_Record` | Placing phone face-up to covertly tape deal | Upper-Body · `1.2s` | Button Phone | Light plastic tap on wooden desk |
 
 ---
 
-# PART VII — Role #2: Construction Worker / Constructor (Nirman Shromik / Mistri)
+# PART VII — Role #2: Construction Worker / Contractor (Nirman Shromik / Mistri)
 
 ## 7.1 Character Visual Reference & 3D Model Specification
 
@@ -556,153 +348,51 @@ var current_scapegoat_target_player_id = -1 # Targeted subordinate for planted c
 | :---: | :---: | :---: |
 | ![Construction Worker Front A-Pose](../assets/characters/construction_worker/construction_worker_front_apose.jpeg) | ![Construction Worker Body Turnaround](../assets/characters/construction_worker/construction_worker_body_turnaround.jpeg) | ![Construction Worker Head Turnaround](../assets/characters/construction_worker/construction_worker_head_turnaround.png) |
 
-- **Asset Files:**
-  - `assets/characters/construction_worker/construction_worker_model.blend` (`12.1 MB` — **EXISTING 3D BLENDER MASTER MODEL!** Use this exact mesh/scale as the baseline proportion reference for rigging all other 4 characters!)
-  - `assets/characters/construction_worker/construction_worker_front_apose.jpeg` (`1728×2304`)
-  - `assets/characters/construction_worker/construction_worker_body_turnaround.jpeg` (`2688×1512`)
-  - `assets/characters/construction_worker/construction_worker_head_turnaround.png` (`2688×1512`)
-- **Visual Design & Silhouette:** Sturdy, burly cartoon builder (`height ~1.74m`) wearing a bright **yellow hard hat**, **orange-and-silver reflective hi-vis safety vest** over a rolled-sleeve beige work shirt, dark charcoal work trousers, dusty boots, thick bushy dark mustache, expressive wide cartoon eyes, and a cotton *gamcha* towel draped over the shoulder during wipe-sweat idles.
+- **Asset Files:** `assets/characters/construction_worker/construction_worker_model.blend` (`12.1 MB` baseline proportion reference) + 2D turnarounds.
+- **Silhouette & Outfit (`40 m` Readable):** **Yellow hard hat (`হেলমেট`)**, orange hi-vis vest, rolled work shirt, pushing a visible 3D Pushcart.
+- **Team Assignment:** `team_no = 1` (**Corruption Syndicate**).
 
-## 7.2 Role Overview, Core Fantasy & Multi-Site Architecture
-- **Role Name:** Construction Worker / Constructor (*Nirman Shromik / Mistri*)
-- **Primary Hubs:** Village Bridge (`B05`), Material Supply Depot (`B06`), Cement Mixers & Rebar Yard (`B07`), Tool & Plastering Shed (`B08`), Scrap Dealer Yard (`B09`), Bamboo Harvest Grove (`B10`), plus side sites: VIP Clinic Ward (`B20`), Secret Backroom Shed (`B12`), Chairman's Daily Upgrade (`B04`/`B03`), and Village Road Pothole Patches!
-- **Why 5 Active Job Sites Matter:** Working across 5 distinct build sites guarantees the News Reporter can never win cheaply by camping solely at the Village Bridge!
-- **Core Fantasy:** You are the hands on the ground building the Village's marquee infrastructure. Underpaid on paper and squeezed by the Chairman's Skim Slider, you are surrounded by high-value steel rebar, Portland cement, and tools. Choose your strategy every Day: honest master craftsman, stealth steel thief (*Ghost Supply*), paid saboteur substituting grey-painted green bamboo inside bridge piers, or a ruthless double-agent snitching on your own conspirators!
-- **Core Tension:** **Time & Grant Budget** vs. **Bridge Structural Integrity (`≥ 60%` for Opening Day Bonus; `< 35%` catastrophic collapse!)** vs. **Personal Taka Greed** vs. **Reporter Tap Hammer & Police Checkpost Suspicion**.
+## 7.2 Opening Experience (`0:00–0:20`) & Real Tender Scam Loop
+- **Spawn:** **`B06` Material Supply Depot (`X=71.5, Z=-83.7`, North Bank — across the river!)**, facing his empty pushcart and the **UNBUILT `B05` Village Bridge holographic blueprint** glowing over the river.
+- **Opening `0:00–0:20` on Phone:** Plays baked-in Chairman intro messages (*"ওই মিস্ত্রি! বড় ব্রিজের কাজটা তোমাকে দিলাম, ফান্ড বিকাশে পাঠাচ্ছি..."* + `"Chairman is typing..."`) while 3D HUD tags highlight `B07` Clean Rod/Cement (`8.5k`), `B09` Scrap Yard (`2k`), and `B10` Bamboo Shed (`2k`) so he plans his mix immediately. At bKash arrival (*DING!*), his **Project Work Fund** activates!
 
-## 7.3 Material Carrying, Inventory Rules & 4 Resource Nodes
+### How Contractor Actually Makes Money (Real Unspent-Budget Tender Scam!)
+Contractor spends from his **bKash Project Work Fund** to buy **4 sequential build pieces** per cycle. **Every unspent Taka left over from the Work Fund converts straight into Contractor's dirty `pocket_cash`** (plus a **`6,000 BDT`** completion bill upon finishing all 4 pieces):
 
-### Carrying Capacity Rules
-- **Personal Pockets:** Folded Taka notes, button phone, burner SIMs, finishing trowel, wire pliers, brass fittings, forged delivery slips.
-- **Hands / Shoulder Carry (`1` Heavy Item):** `1` 50kg cement bag, `1` steel rebar bundle, `1` split-bamboo bundle, OR `1` red clay brick stack. Drops walk speed by `-35%`, disables sprinting, and blocks Vespa riding.
-- **Wheelbarrow (`4 – 6` Heavy Items):** Two-handed steering with cargo weight inertia; factory metal wheel emits loud metallic squeak audible up to **`18 meters`**! Upgrading to **Pneumatic Rubber Tires (`800 BDT`)** slashes noise radius to **`4 meters`**! Draping a **Blue Tarpaulin (`E`, `1.8s`)** conceals illicit bamboo/rebar from glance checks, forcing Police to manually lift the tarp!
+| Cycle Project (4 Modular Animated Pieces) | Clean Material (`B07`/`B08`) | Corrupt Bamboo/Scrap via **Middleman Boy (`দালাল ছেলে`)** (`B09`/`B10`) | Real Map Round-Trip (`B06` ↔ `B05`) |
+| :--- | :---: | :---: | :---: |
+| **Cycle 1 — Village Bridge (`B05`)** *(starts UNBUILT!)* | **`8,500 BDT`** (`+25%` Integrity) | **`2,000 BDT`** (`+10%` Integrity; **`100%` rotates to Wholesaler!**) | Clean `38.5 s` · Scrap `48.2 s` · Bamboo `59.3 s` |
+| **Cycle 2 — Village Arterial Road** *(4 Pothole Zones)* | **`10,500 BDT`** (`+25%` Quality) | **`2,500 BDT`** (`+10%` Quality; **`100%` rotates to Wholesaler!**) | `35–50 s` (Bridge `B05` now open!) |
+| **Cycle 3 — Health Clinic (`B18`) Renovation** *(4 Wings)* | **`13,000 BDT`** (`+25%` Quality) | **`3,000 BDT`** (`+10%` Quality; **`100%` rotates to Wholesaler!**) | `42–55 s` via `B05` Bridge |
 
-### 4 Material Resource Nodes
-| Location | Materials Collected | Legit vs. Illicit | Risk & Friction |
-| :--- | :--- | :--- | :--- |
-| **Material Supply Depot (`B06`)** | 50kg Cement bags, Steel Rebar rods, Red Bricks, Binding Wire | Legit (ledger sign-out) OR Illicit break-in via rear pryable tin fence (`F03`) | Over-drawing leaves a paper trail unless you bribe Depot Clerk (`400 BDT`) or sneak through the rear loose tin gap! |
-| **Cement Mixers & Rebar Yard (`B07`)** | Mixed 1:2:4 Concrete, Sand, Brick Chips (*khoa*), Bent Rebar Cages | Legit OR Watered/Sand-heavy dilution | Watering `1` cement bag into `3` batches frees `2` intact cement bags for theft — leaves wet pale-grey streaks & `10s` jelly wobble tell! |
-| **Bamboo Harvest Grove (`B10`)** | Fresh green bamboo culms, split structural bamboo poles | Illicit rebar substitute OR Legit exterior scaffolding | Cutting bamboo looks normal until hauled into concrete framing forms or dipped in grey paint at Tool Shed (`B08`)! |
-| **Tool & Plastering Shed (`B08`)** | Trowels, mallets, plumb bobs, plaster mix, grey paint buckets, tarps | Legit tools & finishing supplies | Fencing high-grade tools at Scrap Yard triggers a missing-tool alert on Notice Board Plaza (`B04`). |
+- **Middleman Boy (`দালাল ছেলে`) Rotation Rule:** Contractor **cannot** buy Bamboo/Scrap alone — holds `[E]` (`3.0 s` handover) with the Middleman Boy NPC beside `B09`/`B10`. `100%` of the Bamboo/Scrap price (plus `15%` wholesale commission on Clean Rod/Cement!) transfers atomically into **Wholesaler's `pocket_cash`**!
+- **Visual Corrupt Pushcart Tell & `[H]` Tarp Cover:**
+  - Clean load = grey steel rebar & cement bags (safe from Reporter!).
+  - Corrupt load = **bright rusty-orange scrap iron or green bamboo poles** (lights up with a **Red Outline** in Reporter's camera!).
+  - Contractor can press **`[H]`** to toss a grey **Tarp Cover** over the cart for **`6.0 s`** (`20 s` cooldown) when Reporter sprints off the Ferry!
+- **Bridge Integrity Dilemma & Anti-Softlock Rules:**
+  - `2 Clean + 2 Corrupt = 70% Integrity` (`≥ 60%` **survives the Finale Cargo Truck Test**, takes `173.4 s` out of `250 s` active time!).
+  - `1 Clean + 3 Corrupt = 55%` or `0 Clean + 4 Corrupt = 40%` (huge leftover profit, but **collapses the Bridge in Finale!**).
+  - **Finished Early (`~3:15`)?** Cross the new bridge to bank cash at South Bank Vault, reinforce a corrupt section (`+5,500 BDT` → `+15%` integrity), or sell leftover scrap (`B09`, `+3,000 BDT`, `+12 Heat`).
+  - **Unfinished `< 4` Pieces at `4:30`?** Emergency Crew overnight-patches missing spans with flimsy bamboo (`+5%` integrity) at **`-8,000 BDT` Late Penalty** per missing piece so Cycle 2 never softlocks!
+  - **Free Worker Ferry (`B24`):** If jailed on South Bank in Cycle 1, Contractor always rides the `4.5 s` Ferry back to `B06` free (zero strand!).
 
-## 7.4 Modular Bridge Architecture, Mandatory 4-Stage Building & 3 Stealth Profit Paths
-
-### Modular 5-Section Village Bridge (`B05`)
-The `36m × 9m` Village Bridge is constructed from **5 discrete, independently tracked sections** (`BR1` South Approach Ramp, `BR2` South Pier, `BR3` Center Span Deck, `BR4` North Pier, `BR5` North Approach & Railings), each with **1 Tap Hammer Inspection Node**:
-- Only sections built with fake materials flag as compromised!
-- **Stealth Threshold Rule (Critical Game Balance!):**
-  - **0 Fake Sections (`100%` Integrity):** Rings solid steel; zero cracks; Opening Day truck crosses cleanly for **+15% Reputation Bonus**.
-  - **1 Fake Section (`80%` Integrity):** Shows **ZERO visual cracks, dips, or dust**! Completely invisible to the naked eye unless directly witnessed or risked with the Reporter's Tap Hammer! Still passes Opening Day (`≥ 60%`)!
-  - **2 Fake Sections (`60%` Integrity):** Borderline pass (`60%`), BUT heavy footsteps/traffic cause **subtle bridge dips, occasional cement dust puffs, and faint hairline cracks visible within `4 meters`**!
-  - **3+ Fake Sections (`≤ 40%` Integrity):** Severe wobble, audible creaks, visible cracks (`< 60%` = **biscuit collapse on Opening Day**; `< 35%` = risk of mid-match Monsoon Day 2 partial fracture!).
-
-### Mandatory 4-Stage Build Sequence (Every Build — Honest OR Fake!)
-Because **Stage 4 (Plastering)** is mandatory even for 100% honest construction, carrying a plaster bucket NEVER automatically incriminates the Constructor! Once plastered, a section locks permanently (no re-patching cracks).
-1. **Stage 1 — Framing (Rebar vs. Bamboo Placement):** Approach empty wooden formwork (`E`) -> `4` vertical reinforcement slots appear (`[1] Steel Rebar`, `[2] Split Bamboo`) -> finish with **Wire-Tying Micro-QTE** (rotate mouse clockwise or tap `E` 4×).
-   - *Honest (`4` Steel):* `100%` Integrity, sharp metallic clink.
-   - *Corrupt ("The Bamboo Trick"):* Place `1` real Steel Rod in the outer facing slot + `3` **Grey-Painted Split Bamboo Poles** inside (`30%` Integrity; dipping green bamboo in Grey Paint Bucket at `B08` takes `3s` and leaves **wet grey paint drips on the ground for `15 seconds`**!). Saves `3` steel rods to fence!
-2. **Stage 2 — Concrete Mixing & Pouring (`B07` -> Site):** Load diesel drum mixer (`Anim_Rip_Pour_CementBag` -> `Anim_Shovel_Scoop_Toss` -> `Anim_Pour_Bucket`), crank diesel motor (`Anim_Crank_Diesel_Engine`, oily black exhaust puff!), mix `6s`, dump into wheelbarrow, wheel to site, tip (`Anim_Wheelbarrow_Dump`), and tamp (`Anim_Tamp_Concrete_Loop`).
-   - *Honest (`1:2:4` ratio, `2` cement bags):* Dense charcoal-grey slurry, solid wet thud.
-   - *Corrupt ("Watered-Down / Sand-Heavy Mix"):* `1` cement bag + excess sand/canal water -> pale brown watery splash, leaks pale runoff through form seams, and **wobbles like jelly for `10 seconds`**! Pockets `1` full cement bag!
-3. **Stage 3 — Bricklaying (Walls & Parapets):** Scoop mortar (`LMB`), set red clay bricks (`E`), tap level (`LMB`).
-   - *Corrupt Shortcut (`R` — Rubble Cavity Fill):* Dump broken brickbats (*khoa*) and dirt clods inside double-wythe cavities (`Anim_Dump_Rubble_Cavity`) -> halves brick cost & doubles build speed (`+100%`), slashing shear strength!
-4. **Stage 4 — Mandatory Plastering & Cover-Up:** Approach rough masonry (`E`) -> **Surface Smoothing Minigame** (sweep mouse in figure-8 arcs over crosshair grid until `100%` covered). Real-time shader blends smooth grey cement over bamboo/cracks -> raises `Visual Quality` to `95%+`! (**Fast-Set Plaster Mix `450 BDT`** doubles sweep speed!). Exposed ONLY by the Reporter's **Tap Hammer (`Hold E 2s`)** chipping outer plaster to reveal bright green bamboo for `15s`!
-
-### Three Smart Ways to Make Money & Bluff the Reporter
-1. **Mix Real & Fake Bridge Sections:** Sneak just `1` bamboo section (zero visual tells!) while building `4` rock-solid steel sections so the Reporter risks triggering the `25s` Wrong-Chip Penalty!
-2. **Surplus Material Theft ("Ghost Supply"):** Build the Bridge `100%` honestly so every Tap Hammer check fails — and steal `1–2` surplus real steel bundles / unopened cement bags out the Depot rear gap (`F03`) to fence at the Scrap Dealer Jetty (`B09`)!
-3. **Spread Scams Across Side Jobs:** Keep the high-visibility Village Bridge spotless while using hollow bricks and cheap tin on the **VIP Clinic Ward (`B20`)**, **Wholesaler's Backroom Shed (`B12`)**, or **Chairman's Daily Upgrade (`B04`)**!
-
-## 7.5 Constructor Income, Money Sinks, Stealth Stashes & Double-Agent Snitching
-
-### Income Table (Base BDT × `treasury_scale_multiplier`)
-| Income Source | Type | Payout Range (BDT) | Location / Trigger | Risk Level |
-| :--- | :--- | :--- | :--- | :--- |
-| Daily Shift Wage & Bridge Grant | Legit | `500 – 800` + Grant Share | Chairman / Contractor payout | Zero |
-| Piece-Rate Build Bonus | Legit | `200 – 400 / section` | Village Bridge (`B05`), VIP Ward (`B20`), Road Patches | Zero (clawed back on failed audit) |
-| Side-Job Contracts (Backroom / Ward / Pond) | Legit / Gray | `300 – 3,000 / build` | Haat Backroom (`B12`), VIP Pond (`B03`), Homesteads | Low–Medium |
-| Chairman / Contractor Kickback | Illicit | `600 – 1,500 / node` | Per sabotaged node via SMS agreement | Medium (digital trace) |
-| Fencing Stolen Materials | Illicit | `450` (Cement) / `1,200` (Rebar) / `700` (Tools) | Scrap Dealer Yard Jetty (`B09`) | High (physical transport) |
-| Whistleblower / Unfair-Cut Compensation | Gray | `1,000 – 2,500` or `25%` Chairman skim | Reporter Press Tent (`B23`) or Audit Booth (`B22`) | Very High |
-| Extortion / Blackmail | Illicit | `1,000 – 3,000` | Direct via Phone using recorded sabotage orders | High (retaliatory framing) |
-
-### Spending Categories (Money Sinks)
-- **Work & Stealth Upgrades:** **Fast-Set Plaster Mix** (`450 BDT`, `2×` cover-up speed); **Pneumatic Rubber Wheelbarrow Tires** (`800 BDT`, cuts wheel squeak `18m -> 4m`); **Hardened Steel Hacksaw & Crowbar** (`650 BDT`, speeds bamboo cutting & Depot rear tin break-in); **Hi-Vis Safety Vest & Clipboard** (`500 BDT`, lowers Checkpost suspicion threshold `-30%`).
-- **Stamina & Sustenance:** Oral saline / Water-Syrup & Tea at Clinic Waiting Area (`B21`) or Tea Stall (`B17`) (`50–150 BDT`, restores `+60` stamina if pure, or only `+15` if Clinic Worker diluted it!).
-- **Bribes & Anonymity:** Checkpost Guard bypass (`500–1,000 BDT`); Depot Clerk ledger fix (`400 BDT`); Scrap Dealer priority boat load (`300 BDT`); **Burner SIM** (`600 BDT`).
-
-### Hiding Contraband, Stashes & Double-Agent Play
-- **Temporary Dead-Drops:** Bury rebar/tools inside **Aggregate & Sand Mounds (`B07`)** (`Hold E 3s`, `Anim_Shovel_Bury_Loop`), tuck steel inside stacked **Bamboo Grove (`B10`)** poles, or throw **Blue Tarps** over loaded wheelbarrows (`1.8s`).
-- **Permanent Safe Stash (`S02`):** Crouch over loose floorboard inside **South Village Homestead House 1 (`B25A`)** and hold `E` (`4.0s`) to hide physical Taka (`Anim_Pry_Floorboard_Stash`).
-- **Distracting an Inspector (`E`):** Engage approaching Auditor/Reporter in friendly tea small-talk (`6–8s` gaze lock) while an ally wheels contraband past!
-- **Double-Agent Whistleblowing:** Collect `0.3MP` photo of bamboo in formwork or recorded kickback SMS -> deliver directly at Press Tent (`B23`, `1,500–2,500 BDT`) or Audit Booth (`B22`, `1,000–2,000 BDT` + temporary Heat immunity), transmit via Burner SIM (safe, lower payout), or leave a physical **Dead-Drop Cache** behind Waiting Area Tent (`B21`) or loose bricks at Notice Board Plaza (`B04`)!
-
-## 7.6 Constructor Minigames, State Variables & Animation Checklist
-
-### Special Theft & Harvest Minigames
-- **Depot Rear Tin Fence Break-In (`F03`, Crowbar equipped, `Hold E`):** **Rhythmic Tension-Bar Minigame** — release `E` inside the narrow green bar `3` consecutive times (`Anim_Pry_Tin_Loop`). Success = quiet dull groan; Fail = violent metallic **`CLANG!`** heard within `25m` leaving a visibly warped tin panel!
-- **Bamboo Harvesting (`B10`, Machete/Saw equipped):** **3-Hit Rhythm Chop Minigame** (`Anim_Chop_Bamboo_Swing`, cellulose chip VFX) -> `2.5s` kneel to bind jute-rope shoulder bundle (`Anim_Kneel_Tie_Bundle`).
-
-### Godot 4 GDScript State Variables (Full Descriptive Style)
+### Godot 4 GDScript State Variables
 ```gdscript
-# Construction Worker runtime state variables
-var worker_stamina_percent = 100.0            # Range 0.0 to 100.0 (refilled at Clinic/Tea Stall)
-var shoulder_carried_item_name = ""           # Empty or 1 heavy item (cement_bag / rebar / bamboo / bricks)
-var wheelbarrow_cargo_items = []              # Max 6 heavy items; visible unless tarp-covered
-var is_wheelbarrow_tarp_covered = false       # Hides illicit cargo from glance checks
-var has_pneumatic_rubber_tires = false        # Cuts wheelbarrow squeak radius 18m -> 4m
-var has_crowbar_and_hacksaw = false           # Unlocks Depot rear tin break-in & fast bamboo chop
-var pocket_cash_taka = 0                      # Unbanked physical cash (vulnerable to busts)
-var mobile_wallet_taka = 0                    # Official wages (traceable in deep audit)
-var homestead_floorboard_stash_taka = 0       # Safe banked cash at South Homestead S02
-var worker_heat_level = 0.0                   # Range 0.0 to 100.0
-var phone_battery_percent = 100.0
-var is_phone_silent_mode = false
-var has_burner_sim_card = false
-var saved_evidence_items = []                 # Captured photos, recordings, forged slips
-
-# Per-Section Modular Build Node State (5 Bridge Sections + Side Jobs)
-var build_stage_index = 0                     # 0=Unbuilt, 1=Framed, 2=Poured, 3=Brickwork, 4=Plastered(Locked)
-var installed_steel_rebar_count = 0           # Honest requires 4
-var installed_bamboo_pole_count = 0           # Any > 0 flags section as FAKE to Tap Hammer!
-var concrete_cement_ratio = 1.0               # 1.0 = Honest 1:2:4; 0.35 = Watered/Sand-Heavy
-var section_structural_integrity = 100.0      # Range 0.0 to 100.0
-var section_visual_quality = 0.0              # Hits 95%+ after mandatory Plastering Stage 4
-var is_plaster_chipped_exposed = false        # True for 15s when Reporter Tap Hammer hits a fake!
+# Construction Worker (Contractor) runtime state variables
+var project_work_fund_taka = 0                # Received from Politician via bKash (unspent = profit!)
+var pocket_cash_taka = 0
+var hidden_stash_taka = 0
+var heat_level = 0.0
+var cart_load_type = "EMPTY"                  # "EMPTY", "CLEAN_ROD", "CORRUPT_SCRAP", "CORRUPT_BAMBOO"
+var is_cart_tarp_active = false               # 6.0s cover via [H] (20.0s cooldown)
+var current_project_pieces_built = 0          # 0 to 4 modular Tween-animated pieces
+var bridge_integrity_percent = 0.0            # +25% Clean, +10% Corrupt (>= 60% passes Truck Test!)
 ```
-
-### Complete Construction Worker Production Animation & Audio Checklist (25 Clips)
-| # | Animation Clip Name | Action / Gameplay Task | Blend & Mode | Attached Prop(s) | Key Audio & Visual Tells |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `Anim_Pickup_Heavy_Shoulder` | Lift cement/rebar/bamboo to shoulder | Full-Body · `1.2s` | Cement / Rebar / Bamboo | Cloth rustle, heavy grunt, dust puff VFX |
-| 2 | `Anim_Carry_Heavy_Walk` | Weighted walk carrying heavy load | Upper-Body · Loop | Cement / Rebar / Bamboo | Heavy boots, steel clink, leaking grey cement dust |
-| 3 | `Anim_Wheelbarrow_Grab` | Grip dual wheelbarrow handles | Full-Body · `0.8s` | Wheelbarrow | Handle grip clunk |
-| 4 | `Anim_Wheelbarrow_Push` | Push & steer loaded 6-slot barrow | Full-Body · Loop | Wheelbarrow + Cargo | Loud `18m` squeak (or quiet `4m` rubber roll) |
-| 5 | `Anim_Wheelbarrow_Dump` | Tip wheelbarrow into formwork/scale | Full-Body · `1.5s` | Wheelbarrow | Heavy wet splash / brick clatter SFX |
-| 6 | `Anim_Pry_Tin_Loop` | Break into Depot rear loose tin (`F03`) | Full-Body Crouch · Loop | Crowbar | Creaking tin; loud `25m` `CLANG` on fail |
-| 7 | `Anim_Chop_Bamboo_Swing` | Cut bamboo culms at Grove (`B10`) | Full-Body · `0.9s` | Machete / Saw | Hollow `THWACK`, splinter chip VFX |
-| 8 | `Anim_Kneel_Tie_Bundle` | Bind 3 cut culms into bundle | Full-Body Kneel · `2.5s` | Jute Rope + Bamboo | Rope tension friction sound |
-| 9 | `Anim_Slot_Rebar_Vertical` | Slide steel rod or bamboo into form | Upper-Body · `1.0s` | Rebar / Bamboo Pole | Sharp steel ring vs. hollow wood clack |
-| 10 | `Anim_Twist_Wire_Pliers` | Tie formwork intersections with wire | Upper-Body · Loop | Pliers + Wire | Crisp metallic twist clicks |
-| 11 | `Anim_Rip_Pour_CementBag` | Tear & pour 50kg cement bag into mixer | Full-Body · `2.0s` | Cement Bag | Heavy paper rip, thick grey dust cloud VFX |
-| 12 | `Anim_Shovel_Scoop_Toss` | Shovel sand/khoa or bury contraband | Full-Body · Loop | Shovel | Gritty scrape, sand particle arc VFX |
-| 13 | `Anim_Crank_Diesel_Engine` | Hand-crank diesel concrete mixer (`B07`) | Full-Body · `1.8s` | Engine Crank | Diesel cough/sputter, black exhaust puff VFX |
-| 14 | `Anim_Turn_Mixer_Wheel` | Tilt rotating mixer drum to discharge | Full-Body · `1.4s` | Mixer Wheel | Geared iron clank, slurry pour SFX |
-| 15 | `Anim_Tamp_Concrete_Loop` | Pack poured concrete in formwork | Full-Body · Loop | Steel Tamping Rod | Wet squelch / rhythmic compaction thump |
-| 16 | `Anim_Bricklay_Loop` | Scoop mortar, spread bed, stack bricks | Upper-Body · Loop | Trowel + Red Brick | Wet mortar splat, dry brick tap clack |
-| 17 | `Anim_Dump_Rubble_Cavity` | Corrupt shortcut: dump brickbats in wall | Full-Body · `1.5s` | Rubble Basket | Rubble rattle SFX, dust puff |
-| 18 | `Anim_Plaster_Sweep_Loop` | Mandatory smooth wet plaster cover-up | Upper-Body · Loop | Wooden Float / Screed | Soft scraping hiss, real-time wet shader blend |
-| 19 | `Anim_Drape_Tarp` | Cover wheelbarrow/stash with blue tarp | Full-Body · `1.8s` | Blue Canvas Tarp | Heavy polyethylene canvas snap/rustle |
-| 20 | `Anim_Phone_Hold_Idle` | Inspect keypad button phone screen | Upper-Body · Loop | Button Phone | Pale cyan face glow light at dusk |
-| 21 | `Anim_Phone_Thumb_Type` | Send SMS / Wallet / Purge logs | Upper-Body · Loop | Button Phone | Plastic keypad chirps (unless Silent) |
-| 22 | `Anim_Phone_Call_Ear` | Voice call or secret call recording | Upper-Body · Loop | Button Phone | Muffled speaker voice / ringtone |
-| 23 | `Anim_Phone_Camera_Aim` | Snap 0.3MP evidence photo | Upper-Body · `1.2s` | Button Phone | Loud `15m` shutter click + white flash VFX |
-| 24 | `Anim_Bribe_Slip_Discreet` | Low waist-level Taka payoff to guard/clerk | Upper-Body · `1.5s` | Folded Taka | Soft paper rustle, glancing head turn |
-| 25 | `Anim_Pry_Floorboard_Stash` | Hide cash under Homestead floor (`S02`) | Full-Body Crouch · `2.5s` | Taka Bundle | Creaking timber plank, hollow stash thud |
 
 ---
 
-# PART VIII — Role #3: Wholesaler (Paikar / Material Supplier & Village Haat Broker)
+# PART VIII — Role #3: Wholesaler (Paikar / Village Haat & Black-Market Supplier)
 
 ## 8.1 Character Visual Reference & Model Specification
 
@@ -710,163 +400,97 @@ var is_plaster_chipped_exposed = false        # True for 15s when Reporter Tap H
 | :---: | :---: | :---: |
 | ![Wholesaler Front A-Pose](../assets/characters/wholesaler/wholesaler_front_apose.png) | ![Wholesaler Body Turnaround](../assets/characters/wholesaler/wholesaler_body_turnaround.png) | ![Wholesaler Head Turnaround](../assets/characters/wholesaler/wholesaler_head_turnaround.png) |
 
-- **Asset Files:**
-  - `assets/characters/wholesaler/wholesaler_front_apose.png` (`1728×2304`)
-  - `assets/characters/wholesaler/wholesaler_body_turnaround.png` (`2688×1512`)
-  - `assets/characters/wholesaler/wholesaler_head_turnaround.png` (`2688×1512`)
-- **Visual Design & Silhouette:** Stout, bearded rural Bengali merchant (`height ~1.73m`) wearing a crisp white embroidered **prayer cap (*tupi*)**, cream short-sleeved collared shirt, iconic **blue-and-green checkered traditional *lungi***, dark rubber sandals, hip-mounted leather cash pouch, wooden carbon-challan clipboard tucked under the left arm, and ballpoint pen tucked behind the right ear!
+- **Silhouette & Outfit (`40 m` Readable):** White embroidered *tupi*, cream shirt, **blue-green checkered *lungi***, hip cash pouch, carrying the detached red horseshoe magnet (`weigh_scale_magnet.glb`).
+- **Team Assignment:** `team_no = 1` (**Corruption Syndicate**).
 
-## 8.2 Role Overview, Core Fantasy & Dual Market+Supply Domain
-- **Role Name:** Wholesaler (*Paikari Byabshayi* / Material Supplier & Syndicate Broker)
-- **Primary Hubs:** Village Haat & Marketplace — Wholesaler's Main Stall (`B11`), Secret Backroom Shed (`B12`), Rice & Onion Warehouse (`B13`), Wholesaler's Station & Weighing Station (`B14`), Fish & Vegetable Stalls (`B15`), Bazaar Management Office (`B16`), Village Tea Stall (`B17`), PLUS Material Supply Depot (`B06`) & Scrap Dealer Yard Jetty (`B09`) across Village River!
-- **Core Fantasy:** You are both the **Village Haat Marketplace Boss** AND the **Construction Material Supply-Chain Kingpin** of the village. Every sack of rice, onion, milk can, cooking oil bottle, 50kg bag of Portland cement, and bundle of steel rebar passes through your scales, chalk price boards, and carbon delivery *challans*. Decide between honest wholesale trading OR running an audacious multi-layered supply racket: hiring the Constructor to erect a **Secret Backroom Shed (`B12`)** to hoard sacks and triple Haat prices, mixing white pebbles/sand into rice, diluting milk cans with drum water, snapping a hidden **Red Magnet** under platform scales (`1 kg -> 600g`), slicing 50kg cement bags to blend in stone ash and resealing them with a curved needle, wire-brushing & grey-painting rusty scrap iron rods with fake `GRADE-60` stencils, billing phantom *Ghost Challan* deliveries, reselling stolen Clinic medicine crates, and running the **Infinite Double-Dip Rebar Loop**!
-- **Core Tension:** **Massive Profit Margin** vs. **Bazaar Tax Squeeze (from Chairman)** vs. **Reporter Pocket Scale / Stock Audit Exposure**.
+## 8.2 Opening Experience (`0:00–0:20`) & Circular Haat Monopoly Loop
+- **Spawn:** **OUTSIDE in the central Haat Market Plaza (`PL_HAAT`, `X=-95, Z=32`) — NOT inside his shop!**
+- **Guided Onboarding HUD:** Phone displays `"আপনার আড়ত (B14B) খোলা হয়েছে! বাকি দোকান কিনে বাজার দখল করুন।"`. A glowing **3D golden floor arrow** walks him straight to his starting shop (`B14B` Weighing Station), while pulsing green **`"ভাড়া হবে"` (FOR RENT)** signs float above buyable shops (`B11`, `B13`, `B15B`).
 
-## 8.3 Wholesaler's Button Phone & Diegetic Calculator
-Carried in a worn belt holster or ash-dusted shirt pocket:
-- **Live Rate & Order Hotline (Voice + Quick-Pings):** Pings Chairman, Constructor, Scrap Boatman, Depot Clerk, Clinic Worker, Police, and Reporter (*"Fresh barge docking at Jetty in 2 mins"*, *"Rebar price dropped — bring scrap now"*, *"Delivering 20 bags — sign the 40-bag challan"*, *"Auditor checking scales — kick the magnet!"*).
-- **Diegetic Green LCD Calculator Utility:** Pops up during weigh-ins and haggling to manipulate scrap payouts and inflated challan subtotals.
-- **Dual-Ledger SMS & Coded Dialect Communications:** Uses village code words (*"30 sacks of white flour"* = ash-diluted cement; *"old fish iron"* = stolen rebar) — must purge logs daily!
-- **Mobile Wallet vs. Physical Cash Rolls:** Official Union tender payouts arrive digitally (monitored); jetty scrap buybacks and clinic medicine fencing use untraceable physical cash.
-- **0.3MP Camera & Voice Recorder:** Documents the Chairman rubber-stamping Ghost Challans, workers unloading stolen site rebar at the jetty, or the Clinic Officer handing off "NOT FOR SALE" medicine boxes!
-- **Burner SIM (`600 BDT`):** Tips off Police about a worker's theft *immediately after* buying their stolen steel (`-30%` Audit Suspicion!).
+### Wholesaler's 4 Interlocked Mechanics
+1. **NPC Shopper Magnet Scam (`B14B` Weighing Station):**
+   - Village NPC shoppers arrive every `~14 s` (`~14` visits per cycle).
+   - **Honest Sale (`[E]`):** `+1,000 BDT`, `0` Heat.
+   - **Magnet Scam (`[E]` during randomized `2.2–3.5 s` NPC look-away head-turn):** Physically snaps **`weigh_scale_magnet.glb`** beneath the hanging iron scale pan (`visible = true`, pan tilts!) → **`+3,000 BDT`**, `+7 Heat`!
+   - **Manual Detach Skill (`[Q]`, `0.8 s`):** Must pull the magnet off BEFORE the NPC turns back! Too slow = NPC yells `"বাটপার!! চুম্বক লাগাইছস!!"` (`0 BDT` + `+18 Heat` + `45 m` loud shout!). Leaving it attached makes it glow with a **Red Outline** in Reporter's camera!
+2. **Market Rotation Income From Contractor:**
+   - Every time Contractor pays the Middleman Boy for Bamboo/Scrap (`2k–3k BDT`), **`100%` rotates straight into Wholesaler's `pocket_cash`** (plus `15%` wholesale commission on Clean Rod/Cement), pinging Wholesaler's phone (`"দালাল: ঠিকাদার বাঁশ কিনেছে! +২,০০০ ৳!"`)!
+   - Wholesaler can optionally flip his shop ledger to **Markup Price (`2,000` → `3,500 BDT`)** to squeeze Contractor harder!
+3. **Buying Out Independent Haat Shops — THE POLICE `চাঁদা` SQUEEZE!**
+   - The Haat starts with **5 independent NPC shops** (`B11`, `B13`, `B15B`, `B17`, `B15T`) where Police collects `2,200 BDT` NPC `চাঁদা`.
+   - Wholesaler buys out shops progressively: **Shop #2 (`B11`: `14,000 BDT`)** → **Shop #3 (`B13`: `22,000 BDT`)** → **Shop #4 (`B15B`: `30,000 BDT`)**.
+   - **3D & Gameplay Effect:** `"ভাড়া হবে"` flips to `"আড়তদারের দোকান"` + spawns a physical **Cashbox** (`+2,500 BDT / 25 s`, max cap `5,000 BDT` so Wholesaler must physically walk across the Haat to collect — anti-AFK!) — **AND permanently locks Police out of NPC `চাঁদা` at that shop!**
+   - Politician's Bazaar Tax (`10–35%`) auto-siphons from Wholesaler's sales into `B16` Safe!
+4. **Quick Red-Outlined Leak Snap Against Corrupt Police (`[T]` — `0.5 s`, `1×` per Cycle):**
+   - If Wholesaler physically spots Police taking `চাঁদা` at a nearby NPC shop within **`15 m` line-of-sight**, holding `[T]` (`0.5 s`, phone glows visibly!) snaps a **Red-Outlined Leak Photo** straight into **Reporter's Phone Drafts** (no matter where Reporter is on the map!).
+   - Police receives a `"📱 Someone photographed you!"` flash. When the human Reporter swings past `B23` Press Tent and publishes it (`2 s`), Police suffers **`-10,000 BDT` fine + `+18 Heat` + `15 s` Badge Suspended**!
 
-## 8.4 End-to-End Daily Workflow (7-Step Wholesaler Loop) & 4 Map Routes
-1. **Morning Order, Bazaar Tax & Market Rate Check (`0:00–0:30`):** Listen to Bazaar Office (`B16`) PA horn for today's Chairman **Bazaar Tax %** (`≥ 50%` = Unfair Tax Police Snitch eligible!) and official daily rice/onion/milk prices; check SMS procurement manifests.
-2. **Stock Prep & Adulteration (Depot Backroom `B06` / Warehouse `B13` / Main Stall `B11`):** Stock front stalls honestly OR hide behind corrugated panels to mix white sand into rice, pour water into milk, stick fake expiry labels onto old oil bottles, or slice 3 genuine cement bags into 4 ash-diluted bags!
-3. **Scale Rigging & Hoard-and-Hike Setup (`B14` / `B12`):** Snap the hidden **Red Magnet** beneath the weighing platform pan; hire Constructor (`3,000 BDT`) on Day 1 to finish the **Secret Backroom Shed (`B12`)**, stack rice/onion sacks inside out of sight, and flip the Haat Price Board to **`3× – 4×`** official rate!
-4. **Legitimate Dispatch & Phantom *Ghost Challan* Billing:** Push the heavy 10-slot **Handcart (*Thela-Gari*)** across the Bridge (`B05`) or Ferry (`B24`) to deliver supplies, attempting *Air-Truck Billing* (parking an under-filled cart while forging a 40-bag 3-copy carbon *challan* with a `500 BDT` clipboard bribe!).
-5. **The Double-Dip Fencing Loop & Black-Market Clinic Medicine (`B09` Jetty & `B12` Backroom):** Buy stolen Depot rebar (`1,000 BDT/bundle`) and "NOT FOR SALE" government medicine boxes from the Construction Worker & Clinic Worker -> weigh scrap on your rigged scale (`-30%` short-weight!) -> scrub red Depot serial marks with kerosene -> wire-brush/paint/stencil rusty scrap as `G-60` rebar -> export via motorized riverboat OR resell back to the Depot the next morning!
-6. **Checkpost Bribery & Inspection Survival:** Stack unaltered factory bags on the **top row** (*"Top-Bag Shield"*) hiding cut bags below; flick the scale magnet into dirt (`Press X`, `0.5s` with Quick-Release Magnet) whenever an Auditor or Reporter approaches within `15m`; slip `600–1,200 BDT` transit passes at Police Checkpost (`B22`).
-7. **Sunset Banking & Log Purge (`4:00–4:40`):** Race physical cash to your **Hidden Stash (`S03` behind Village Tea Stall / South Homestead `B25B` grain silo)** or convert liquidity into off-map riverboat trade credit, and purge incriminating SMS logs!
-
-### Wholesaler's 4 Map Routes
-- **Route A — The Supply Trunk (Main Brick Road — High Visibility):** Village Haat (`B11–B16`) -> Police Checkpost (`B22`) -> Village Bridge (`B05`) -> Material Supply Depot (`B06`) -> Mixer Yard (`B07`). Needs endorsed challan & Top-Bag Shield!
-- **Route B — The Double-Dip Smuggler Loop (North Bank — Low Visibility):** Depot Rear Loose Tin (`F03`) -> Bamboo Harvest Grove (`B10`) -> Scrap Dealer Yard Jetty (`B09`). Bypasses Checkpost completely; watch for Reporter stakeouts in the bamboo!
-- **Route C — The Kickback & Billing Circuit (Medium Visibility):** Village Haat -> Clinic Waiting Area & Expense Board (`B21`) -> Clinic Main (`B18`) -> VIP Fish Pond (`B03`) -> Notice Board Plaza (`B04`). Used for selling cheap pillows/curtains to Clinic, collecting medicine crates, and splitting Ghost Challans with Chairman.
-- **Route D — Emergency Stash & Backlane Escape:** Scrap Yard (`B09`) / Haat Backroom (`B12`) -> Ferry Ghat (`B24`) -> South Homesteads (`B25B`) & East Homesteads (`B26`).
-
-## 8.5 Complete Wholesaler Scams, Minigames, Visual Tells & Counterplay
-
-| # | Scam / Manipulation | Physical Execution & Minigame | Economic Output | Visual / Audio Tell & Reporter Counterplay |
-| :--- | :--- | :--- | :--- | :--- |
-| **1** | **Hoard & Hike (`B12` + `B11`)** | Hire Constructor to build **Secret Backroom Shed (`B12`)** -> hide rice/onion sacks inside -> flip public Haat Price Board to `3×–4×` official rate! | Massive `+200%–300%` Haat margin (especially on *Onion Crisis* Day!) | Reporter compares **Price Clipboard `[4]`** vs. inflated Price Board OR peeks into `B12` to photograph hidden sacks! |
-| **2** | **Sand / Pebbles in Rice (`B11`/`B13`)** | Scoop white gravel behind stall and mix into burlap rice sacks. | `+40%` sellable weight from same stock | Dusty pale puff & grey speckles in rice; exiting NPC customers yell *"Pebbles in my rice!"* & fail Reporter **Pocket Scale `[3]`**! |
-| **3** | **Water in Milk (`B11`)** | Pour water from blue roadside drum into stainless milk can. | Doubles servings (`2×` milk revenue) | Thin **bluish-white foam** tell; customers complain *"Watery milk!"* |
-| **4** | **Rigged Red Magnet Scale (`B14`/`B09`)** | Crouch (`C`), `Hold E 1.5s` (`0.5s` upgraded) to snap Red Magnet under scale pan. `Press X` to foot-kick into dirt! | Selling: `70kg -> 100kg` (`600g` sold as `1kg`). Buying scrap: `50kg -> 35kg` (`-30%` cost)! | Metallic click tell; Reporter weighs exiting NPC bags with **Pocket Scale `[3]`** (`600g` bust!) or Auditor checks undercarriage! |
-| **5** | **Fake Oil Expiry Stickers (`B11`)** | Peel faded labels off rancid oil bottles and stick fresh bright expiry stickers. | Sells expired stock at full price | Direct sight gossip if witnessed behind counter. |
-| **6** | **Black-Market Medicine Resale (`B12`)** | Buy stolen "NOT FOR SALE" clinic antibiotics from Clinic Worker and sell to shady NPCs / river barge. | `1,200 – 2,500 BDT` per crate | Stamped government cartons spotted inside `B12` yield instant double-bust photo! |
-| **7** | **Cement Bag Cutting ("Ash Dilution") (`B06`/`B13`)** | **3-Phase Minigame:** (1) Slit top seam (`Hold LMB` track) & scoop `12–15kg` virgin cement (`3× LMB`); (2) Shovel grey stone dust/fly-ash (`R` + `3× LMB`) until `50.0 kg`; (3) **Sewing Rhythm Bar** (`5× Space` timing with curved needle + twine)! | Turns `3` genuine 50kg bags into `4` bags (`+33%` yield; `+450 BDT` net; drops `cement_purity` to `65%`) | Irregular top stitching & pale ash powder puff when torn at mixer! Fails Auditor sieve check! |
-| **8** | **Scrap Rebar Rust-Painting & `G-60` Stenciling (`B09`/`B08`)** | Scrub rust with wire brush (mouse scrub -> orange oxide cloud) -> wipe dark gunmetal oil-primer rag (`Hold LMB`) -> tap `Space` to stamp `G-60` stencil! Scrub municipal red serials with kerosene (`Hold E 2s`). | `+250%` markup (`1,500–3,500 BDT/bundle`); lowers steel tensile strength to `40%`! | Fresh petroleum smell & orange rust specks in ribs under close inspection! |
-| **9** | **Phantom *Ghost Challan* ("Air-Truck Billing") (`B06`)** | Park under-filled cart outside -> **3-Copy Carbon Challan Minigame** (enter inflated qty, place carbon sheet, sign `LMB`, slip `500 BDT` bribe into clipboard base, tear pink copy). | `4,000 – 10,000 BDT` split with corrupt officials | Stock count vs. challan mismatch freezes Depot during full Audit! |
-| **10** | **Infinite Double-Dip Rebar Loop (`B06 <-> B09`)** | Deliver `10` steel bundles to Depot -> text workers buyback (`1,000 BDT`) -> buy back `4` stolen bundles at Jetty -> scrub serials with kerosene -> re-deliver & bill Union again next Day! | `2,000 – 6,000 BDT` per cycle | High Route B surveillance risk; Boatman flees if Police sirens approach! |
-
-## 8.6 Wholesaler Income, Money Sinks, State Variables & Animation Checklist
-
-### Income & Upgrades Summary
-- **Income (Base BDT × scale):** Legit Wholesale & Haat Sales (`1,500–3,000 / delivery`); Cement Ash Dilution (`+450 / 3 bags`); Rigged Scale (`600–1,800 / weigh-in`); Refurbished Scrap Rebar (`1,500–3,500 / bundle`); Ghost Challans (`4,000–10,000 / invoice`); Double-Dip River Export (`2,000–6,000 / boat`); Selling Black-Market Tools (`450–800 / item`); Informant/Blackmail Dossiers (`1,000–3,000`).
-- **Upgrades & Sinks:** **Curved Stitching Needle & Jute Twine Kit** (`400 BDT`, `+50%` reseal speed & cleaner seam); **Quick-Release Neodymium Scale Magnet** (`900 BDT`, `0.5s` foot-kick detach); **Steel-Grey Primer & Stencil Kit** (`700 BDT`); **Heavy-Duty Silent Handcart (10 Slots + Pneumatic Tires)** (`1,200 BDT`, cuts wheel clatter `20m -> 5m`); Checkpost Transit Bribe (`600–1,200 BDT`); Depot Clerk Endorsement (`500 BDT`); Emergency Boat Departure (`400 BDT`); Political Syndicate Cut (`20–30%`).
-
-### Godot 4 GDScript State Variables (Full Descriptive Style)
+### Godot 4 GDScript State Variables
 ```gdscript
 # Wholesaler runtime state variables
-var working_capital_pocket_cash_taka = 0       # Physical pouch cash (confiscated on raid/bust)
-var wholesale_mobile_wallet_taka = 0           # Official Union tender payouts (traceable)
-var off_map_barge_trade_credit_taka = 0        # Safe off-map credit with boatman
-var hidden_stash_grain_silo_taka = 0           # Safe banked cash at S03 / B25B
-var wholesaler_audit_suspicion_heat = 0.0      # Range 0.0 to 100.0
-var is_supply_license_active = true
-var has_quick_release_scale_magnet = false
-var has_curved_stitching_needle_kit = false
-var has_primer_and_stencil_kit = false
-var has_silent_pneumatic_handcart = false
-var handcart_cargo_items = []                  # Max 10 heavy slots (Top-Bag Shield ordering!)
-var is_depot_scale_magnet_attached = false
-var is_haat_scale_magnet_attached = false
-var is_secret_backroom_shed_built = false      # Constructed by Construction Worker at B12
-var current_haat_price_multiplier = 1.0        # 1.0 = Official; up to 4.0 = Inflated Hoard & Hike
-var hoarded_rice_and_onion_sacks_count = 0
-var riverboat_arrival_countdown_seconds = 90.0
-var saved_carbon_copy_leverage_items = []
+var pocket_cash_taka = 0
+var hidden_stash_taka = 0
+var heat_level = 0.0
+var is_scale_magnet_attached = false          # Controls weigh_scale_magnet.glb visibility under B14B pan
+var owned_haat_shop_ids = ["B14B"]            # Buying B11 (14k), B13 (22k), B15B (30k) shrinks Police Chanda!
+var bamboo_markup_price_taka = 2000           # Normal 2000 or Greedy 3500 charged to Contractor
+var has_used_police_leak_snap_this_cycle = false
 ```
-
-### Complete Wholesaler Production Animation & Audio Checklist (22 Clips)
-`Anim_Wholesaler_Walk_Brisk`, `Anim_Idle_Flip_Clipboard`, `Anim_Idle_Count_Cash`, `Anim_Handcart_Grab`, `Anim_Handcart_Push_Heavy`, `Anim_Handcart_Park`, `Anim_Handcart_Unload_Bag`, `Anim_Knife_Slit_Sack`, `Anim_Scoop_Cement_Ash`, `Anim_Stitch_Sack_Loop`, `Anim_Attach_Scale_Magnet`, `Anim_Kick_Magnet_Hide`, `Anim_Slide_Scale_Weight`, `Anim_Tap_Scale_Pan`, `Anim_Scrub_WireBrush_Loop`, `Anim_Wipe_Primer_Rebar`, `Anim_Stamp_Steel_Stencil`, `Anim_Scrub_Mark_Rag`, `Anim_Clipboard_Write_Challan`, `Anim_Stamp_Tear_Challan`, `Anim_Slide_Clipboard_Bribe`, `Anim_Heave_Cargo_Boat` (+ `Anim_Pull_Boat_Tarp`, `Anim_Wave_Boat_Depart`, `Anim_Phone_Calc_Show`, `Anim_Phone_Whisper_Call`). Every clip matches exact prop attachments and sound/VFX tells documented in `docs/source_pdfs/06_role_wholesaler.pdf`.
 
 ---
 
-# PART IX — Role #4: Clinic Worker / Village Clinic Officer (Compounder / Medical Staff)
+# PART IX — Role #4: Police Officer (Thana OC — Jail, 10s Pistol Chase, Chanda & Gush)
 
-## 9.1 Character Visual Reference & Model Specification
+*(Replaces legacy Clinic Worker role in `ROLE` Row #4 with ZERO database schema changes! `B18` Health Clinic remains on the map as a visual showpiece and Cycle 3 Contractor renovation project.)*
 
-| Front A-Pose Reference | 6-View Body Turnaround | 6-View Head Sculpt Reference |
-| :---: | :---: | :---: |
-| ![Clinic Worker Front A-Pose](../assets/characters/clinic_worker/clinic_worker_front_apose.png) | ![Clinic Worker Body Turnaround](../assets/characters/clinic_worker/clinic_worker_body_turnaround.png) | ![Clinic Worker Head Turnaround](../assets/characters/clinic_worker/clinic_worker_head_turnaround.png) |
+## 9.1 Character Visual Specification & Silhouette (`40 m` Readable)
+- **Role Name:** Police Officer (`পুলিশ অফিসার / Thana OC`)
+- **Primary Hub:** **`B22` Police Checkpost (`X=22.0, Z=12.0`)** + adjacent **Thana Lockup Jail (`হাজতখানা`)** with real iron bars, swinging Tween gate, and floating jail countdown!
+- **Visual Silhouette:** Crisp **khaki / navy-blue Bangladeshi Police uniform**, peaked officer cap with brass badge, leather utility belt with **holstered Service Revolver (`পিস্তল`)** and whistle.
+- **Team Assignment:** `team_no = 2` (**Village Authorities — Independent Personal Quota Rival!** Police does NOT lose if the Syndicate misses their Quota, so Police ALWAYS wants to hunt crooks!).
 
-- **Asset Files:**
-  - `assets/characters/clinic_worker/clinic_worker_front_apose.png` (`1728×2304`)
-  - `assets/characters/clinic_worker/clinic_worker_body_turnaround.png` (`2688×1512`)
-  - `assets/characters/clinic_worker/clinic_worker_head_turnaround.png` (`2688×1512`)
-- **Visual Design & Silhouette:** Friendly-yet-shifty chubby cartoon medic (`height ~1.72m`) wearing an unbuttoned short-sleeved **white medical lab coat / apron** over **teal clinical scrubs**, dark slate trousers, dark shoes, ballpoint pens clipped in the left breast pocket, stethoscope prop around the neck (toggled during field calls), neat dark swept hair, expressive big eyes, and cheerful grin!
+## 9.2 Police Personal Quota (`18k–24k → 22k–28k → 26k–34k BDT`) & Two Paths to Wealth
+Police starts each cycle with a **`4,000 BDT` Base Patrol Salary** and must beat his randomly rolled escalating Personal Quota (`18k–24k / 22k–28k / 26k–34k BDT`, scaling with the match's economy roll!) via **Clean Arrests** and/or **Corrupt Hustles**:
 
-## 9.2 Role Overview, Core Fantasy & Medical Tension
-- **Role Name:** Clinic Worker / Village Clinic Officer (*Compounder* / Community Health Assistant)
-- **Primary Hubs:** Union Health Clinic Complex — Clinic Main Building (`B18`), Medicine Storage Shed (`B19`), VIP Clinic Ward (`B20`), Waiting Area, Ticket Counter, Water-Syrup Tent & Clinic Expense Board (`B21`), plus Tube Well (`P_TW2`) and East Village Homesteads (`B26A` Stash `S04`).
-- **Core Fantasy:** You hold the keys to the Village's health, worker stamina, and free government medicine supply. Construction Workers rely on your ORS saline and emergency bandaging; villagers queue for fever syrup; the Chairman needs your signature on the inflated Clinic Expense Board. Decide whether to be a beloved rural healer OR a slick medical hustler: siphoning pure government syrup to sell at the jetty while refilling the public cooler with red-dyed sugar-water, scraping expiry dates off blister foil with a razor blade, swapping real antibiotics for white chalk/candy pills, hiring 3 healthy villagers to fake-cough in the waiting room to trigger an **Emergency Surge Grant**, padding the Patient Intake Register with Ghost Patients using alternating blue/black pens, charging illegal `50–150 BDT` fees for free government care, overbilling `200 BDT` pillows as `20,000 BDT` on the Expense Board, renting unfinished VIP Clinic Ward beds as hideouts for wanted workers, and smuggling "NOT FOR SALE" medicine crates beneath dirty bedsheets in a laundry hamper!
-- **Core Tension:** **Village Health Rating (`≥ 50%` Outbreak/Protest Survival)** vs. **Black-Market Medical Profit** vs. **Reporter Thermometer / Medical Audit Exposure**.
+1. **Independent NPC Shop `চাঁদা` (Extortion — Shrinking Turf!):**
+   - Walks up to any **unowned NPC Haat shop** (marked with yellow `৳` icon; `5` shops at match start) and holds `[E]` for **`3.5 s`** → pockets **`2,200 BDT`**, gains **`+12 Heat`**, `60 s` cooldown per shop.
+   - **Mathematical Squeeze:** Even hitting all 5 shops only yields `~19.4k` (below Cycle 1 `20k` Quota!), and as Wholesaler buys out Haat shops (`5 → 4 → 2`), Police's NPC `চাঁদা` plunges to `~10.2k` by Cycle 3 — forcing Police to aggressively hunt high-Heat crooks!
+   - **Vulnerability:** Taking `চাঁদা` exposes Police for `3.5 s` to **Reporter's `2×` Double-Bust** OR **Wholesaler's `[T]` Red-Outlined Leak Snap** (`15 m`)!
+2. **Heat-Gated Confrontation (`[E]` within `3.5 m`) — Zero Random Griefing!**
+   - Police can ONLY confront a crook if their **`Heat ≥ 40`** (e.g., after scams or a public **Breaking News** alert!) OR caught **red-handed** (corrupt cart / attached magnet / red voucher). Confronting a clean player (`Heat < 40`) penalizes Police (`-15%` cash fine + `15 s` cooldown).
+   - **Suspect's 3 Instant Choices:**
+     - **`[1] SURRENDER`:** Teleported straight into **`হাজতখানা` Thana Jail** at Repeat-Offender tier (**`25 s / 40 s / 55 s`**); Police seizes **`45% / 70% / 100%`** of suspect's Pocket Cash (`0` Police Heat — 100% clean!).
+     - **`[2] PAY ঘুষ (BRIBE)`:** Suspect pays **`30% / 50% / 65%`** of Pocket Cash (min `5k / 9k / 14k`) → golden cash envelope arcs visibly to Police (`0.8 s`), suspect walks free immediately (**guaranteed safe**!), Police spikes **`+22 Heat`**, and Reporter gets a **`2×` Double-Bust** photo window!
+     - **`[3] FLEE! (10-SECOND SERVICE PISTOL CHASE!)`:**
+       * **Whistle blows!** Fugitive gets a **`1.5 s` adrenaline burst (`8.5 m/s`)**, then `7.5 m/s` sprint (covers **`76.5 m` in `10.0 s`** — enough to weave across the entire Haat Plaza!).
+       * **Service Revolver UNLOCKS for EXACTLY `10.0 seconds`** (`0.15 s` raise Tween + pulsing red HUD countdown `10.0 → 0.0 s`):
+         - **6-round cylinder**, **`1.15 s` fire cadence**, `38 m` line-of-sight raycast (buildings/stalls/trees block shots; bullets **ONLY register on that fleeing suspect** — zero friendly fire!).
+         - **Hit 1:** Flinch (`-15%` speed, `0.7 s`) + drops **`10%`** Pocket Cash bundle on the dirt road!
+         - **Hit 2:** Heavy flinch (`-20%` speed, `0.8 s`) + drops **`15%`** Pocket Cash bundle!
+         - **Hit 3 (Downed — NOT permanent death!):** `1.5 s` fall Tween → teleported straight into **Thana Jail (`25 s / 40 s / 55 s`)** with Repeat-Offender seizure (`45% / 70% / 100%`)!
+         - **At `10.0 s` (or 6 bullets spent):** Revolver **auto-holsters & hard-locks** (`CLICK!`), fugitive flashes **`"ESCAPED!"`** + `25 s` arrest immunity!
+         - **Loud Gunshots (`80 m`):** Audible across the village and ping the **Reporter's HUD**!
+3. **Who Catches Corrupt Police?**
+   - **Direct Reporter `2×` Double-Bust:** Photographing Police during `চাঁদা` or `ঘুষ` gives Reporter `+50` pts & `+1,000 BDT`, slaps Police with **`-15k / -25k / -35k`** Repeat-Offender fine + **`20 s` Badge Suspended** (cannot arrest, cannot take `চাঁদা`, pistol locked!).
+   - **Wholesaler `[T]` Leak Photo (Published by Reporter at `B23`):** **`-10,000 BDT` fine + `+18 Heat` + `15 s` Badge Suspended!**
 
-## 9.3 Clinic Worker's Button Phone, Daily Loop & 4 Map Routes
-- **Apron-Pocket Button Phone:** Triage & Supply Hotline (*"Fresh medicine crate arrived"*, *"Worker injured at Bridge — need bandages!"*, *"Auditor checking shelves — hide the diluted jugs!"*, *"Sick certificate ready"*). Holds phone between **ear and shoulder (`Anim_Phone_Shoulder_Hold`)** so BOTH hands keep pouring syrup or writing ghost patients! Can snap `0.3MP` proof of the Chairman's inflated Expense Board or bamboo beams inside the VIP Clinic Ward (`B20`)!
-- **7-Step Daily Workflow:** (1) Morning Stock Intake & Expense Board check (`B18`/`B19`); (2) Back Storeroom Syrup Dilution & Foil Scraping (`B18`); (3) Waiting Area Triage, Illegal Ticket Fees & Fake Patient Queue (`B21`); (4) Field Triage Bandaging at Bridge (`B05`) via Clinic Vespa (`V04`) & VIP House Calls (`B03`/`B26`); (5) Smuggling "NOT FOR SALE" medicine boxes in Covered Laundry Hamper down Route C to Scrap Jetty (`B09`); (6) Inspection Survival (swapping hidden Clean Backup Pitcher for Auditor taste-tests!); (7) Evening Ghost-Patient Register Balancing & Cash Stashing at East Homestead Tin Trunk (`S04`).
-- **4 Map Routes:**
-  - **Route A (Clinic Service Circuit — High Vis):** `B18 <-> B21 <-> B20 <-> B04` (keep contraband inside covered tray/hamper!).
-  - **Route B (Emergency Triage Run — Med Vis):** `B18 -> B08 -> B07 -> B05`. Wearing lab coat + Red-Cross Med Kit gives a natural **`-40%` Checkpost Suspicion Medical Pass**!
-  - **Route C (Medicine Smuggler Backpath — Low Vis):** Clinic Rear Door (`B18`) -> East Homesteads (`B26`) -> Bamboo Grove (`B10`) -> Scrap Jetty (`B09`). Watch homestead verandas!
-  - **Route D (VIP House-Call & Leverage Triangle):** `B18 -> B03 (VIP Pond) -> B23 (Press Tent) -> B22 (Checkpost)`.
-
-## 9.4 Complete Clinic Scams, Legit Craft, Minigames & Clear Reporter Counterplay
-
-| # | Medical Task / Scam | Step-by-Step Minigame & Execution | Payout / Effect | Visual Tells & Reporter Counterplay |
-| :--- | :--- | :--- | :--- | :--- |
-| **1** | **Water-Syrup & Saline Dilution (`B18`/`B21`)** | **3-Step Sequence:** (1) `Hold LMB` to siphon `75%` pure amber government syrup into resale flasks without spilling; (2) **Color & Sweetness Match UI** at big steel jug: `Hold 1` well water (`P_TW2`) + `Tap 2` crimson food dye drops + `Tap 3` sugar stir ladle until matching genuine syrup color; (3) **Audit Counterplay:** `Tap R` to pour Auditor's sample cup from the **hidden clean backup glass pitcher** under the table! | Saves `3` pure bottles (`+600–900 BDT` resale); fake syrup restores only `+15` Stamina (vs. `+60` genuine!) | Over-dying turns syrup neon red & stains apron cuffs! Sick workers grimace/cough; Auditor taste-test or Reporter bottle-shake exposes thin watery foam! |
-| **2** | **Expiry-Date Scraping & Candy/Chalk Pill Swap (`B18`)** | **2-Phase Precision Minigame:** (1) Smoothly drag mouse left-right with steel razor & alcohol swab inside green pressure bar (too hard tears foil!); (2) `Tap Space` to roll fake future date stamp, OR `4× LMB` to pop real antibiotics out and press white chalk/candy tablets in, then `Hold E` to reseal foil with a heated metal spoon! | Sells real antibiotics for `1,200–2,500 BDT/crate` while shelves look `100%` stocked! | Botched scrapes leave silver scratch marks caught under Auditor magnifying glass; patients complain medicine tastes like sweet candy! |
-| **3** | **Fake Patient Queue & Emergency Surge Grant (`B21`)** | Pay `3` idle healthy villagers (`150 BDT` each) to sit in Waiting Area pretending to cough -> pushes queue to `5+` "patients" -> unlocks Chairman's **Emergency Surge Grant**! | Huge extra Health Grant injection from Chairman! | **3 Clear Reporter Tells:** (1) Real sick NPCs stay hunched, pale-green & shivering; Fake Patients ONLY cough when Clinic Officer is `< 5m` away — when Officer walks off, they **check their phones, stretch, or munch *jhalmuri***! (2) **Thermometer `[3]`** reads **`98.6°F` (Healthy)** vs. **`102°F` (Fever)**! (3) Interviewing them makes them panic & confess! |
-| **4** | **Crazy Invoice Expense Board (`B21`)** | Buy cheap pillows/curtains (`200 BDT`) from Wholesaler (`B11`) -> edit public Clinic Expense Board (`B21`) to **`20,000 BDT` (`100×` price)** -> pocket grant surplus or collect Chairman hush money (`1,000–2,500 BDT`)! | Massive instant grant margin | Reporter matches **Price Clipboard `[4]`** vs. Expense Board photo = Instant Verified Bust! |
-| **5** | **Ghost-Patient Register Padding & Illegal Ticket Fees (`B21`/`B18`)** | At Counter: `[1] Free Govt Ticket` (honest) OR `[2] Demand 50–150 BDT "Service Fee"` (`Anim_Gesture_Fee_Subtle`). When empty, write `1–5` Ghost Patients in ledger using **Pen-Swap Rhythm Check (`Tap Q` alternating blue & black ballpoint pens)**! | Explains missing fenced medicine boxes + steady pocket cash | Identical rushed pen ink fails Auditor ledger audit! |
-| **6** | **Forged Sick-Leave Certificates & VIP Ward Sanctuary (`B18`/`B20`)** | Stamp fake *"3 Days Paid Rest"* slips (`300–500 BDT`) with Doctor's rubber stamp (`Anim_Stamp_Med_Certificate`). Rent quiet curtained beds inside **VIP Clinic Ward (`B20`)** to wanted workers (`400–800 BDT/shift`) OR skim VIP Ward build with Constructor! | High cross-role income | Police pulling back blue privacy curtains and finding a healthy wanted worker busts BOTH! |
-| **7** | **Genuine 3-Step Field Triage (`B05`/`B07`/`B26`)** | Sprint/Vespa to injured worker -> `E` -> (1) `Hold LMB` dab brown iodine; (2) Rotate mouse clockwise `3×` to wrap white gauze mesh onto limb; (3) `Space` ORS cup or vitamin syringe! | `200–400 BDT` legit hazard pay + `+10%` Village Health + loyal worker allies! | Zero risk; builds strong goodwill shield! |
-
-## 9.5 Clinic Worker Upgrades, Hiding Tricks, Insider Snitching & State Variables
-- **Upgrades & Sinks:** **Mini Date-Stamp Ink Roller & Razor Kit** (`450 BDT`, `+50%` speed & `-50%` scratch visibility); **Food-Grade Syrup Dye & Flavor Drops** (`300 BDT`, `-40%` Auditor taste detection); **Covered Steel Laundry/Medical Hamper** (`600 BDT`, carries `4` stolen crates disguised as linens — cardboard corners only visible within `1.5m`!); **Duplicate Clinic Doctor Seal** (`800 BDT`); Emergency Real ORS Restock (`200–400 BDT`); Auditor *"Tea & Sweets"* Envelope (`1,200–2,500 BDT`); Villager Apology Refund (`200 BDT`).
-- **Concealment:** **"Clean Front-Row" Shelf Trick** (real sealed boxes in front, empty/scraped behind), **Dual Syrup Jugs** (hidden clean glass pitcher under table), **False-Bottom Laundry Hamper**, and **VIP Ward Bed Curtains (`B20`)**.
-- **Insider Whistleblowing:** Photograph real delivery manifest next to Chairman's chalked Expense Board (clears your own shortages by blaming Chairman for never delivering stock!), snap VIP Ward bamboo beams, blackmail workers who bought fake sick notes, or blame the Scrap Dealer for a "window break-in" (`-30%` Medical Scandal!).
-
-### Godot 4 GDScript State Variables & Animation Checklist (22 Clips)
+### Godot 4 GDScript State Variables
 ```gdscript
-# Clinic Worker runtime state variables
-var apron_pocket_cash_taka = 0                 # Physical fees & jetty fencing cash (seizable)
-var clinic_salary_wallet_taka = 0              # Official stipend + digital hush money (traceable)
-var homestead_tin_trunk_stash_taka = 0         # Safe banked cash at East Homestead S04
-var off_map_pharmacy_credit_taka = 0           # Safe credit via riverboat broker
-var village_health_rating_percent = 80.0       # Range 0.0 to 100.0 (Outbreak/Protest if < 50.0)
-var medical_scandal_heat = 0.0                 # Range 0.0 to 100.0 (Raid & arrest at >= 85.0)
-var is_clinic_license_active = true
-var water_syrup_jug_purity_percent = 100.0     # Drops when diluted with dyed sugar-water
-var is_clean_backup_pitcher_ready = true       # Allows R-key Auditor taste-test swap!
-var genuine_medicine_crate_count = 10
-var tampered_expired_blister_count = 0
-var ghost_patient_register_count = 0
-var active_fake_patients_hired_count = 0       # 3 fakes + 2 real = triggers Emergency Surge Grant!
-var has_date_stamp_razor_kit = false
-var has_syrup_dye_flavor_kit = false
-var has_covered_laundry_hamper = false
-var has_duplicate_doctor_seal = false
+# Police Officer (Thana OC) runtime state variables
+var pocket_cash_taka = 0
+var hidden_stash_taka = 0
+var heat_level = 0.0                          # Spikes +12 on Chanda, +22 on Gush
+var is_pistol_unlocked_for_chase = false      # ALWAYS false except during active 10.0s Flee chase!
+var chase_timer_remaining_seconds = 0.0       # Counts 10.0 -> 0.0 then auto-holsters gun!
+var chase_target_player_id = -1               # Only this fleeing suspect can be hit
+var chase_bullets_remaining = 6               # 6-round cylinder, 1.15s fire cadence
+var chase_hits_landed_on_fugitive = 0         # 3 hits = Downed -> Instant Thana Jail!
+var badge_suspended_timer_seconds = 0.0       # 15s (leak) or 20s (2x Reporter bust)
 ```
-- **22 Production Animation Clips:** `Anim_Clinic_Walk_Attentive`, `Anim_Idle_Adjust_Stethoscope`, `Anim_Idle_Shake_Thermometer`, `Anim_Carry_MedKit_Walk`, `Anim_Carry_Hamper_Heavy`, `Anim_Pour_Syrup_Flask`, `Anim_Pour_Water_Dye_Jug`, `Anim_Stir_Syrup_Ladle`, `Anim_Dispense_Cup_Spigot`, `Anim_Pour_Hidden_Pitcher`, `Anim_Scrape_Foil_Razor`, `Anim_Roll_Date_Stamp`, `Anim_Reseal_Blister_Spoon`, `Anim_Tear_Handover_Ticket`, `Anim_Gesture_Fee_Subtle`, `Anim_Scribble_Ghost_Register`, `Anim_Swap_Pen_Pocket`, `Anim_Stamp_Med_Certificate`, `Anim_Dab_Iodine_Wound`, `Anim_Wrap_Bandage_Loop`, `Anim_Administer_Syringe`, `Anim_Pack_Hamper_Stealth` (+ `Anim_Phone_Shoulder_Hold`, `Anim_Phone_Clipboard_Shield`).
 
 ---
 
-# PART X — Role #5: News Reporter (Sangbadik / Investigative Journalist & Anomaly Hunter)
+# PART X — Role #5: Press Reporter (Sangbadik / Red-Outlined Photo Investigator)
 
 ## 10.1 Character Visual Reference & Model Specification
 
@@ -874,91 +498,49 @@ var has_duplicate_doctor_seal = false
 | :---: | :---: | :---: |
 | ![Reporter Front A-Pose](../assets/characters/reporter/reporter_front_apose.png) | ![Reporter Body Turnaround](../assets/characters/reporter/reporter_body_turnaround.png) | ![Reporter Head Turnaround](../assets/characters/reporter/reporter_head_turnaround.png) |
 
-- **Asset Files:**
-  - `assets/characters/reporter/reporter_front_apose.png` (`1728×2304`) — Full-body front A-pose reference.
-  - `assets/characters/reporter/reporter_body_turnaround.png` (`2688×1512`) — 6-view full-body orthographic turnaround (`Left Profile`, `Right Profile`, `Front`, `3/4 View`, `Top-Down`, `Top-Front High Angle`).
-  - `assets/characters/reporter/reporter_head_turnaround.png` (`2688×1512`) — 6-view head sculpt turnaround (`Top`, `Left Profile`, `Right Profile`, `Bottom`, `Front`, `3/4 View`).
-  - `assets/buildings_reference/village_landmarks/reporter_press_booth_isolated.png` & `reporter_press_booth_turnaround.png` (`2688×1512`) — Reporter Press Tent (`B23`) base model sheets.
-- **Visual Design & Silhouette (Base Civilian Mesh):** Leaner, sharper, alert silhouette (`height ~1.72m`) matching the exact chunky stylized caricature proportions of the other 4 roles — featuring wide expressive brown eyes, raised inquisitive eyebrows, thin pencil mustache, tousled dark-brown wavy hair, tucked-in **dusty-blue short-sleeve collared button-up shirt** with left chest pocket, **brown leather belt with silver buckle**, **charcoal-black tailored formal trousers**, **brown leather lace-up Oxford shoes**, and a **silver-bezel analog wristwatch** on the left wrist.
-- **Toggleable Press Gear (`is_wearing_press_vest = true`) vs. Undercover Disguise (`Hold V 2.0s` -> `false`):**
-  - **Press Mode (`is_wearing_press_vest = true`):** Layers a sleeveless khaki/navy **PRESS** utility vest, laminated Press ID lanyard, crossbody canvas messenger bag, scuffed Nokia keypad phone on an elastic neck cord, spiral notepad + ballpoint pen in the chest pocket, and foam-capped handheld microphone directly onto the base dusty-blue shirt mesh. **Visibility Radius = `30m`** (grants official event access but alerts crooks to hide!).
-  - **Undercover Civilian Disguise (`is_wearing_press_vest = false`):** Strips off the PRESS vest & lanyard back to the clean dusty-blue shirt base mesh and drapes a faded checkered cotton *gamcha* over the shoulder (`Anim_Swap_Vest_Disguise`). **Drops NPC/Crook identification radius from `30m` down to `6m`** (but trespassing inside Depot/Pond without press ID risks Police complaints!).
+- **Silhouette & Outfit (`40 m` Readable):** Dusty-blue collared shirt, dark **PRESS** vest, charcoal trousers, DSLR Camera around neck.
+- **Team Assignment:** `team_no = 2` (**Village Authorities — Independent Investigator**).
 
-## 10.2 Role Overview, Dual Win Paths & Core Tension
-- **Role Name:** News Reporter (*Sangbadik* / District Correspondent & Anomaly Hunter)
-- **Primary Hub:** Reporter Press Tent (`B23`), Notice Board Plaza (`B04`), Village Tea Stall Gossip Hub (`B17`), and roaming all 5 village zones (with Press Vespa `V02` parked right outside `B23`!).
-- **Core Fantasy:** Armed with a 4-Tool Inspection Kit, keypad button phone, disguise toggle, and manual broadsheet printing desk, you wield the Village's deadliest weapon: **Public Exposure**. Follow villager Tea Stall gossip, inspect suspicious bridges with your Tap Hammer, weigh Haat bags with your Pocket Scale, take clinic patients' temperatures with your Thermometer, cross-check inflated Notice Boards, ambush suspects with a live microphone — and at your Press Tent Layout Desk choose your moral destiny:
-  - **Path 1 — Fearless Truth-Seeker (Immediate Solo Victory):** Publish verified broadsheets (`Validity ≥ 80%`) -> pin on Notice Board Plaza (`B04`) / upload Breaking News -> hit **`100% Exposé Meter`** (5 verified busts across `≥ 3` different crooks, maintaining `Press Credibility ≥ 50%`) to **WIN IMMEDIATELY** before `14:00`!
-  - **Path 2 — "Catch-and-Kill" Shadow Extortionist:** Summon the caught crook to a secluded spot, present the verified proof sheet on the **Extortion Leverage Slider (`1,500–5,000 BDT`)**, collect physical hush money, and burn the negatives in a tin ashtray (`Anim_Burn_Proof_Lighter`)! Compete directly on Hidden Stash Wealth at `15:00`!
-  - **Path 3 — Quiet Audit Handover:** Deliver evidence dossiers silently to an honest Auditor at Checkpost (`B22`) for a moderate clean bounty with zero public Retaliation Heat!
-- **Core Tension:** **Press Credibility (`0–100%`, drops below `30%` = stipend revoked & informants go silent!)** vs. **Retaliation Heat (`0–100%`, hits `85%+` = Press Tent raided & handset wiped!)** vs. **Wrong-Chip Penalties (`25s` Hammer Lockout & `-10%` Exposé)**.
+## 10.2 Core Loop, Paid Ferry Strategy & Zero-Hassle Red-Outline Camera
+- **Spawn:** **`B23` Press Tent (`X=2.0, Z=10.0`)** — centrally placed (`20 m` from Police, `51 m` from Chairman, `70 m` from Ferry `B24` and Haat `B14B`) with **`500 BDT` Travel Cash (1 South→North Ferry Ticket)**.
+- **Paid Ferry Tactical Choice (Cycle 1):** Crossing `B24` South→North to hunt Contractor costs **`500 BDT`** (`4.5 s` boat ride; North→South return is **FREE** so Reporter can never get stranded!). Every verified bust awards **`+500 BDT` Press Travel Stipend** (`+1,000 BDT` on Police `2×` Double-Bust). If broke (`0 BDT`), Reporter must catch South Bank crimes first until Bridge `B05` finishes!
+- **Red-Outlined Camera Snap (`[RMB]` Viewfinder + `[LMB]` Snap, `25 m` LoS):**
+  - Active illegal tells automatically glow with a **thick Red Outline** — NO image file saving, NO binary uploads, NO newspaper layout minigame!
+  - Verified snap fires an instant **Public Breaking News Alert** (`District Name` banner + Repeat-Offender fine **`-10k / -18k / -26k`** + **`+30 / +40 / +50` Heat** pushing crooks above `Heat 40` so Police independently hunts them!).
+  - **Publishing Wholesaler's Leaked Photo (`B23` Press Desk, `2 s`):** Reporter acts freely as a human player — whenever he swings back past `B23`, he can press `[E]` to publish any Leaked Police Photo sitting in his Phone Inbox (`+20` pts, `+500 BDT`, `-10k` & `15 s` suspension to Police!).
+  - **False Snap Penalty:** `-10` Evidence Points + `10 s` camera jam.
+  - **Win Condition:** Wins **immediately** if the Corruption Syndicate misses ANY Cycle Quota (`45k / 52k / 75k`), OR at `15:00` by reaching **`150+` Evidence Points (`PLAYS.expose_meter`)** / leading Exposed Taka!
 
-## 10.3 The 4-Tool Inspection Kit & Clean-Shot Minigames
-
-| Hotkey | Tool | Mechanics, Rules & Penalties |
-| :--- | :--- | :--- |
-| **`[1]`** | **Investigative Phone Camera** (`5s` cooldown; unlimited shots) | Crouch (`C`) + `RMB` -> enters retro `320×240` green-cast viewfinder with **Dual Bounding Boxes: `[SUBJECT FACE]` + `[CRIME PROP]`** + Scroll Wheel manual focus calibration! Both boxes lock solid green = **`80–100%` Air-Tight Validity** (`50–79%` = Yellow Tabloid only; `< 50%` = Unusable). Stock handset emits `15m` shutter click + white flash; **4× Telephoto Lens (`900 BDT`)** extends range `10m -> 25m`; **Silent-Shutter Mod (`700 BDT`)** mutes click & flash! |
-| **`[2]`** | **Structural Tap Hammer** ("Chip & Expose") | Approach any plastered section on Village Bridge (`BR1–BR5`), VIP Ward (`B20`), or Chairman Upgrade (`B04`) and **`Hold E` for `2.0 seconds`**:<br>• **IF FAKE:** Outer plaster chips off loudly, exposing bright green bamboo or crumbling sand for **`15 seconds`**! Photographing it = **Instant Verified Bust!**<br>• **IF REAL (Wrong-Chip Penalty!):** Dents perfectly honest public concrete! Nearby villagers shout angrily; Reporter suffers a **`25-second` Hammer Lockout** and loses **`-10%` Exposé Meter**! Prevents blind hammer-spamming! |
-| **`[3]`** | **Pocket Scale & Clinical Thermometer** | • **At Village Haat:** Use on NPC customers walking away from Wholesaler's stalls -> instantly exposes `600g` rigged-scale bags, pebbles in rice, or watered milk!<br>• **At Union Health Clinic:** Check seated waiting-room patients -> **`102°F` (Real Fever)** vs. **`98.6°F` (Paid Fake Patient!)**; shake medicine bottles to expose sugar-water syrup! |
-| **`[4]`** | **Price & Invoice Clipboard** | Cross-checks the official daily Union price/grant ledger directly against: (1) Wholesaler's inflated Haat Price Board (`B11`), (2) Clinic's `100×` inflated Expense Board (`B21`), and (3) Chairman's Notice Board *"LARGE"* Upgrade Invoice (`B04`) vs. the actual tiny waist-high statue/gate! |
-
-### Additional Investigative Mechanics
-- **Pocket Wiretapping (`Press T` within `5m`, or `10m` with `800 BDT` Hidden Pocket Dictaphone):** Keep VU audio needle inside the green sweet spot for **`6 unbroken seconds`** outside target's vision cone to record a clean audio confession!
-- **Ambush Microphone Interview (`Key 2` Mic + `E` within `2m`):** Launches 3-option Pressure Dialogue QTE (`[1] Safe Inquiry`, `[2] Procedural Contradiction`, `[3] Flash Captured Photo in Face` -> `+30%` story validity confession!).
-- **Burner SIM Undercover Sting (`Shift + P` behind cover):** Send a spoofed buyer/seller SMS offering to buy stolen rebar or clinic crates to lure crooks right into your pre-positioned telephoto camera ambush!
-- **Press Tent Layout & Manual Printing (`B23`):** Drag `1` Clean Photo (`80%+`) + `1` Corroborating Audio/Challan -> choose **Verified Exposé** (`+15%` Credibility, triggers Audit Raid), **Sensational Tabloid** (`50%+`, `-10%` Credibility), or **Paid Propaganda Puff Piece** (`-15%` Credibility if asset fails) -> **`Hold Space` + `2` downward Mouse Drags** to roll wet ink across broadsheets (`Anim_Press_Roll_Print`) -> carry to **Notice Board Plaza (`B04`)** and **`Hold LMB 2.0s`** to slap wheat-paste & hammer 4 brass tacks (`Anim_Pin_Expose_Board`)!
-- **Evidence Backup Caching:** Evidence stored ONLY in phone memory is **wiped if raided/detained (`Heat ≥ 85%`)**! Pop out **Backup Micro-SD Cards (`350 BDT`)** at Press Tent (`B23`) and stash them under the **Press Tent loose floor plank (`S05`)**, inside a wax-sealed hollow culm in **Bamboo Grove (`B10`)**, or behind loose bricks at **Notice Board Plaza (`B04`)**!
-
-## 10.4 Reporter Income, Upgrades, State Variables & Animation Checklist
-- **Income (Base BDT × scale):** Official District Correspondent Stipend (`500–700 / day`, revoked if Credibility `< 30%`); Verified Exposé City Editor Bounty (`1,500–3,500 / story`); Public Ribbon-Cutting Coverage (`400–800`); Politician Catch-and-Kill Retainer (`2,500–5,000`); Wholesaler/Clinic Hush Payment (`1,200–3,000`); Paid Propaganda Puff Piece (`1,000–2,000`); Quiet Auditor Brokerage (`1,000–2,000`); Scapegoat Smear Contract (`1,500–2,500`).
-- **Spending & Upgrades:** Informant Tips (Worker `1,000–2,500`, Clinic `1,500–2,500`, Villager `200–500`); **4× Telephoto Lens (`900 BDT`)**; **Silent-Shutter Firmware (`700 BDT`)**; **Hidden Pocket Dictaphone (`800 BDT`)**; **Civilian Disguise Set (`400 BDT`)**; **Micro-SD Multi-Pack (`350 BDT`)**; Broadsheet Ink & Paper (`250 BDT / run`); Checkpost Courtesy Bribe (`600–1,200 BDT`); Tea & Snacks (`50–150 BDT`).
-
-### Godot 4 GDScript State Variables & Animation Checklist (21 Clips)
+### Godot 4 GDScript State Variables
 ```gdscript
-# News Reporter runtime state variables
-var expose_meter_percent = 0.0                # 100.0% across >= 3 unique crooks = Instant Solo Win!
-var unique_crooks_busted_user_ids = []        # Tracks distinct crooks busted (anti-camping rule)
-var last_busted_crook_user_id = -1            # Repeat bust gives +10% instead of +20%
-var tap_hammer_lockout_seconds = 0.0          # 25.0s penalty lockout after Wrong-Chip on honest build
-var camera_shot_cooldown_seconds = 0.0        # 5.0s cooldown between shots
-var press_credibility_percent = 70.0          # Range 0.0 to 100.0 (Stipend lost if < 30.0)
-var syndicate_retaliation_heat = 0.0          # Range 0.0 to 100.0 (Tent raid & phone wipe at >= 85.0)
-var press_bag_pocket_cash_taka = 0            # Physical extortion/informant cash (seizable)
-var editorial_mobile_wallet_taka = 0          # Clean City Editor wire payouts
-var press_tent_floorboard_stash_taka = 0      # Safe banked cash & SD cards at S05
-var is_wearing_press_vest = true              # True = 30m vis + event pass; False = 6m stealth
-var has_telephoto_zoom_lens = false           # Extends Clean Shot range 10m -> 25m
-var has_silent_shutter_firmware = false       # Removes shutter audio & white flash tell
-var has_hidden_pocket_dictaphone = false      # Extends wiretap range 5m -> 10m
-var backup_micro_sd_card_count = 1
-var raw_evidence_gallery = []                 # Volatile phone evidence (wiped if raided!)
-var printed_broadsheet_stories = []           # Ready to pin at Notice Board Plaza B04
+# Press Reporter runtime state variables
+var travel_budget_cash_taka = 500             # Pays 500 BDT South->North at B24 Ferry (North->South free!)
+var evidence_points_score = 0.0               # Synced to PLAYS.expose_meter (150+ = End-of-Match Win!)
+var total_exposed_taka = 0                    # Added to TEAM.vault_cash (team_no = 2)
+var camera_jam_cooldown_seconds = 0.0         # 10.0s lockout on false snap
+var pending_leaked_police_photos_count = 0    # Sent by Wholesaler [T], publishable at B23 Press Tent!
+var per_target_bust_counts_this_cycle = {}    # Anti-camping diminishing returns: 100% -> 60% -> 25%
 ```
-- **21 Production Animation Clips:** `Anim_Reporter_Walk_Alert`, `Anim_Idle_Tap_Pen_Notebook`, `Anim_Idle_Scan_Horizon`, `Anim_Swap_Vest_Disguise`, `Anim_Camera_Aim_Crouch`, `Anim_Camera_Zoom_Attach`, `Anim_Camera_Snap_Shot`, `Anim_Tap_Hammer_Chip`, `Anim_Pocket_Record_Stealth`, `Anim_Mic_Interview_Thrust`, `Anim_Flash_Evidence_Confront`, `Anim_Press_Roll_Print`, `Anim_Carry_Newspaper_Roll`, `Anim_Pin_Expose_Board`, `Anim_Show_Blackmail_Proof`, `Anim_Burn_Proof_Lighter`, `Anim_Cash_Handshake`, `Anim_Swap_SD_Card`, `Anim_Pry_Tent_Floorboard`, `Anim_Hide_SD_Envelope`, `Anim_Pickup_DeadDrop_Crouch` (+ `Anim_Phone_Lanyard_Check`, `Anim_Phone_Notebook_Shield`, `Anim_Phone_Call_Scribble`).
 
 ---
 
-# PART XI — Non-Player Characters (NPCs), AI Patrols & Opening Day Bridge Test Simulation
+# PART XI — Lightweight Village NPCs, Opening Day Bridge Test & Clean Scoreboard Finale
 
-To make Village_Map_corruption feel alive while remaining beginner-simple to program in Godot 4 (`NavigationAgent3D` + simple `if / elif` state machine), every NPC runs inside authoritative Server RAM with clean deterministic states:
+## 11.1 Lightweight NPC Cast (Zero Heavy AI — Clean Sunday-Shippable GDScript!)
 
-## 11.1 Complete NPC Cast & State Machines
+| NPC Archetype | Count | Location | Simple Deterministic Behavior |
+| :--- | :---: | :--- | :--- |
+| **Haat NPC Shoppers** | `4–6` | `B14B` Weighing Station | Walk up every `~14 s`, stand `5–7 s`, execute randomized **`2.2–3.5 s` Look-Away Head-Turn** (`👀` ring) for Wholesaler's Magnet Scam; shout loudly (`45 m`) if magnet is still attached when they turn back! |
+| **Independent Haat Stallkeepers** | `5` | `B11`, `B13`, `B15B`, `B17`, `B15T` | Pay Police **`2,200 BDT` `চাঁদা`** (`3.5 s`) while unowned; automatically retire when Wholesaler buys out that shop (locking out Police `চাঁদা`!). |
+| **Middleman Boy (`দালাল ছেলে`)** | `1–2` | Beside `B09` Scrap / `B10` Bamboo | Handles Contractor's `3.0 s` corrupt Bamboo/Scrap purchase (`2k–3k BDT`), plays simple handover Tween onto pushcart, and routes `100%` of the Taka straight to Wholesaler! |
+| **Ferry Boatman (`মাঝি`)** | `1` | `B24` Ferry Ghat | Glides players smoothly across the river (`4.5 s` Tween): charges Reporter `500 BDT` South→North (return FREE); free Worker Pass for Contractor/officials. |
 
-| NPC Archetype | Count on Map | Primary Home & Patrol Loop | States & Gameplay Interactions |
-| :--- | :--- | :--- | :--- |
-| **Wandering Village Citizens** | `14` (`18` on Day 2 Haat!) | South Homesteads (`B25`) -> Village Haat (`B15`/`B11`) -> Village Tea Stall (`B17`) -> Village Bridge (`B05`) -> Clinic Waiting Area (`B21`) -> East Homesteads (`B26`) -> Notice Board Plaza (`B04`). | `WANDER` -> `SHOP_AT_HAAT` (checks bought milk/rice/weight for Bad Experience!) -> `CROSS_BRIDGE` (triggers dust/dip gossip if `2+` bridge sections are fake!) -> `WITNESS_SPOT` (`1.5s` grace timer inside `100°` cone) -> `GOSSIP_AT_TEA_STALL` (`15s` speech bubble + `30–45s` cooldown). |
-| **Real Sick Patients** | `3–5` (`+50%` on Flu Event) | Spawn at Homesteads -> walk hunched & shivering to Clinic Waiting Area (`B21`). | Pale-green face tint, continuous shivering & coughing, `body_temperature_fahrenheit = 102.0`. After drinking syrup/taking pills, checks `water_syrup_jug_purity_percent` — if diluted, coughs grimacing & gossips! |
-| **Paid Fake Patients** | Up to `3` (hired by Clinic Worker) | Idle villagers near Waiting Area (`B21`). | `body_temperature_fahrenheit = 98.6`. **Hilarious AI Tell:** Coughs loudly ONLY while Clinic Worker is `< 5.0m` away; the moment Clinic Worker walks away, pulls out phone, stretches lazily, or munches *jhalmuri*! Panics and confesses if interviewed by Reporter! |
-| **Police Officer / District Auditor** | `2` (1 Checkpost Guard at `B22`, 1 Roaming Auditor) | Guard anchors **Police Checkpost (`B22`)** boom barrier across Main Brick Road; Roaming Auditor patrols `B22 -> B05 (Bridge) -> B06 (Depot) -> B14 (Haat Scale) -> B21 (Clinic Tent) -> B04 (Plaza)`. | Performs wheelbarrow/handcart/hamper inspections if target `heat > 25%` or on Surprise Audit Day; taste-tests Clinic syrup; weighs Depot/Haat scales; executes `10s` Audit Raid freezes when a worker files a verified **Unfair Cut / Tax Snitch** or Reporter pins an `80%+` Exposé; accepts calibrated bribes unless principled! |
-| **Depot Inventory Clerk** | `1` | Stationary behind Material Supply Depot counter (`B06`). | Unlocks legit steel/cement/brick pallets on sign-out (`E`); accepts `400–1,000 BDT` bribes to co-sign Ghost Challans and cover missing stock — refuses if `heat > 70%`! |
-| **Scrap Dealer & Riverboat Boatman** | `2` (`1` Yard Scale Boss + `1` Boat Captain) | Stationary at **Scrap Dealer Yard (`B09`)** & motorized wooden cargo barge docking every `90 seconds` on Village River (`X=+82, Z=-34`). | Buys stolen steel (`1,200 BDT`), cement (`450 BDT`), tools (`700 BDT`), and stolen government antibiotics (`1,200–2,500 BDT`) for untraceable cash; sells black-market upgrades (Pneumatic Tires, Burner SIMs, Magnets, Telephoto Lens, Dye/Stamp Kits). Boatman flees downstream if Police sirens approach within `25m`! |
-| **Tea Stall Vendor & Ferry Boatman** | `2` | Village Tea Stall (`B17`) & Village Ferry Ghat (`B24`). | Tea Vendor sells `50–150 BDT` stamina tea/snacks & acts as Gossip Hub anchor. Ferry Boatman ferries any player (even with a wheelbarrow!) across Village River between `(-56, -22)` and `(-52, -40)` in `6.0 seconds` for `50 BDT`, bypassing the Police Checkpost! |
-
-## 11.2 Opening Day Loaded Cargo Truck Bridge Test (`14:00 – 14:30`)
-At exactly `14:00` (`840.0 seconds`), the village siren sounds, all players are smoothly transitioned to spectator cameras overlooking **Village Bridge (`B05`)**, and an overloaded bright-yellow Bangladeshi cargo truck spawns on the South Approach (`X=-4, Z=+4`) driving North across sections `BR1 -> BR2 -> BR3 -> BR4 -> BR5`:
-- Compute `average_bridge_strength = (integrity_BR1 + integrity_BR2 + integrity_BR3 + integrity_BR4 + integrity_BR5) / 5.0`.
-- **Outcome 1 — Bridge Survives (`average_bridge_strength >= 60.0`):** Truck rumbles heroically across with minor comic suspension bounce; villagers wave Bangladesh flags and erupt in cheers! Both **Construction Worker** and **Politician (Chairman)** earn **`+15%` Reputation Bonus** added straight to their Hidden Stash!
-- **Outcome 2 — Biscuit Collapse (`average_bridge_strength < 60.0`):** As the truck reaches the first compromised bamboo/watered section (`BR2` or `BR3`), the plaster bursts into a huge comic grey dust cloud, bright green bamboo poles snap visibly outward like toothpicks, the concrete slab cracks in half, and the truck splashes harmlessly into Village River with giant rubber ducks & floating melons! Both **Construction Worker** and **Chairman** suffer a **`-25%` Scandal Fine** deducted from their Hidden Stash!
+## 11.2 Opening Day Cargo Truck Bridge Test (`13:30 – 14:15`) & Clean Scoreboard (`14:15 – 15:00`)
+- **Bridge Test (`13:30–14:15`):** A 3D **Loaded Cargo Truck** spawns on the South Approach of `B05` and drives across all 4 built sections:
+  - **`bridge_integrity >= 60%`:** Truck crosses safely with horn honk → Syndicate Vault earns **`+15%` Bonus**!
+  - **`bridge_integrity < 60%`:** Corrupt bamboo/scrap slabs **crack & drop into the river** via Godot `Tween` + smoke puff → Syndicate Vault suffers **`-25%` Disaster Fine**!
+- **Clean Scoreboard Finale (`14:15–15:00` — Zero Heavy Newspaper UI!):**
+  - Displays a crisp, fast **Match Results & MySQL Leaderboard Popup**: Winner Verdict (Syndicate Survived vs. Press Exposed vs. Police Mastermind), Cycle Quotas Met/Missed, Bridge Passed/Collapsed, each player's `final_score` & `final_rank`, Top 3 raw-SQL `ACTS` scandal lines, and **Play Again** button!
 
 ---
 
@@ -1064,9 +646,9 @@ Every single enclosure across the village is specified by exact **material, heig
 | :--- | :---: | :--- | :--- | :---: | :---: | :---: | :--- |
 | `B01` | `1` | Chairman's Office | ইউনিয়ন পরিষদ কার্যালয় | `(-7.3, +59.9)` | `20.0 × 10.0 × 8.2m` | `-26°` (**Faces SE**) | Politician |
 | `B02` | `2` | Govt Treasury Vault | সরকারী কোষাগার | `(+20.0, +56.6)` | `15.0 × 8.5 × 4.6m` | `+64°` (**Faces SW**) | Politician |
-| `B03` | `3` | VIP Fish Pond Pavilion | ভিআইপি মাছের পুকুর | `(-8.1, +88.1)` | `7.0 × 5.0 × 3.8m` | `-116°` (**Faces NE**) | Politician (`S01`) |
-| `B04` | `4` | Welcome Gate Arch & Plaza | স্বাগতম তোরণ ও নোটিশ বোর্ড | `(+21.5, +87.0)` | `9.5 × 4.0 × 5.2m` | `-26°` (**Faces SE**) | Shared Civic / Reporter |
-| `B05` | `5` | Village Bridge (5 Sections `BR1–BR5`) | নির্মাণাধীন কেন্দ্রীয় গ্রাম সেতু | `(-5.0, -26.0)` | `39.0 × 11.0 × 6.5m` | `-52°` (**Spans N–S**) | Constructor / All |
+| `B03` | `3` | VIP Fish Pond Pavilion | ভিআইপি মাছের পুকুর | `(-8.1, +88.1)` | `7.0 × 5.0 × 3.8m` | `-116°` (**Faces NE**) | Visual Scenery Only (No Mission) |
+| `B04` | `4` | Welcome Gate Arch & Plaza | স্বাগতম তোরণ ও নোটিশ বোর্ড | `(+21.5, +87.0)` | `9.5 × 4.0 × 5.2m` | `-26°` (**Faces SE**) | Politician Heat-Wipe Rally |
+| `B05` | `5` | Village Bridge (4 Modular Sections) | নির্মাণাধীন কেন্দ্রীয় গ্রাম সেতু | `(-5.0, -26.0)` | `39.0 × 11.0 × 6.5m` | `-52°` (**Spans N–S**) | Cycle 1 Build (Starts Unbuilt!) / Finale |
 | `B06` | `6` | Material Supply Depot | উপাদান সরবরাহ ডিপো | `(+71.5, -83.7)` | `20.0 × 9.5 × 4.8m` | `-24°` (**Faces SE**) | Constructor / Wholesaler |
 | `B07` | `7` | Cement Mixers & Rebar Yard | সিমেন্ট মিক্সার ও রড ইয়ার্ড | `(+85.9, -56.2)` | `18.0 × 11.0 × 2.8m` | `-24°` (**Open Yard**) | Constructor |
 | `B08` | `8` | Tool & Plastering Shed | সরঞ্জাম ও প্লাস্টারিং শেড | `(+109.0, -92.7)` | `15.0 × 8.5 × 4.0m` | `+66°` (**Faces SW**) | Constructor / Wholesaler |
@@ -1081,11 +663,11 @@ Every single enclosure across the village is specified by exact **material, heig
 | `B15T1–T5` | `16` | Haat Central Canopies (`3+2` Tents) | হাট বাজার তাঁবু (`৩+২`) | `(-110.6,+27.6)` to `(-89.4,+33.4)` | `6.5 × 5.5 × 3.0m` ea | `-118° / +62°` (**Aisle**) | Haat / Villagers |
 | `B16` | `17` | Bazaar Management Office | হাট-বাজার পরিচালনা কমিটি | `(-97.7, +60.4)` | `12.0 × 7.5 × 4.0m` | `+152°` (**Faces NW**) | Chairman / Wholesaler |
 | `B17` | `18` | Village Tea Stall (Gossip Hub) | গ্রাম চা-স্টল | `(-68.5, +44.9)` | `11.0 × 7.5 × 3.5m` | `+152°` (**Faces NW**) | Shared Gossip (`S03`) |
-| `B18` | `19` | Clinic Main Building (L-Shaped) | গ্রাম ইউনিয়ন স্বাস্থ্য কেন্দ্র | `(+100.0, +11.8)` | `22.0 × 17.0 × 5.2m` | `-26°` (**Faces SE+SW**) | Clinic Worker |
-| `B19` | `20` | Medicine Storage Tent / Shed | ঔষধ সংরক্ষণ শেড | `(+86.5, +25.0)` | `10.0 × 7.0 × 3.8m` | `-116°` (**Faces NE**) | Clinic Worker |
-| `B20` | `21` | VIP Clinic Ward (Under Construction) | ভিআইপি ক্লিনিক ওয়ার্ড | `(+126.4, +11.1)` | `13.0 × 8.5 × 6.8m` | `+64°` (**Faces SW**) | Clinic Worker / Constructor |
-| `B21` | `22` | Waiting Area, Syrup & Expense Board | রোগী অপেক্ষা ও খরচের বোর্ড | `(+115.5, +32.0)` | `16.0 × 7.5 × 3.6m` | `+154°` (**Faces NW**) | Clinic Worker / Chairman |
-| `B22` | `23` | Police Checkpost & Audit Booth | পুলিশ চেকপোস্ট ও অডিট বুথ | `(+22.0, +12.0)` | `8.5 × 6.0 × 3.6m` | `+12°` (**Faces S**) | NPC Police / Snitch Booth |
+| `B18` | `19` | Clinic Main Building (L-Shaped) | গ্রাম ইউনিয়ন স্বাস্থ্য কেন্দ্র | `(+100.0, +11.8)` | `22.0 × 17.0 × 5.2m` | `-26°` (**Faces SE+SW**) | Showpiece & Cycle 3 Build |
+| `B19` | `20` | Medicine Storage Tent / Shed | ঔষধ সংরক্ষণ শেড | `(+86.5, +25.0)` | `10.0 × 7.0 × 3.8m` | `-116°` (**Faces NE**) | Showpiece / Cycle 3 Clinic |
+| `B20` | `21` | VIP Clinic Ward (Under Construction) | ভিআইপি ক্লিনিক ওয়ার্ড | `(+126.4, +11.1)` | `13.0 × 8.5 × 6.8m` | `+64°` (**Faces SW**) | Showpiece / Cycle 3 Clinic |
+| `B21` | `22` | Waiting Area & Expense Board | রোগী অপেক্ষা ও খরচের বোর্ড | `(+115.5, +32.0)` | `16.0 × 7.5 × 3.6m` | `+154°` (**Faces NW**) | Showpiece / Cycle 3 Clinic |
+| `B22` | `23` | Police Checkpost & Thana Jail (`হাজতখানা`) | পুলিশ চেকপোস্ট ও হাজতখানা | `(+22.0, +12.0)` | `8.5 × 6.0 × 3.6m` | `+12°` (**Faces S**) | Police Officer (Playable Role #4) |
 | `B23` | `24` | Reporter Press Tent | প্রেস ও গণমাধ্যম বুথ | `(+2.0, +10.0)` | `9.0 × 6.5 × 3.5m` | `0°` (**Faces S**) | News Reporter (`S05`) |
 | `B24` | `25` | Village Ferry Ghat (South & North Docks) | খেয়া ঘাট | `(-62.0, -23.0)` & `(-80.0, -52.0)` | `11.5 × 6.0 × 3.5m` | `+166°` (**Faces N**) | Shared River Transit |
 | `B25A–E` | `26` | South Village Homesteads (`×5` Bari Lots) | দক্ষিণ পাড়া বাড়ি `১–৫` | `(-106,+80)` to `(-64,+106)` | `10.0 × 6.5 × 3.8m` ea | `90°` (**Inward Yard**) | Villagers / Worker `S02` |
@@ -1239,8 +821,8 @@ All three reference videos provided by the project creator (`Nkzi6iVNlY8`, `YruL
 
 ## 14.2 Exact Godot 4 Lighting & `WorldEnvironment` Recipe (Copy-Paste Ready)
 
-### 1. `DirectionalLight3D` (Sun Rig — Dynamic Over Each 4:40 Day)
-| Parameter | Phase 1: Morning (`0:00–0:30`) | Phase 2: Main Action (`0:30–4:00`) — *Core Dawson Oaks Look* | Phase 3: Sunset Dash (`4:00–4:40`) |
+### 1. `DirectionalLight3D` (Sun Rig — Dynamic Over Each 4:30 Cycle)
+| Parameter | Phase 1: Phone Opening (`0:00–0:20`) | Phase 2: Main Action (`0:20–3:50`) — *Core Dawson Oaks Look* | Phase 3: Sunset Vault Dash (`3:50–4:30`) |
 | :--- | :--- | :--- | :--- |
 | **Sun Pitch (`rotation_degrees.x`)** | `-28.0°` | **`-22.0°`** (long diagonal shadows!) | `-11.5°` (dramatic dusk shadows) |
 | **Sun Yaw (`rotation_degrees.y`)** | `-35.0°` | **`-52.0°`** (upper-left warm raking light) | `-68.0°` |
@@ -1563,17 +1145,17 @@ CREATE TABLE ROLE (
     special_power VARCHAR(150) NOT NULL
 );
 
--- 5. Match Master Record (15-Minute Matches: SOLO_5P or TEAM_5V5)
+-- 5. Match Master Record (15-Minute Single-Village Matches: PRIVATE_ROOM or PUBLIC_RANDOM)
 CREATE TABLE GAME_MATCH (
     match_id       INT AUTO_INCREMENT PRIMARY KEY,
     join_code      VARCHAR(10) NOT NULL UNIQUE,
-    mode           VARCHAR(20) NOT NULL CHECK (mode IN ('SOLO_5P', 'TEAM_5V5')),
+    mode           VARCHAR(20) NOT NULL CHECK (mode IN ('PRIVATE_ROOM', 'PUBLIC_RANDOM')),
     status         VARCHAR(20) NOT NULL CHECK (status IN ('LOBBY', 'IN_PROGRESS', 'FINISHED', 'ABORTED')),
-    treasury_total BIGINT      NOT NULL DEFAULT 500000,
+    treasury_total BIGINT      NOT NULL DEFAULT 158000,
     started_at     TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- 6. Team Weak Entity (Shared Vault Cash in 5v5, or 1-player team in Solo)
+-- 6. Team Weak Entity (team_no=1: 3-Player Corruption Syndicate Quota Vault; team_no=2: 2 Village Authorities)
 CREATE TABLE TEAM (
     match_id   INT         NOT NULL,
     team_no    INT         NOT NULL,
@@ -1687,27 +1269,27 @@ CREATE TABLE NOTIFICATION (
     FOREIGN KEY (user_id) REFERENCES USER(user_id) ON DELETE CASCADE
 );
 
--- Seed the 5 Canonical Village Edition Roles
+-- Seed the 5 Canonical Village Edition Roles (ZERO schema change — Row #4 renamed to Police Officer!)
 INSERT INTO ROLE (role_name, type, special_power) VALUES
-('Politician (Chairman)', 'Crook',        'Hidden Treasury Ledger, 0-70% Skim Slider, Bazaar Tax & VIP Pond Laundromat'),
-('Construction Worker',   'Crook',        '5-Section Modular Bridge, Bamboo-for-Steel Swap, Ghost Supply & Side Jobs'),
-('Wholesaler',            'Crook',        'Secret Backroom Hoard & Hike, Magnet Rigged Scale, Ash Cement & Double-Dip Rebar'),
-('Clinic Worker',         'Crook',        'Dyed Sugar-Water Syrup, Expiry Foil Scraping, Fake Patient Queue & Field Triage'),
-('News Reporter',         'Investigator', '4-Tool Kit (Camera, Tap Hammer, Scale/Thermometer, Clipboard), Press Disguise & Expose');
+('Politician (Chairman)',    'Syndicate', '20s Ministry bKash Skim, B02 Fake Vouchers, B16 Bazaar Tax, B04 Heat-Wipe Rally & Dalal Ping'),
+('Construction Worker',      'Syndicate', 'Unspent Work Fund Profit, 4-Stage Modular Bridge/Road/Clinic, Middleman Bamboo & 6s Cart Tarp'),
+('Wholesaler',               'Syndicate', 'Haat Magnet Scam, Contractor Bamboo Rotation, Shop Buyouts (Starves Police Chanda) & [T] Leak Snap'),
+('Police Officer (Thana OC)','Authority', 'Personal Quota, NPC Chanda, Heat>=40 Arrest & Thana Jail, Gush Bribes & 10s Service Pistol Chase'),
+('News Reporter',            'Authority', 'Red-Outlined Photo Snap, Paid 500 BDT Ferry, Breaking News Heat Spikes & 2x Police Double-Bust');
 ```
 
 ---
 
 ## 16.3 Five-Checkpoint RAM-to-SQL Synchronization Strategy
-**Golden Performance Rule:** NEVER call MySQL inside Godot's `60 FPS` `_process()` or `_physics_process()`. Keep physics, movement, Vespa position, vision cones, gossip timers, and bridge hitboxes strictly in **Godot Server RAM**, and POST asynchronously to Python Flask ONLY at these **5 checkpoints**:
+**Golden Performance Rule:** NEVER call MySQL inside Godot's `60 FPS` `_process()` or `_physics_process()`. Keep movement, `10 s` pistol chase timers, `2.2–3.5 s` NPC look-away cycles, red-outline shaders, shop ownership, `4.5 s` boat rides, and `25–55 s` jail timers strictly in **Godot Server RAM**, and POST asynchronously to Python Flask ONLY at these **5 checkpoints**:
 
-| Checkpoint | Trigger Timing | Simple SQL Operation Inside Python Flask |
+| Checkpoint | Trigger Timing | Simple Raw SQL Operation Inside Python Flask (`mysql-connector-python`, NO ORM) |
 | :--- | :--- | :--- |
-| **1. Auth & Lobby** | Player signs up / logs in / creates or joins lobby | `SELECT` on `USER`/`PLAYER`/`PLAYER_MODERATION`; `INSERT` into `GAME_MATCH`, `TEAM`, `JOINS`. |
-| **2. Day Start** | `0:00`, `4:40`, `9:20` (Days 1, 2, 3 begin) | `INSERT` into `PROJECT` & `ROUND` (`daily_event`); `INSERT` `5` (or `10`) initial rows into `PLAYS`. |
-| **3. Major Action (Async)** | Skim signed, Scam completed, Unfair-Cut Snitch, Reporter Bust, Wrong-Chip | Async non-blocking HTTP POST -> `INSERT` 1 row into `ACTS`. |
-| **4. Day End** | `4:40`, `9:20`, `14:00` (Sunset bell locks Day) | `UPDATE` `PLAYS` (`pocket_cash`, `hidden_cash`, `heat`, `expose_meter`) & `TEAM.vault_cash`. |
-| **5. Match Finale** | `14:30–15:00` (After Opening Day Bridge Test) | `UPDATE` `ROUND.outcome`, `JOINS` (`final_score`, `final_rank`), and `GAME_MATCH.status = 'FINISHED'`. |
+| **1. Auth & Lobby** | Player signs up / logs in / creates or joins room | `SELECT` on `USER`/`PLAYER`/`PLAYER_MODERATION`; `INSERT` into `GAME_MATCH` (`PRIVATE_ROOM`/`PUBLIC_RANDOM`), 2× `TEAM`, `JOINS`. |
+| **2. Cycle Start** | `0:00`, `4:30`, `9:00` (Cycles 1, 2, 3 begin) | `INSERT` into `PROJECT` (`budget` = grant/quota) & `ROUND` (`daily_event`); `INSERT` 5 rows into `PLAYS` carrying prior state. |
+| **3. Major Action (Async)** | bKash Skim, Middleman Bamboo, Magnet Scam, Shop Buyout, `চাঁদা`, `ঘুষ`, Arrest/10s Shot, Red-Outline Photo, Leak Snap | Async non-blocking HTTP POST -> `SELECT COUNT(*)` Repeat-Offender check + `UPDATE PLAYS` + `INSERT` 1 row into `ACTS` (+ `NOTIFICATION` on alerts). |
+| **4. Cycle End** | `4:30`, `9:00`, `13:30` (Quota bell locks Cycle) | `UPDATE` `PLAYS` (`pocket_cash`, `hidden_cash`, `heat`, `expose_meter`) & `TEAM.vault_cash`; check Quota met (`45k/52k/75k`)! |
+| **5. Match Finale** | `13:30–15:00` (After Cargo Truck Bridge Test) | `UPDATE` `ROUND.outcome`, `JOINS` (`final_score`, `final_rank`), and `GAME_MATCH.status = 'FINISHED'`. |
 
 ---
 
@@ -1777,6 +1359,14 @@ SELECT
 FROM GAME_MATCH AS match_row
 WHERE match_row.status IN ('LOBBY', 'IN_PROGRESS')
 ORDER BY match_row.started_at DESC;
+
+-- Query 6: Repeat-Offender Escalation Count (1st / 2nd / 3rd+ Catch in Same Match!)
+SELECT COUNT(action_log.act_id) AS prior_catches_count
+FROM ACTS AS action_log
+WHERE action_log.target_id = %s
+  AND action_log.match_id = %s
+  AND action_log.action_type IN ('REPORTER_PHOTO_BUST', 'POLICE_ARREST_JAIL', 'POLICE_SHOOT_ARREST')
+  AND action_log.success = TRUE;
 ```
 
 ---
@@ -1804,13 +1394,13 @@ The **Admin & Moderator Console** is a **standalone web application** served by 
 | Promote / Demote Staff Accounts (`ADMIN` Table) & Reset Seasonal Leaderboards | No | No | Yes |
 
 ## 17.3 The 7 Web Admin Console Modules (`http://127.0.0.1:5000/admin`)
-1. **Overview & Live Matches Panel:** Total registered users, email-verified percentage, active matches count, Solo vs. 5v5 split, current Day/Phase clock (`0:00–15:00`), and one-click **Abort Match** button.
-2. **All-Users & Everyone Directory (Staff Visibility Hub):** Searchable table showing **EVERY registered user** (`user_id`, `username`, `display_name`, `email`, `Verified ✓/✗`, `Account Status: Active/Warned/Banned`, `Matches Played`, `Total Wins`, `Last Role`, `Current Heat`). Clicking any player opens their **Full Player Dossier** (match history, per-day cash/heat progression, recent scam actions, moderation log, and instant **Warn / Ban / Unban / Note** form!).
+1. **Overview & Live Matches Panel:** Total registered users, email-verified percentage, active matches count, `PRIVATE_ROOM` vs. `PUBLIC_RANDOM` split, current Cycle/Phase clock (`0:00–15:00`), and one-click **Abort Match** button.
+2. **All-Users & Everyone Directory (Staff Visibility Hub):** Searchable table showing **EVERY registered user** (`user_id`, `username`, `display_name`, `email`, `Verified ✓/✗`, `Account Status: Active/Warned/Banned`, `Matches Played`, `Total Wins`, `Last Role`, `Current Heat`). Clicking any player opens their **Full Player Dossier** (match history, per-cycle cash/heat progression, recent scam actions, moderation log, and instant **Warn / Ban / Unban / Note** form!).
 3. **Top Players & All-Time Leaderboard:** Ranked career table by `total_wins`, `matches_played`, win percentage, and total `final_score`.
-4. **Role Win-Rate Balance Analytics:** Visual bar chart comparing win percentages across all 5 roles (`Politician`, `Construction Worker`, `Wholesaler`, `Clinic Worker`, `News Reporter`) to spot imbalance quickly.
-5. **Most-Used Scams & Economy Report:** Ranked breakdown of every scam (`BAMBOO_REBAR_SWAP`, `RIGGED_SCALE`, `SYRUP_DILUTION`, `EXPENSE_BOARD_INFLATE`, `GRANT_SKIM`, `GHOST_CHALLAN`, etc.) showing attempts, success count, total Taka moved, and average Heat change.
-6. **Raids, Busts & Heat Audit Trail:** Filterable real-time feed of all Unfair-Cut Police Raids, False Accusation fines, Reporter Breaking News busts, Wrong-Chip lockouts, and `85%+` arrest warrants.
-7. **Role, Event & Staff Settings (`GAME_ADMIN` / `SUPER_ADMIN`):** Clean CRUD forms for `ROLE` rows, toggling Daily Events, adjusting Treasury min/max roll bounds, and managing `ADMIN` tiers.
+4. **Role Win-Rate Balance Analytics:** Visual bar chart comparing win percentages across all 5 roles (`Politician`, `Construction Worker`, `Wholesaler`, `Police Officer`, `News Reporter`) to spot imbalance quickly.
+5. **Most-Used Scams & Economy Report:** Ranked breakdown of every action (`CONTRACT_BKASH`, `BUY_BAMBOO_MIDDLEMAN`, `MAGNET_SCALE_SCAM`, `BUY_HAAT_STALL`, `POLICE_STALL_CHANDA`, `POLICE_GUSH_BRIBE`, `POLICE_SHOOT_ARREST`, `REPORTER_PHOTO_BUST`, `POLICE_LEAK_BUST`, etc.) showing attempts, success count, total Taka moved, and average Heat change.
+6. **Raids, Arrests & Repeat-Offender Trail:** Filterable real-time feed of all Police Jail arrests, `10 s` pistol chase captures, `ঘুষ` double-busts, Reporter Breaking News busts, and Repeat-Offender escalations.
+7. **Role, Event & Staff Settings (`GAME_ADMIN` / `SUPER_ADMIN`):** Clean CRUD forms for `ROLE` rows, toggling Daily Events, adjusting Grant/Quota bounds, and managing `ADMIN` tiers.
 
 ## 17.4 Complete Python Flask REST API Endpoint Map
 
@@ -1822,14 +1412,14 @@ The **Admin & Moderator Console** is a **standalone web application** served by 
 | **Auth** | `POST /api/auth/forgot-password-request` | Godot Forgot UI | Generates & emails 6-digit Password Reset OTP. |
 | **Auth** | `POST /api/auth/forgot-password-confirm` | Godot Reset UI | Verifies Reset OTP -> updates password hash -> clears old sessions -> sends confirmation email. |
 | **Auth** | `POST /api/auth/logout` | Godot / Admin Web | Deletes active session token. |
-| **Game** | `POST /api/game/lobby/create` & `/join` | Godot Lobby UI | Creates/joins `SOLO_5P` or `TEAM_5V5` room with unique `join_code` (e.g., `ND4821`). |
-| **Game** | `POST /api/game/match/day-start` | Godot Match Host | Inserts `PROJECT`, `ROUND`, and initial `PLAYS` rows at `0:00`, `4:40`, `9:20`. |
-| **Game** | `POST /api/game/match/log-action` | Godot Match Host | Asynchronously logs a major skim, scam, snitch, or bust into `ACTS`. |
-| **Game** | `POST /api/game/match/day-end` | Godot Match Host | Updates `PLAYS` & `TEAM.vault_cash` at each sunset bell. |
-| **Game** | `POST /api/game/match/finish` | Godot Match Host | Saves Opening Day outcome, final `JOINS` scores/ranks, and marks `MATCH.status = 'FINISHED'`. |
+| **Game** | `POST /api/game/lobby/create` & `/join` | Godot Lobby UI | Creates/joins `PRIVATE_ROOM` or `PUBLIC_RANDOM` room with unique `join_code` (up to 5 seats). |
+| **Game** | `POST /api/game/match/day-start` | Godot Match Host | Inserts `PROJECT`, `ROUND`, and initial `PLAYS` rows at `0:00`, `4:30`, `9:00`. |
+| **Game** | `POST /api/game/match/log-action` | Godot Match Host | Asynchronously logs bKash skims, Middleman Bamboo, Magnet scams, `চাঁদা`, `ঘুষ`, arrests, 10 s shots & photo busts into `ACTS` (with Repeat-Offender `COUNT(*)` check!). |
+| **Game** | `POST /api/game/match/day-end` | Godot Match Host | Updates `PLAYS` & `TEAM.vault_cash` at each `4:30` Cycle bell & checks Quota. |
+| **Game** | `POST /api/game/match/finish` | Godot Match Host | Saves Cargo Truck Bridge Test outcome, final `JOINS` scores/ranks, and marks `GAME_MATCH.status = 'FINISHED'`. |
 | **Game** | `GET /api/game/leaderboard` & `/profile` | Godot Lobby UI | Returns clean player stats, titles, notifications & rankings (strictly abstracted JSON!). |
 | **Admin** | `GET /admin` | Staff Browser | Serves standalone HTML/CSS/JS Admin & Moderator Console. |
-| **Admin** | `GET /api/admin/overview` | Staff Browser | Live matches, KPIs, Solo vs 5v5 stats. |
+| **Admin** | `GET /api/admin/overview` | Staff Browser | Live matches, KPIs, `PRIVATE_ROOM` vs `PUBLIC_RANDOM` stats. |
 | **Admin** | `GET /api/admin/users` & `/users/<id>` | Staff Browser | View everyone + detailed player dossier & moderation history. |
 | **Admin** | `POST /api/admin/users/<id>/moderate` | Staff Browser | Warn, Ban, Unban, or add Staff Note (`PLAYER_MODERATION` + `NOTIFICATION`). |
 | **Admin** | `POST /api/admin/matches/<id>/abort` | Staff Browser | Force-abort a live or stuck match cleanly. |
@@ -1847,15 +1437,15 @@ The **Admin & Moderator Console** is a **standalone web application** served by 
 | **1** | **User Login, Sign Up, Email OTP, Welcome Email & Forgot Password** | Godot Login/Signup UI (`assets/ui_login_reference/`) + 6-digit SMTP OTP + "Thank You for Creating an Account" Welcome Email + bottom **"FORGOT PASSWORD?"** button & OTP reset. | `USER`, `ADMIN`, `PLAYER`, `EMAIL_OTP_VERIFICATION` |
 | **2** | **Standalone Web Admin & Moderator Dashboard** | Separate browser portal (`http://127.0.0.1:5000/admin`) where Admins/Moderators view everyone, live matches, role win rates, scams, raids, and Warn/Ban/Abort. | `USER`, `ADMIN`, `PLAYER`, `GAME_MATCH`, `PLAYS`, `ACTS`, `PLAYER_MODERATION` |
 | **3** | **Player Profile Management** | Player dashboard showing display name, matches played, total wins, match history, and Judgment Day Titles. | `PLAYER`, `JOINS`, `PLAYS` |
-| **4** | **Lobby & Match Management** | Join-code multiplayer rooms supporting `5P Solo`, `5v5 Cross-Village Team Mode`, and `Solo Practice` with bots. | `GAME_MATCH`, `TEAM`, `JOINS` |
-| **5** | **Role Management** | 5 canonical Village Edition roles seeded cleanly + Admin CRUD extensibility. | `ROLE`, `PLAYS` |
-| **6** | **15-Minute Round & State Tracking** | **3 Days × 4:40 + 1:00 Finale = EXACTLY 15:00 min** tracking Pocket Cash, Hidden Cash, Heat, and Exposé Meter per Day. | `ROUND`, `PROJECT`, `PLAYS` |
-| **7** | **Corruption Action Management** | All physical scams across Politician, Constructor, Wholesaler, Clinic Worker, and Reporter logged cleanly. | `ACTS` |
-| **8** | **Heat, Raid & Arrest Tracking** | `0–100` Heat tiers, Police Unfair-Cut/Tax raids, Reporter Breaking News busts, `10s` panic lockouts, `25s` Wrong-Chip penalties. | `PLAYS.heat`, `ACTS` |
-| **9** | **Money Laundering & Hidden Stashes** | Physical Pocket Cash -> `4.0s` Hidden Stash banking (`S01–S05`), VIP Fish Pond Laundromat (`-10%` fee), or `5v5` Team Vault. | `PLAYS.hidden_cash`, `TEAM.vault_cash` |
-| **10** | **Player Interaction & Backstabbing** | Cash envelopes, side-job contracts, Unfair-Cut/Tax Police Snitches, Burner SIM leaks, Scapegoat evidence planting, Catch-and-Kill blackmail. | `ACTS (initiator_id, target_id)` |
-| **11** | **Random Daily Events** | 7 Daily Bulletin events rolled each morning (Monsoon, Haat Day, Onion Crisis, Flu Surge, Surprise Audit, VIP Tour, Festival). | `ROUND.daily_event` |
-| **12** | **Scoring, Opening Day & Leaderboard** | Loaded Cargo Truck Bridge Test (`≥ 60%` pass bonus vs `< 60%` biscuit collapse fine) + `final_score` / `final_rank` + All-Time Leaderboard. | `JOINS`, `PLAYER`, `TEAM`, `ROUND.outcome` |
+| **4** | **Lobby & Match Management** | Join-code single-village rooms (`PRIVATE_ROOM` with friends, `PUBLIC_RANDOM` online, plus auto-scaled 1–4P practice) mapping `team_no=1` Syndicate (3P) & `team_no=2` Village Authorities (2P). | `GAME_MATCH`, `TEAM`, `JOINS` |
+| **5** | **Role Management** | 5 canonical Village Edition roles seeded cleanly (`Politician`, `Construction Worker`, `Wholesaler`, **`Police Officer (Thana OC)`**, `News Reporter`) + Admin CRUD extensibility. | `ROLE`, `PLAYS` |
+| **6** | **15-Minute Quota Cycle & State Tracking** | **3 Quota Cycles × `4:30` + `1:30` Finale = EXACTLY `15:00` min** (`Bridge B05 → Road → Clinic B18`) tracking Pocket Cash, Hidden Cash, Heat & Evidence Points per cycle. | `ROUND`, `PROJECT`, `PLAYS` |
+| **7** | **Corruption Action Management** | All circular-economy actions across Politician, Contractor, Wholesaler, Police Officer & Reporter logged cleanly into `ACTS`. | `ACTS` |
+| **8** | **Heat, Police Arrests, 10 s Pistol Chase & Repeat Offenders** | `Heat ≥ 40` legal arrest gating, `25/40/55 s` Thana Jail (`হাজতখানা`), `10.0 s` Service Revolver flee chase (`3 hits` = Downed → Jail), `2×` Police Double-Busts, and SQL `COUNT(*)` Repeat-Offender escalation (`1st / 2nd / 3rd+`). | `PLAYS.heat`, `ACTS` |
+| **9** | **Vault Laundering & Hidden Stashes** | Physical Pocket Cash -> `4.0 s` Hidden Stash banking (`S01–S05`) or **Syndicate Quota Vault (`TEAM.vault_cash`, `-10%` off-book laundering fee)** powering Quotas (`45k/52k/75k`). *(No `B03` VIP Pond mission.)* | `PLAYS.hidden_cash`, `TEAM.vault_cash` |
+| **10** | **Player Interaction & Betrayals** | Opening `20 s` bKash skims, Middleman Bamboo rotation (`Contractor → Wholesaler`), `B16` Bazaar Tax (`Wholesaler → Politician`), Police `ঘুষ` bribes, and Wholesaler's `[T]` Red-Outlined Leak Photo against corrupt Police! | `ACTS (initiator_id, target_id)` |
+| **11** | **Random Cycle Events** | 6 non-repeating Daily Bulletin events rolled each Cycle (Calm Morning, Haat Monsoon, Onion Shortage, Surprise Audit, Ministerial Visit, Festival Day). | `ROUND.daily_event` |
+| **12** | **Cargo Truck Finale, Scoring & Clean Leaderboard** | 4-Stage Bridge Cargo Truck Test (`≥ 60%` `+15%` bonus vs `< 60%` collapse `-25%` fine) + `final_score` / `final_rank` + Clean Scoreboard & All-Time Leaderboard (no heavy newspaper UI!). | `JOINS`, `PLAYER`, `TEAM`, `ROUND.outcome` |
 | **13** | **Notifications** | In-game HUD toast banners & database alerts for lobby invites, morning radio hints, raids, busts, and staff warnings. | `NOTIFICATION` + Godot RPC |
 | **14** | **GTA Vice City Architectural Map + Copied 3D Assets** | `320m×220m` PNG/SVG/HTML/JSON architectural map + Vice City HUD minimap + copied Vegetation, Roadside Props & self-contained Vespa glTF! | `maps/*`, `assets/models_3d/*` |
 | **15** | **Dawson Oaks Lighting & Color Grading** | Verified 3-video photometric palette + exact Godot 4 `WorldEnvironment`, sun curves, and 35mm grain/rose-grade post-process shader. | `assets/color_grading_reference/*` |
@@ -1863,26 +1453,21 @@ The **Admin & Moderator Console** is a **standalone web application** served by 
 
 ---
 
-## 18.2 Recommended 6-Phase Build Roadmap (For Developers or Next AI Assistant)
+## 18.2 Fast-Track Production & Visual Fix Roadmap (Pre-Sunday Submission Plan)
 
-1. **Phase 1 — Database & Simple Python Flask Backend (`backend/`):**
-   - Run `backend/schema_setup.sql` on MySQL 8.
-   - Implement `database_connection.py`, `email_service.py` (SMTP OTP + Welcome + Forgot Password), `authentication_routes.py`, `game_lobby_routes.py`, `match_sync_routes.py`, and `admin_console_routes.py` + `templates/admin_dashboard.html`.
-   - Verify end-to-end OTP email flow, Welcome Email, Forgot Password reset, and Admin Web Console (`http://127.0.0.1:5000/admin`) before touching 3D gameplay!
-2. **Phase 2 — Godot 4 Login, OTP, Forgot Password & Lobby Scenes (`godot_client/`):**
-   - Recreate the beloved tactile `Start` screen using `assets/ui_login_reference/` (`river.png`, animated cast, `LilitaOne.ttf`, `glint.gdshader`, `shine.gdshader`), wired cleanly to the new Flask OTP + Forgot Password endpoints.
-   - Build the Match Lobby (`SOLO_5P`, `TEAM_5V5`, `Solo Practice`) with room codes and 5-seat roster.
-3. **Phase 3 — Village 320m×220m World Assembly & Dawson Oaks Look-Dev:**
-   - Parse `maps/map_blueprint_coordinates.json` to block out terrain, Village River (`W01`), 4 Ponds (`W02–W05`), 7 Paddies, Roads (`R01–R09`), Fences/Walls (`F01–F11`), and all 26 building footprints (`B01–B26`).
-   - Scatter copied 3D Vegetation (`Mango`, `Krishnachura`, `Coconut`, `Betel`, `Bamboo`, `Verge`), Roadside Props (`CycleRickshaw`, `TubeWell`, `BlackBicycle`, `NoticeFrame`), and 4 drivable `vespa_scooter.gltf` vehicles.
-   - Apply the exact **Dawson Oaks `WorldEnvironment` + `DirectionalLight3D` + `dawson_oaks_grade.gdshader`** from Part XIV and drop `maps/village_minimap_vice_city.png` into the HUD Minimap!
-4. **Phase 4 — Character Models, Shared Systems & 5 Role Kits:**
-   - Model/export the remaining 4 rigged 3D character `.glb` meshes (`politician_chairman`, `wholesaler`, `clinic_worker`, `reporter` — all 5 character 2D turnaround reference sets are now complete in `assets/characters/`!) and building `.glb` meshes from the 64 organized reference sheets in `assets/buildings_reference/`.
-   - Implement Shared Systems: Button Phone UI, Witness `100°` Vision Cone + `1.5s` Grace Timer + Tea Stall Gossip, Heat Tiers, `4s` Hidden Stash Banking, and Vespa Driving.
-   - Implement each role's signature minigames (Parts VI–X).
-5. **Phase 5 — 15:00 Match Loop, Opening Day Bridge Test & 5-Checkpoint SQL Sync:**
-   - Wire the `15:00` master clock (`3 Days × 4:40` + `1:00` Finale), dynamic time-of-day sun curve, Loaded Cargo Truck Bridge Test (`≥ 60%` vs `< 60%`), and 5 async Flask DB checkpoints.
-6. **Phase 6 — End-to-End QA & CSE370 Viva Readiness:**
-   - Confirm ZERO database/SQL text appears anywhere in Godot UI (strict abstraction check).
-   - Confirm all variable names follow full descriptive naming & every script is commented cleanly per `docs/coding_style_guide.md`.
-   - Run a complete 15-minute playtest alongside the live Web Admin Console (`http://127.0.0.1:5000/admin`) proving simultaneous game + database + admin moderation synchronization!
+1. **Step 1 — Documentation Lock (Complete):** Master Doc v4.0, `PROJECT_FEATURES.md`, and `TEAM_WORK_SPLIT.md` aligned 100% with **0 schema/ER changes**.
+2. **Step 2 — Phase 1 Fast Visual & Map Cleanups (`godot_client/`):**
+   - Replace non-seamless `b01_plinth_concrete_albedo.png` floor seam across `B14A`, `B14B`, `B01`, etc.
+   - Tighten Haat perimeter buildings (`B11`, `B13`, `B14A`, `B14B`, `B15B`, `B16`, `B17`) inward around `B15T1–T5` + re-bake `meadow_field.res` so zero grass pokes through plinths.
+   - Remove legacy cargo rickshaw vans (`B11`, `B13`, `B14A`), remove ugly hurricane lanterns (`B14A`), remove white plastic chairs (`B16`, `B17`), detach `B14B` horseshoe magnet into standalone `weigh_scale_magnet.glb`, fix `B14A` diagonal tin light leak, and add lightweight vertex-wave wind shader to flags (`B01`, `B04`, `B16`).
+3. **Step 3 — Phase 2 Essential 3D Remodels (Live Blender, 1-by-1, Kathamo-First):**
+   - Remodel `B11` Aroth (proper Sal `Kathamo` + curved `76.2 mm` Dheu Tin) & remodel `B18` Health Clinic Main Building & Pharmacy.
+   - Build compact **Thana Lockup Jail (`হাজতখানা`)** beside `B22` Police Checkpost.
+   - Split `B05` Bridge into **4 modular animated buildable sections** (starts unbuilt!) + simple Cargo Truck prop.
+   - Create 1 clean reusable stylized villager mesh (5 colored role outfits) + lightweight 1st-person props (Smartphone, Pushcart Clean/Corrupt, Detached Magnet, Service Revolver, DSLR Camera).
+4. **Step 4 — Raw MySQL 8 Backend (`backend/`, `mysql-connector-python`, ZERO ORM):**
+   - Freeze `backend/schema_setup.sql` (exact 11 core 3NF tables + 3 support tables) and build Maruf's 7 features (`#4, #6–#11`) in parallel with Abrar's 6 features (`#1–#3, #5, #12–#13`).
+5. **Step 5 — Simple Modular Godot Gameplay & Lobby (`godot_client/`):**
+   - Wire Login/OTP/Lobby (`PRIVATE_ROOM`, `PUBLIC_RANDOM`, 1–4P auto-scaled practice) + `15:00` master clock (`3 Cycles × 4:30 + 1:30` Finale), opening `20 s` phone flow, all 5 roles, `10 s` Police pistol chase, Red-Outlined Photo snaps, Truck Bridge Test, and Clean Scoreboard!
+6. **Step 6 — End-to-End CSE370 Viva QA (Optional Polish If Extra Time):**
+   - Verify ZERO SQL/table text in Godot UI, clean commented code, live Web Admin Console sync, and (only if extra time remains) reworked Cargo Van & extra taste-checked trees.
