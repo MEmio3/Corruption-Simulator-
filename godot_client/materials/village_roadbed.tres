@@ -1,17 +1,14 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://2c3qj3sma7m"]
+[gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://shaders/village_brick_road.gdshader" id="1_shader"]
+[ext_resource type="Shader" path="res://shaders/village_roadbed.gdshader" id="1_shader"]
 [ext_resource type="Texture2D" path="res://textures/map_generated/meadow_field.res" id="2_meadow_field"]
 [ext_resource type="Texture2D" path="res://textures/map_generated/road_wear.res" id="3_road_wear"]
 [ext_resource type="Texture2D" path="res://textures/polyhaven/dirt_floor/albedo.jpg" id="4_earth_albedo_texture"]
 [ext_resource type="Texture2D" path="res://textures/polyhaven/dirt_floor/normal.png" id="5_earth_normal_texture"]
 [ext_resource type="Texture2D" path="res://textures/polyhaven/dirt_floor/roughness.png" id="6_earth_roughness_texture"]
 [ext_resource type="Texture2D" path="res://textures/ambientcg/Ground048/albedo.jpg" id="7_under_dirt_albedo_texture"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/albedo.jpg" id="8_brick_albedo"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/normal.png" id="9_brick_normal"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/height_pom.png" id="10_brick_depth"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/roughness.png" id="11_brick_roughness"]
-[ext_resource type="Texture2D" path="res://textures/polyhaven/herringbone_brick_03/ao.png" id="12_brick_occlusion"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/ganges_river_pebbles/albedo.jpg" id="8_stones"]
+[ext_resource type="Texture2D" path="res://textures/polyhaven/ganges_river_pebbles/normal.png" id="9_stone_normal"]
 
 [resource]
 shader = ExtResource("1_shader")
@@ -21,8 +18,5 @@ shader_parameter/earth_albedo_texture = ExtResource("4_earth_albedo_texture")
 shader_parameter/earth_normal_texture = ExtResource("5_earth_normal_texture")
 shader_parameter/earth_roughness_texture = ExtResource("6_earth_roughness_texture")
 shader_parameter/under_dirt_albedo_texture = ExtResource("7_under_dirt_albedo_texture")
-shader_parameter/brick_albedo = ExtResource("8_brick_albedo")
-shader_parameter/brick_normal = ExtResource("9_brick_normal")
-shader_parameter/brick_depth = ExtResource("10_brick_depth")
-shader_parameter/brick_roughness = ExtResource("11_brick_roughness")
-shader_parameter/brick_occlusion = ExtResource("12_brick_occlusion")
+shader_parameter/gravel_albedo = ExtResource("8_stones")
+shader_parameter/gravel_normal = ExtResource("9_stone_normal")

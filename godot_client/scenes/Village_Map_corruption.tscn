@@ -3,9 +3,7 @@
 [ext_resource type="Material" path="res://materials/village_terrain_material.tres" id="1_6a3ut"]
 [ext_resource type="ArrayMesh" path="res://meshes/village_terrain_mesh.res" id="2_jfnte"]
 [ext_resource type="Shape3D" path="res://meshes/village_terrain_collision.res" id="3_hhgfs"]
-[ext_resource type="Material" path="res://materials/main_crisscross_brick_road_pom.tres" id="4_ewntm"]
-[ext_resource type="ArrayMesh" path="res://meshes/maincrisscrossbrickroad_pom_mesh.res" id="5_t4i7t"]
-[ext_resource type="Shape3D" path="res://meshes/maincrisscrossbrickroad_pom_collision.res" id="6_d7ksv"]
+[ext_resource type="PackedScene" path="res://scenes/village_concrete_road.scn" id="4_road"]
 [ext_resource type="ArrayMesh" path="res://meshes/collectordirtroadsandmarketplaza_pom_mesh.res" id="8_kr0vr"]
 [ext_resource type="Shape3D" path="res://meshes/collectordirtroadsandmarketplaza_pom_collision.res" id="9_7r8tf"]
 [ext_resource type="Material" path="res://materials/concrete_courtyard_pom.tres" id="10_w40x4"]
@@ -179,14 +177,7 @@ shape = ExtResource("3_hhgfs")
 
 [node name="RoadsAndCourtyards" type="Node3D" parent="." unique_id=536284321]
 
-[node name="MainCrisscrossBrickRoad_POM" type="MeshInstance3D" parent="RoadsAndCourtyards" unique_id=1007408432]
-material_override = ExtResource("4_ewntm")
-mesh = ExtResource("5_t4i7t")
-
-[node name="MainCrisscrossBrickRoad_POM_col" type="StaticBody3D" parent="RoadsAndCourtyards/MainCrisscrossBrickRoad_POM" unique_id=1400131960]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RoadsAndCourtyards/MainCrisscrossBrickRoad_POM/MainCrisscrossBrickRoad_POM_col" unique_id=1917084788]
-shape = ExtResource("6_d7ksv")
+[node name="VillageConcreteRoad" parent="RoadsAndCourtyards" unique_id=1007408432 instance=ExtResource("4_road")]
 
 [node name="CollectorDirtRoadsAndMarketPlaza_POM" type="MeshInstance3D" parent="RoadsAndCourtyards" unique_id=342997658]
 material_override = ExtResource("1_6a3ut")

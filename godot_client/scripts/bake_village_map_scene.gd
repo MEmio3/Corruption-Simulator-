@@ -1,6 +1,6 @@
 # File: godot_client/scripts/bake_village_map_scene.gd
 # Purpose: Headless Godot 4.7 builder script that assembles the complete Village_Map_corruption
-#          terrain map (sculpted terrain, crisscross red brick POM road, dirt/concrete
+#          terrain map (sculpted terrain, instanced concrete road, dirt/concrete
 #          roads & courtyards, water, 3D wind grass, Dawson Oaks lighting/sky/grading,
 #          and flat ground layout markers) and saves res://scenes/Village_Map_corruption.tscn.
 # Usage:   Godot_v4.7.2-stable_win64_console.exe --headless --path E:\0_correption_redo\godot_client --script res://scripts/bake_village_map_scene.gd
@@ -46,7 +46,7 @@ func _initialize():
 	var world_environment : WorldEnvironment = create_dawson_oaks_world_environment()
 	scene_root.add_child(world_environment)
 
-	# 5. Build Sculpted 380m x 230m Terrain, POM Brick/Concrete/Dirt Roads, Plazas & Water
+	# 5. Build the sculpted terrain, roads, plazas and water.
 	var terrain_node : MeshInstance3D = terrain_and_roads_builder.build_sculpted_terrain_node(scene_root)
 	var roads_root : Node3D = terrain_and_roads_builder.build_roads_and_courtyards(scene_root, map_blueprint)
 	var water_root : Node3D = terrain_and_roads_builder.build_water_surfaces(scene_root, map_blueprint)
@@ -248,7 +248,6 @@ func save_editable_materials(terrain_node : MeshInstance3D, roads_root : Node3D,
 	# Keep the authored ground references intact. The dirt road and terrain
 	# deliberately share a single instance of the same soil material.
 	var material_map : Dictionary = {
-		"MainCrisscrossBrickRoad_POM": "res://materials/main_crisscross_brick_road_pom.tres",
 		"CollectorDirtRoadsAndMarketPlaza_POM": "res://materials/village_terrain_material.tres",
 		"ConcreteCivicCourtyards_POM": "res://materials/concrete_courtyard_pom.tres"
 	}
@@ -294,4 +293,7 @@ func assign_scene_owner_recursively(current_node : Node, root_owner : Node):
 	for i in range(current_node.get_child_count()):
 		var child_node : Node = current_node.get_child(i)
 		child_node.owner = root_owner
+		# The concrete road owns its baked sections and walking surface.
+		if not child_node.scene_file_path.is_empty():
+			continue
 		assign_scene_owner_recursively(child_node, root_owner)

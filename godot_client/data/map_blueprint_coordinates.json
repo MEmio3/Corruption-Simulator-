@@ -1027,7 +1027,7 @@
   "roads": [
     {
       "id": "R01",
-      "name": "Main Brick Arterial Highway (North -> Bridge -> Union Parishad -> South)",
+      "name": "Main Concrete Block Road (North -> Bridge -> Union Parishad -> South)",
       "road_type": "main_arterial",
       "width_m": 9.0,
       "entry_exit": "NORTH HIGHWAY IN/OUT <-> Village Bridge <-> SOUTH HIGHWAY IN/OUT",

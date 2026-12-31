@@ -133,7 +133,7 @@ var saved_vol_fog_enabled : bool = true
 var walk_spawn_presets : Array = [
 	{"name": "Union Parishad Plaza (B01/B02/B03)", "pos": Vector3(4.5, 0.35, 67.5), "yaw_deg": 48.0, "pitch_deg": -2.0},
 	{"name": "B03 VIP Fish Pond & Ghat (W05 Water)", "pos": Vector3(-12.6, 0.35, 86.2), "yaw_deg": -112.0, "pitch_deg": -8.0},
-	{"name": "Central Checkpoint & Brick Road (B22/B23)", "pos": Vector3(12.0, 0.35, 22.0), "yaw_deg": 0.0, "pitch_deg": -2.0},
+	{"name": "Central Checkpoint & Concrete Road (B22/B23)", "pos": Vector3(12.0, 0.35, 22.0), "yaw_deg": 0.0, "pitch_deg": -2.0},
 	{"name": "B05 Village Bridge & River (W01 Water)", "pos": Vector3(-8.0, 0.35, -4.5), "yaw_deg": -8.0, "pitch_deg": -4.0},
 	{"name": "B24 Village Ferry Ghat & Riverbank", "pos": Vector3(-62.0, 0.35, -13.5), "yaw_deg": 0.0, "pitch_deg": -7.0},
 	{"name": "Construction Base Yard (B06-B10)", "pos": Vector3(88.0, 0.35, -72.0), "yaw_deg": -36.0, "pitch_deg": -3.0},

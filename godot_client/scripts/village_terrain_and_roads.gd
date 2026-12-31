@@ -1,5 +1,5 @@
 # File: godot_client/scripts/village_terrain_and_roads.gd
-# Purpose: Builds the sculpted 380m x 230m Village_Map_corruption terrain mesh, brick
+# Purpose: Builds the sculpted 380m x 230m Village_Map_corruption terrain mesh, concrete
 #          arterial road, weathered concrete plazas, dirt collector
 #          roads, seamless market/compound courtyards, and wide animated Village River + 5 ponds.
 
@@ -385,7 +385,7 @@ func append_road_ribbon_to_surface(
 					extra_y = extra_y + bump_extra_height
 
 				# SMART JUNCTION TUCK-UNDER FOR COLLECTOR DIRT ROADS:
-				# 1) Never poke over the Main Crisscross Red Brick Road (R01)!
+				# 1) Keep dirt approaches under the raised concrete paving on R01.
 				if main_brick_spline.size() >= 2:
 					var dist_to_brick : float = distance_to_polyline_2d(sample_pt, main_brick_spline)
 					var brick_outer_edge : float = main_brick_half_width + 0.10
@@ -605,14 +605,14 @@ func append_courtyard_plaza_to_surface(
 			surface_tool.add_vertex(Vector3(p01.x, y01, p01.y))
 
 
-# Build all road networks and open courtyard plazas with crisp Poly Haven PBR + selective Godot 4 POM
+# Load the raised concrete road and build the adjoining dirt tracks and plazas.
 func build_roads_and_courtyards(parent_node : Node3D, map_blueprint : Dictionary) -> Node3D:
 	var roads_root : Node3D = Node3D.new()
 	roads_root.name = "RoadsAndCourtyards"
 	parent_node.add_child(roads_root)
 
-	var brick_road_surface : SurfaceTool = SurfaceTool.new()
-	brick_road_surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var concrete_road : PackedScene = load("res://scenes/village_concrete_road.scn")
+	roads_root.add_child(concrete_road.instantiate())
 	var dirt_road_surface : SurfaceTool = SurfaceTool.new()
 	dirt_road_surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var concrete_plaza_surface : SurfaceTool = SurfaceTool.new()
@@ -640,17 +640,14 @@ func build_roads_and_courtyards(parent_node : Node3D, map_blueprint : Dictionary
 				q_pts.append(Vector2(float(pl_item["poly"][c_i][0]), float(pl_item["poly"][c_i][1])))
 			concrete_plaza_quads.append(q_pts)
 
-	# Build roads with strict elevation hierarchy (Brick +0.135m > Concrete +0.095m > Dirt +0.052m)
+	# The collector meshes tuck under both the concrete road and the civic plazas.
 	for i in range(roads_list.size()):
 		var road_entry : Dictionary = roads_list[i]
 		var road_type : String = str(road_entry["road_type"])
 		var road_width : float = float(road_entry["width_m"])
 		var smooth_spline : Array = sample_catmull_rom_spline(road_entry["points"], 20, false)
 
-		if road_type == "main_arterial":
-			# Crisscross red brick road sloping smoothly directly into the dirt shoulder (no white curb outline!)
-			append_road_ribbon_to_surface(brick_road_surface, smooth_spline, road_width, 0.130, 0.068, 0.08, 2.35, true, true, [], 0.0, [])
-		elif road_type == "collector":
+		if road_type == "collector":
 			append_road_ribbon_to_surface(dirt_road_surface, smooth_spline, road_width, 0.052, 0.015, 0.06, 3.6, true, false, main_brick_spline, main_brick_half_width, concrete_plaza_quads)
 
 	for i in range(plazas_list.size()):
@@ -662,19 +659,6 @@ func build_roads_and_courtyards(parent_node : Node3D, map_blueprint : Dictionary
 			append_courtyard_plaza_to_surface(concrete_plaza_surface, plaza_poly, 0.095, 3.6, -0.14)
 		else:
 			append_courtyard_plaza_to_surface(dirt_road_surface, plaza_poly, 0.050, 3.8, -0.45)
-
-	brick_road_surface.generate_normals()
-	brick_road_surface.generate_tangents()
-	# The brick shader uses lateral UVs for the dusty edge and world coordinates for soil.
-	var brick_material : ShaderMaterial = load("res://materials/main_crisscross_brick_road_pom.tres")
-	brick_material.set_shader_parameter("half_width", main_brick_half_width)
-
-	var brick_road_node : MeshInstance3D = MeshInstance3D.new()
-	brick_road_node.name = "MainCrisscrossBrickRoad_POM"
-	brick_road_node.mesh = brick_road_surface.commit()
-	brick_road_node.material_override = brick_material
-	roads_root.add_child(brick_road_node)
-	brick_road_node.create_trimesh_collision()
 
 	dirt_road_surface.generate_normals()
 	dirt_road_surface.generate_tangents()

@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/village_concrete_pavers.gdshader" id="1_concrete"]
+[ext_resource type="Texture2D" path="res://textures/props/concrete_mixer/mixer_cement_crust_albedo.png" id="2_cement"]
+[ext_resource type="Texture2D" path="res://textures/props/concrete_mixer/mixer_cement_crust_normal_gl.png" id="3_normal"]
+[ext_resource type="Texture2D" path="res://textures/props/concrete_mixer/mixer_cement_crust_roughness.png" id="4_roughness"]
+
+[resource]
+shader = ExtResource("1_concrete")
+shader_parameter/cement_albedo = ExtResource("2_cement")
+shader_parameter/cement_normal = ExtResource("3_normal")
+shader_parameter/cement_roughness = ExtResource("4_roughness")
