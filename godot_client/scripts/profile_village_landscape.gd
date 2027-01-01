@@ -49,6 +49,12 @@ func run_profile():
 		return
 	var village : Node3D = load("res://scenes/Village_Map_corruption.tscn").instantiate()
 	village.get_node("FirstPersonTestPlayer").start_active_on_play = false
+	# Keep this local camera test independent of sign-in and networking.
+	# Do this before entering the tree so the lobby never takes the camera.
+	for child_name in ["VillageLobbyUI", "VillageMultiplayerSync"]:
+		var session_node : Node = village.get_node_or_null(child_name)
+		if session_node != null:
+			session_node.free()
 	root.add_child(village)
 	village.get_node("GroundLayoutMarkers").hide()
 	village.get_node("InspectorHudLayer").hide()

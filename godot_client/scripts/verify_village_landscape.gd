@@ -135,9 +135,10 @@ func check_trees():
 				if surface.has("lods") and not surface.lods.is_empty():
 					reduced = true
 			var budget : int = 45000
+			if filename != "hedgerow.res":
+				check_tree_materials(mesh, filename)
 			if filename.begins_with("broadleaf"):
 				budget = 16000
-				check_leaf_material(mesh, filename)
 			elif filename == "hedgerow.res":
 				budget = 3000
 			check(reduced and triangles < budget, "Tree budget or distance levels missing for " + filename)
@@ -152,17 +153,28 @@ func check_trees():
 	print("Village stems ", count, " including ", palms, " coconuts, ", leafy_trees, " broadleaf trees and ", shrubs.size(), " separate shrubs.")
 
 
-# The close leaves use their original images. More distant views must
-# retain whole pairs of triangles and the same shader for every level.
-func check_leaf_material(mesh : ArrayMesh, filename : String):
+# Only leaf cards need cutouts. The palms have solid, modelled fronds.
+# Distant broadleaf trees must keep both triangles of every remaining leaf.
+func check_tree_materials(mesh : ArrayMesh, filename : String):
 	var found : bool = false
+	var broadleaf : bool = filename.begins_with("broadleaf")
+	var uses_cards : bool = broadleaf or filename.begins_with("bamboo")
 	for surface in range(mesh.get_surface_count()):
 		var material : ShaderMaterial = mesh.surface_get_material(surface)
-		if not material.get_shader_parameter("is_foliage"):
+		if material == null or material.shader == null:
+			check(false, "Missing tree material on " + filename)
 			continue
-		found = true
+		var foliage : bool = material.get_shader_parameter("is_foliage")
+		if foliage:
+			found = true
+		if not foliage or not uses_cards:
+			check(material.shader.resource_path == "res://shaders/village_tree_solid.gdshader", "Unexpected solid material on " + filename)
+			continue
 		check(material.shader.resource_path == "res://shaders/village_tree_leaves.gdshader", "Unexpected leaves on " + filename)
 		check(material.get_shader_parameter("albedo_map") is Texture2D, "Missing leaf texture on " + filename)
+		if not broadleaf:
+			check(material.get_shader_parameter("leaf_mask") is Texture2D, "Missing bamboo leaf mask on " + filename)
+			continue
 		var data : Dictionary = mesh.get("_surfaces")[surface]
 		var levels : Array = data.get("lods", [])
 		check(levels.size() >= 4, "Missing leaf reductions on " + filename)

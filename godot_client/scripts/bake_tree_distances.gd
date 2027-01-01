@@ -4,6 +4,8 @@
 # Run from godot_client with Godot --headless --script res://scripts/bake_tree_distances.gd.
 extends SceneTree
 
+const SOURCE_SHADER = preload("res://shaders/village_hero_tree.gdshader")
+const SOLID_SHADER = preload("res://shaders/village_tree_solid.gdshader")
 const LEAF_SHADER = preload("res://shaders/village_tree_leaves.gdshader")
 const MODELS : Array = [
 	"coconut_palm_a_hero_lod0", "betel_palm_hero_lod0",
@@ -14,18 +16,51 @@ const MODELS : Array = [
 
 # Update the game meshes only. Keep the source glTF files untouched.
 func _initialize():
+	var rebuild : bool = "--rebuild" in OS.get_cmdline_user_args()
 	for species in MODELS:
 		var path : String = "res://meshes/trees/" + species + ".res"
 		var original : ArrayMesh = load(path)
 		if original == null:
 			quit(1)
 			return
-		var optimized : ArrayMesh = with_distance_indices(original)
+		var changed : bool = assign_tree_shaders(original)
+		var optimized : ArrayMesh = original
+		if rebuild or not has_distance_levels(original):
+			optimized = with_distance_indices(original)
+		elif not changed:
+			continue
 		if optimized == null or ResourceSaver.save(optimized, path, ResourceSaver.FLAG_COMPRESS) != OK:
 			push_error("Could not save distance levels for " + species)
 			quit(1)
 			return
 	quit()
+
+
+# Only leaf cards test transparent pixels. Use the solid shader for bark
+# and modelled fronds, keeping their colour, height and normal maps.
+static func assign_tree_shaders(mesh : ArrayMesh) -> bool:
+	var changed : bool = false
+	for surface in range(mesh.get_surface_count()):
+		var material : ShaderMaterial = mesh.surface_get_material(surface)
+		if material.shader != SOURCE_SHADER:
+			continue
+		material = material.duplicate()
+		if material.get_shader_parameter("use_alpha_scissor"):
+			material.shader = LEAF_SHADER
+		else:
+			material.shader = SOLID_SHADER
+		mesh.surface_set_material(surface, material)
+		changed = true
+	return changed
+
+
+# Keep existing levels when changing only the shader. Unpacking and packing
+# the normals again can change the triangles chosen at a distance.
+static func has_distance_levels(mesh : ArrayMesh) -> bool:
+	for surface in mesh.get("_surfaces"):
+		if surface.has("lods") and not surface.lods.is_empty():
+			return true
+	return false
 
 
 # Keep the source vertices and assign one or more smaller sets of triangles.
@@ -41,9 +76,6 @@ static func with_distance_indices(original : ArrayMesh) -> ArrayMesh:
 		var arrays : Array = original.surface_get_arrays(surface)
 		var material : ShaderMaterial = original.surface_get_material(surface)
 		var levels : Dictionary = {}
-		if material.shader != LEAF_SHADER and material.get_shader_parameter("use_alpha_scissor"):
-			material = material.duplicate()
-			material.shader = LEAF_SHADER
 		if material.shader == LEAF_SHADER and not material.get_shader_parameter("separate_leaf_mask"):
 			levels = leaf_levels(arrays)
 		if levels.is_empty():

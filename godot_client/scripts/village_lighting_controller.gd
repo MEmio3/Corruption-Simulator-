@@ -179,7 +179,8 @@ func apply_quality_tier(tier_index : int):
 		env.glow_bloom = 0.09
 
 	if current_quality_tier == 0:
-		# Low uses depth haze + zero-cost sky hemisphere bounce & sky reflections.
+		# Keep the full skyline. Spend the two shadow splits on the nearby
+		# trees, tin sheets and paving instead of drawing the far road again.
 		if env != null:
 			env.ssao_enabled = false
 			env.ssil_enabled = false
@@ -187,7 +188,7 @@ func apply_quality_tier(tier_index : int):
 			env.volumetric_fog_enabled = false
 			env.glow_enabled = false
 		if sun_directional_light != null:
-			sun_directional_light.directional_shadow_max_distance = 75.0
+			sun_directional_light.directional_shadow_max_distance = 50.0
 			sun_directional_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 		if grass_field_node != null and grass_field_node.has_method("set_low_end_grass_mode"):
 			grass_field_node.set_low_end_grass_mode(true)
@@ -225,24 +226,16 @@ func apply_quality_tier(tier_index : int):
 		if horizon_vista_node != null and horizon_vista_node.has_method("set_vista_tree_visibility_distance"):
 			horizon_vista_node.set_vista_tree_visibility_distance(450.0)
 	else:
-		# Medium balances crisp Unreal-style diffuse light bounce (half-res SSIL) + subtle SSR + SSAO.
+		# Keep the soft contact shadows and haze. The sky lights the grass
+		# and reflects in the water without two more screen-space passes.
 		if env != null:
 			RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 16.0, 34.0)
 			env.ssao_enabled = true
 			env.ssao_radius = 0.78
 			env.ssao_intensity = 1.18
 			env.ssao_power = 1.23
-			RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_LOW, true, 0.5, 4, 50.0, 260.0)
-			env.ssil_enabled = true
-			env.ssil_radius = 4.2
-			env.ssil_intensity = 0.78
-			env.ssil_sharpness = 0.90
-			env.ssil_normal_rejection = 1.0
-			env.ssr_enabled = true
-			env.ssr_max_steps = 20
-			env.ssr_fade_in = 0.25
-			env.ssr_fade_out = 2.0
-			env.ssr_depth_tolerance = 0.25
+			env.ssil_enabled = false
+			env.ssr_enabled = false
 			env.volumetric_fog_enabled = true
 			env.volumetric_fog_length = 210.0
 			env.glow_enabled = true

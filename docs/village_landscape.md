@@ -13,7 +13,13 @@ Run [Village_Map_corruption.tscn](../godot_client/scenes/Village_Map_corruption.
 | X 16.2, Z 27.3 | Walk toward positive Z between two sections of tin. The gap is open. The adjacent panels block the player. |
 | Fly mode, use V then Tab to reach **Checkpoint Road Repairs** | Check the sunken paving, exposed dirt and transitions to the verge. Use 1, 2 and 3 to compare the light. |
 
-F3 cycles Low, Medium and High. Low keeps three bands of grass, wind, player interaction and ground haze. Its shorter draw distances and wider blades control the cost. Medium and High use temporal anti-aliasing on Forward+ and add screen-space ambient occlusion. Low uses FXAA. Measure the same route at the same resolution when comparing settings.
+F3 cycles Low, Medium and High. All three keep wind, player interaction, grass at three distances and the same trees inside the village. Measure the same route at the same resolution when comparing settings.
+
+| Setting | Sun shadows | Ground and lighting |
+| --- | ---: | --- |
+| Low | 50 m | Wider grass blades, FXAA, ground haze and baked shadows under the plants |
+| Medium | 120 m | Full grass density, temporal anti-aliasing on Forward+, ambient occlusion and volumetric haze |
+| High | 190 m | Medium effects plus 2× MSAA, screen-space indirect light and screen-space reflections |
 
 ## Editing the village
 
@@ -51,7 +57,9 @@ godot --headless --fixed-fps 60 --script res://scripts/verify_village_landscape.
 
 Moving a tree only requires the shrub bake and verification. After editing foundations or paths, rebuild the grass before the shrubs. After editing roadworks or fence positions, rebuild the road before the shrubs. The road bake saves `scenes/village_concrete_road.scn`. These commands leave the playable scene and its building and character nodes in place.
 
-After replacing a tree mesh, `godot --headless --script res://scripts/bake_tree_distances.gd` rebuilds its distance data from the full-detail surfaces in `meshes/trees`. The shrub mesh already includes its own distance data. The older full map and tree catalog builders are separate tools and can overwrite the playable scene or mesh resources.
+After replacing a tree mesh in `meshes/trees`, run `godot --headless --script res://scripts/bake_tree_distances.gd`. This adds missing distance levels and assigns a solid shader to bark and modelled palm fronds so only the leaf cards test transparent pixels. It preserves existing levels. Append `-- --rebuild` to recalculate them after editing the reduction algorithm. The shrub mesh already includes its own distance data.
+
+The older full map and tree catalog builders are separate tools and can overwrite the playable scene or mesh resources.
 
 The verification script checks placement, triangle limits, grass interaction and nine movement and collision routes. It isolates the landscape and player. Run it again without `--headless` to check the actual MultiMesh transforms against the saved shrub positions. Inspect the complete village visually to check facades, entrances and shading.
 
@@ -63,4 +71,4 @@ Close any other running copy of the game. From `godot_client`, run the [landscap
 godot --disable-vsync --fixed-fps 60 --script res://scripts/profile_village_landscape.gd
 ```
 
-The profile runs the complete village on Medium and Low, with 40 settling frames and 150 timed frames per route. The fixed step controls simulated time. The report uses elapsed wall time to give median frame time, equivalent FPS and the 95th percentile frame time. For a 60 FPS target, a frame budget is about 16.7 ms. Check both the median and the slower frames.
+The profile runs the village with its buildings and NPCs on Medium and Low. It skips the lobby and multiplayer connection. Each route has 40 settling frames and 150 timed frames. The fixed step controls simulated time. The report uses elapsed wall time to give median frame time, equivalent FPS and the 95th percentile frame time. For a 60 FPS target, a frame budget is about 16.7 ms. Check both the median and the slower frames.
