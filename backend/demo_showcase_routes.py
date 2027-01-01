@@ -418,11 +418,18 @@ def run_demo_showcase_script_step(match_id):
                 game.split_grant("ROAD_SKIM_GRANT", 35, 2)
         elif step == "POLICE_CHANDA_LOOP":
             pol = game.seats[game.roles["Police"]]
-            # Keep Demo Police cleanly looping Stall #3 (B15T4) with visible floating money & 0 payout!
-            if pol["pocket_cash"] < 2000:
-                pol["pocket_cash"] = 5000
-            if pol["item"] != "cash" or (pol["expires"] - now) < 8.0:
-                game.record(pol, "DEMO_CHANDA_LOOP", 3)
+            # Stay visibly locked behind B22B Jail bars if freshly busted; otherwise loop Stall #3 (B15T4)!
+            if pol["jail"] <= now:
+                if pol["pocket_cash"] < 2000:
+                    pol["pocket_cash"] = 5000
+                if pol["item"] != "cash" or (pol["expires"] - now) < 8.0:
+                    game.record(pol, "DEMO_CHANDA_LOOP", 3)
+        elif step == "CHAIRMAN_RELIEF_LOOP":
+            chair = game.seats[game.roles["Chairman"]]
+            # Loop Chairman stealing Relief Fund at B02 Vault Plaza (never pays out, stays snitchable -> 55s Bounty!)
+            if chair["jail"] <= now and chair["warrant"] <= now:
+                if chair["item"] != "voucher" or (chair["expires"] - now) < 8.0 or chair["relief_start"] <= 0.0:
+                    game.record(chair, "DEMO_RELIEF_LOOP", 0)
         else:
             conn.rollback()
             return jsonify({"ok": False, "message": "Unknown demo step."}), 400

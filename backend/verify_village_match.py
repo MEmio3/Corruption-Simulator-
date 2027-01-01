@@ -1,5 +1,6 @@
 # File: backend/verify_village_match.py
 # Run against a disposable copy of schema_setup.sql. Creates test rooms and players.
+import math
 import os
 import time
 from unittest.mock import patch
@@ -179,15 +180,20 @@ def test_roles():
     a("Police", "CHANDA_START", LOCATIONS["stalls"][wrong_idx], ok=False)
     a("Police", "CHANDA", LOCATIONS["stalls"][active_idx], ok=False)
     # Police starts holding E at the ONE active stall -> red-handed with 'cash' -> Reporter busts during 3.5s!
+    # ONLY corrupt Police goes straight to B22B Jail on photo/snitch bust!
     a("Police", "CHANDA_START", LOCATIONS["stalls"][active_idx])
     assert room.seats["Police"]["item"] == "cash"
     a("Reporter", "REPORTER_PHOTO_BUST", target="Police", route="arrest", delta=1.2)
     assert not room.seats["Police"]["item"] and room.seats["Police"]["warrant"] == 0.0
-    # After bust, stall immediately closes for a random 30-40s cooldown!
-    assert room.live["chanda_stall"] == -1 and 29.0 <= room.live["chanda_wait"] <= 40.5
+    assert room.seats["Police"]["jail"] > room.time
+    # While Police is in jail, stall chanda stays closed & Police cannot take chanda!
+    assert room.live["chanda_stall"] == -1
     a("Police", "CHANDA", LOCATIONS["stalls"][active_idx], delta=2.5, ok=False)
-    # Wait out the random 30-40s cooldown -> a DIFFERENT single random stall opens!
-    room.refresh(room.live["chanda_wait"] + 1.0)
+    # Wait out Police's 25s jail sentence + any remaining random 30-40s stall cooldown -> a DIFFERENT stall opens!
+    room.refresh(27.0)
+    assert room.seats["Police"]["jail"] == 0.0
+    if room.live["chanda_stall"] < 0:
+        room.refresh(room.live["chanda_wait"] + 1.0)
     next_idx = room.live["chanda_stall"]
     assert 0 <= next_idx < len(LOCATIONS["stalls"]) and next_idx != active_idx
     # Clean full 3.5s hold at that single active stall succeeds (+2,000 BDT) and starts another 30-40s wait!
@@ -243,6 +249,7 @@ def test_construction():
         spots = room.live["pickups"]
         assert len(spots) == 2 and spots[0] != spots[1]
         assert all(p not in previous for p in spots)
+        assert math.dist(spots[0], LOCATIONS["sites"][step]) < math.dist(spots[1], LOCATIONS["sites"][step])
         if step < 5:
             assert all(p in LOCATIONS["north"] for p in spots)
         previous = spots

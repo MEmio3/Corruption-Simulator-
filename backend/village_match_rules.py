@@ -60,7 +60,7 @@ def customer_window(elapsed):
 
 
 def supplies(match_id, completed):
-    """Only surveyed dry coordinates. Neither pickup can repeat either last site."""
+    """Surveyed dry spots: Steel spawns nearby the active site; Bamboo spawns farther away."""
     rng = random.Random(7919 * match_id)
     previous = []
     for step in range(completed + 1):
@@ -68,7 +68,20 @@ def supplies(match_id, completed):
         if step >= 5:
             candidates.extend(LOCATIONS["south"])
         available = [p for p in candidates if p not in previous]
-        previous = rng.sample(available, 2)
+        site = LOCATIONS["sites"][min(step, len(LOCATIONS["sites"]) - 1)]
+        ordered = sorted(available, key=lambda p: math.dist(p, site))
+        # Steel (legit rods) always stays nearby the active construction site (closest 3 spots)
+        near_pool = ordered[:min(3, len(ordered))]
+        steel = rng.choice(near_pool)
+        # Bamboo (cheap contraband) spawns farther away so carrying it carries genuine travel risk
+        if len(ordered) <= 12:
+            far_pool = [p for p in ordered[5:] if p != steel]
+        else:
+            far_pool = [p for p in ordered[6:14] if p != steel]
+        if not far_pool:
+            far_pool = [p for p in ordered[len(near_pool):] if p != steel] or [p for p in ordered if p != steel]
+        bamboo = rng.choice(far_pool)
+        previous = [steel, bamboo]
     return previous
 
 
@@ -106,6 +119,7 @@ class VillageRound:
         self.chanda_base_at = 0.0
         self.chanda_seq = 0
         self.chanda_last_stall = -1
+        self.is_demo_match = False
         self._crisis_spans = []
         self.vault = {}
         for player in players:
@@ -328,7 +342,11 @@ class VillageRound:
         elif kind == "CHANDA_START":
             actor.update(item="cash", chanda_start=at, chanda_stall=int(amount), expires=at + 6.0)
         elif kind == "DEMO_CHANDA_LOOP":
+            self.is_demo_match = True
             actor.update(item="cash", chanda_start=at, chanda_stall=int(amount), expires=at + 24.0)
+        elif kind == "DEMO_RELIEF_LOOP":
+            self.is_demo_match = True
+            actor.update(item="voucher", relief_start=at, expires=at + 24.0)
         elif kind == "CHANDA_CANCEL":
             self.clear_hand(actor)
         elif kind == "CHANDA":
@@ -360,16 +378,17 @@ class VillageRound:
             actor["snitch_cd"] = at + 15.0
         elif kind == "PLAYER_SNITCH_BUST":
             event["item"] = target["item"]
-            actor["snitch_cd"] = at + SNITCH_COOLDOWN
+            actor["snitch_cd"] = at + (4.0 if self.is_demo_match else SNITCH_COOLDOWN)
             if target["role"] == "Police":
                 last_idx = int(target.get("chanda_stall", -1))
                 if last_idx >= 0:
                     self.chanda_last_stall = last_idx
                 self.chanda_base_at = at
                 self.chanda_seq += 1
-                self.clear_hand(target)
+                self.imprison(target, at, at + 1.2 + 25.0)
                 actor["marks"] += 8.0
             else:
+                target["relief_start"] = 0.0
                 actor["marks"] += 5.0
                 self._issue_warrant(target, at, event.get("zone", "Village"))
         elif kind == "REPORTER_PHOTO_BUST":
@@ -384,7 +403,7 @@ class VillageRound:
                     self.chanda_last_stall = last_idx
                 self.chanda_base_at = at
                 self.chanda_seq += 1
-                self.clear_hand(target)
+                self.imprison(target, at, at + 1.2 + 25.0)
                 actor.update(fire=at + 0.45, marks=actor["marks"] + 30)
             else:
                 self.clear_hand(target)

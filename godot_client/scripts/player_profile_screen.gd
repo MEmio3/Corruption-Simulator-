@@ -1,11 +1,11 @@
 # File: godot_client/scripts/player_profile_screen.gd
-# Purpose: Dedicated, playful, cartoon village-styled Player Profile & Interactive Match
-#          History screen (PlayerProfile.tscn) matching MainMenu.tscn's joyful game vibe.
-#          - Sunny village sky, drifting clouds, distant green horizon, river & bunting flags
+# Purpose: Dedicated, playful, cartoon village-styled Player Profile & Personal Match History
+#          screen (PlayerProfile.tscn) matching MainMenu.tscn's joyful game vibe.
+#          - Sunny village river panorama backdrop, crisp cream cartoon boards
 #          - Friendly Player Name + inline Change Name with glossy MenuPopButton SAVE
 #          - 4 vibrant 3D beveled game stat tiles (Matches Played, Win Rate, Best Position, Best Score)
-#          - Interactive 2-column Match History: click ANY match on the left to immediately view
-#            WHO YOU PLAYED WITH, each player's rank (#1-#5), role, and score on the right!
+#          - Personal-only Match History (WON / LOST outcome, your rank out of 5, role & your own BDT score;
+#            rival players' results are strictly Admin-only and never exposed here!)
 #          - Warm, inviting Empty State for new players with zero matches played yet.
 # Rule: Never display raw SQL, table names, or corporate DB jargon inside the game UI.
 class_name PlayerProfileScreen
@@ -27,14 +27,12 @@ const COLOR_PINK : Color     = Color("#ff2474")
 const COLOR_BLUE : Color     = Color("#2f7cf6")
 const COLOR_BRONZE : Color   = Color("#d97706")
 const COLOR_PLUM : Color     = Color("#6d5a9e")
+const COLOR_SLATE : Color    = Color("#64748b")
 
 const RAIL_X : float         = 200.0
 const RAIL_WIDTH : float     = 1520.0
 const STAGE_Y : float        = 378.0
 const STAGE_HEIGHT : float   = 668.0
-const LEFT_BOARD_W : float   = 824.0
-const RIGHT_BOARD_X : float  = 1048.0
-const RIGHT_BOARD_W : float  = 672.0
 
 const MONTH_NAMES : Array[String] = [
 	"", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -65,7 +63,7 @@ var stat_best_pos_sub : Label = null
 var stat_best_score_value : Label = null
 var stat_best_score_sub : Label = null
 
-# Stage containers (Empty State vs Populated 2-Column Match History + Participants)
+# Stage containers (Empty State vs Personal Match History Board)
 var empty_state_board : Panel = null
 var empty_title_label : Label = null
 var empty_body_label : Label = null
@@ -75,18 +73,10 @@ var history_count_label : Label = null
 var history_scroll : ScrollContainer = null
 var history_list_vbox : VBoxContainer = null
 
-var detail_banner_panel : Panel = null
-var detail_banner_title : Label = null
-var detail_banner_meta : Label = null
-var detail_section_label : Label = null
-var detail_players_vbox : VBoxContainer = null
-
 # Cached state
 var cached_profile : Dictionary = {}
 var cached_stats : Dictionary = {}
 var cached_history : Array = []
-var selected_match_id : int = -1
-var cached_participants_by_match : Dictionary = {}
 var is_loading_profile : bool = false
 var is_saving_name : bool = false
 
@@ -459,7 +449,7 @@ func _build_empty_state_board():
 	empty_state_board.add_child(empty_title_label)
 
 	empty_body_label = Label.new()
-	empty_body_label.text = "Host a private room to share a code with your friends, or jump straight into a village match.\nEvery match you play will appear right here with your rank out of 5, your score, and everyone you played with!"
+	empty_body_label.text = "Host a private room to share a code with your friends, or jump straight into a village match.\nEvery match you finish will appear right here with whether you won or lost, your rank out of 5, and your final score!"
 	empty_body_label.position = Vector2(310.0, 328.0)
 	empty_body_label.size = Vector2(RAIL_WIDTH - 620.0, 110.0)
 	empty_body_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -478,51 +468,54 @@ func _build_empty_state_board():
 
 
 func _build_populated_match_stage():
+	# Bounded strictly to the lower stage rect + MOUSE_FILTER_IGNORE so BACK, REFRESH,
+	# display_name_input, and SAVE above y=378 are ALWAYS 100% clickable!
 	populated_stage = Control.new()
-	populated_stage.position = Vector2.ZERO
-	populated_stage.size = Vector2(1920.0, 1080.0)
+	populated_stage.position = Vector2(RAIL_X, STAGE_Y)
+	populated_stage.size = Vector2(RAIL_WIDTH, STAGE_HEIGHT)
+	populated_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	populated_stage.visible = false
 	add_child(populated_stage)
 
-	# --- LEFT BOARD: MATCH HISTORY CARDS ---
-	var left_board : Panel = Panel.new()
-	left_board.position = Vector2(RAIL_X, STAGE_Y)
-	left_board.size = Vector2(LEFT_BOARD_W, STAGE_HEIGHT)
-	left_board.add_theme_stylebox_override("panel", _make_cartoon_style(CREAM_BOARD, INK_DARK, 4, 9, 24, 10))
-	populated_stage.add_child(left_board)
+	# --- SINGLE FULL-WIDTH PERSONAL MATCH HISTORY BOARD (ONLY YOUR OWN WIN/LOSS RESULTS) ---
+	var history_board : Panel = Panel.new()
+	history_board.position = Vector2.ZERO
+	history_board.size = Vector2(RAIL_WIDTH, STAGE_HEIGHT)
+	history_board.add_theme_stylebox_override("panel", _make_cartoon_style(CREAM_BOARD, INK_DARK, 4, 9, 24, 10))
+	populated_stage.add_child(history_board)
 
-	left_board.add_child(_create_label(
-		"MATCH HISTORY",
-		Vector2(26.0, 18.0),
-		Vector2(250.0, 38.0),
+	history_board.add_child(_create_label(
+		"YOUR MATCH HISTORY",
+		Vector2(28.0, 18.0),
+		Vector2(340.0, 38.0),
 		display_font, 28, INK_DARK
 	))
 
 	var count_pill : PanelContainer = _create_pill_badge("0 Matches", Color("#e0f4ff"), COLOR_CYAN, Color("#0369a1"), 13)
-	count_pill.position = Vector2(238.0, 22.0)
-	left_board.add_child(count_pill)
+	count_pill.position = Vector2(332.0, 22.0)
+	history_board.add_child(count_pill)
 	history_count_label = count_pill.get_child(0) as Label
 
-	left_board.add_child(_create_label(
-		"Click any match to see who you played with →",
-		Vector2(430.0, 22.0),
-		Vector2(LEFT_BOARD_W - 456.0, 30.0),
-		font_semibold, 14, INK_MUTED, HORIZONTAL_ALIGNMENT_RIGHT
+	history_board.add_child(_create_label(
+		"Personal results only  •  Other players' stats are Admin-only",
+		Vector2(660.0, 22.0),
+		Vector2(RAIL_WIDTH - 688.0, 30.0),
+		font_semibold, 15, INK_MUTED, HORIZONTAL_ALIGNMENT_RIGHT
 	))
 
-	var left_divider : ColorRect = ColorRect.new()
-	left_divider.position = Vector2(22.0, 68.0)
-	left_divider.size = Vector2(LEFT_BOARD_W - 44.0, 2.0)
-	left_divider.color = Color("#e5ecf6")
-	left_board.add_child(left_divider)
+	var top_divider : ColorRect = ColorRect.new()
+	top_divider.position = Vector2(24.0, 68.0)
+	top_divider.size = Vector2(RAIL_WIDTH - 48.0, 2.0)
+	top_divider.color = Color("#e5ecf6")
+	history_board.add_child(top_divider)
 
-	# ScrollContainer snapped to EXACT 5 full cards (5 * 102 + 4 * 13 = 562px — zero sliced cards!)
+	# ScrollContainer snapped cleanly to 5 full cards (5 * 100 + 4 * 14 = 556px)
 	history_scroll = ScrollContainer.new()
-	history_scroll.position = Vector2(22.0, 82.0)
-	history_scroll.size = Vector2(LEFT_BOARD_W - 38.0, 562.0)
+	history_scroll.position = Vector2(24.0, 84.0)
+	history_scroll.size = Vector2(RAIL_WIDTH - 40.0, 560.0)
 	history_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_style_light_scrollbar(history_scroll)
-	left_board.add_child(history_scroll)
+	history_board.add_child(history_scroll)
 
 	var history_pad : MarginContainer = MarginContainer.new()
 	history_pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -531,64 +524,8 @@ func _build_populated_match_stage():
 
 	history_list_vbox = VBoxContainer.new()
 	history_list_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	history_list_vbox.add_theme_constant_override("separation", 13)
+	history_list_vbox.add_theme_constant_override("separation", 14)
 	history_pad.add_child(history_list_vbox)
-
-	# --- RIGHT BOARD: WHO YOU PLAYED WITH (CLICKED MATCH RECAP) ---
-	var right_board : Panel = Panel.new()
-	right_board.position = Vector2(RIGHT_BOARD_X, STAGE_Y)
-	right_board.size = Vector2(RIGHT_BOARD_W, STAGE_HEIGHT)
-	right_board.add_theme_stylebox_override("panel", _make_cartoon_style(CREAM_BOARD, INK_DARK, 4, 9, 24, 10))
-	populated_stage.add_child(right_board)
-
-	detail_banner_panel = Panel.new()
-	detail_banner_panel.position = Vector2(18.0, 18.0)
-	detail_banner_panel.size = Vector2(RIGHT_BOARD_W - 36.0, 114.0)
-	detail_banner_panel.add_theme_stylebox_override("panel", _make_cartoon_style(COLOR_BLUE, INK_DARK, 3, 6, 18, 4))
-	right_board.add_child(detail_banner_panel)
-
-	var banner_gloss : Panel = Panel.new()
-	banner_gloss.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	banner_gloss.position = Vector2(12.0, 8.0)
-	banner_gloss.size = Vector2(RIGHT_BOARD_W - 60.0, 22.0)
-	banner_gloss.add_theme_stylebox_override("panel", _make_cartoon_style(Color(1.0, 1.0, 1.0, 0.18), Color.TRANSPARENT, 0, 0, 10, 0))
-	detail_banner_panel.add_child(banner_gloss)
-
-	detail_banner_title = _create_label(
-		"SELECT A MATCH",
-		Vector2(22.0, 16.0),
-		Vector2(RIGHT_BOARD_W - 80.0, 44.0),
-		display_font, 32, Color.WHITE, HORIZONTAL_ALIGNMENT_LEFT, 6
-	)
-	detail_banner_panel.add_child(detail_banner_title)
-
-	detail_banner_meta = _create_label(
-		"Click any match on the left to view everyone's score",
-		Vector2(24.0, 64.0),
-		Vector2(RIGHT_BOARD_W - 84.0, 30.0),
-		font_bold, 15, Color.WHITE, HORIZONTAL_ALIGNMENT_LEFT, 3
-	)
-	detail_banner_panel.add_child(detail_banner_meta)
-
-	detail_section_label = _create_label(
-		"WHO YOU PLAYED WITH",
-		Vector2(24.0, 146.0),
-		Vector2(RIGHT_BOARD_W - 48.0, 28.0),
-		font_bold, 15, INK_MUTED
-	)
-	right_board.add_child(detail_section_label)
-
-	var detail_scroll : ScrollContainer = ScrollContainer.new()
-	detail_scroll.position = Vector2(18.0, 182.0)
-	detail_scroll.size = Vector2(RIGHT_BOARD_W - 36.0, 464.0)
-	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_style_light_scrollbar(detail_scroll)
-	right_board.add_child(detail_scroll)
-
-	detail_players_vbox = VBoxContainer.new()
-	detail_players_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	detail_players_vbox.add_theme_constant_override("separation", 10)
-	detail_scroll.add_child(detail_players_vbox)
 
 
 func _style_light_scrollbar(scroll_node : ScrollContainer):
@@ -641,7 +578,6 @@ func _load_profile_async():
 	cached_profile = profile_reply.get("profile", {}) as Dictionary
 	cached_stats = profile_reply.get("stats", {}) as Dictionary
 	cached_history = profile_reply.get("match_history", []) as Array
-	cached_participants_by_match.clear()
 
 	_apply_profile_and_stats()
 	_rebuild_match_history_stage()
@@ -712,7 +648,7 @@ func _rebuild_match_history_stage():
 		empty_state_board.visible = true
 		populated_stage.visible = false
 		empty_title_label.text = "No Matches Played Yet!"
-		empty_body_label.text = "Host a private room to share a code with your friends, or jump straight into a village match.\nEvery match you play will appear right here with your rank out of 5, your score, and everyone you played with!"
+		empty_body_label.text = "Host a private room to share a code with your friends, or jump straight into a village match.\nEvery match you finish will appear right here with whether you won or lost, your rank out of 5, and your final score!"
 		return
 
 	empty_state_board.visible = false
@@ -720,18 +656,7 @@ func _rebuild_match_history_stage():
 
 	var match_count : int = cached_history.size()
 	history_count_label.text = str(match_count) + (" Match" if match_count == 1 else " Matches")
-
-	# Auto-select the most recent match if nothing is selected yet
-	var found_selected : bool = false
-	for i in range(cached_history.size()):
-		if int((cached_history[i] as Dictionary).get("match_id", -1)) == selected_match_id:
-			found_selected = true
-			break
-	if not found_selected:
-		selected_match_id = int((cached_history[0] as Dictionary).get("match_id", -1))
-
 	_render_match_cards()
-	_load_selected_match_participants_async(selected_match_id)
 
 
 func _render_match_cards():
@@ -740,11 +665,10 @@ func _render_match_cards():
 
 	for i in range(cached_history.size()):
 		var entry : Dictionary = cached_history[i] as Dictionary
-		history_list_vbox.add_child(_build_clickable_match_card(entry))
+		history_list_vbox.add_child(_build_personal_match_card(entry))
 
 
-func _build_clickable_match_card(entry : Dictionary) -> Button:
-	var match_id : int = int(entry.get("match_id", 0))
+func _build_personal_match_card(entry : Dictionary) -> Panel:
 	var status_str : String = str(entry.get("status", "LOBBY"))
 	var final_rank : int = int(entry.get("final_rank", 0))
 	var total_players : int = maxi(1, int(entry.get("total_players", 5)))
@@ -752,298 +676,98 @@ func _build_clickable_match_card(entry : Dictionary) -> Button:
 	var final_score : int = int(entry.get("final_score", 0))
 	var mode_friendly : String = "Public Match" if str(entry.get("mode", "")) == "PUBLIC_RANDOM" else "Friends Room"
 	var date_friendly : String = _format_friendly_date_time(str(entry.get("started_at", "")))
-	var is_selected : bool = (match_id == selected_match_id)
+	var is_victory : bool = (status_str == "FINISHED" and final_rank == 1)
 
-	var card_btn : Button = Button.new()
-	card_btn.custom_minimum_size = Vector2(0.0, 102.0)
-	card_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	card_btn.text = ""
+	var card : Panel = Panel.new()
+	card.custom_minimum_size = Vector2(0.0, 100.0)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var card_bg : Color = Color("#fffbeb") if is_victory else CREAM_CARD
+	var card_border : Color = COLOR_GOLD if is_victory else CREAM_BORDER
+	card.add_theme_stylebox_override("panel", _make_cartoon_style(card_bg, card_border, 3 if is_victory else 2, 6 if is_victory else 5, 18, 0))
 
-	var base_bg : Color = Color("#fff9e6") if is_selected else CREAM_CARD
-	var base_border : Color = COLOR_GOLD if is_selected else CREAM_BORDER
-	var hover_bg : Color = Color("#fff4d1") if is_selected else Color("#eef5ff")
-	var hover_border : Color = COLOR_GOLD if is_selected else COLOR_CYAN
-	var border_w : int = 3 if is_selected else 2
-
-	card_btn.add_theme_stylebox_override("normal", _make_cartoon_style(base_bg, base_border, border_w, border_w + 3, 18, 0))
-	card_btn.add_theme_stylebox_override("hover", _make_cartoon_style(hover_bg, hover_border, 3, 6, 18, 0))
-	card_btn.add_theme_stylebox_override("pressed", _make_cartoon_style(hover_bg, hover_border, 3, 3, 18, 0))
-	card_btn.add_theme_stylebox_override("focus", _make_cartoon_style(base_bg, COLOR_GOLD, 3, 5, 18, 0))
-	card_btn.pressed.connect(_on_match_card_clicked.bind(match_id))
-
-	# Left colorful Position Medal
-	var medal_col : Color = COLOR_PLUM
-	var medal_top_text : String = "LIVE"
-	var medal_sub_text : String = ""
-	if status_str == "FINISHED" and final_rank > 0:
-		medal_top_text = "#" + str(final_rank)
-		medal_sub_text = "of " + str(total_players)
+	# Left bold WON / LOST / LIVE stamp
+	var badge_col : Color = COLOR_SLATE
+	var badge_top : String = "ENDED"
+	var badge_sub : String = ""
+	if status_str == "FINISHED":
 		if final_rank == 1:
-			medal_col = COLOR_GOLD
-		elif final_rank == 2:
-			medal_col = COLOR_BLUE
-		elif final_rank == 3:
-			medal_col = COLOR_BRONZE
+			badge_col = COLOR_GREEN
+			badge_top = "WON"
+			badge_sub = "#1 of " + str(total_players)
 		else:
-			medal_col = COLOR_PLUM
-	elif status_str == "LOBBY":
-		medal_col = COLOR_CYAN
-		medal_top_text = "LOBBY"
+			badge_col = COLOR_SLATE
+			badge_top = "LOST"
+			badge_sub = ("#" + str(final_rank) + " of " + str(total_players)) if final_rank > 0 else "Finished"
 	elif status_str == "IN_PROGRESS":
-		medal_col = COLOR_GREEN
-		medal_top_text = "LIVE"
+		badge_col = COLOR_CYAN
+		badge_top = "LIVE"
+		badge_sub = "Playing"
+	elif status_str == "LOBBY":
+		badge_col = COLOR_PLUM
+		badge_top = "LOBBY"
+		badge_sub = "Waiting"
+
+	var badge_box : Panel = Panel.new()
+	badge_box.position = Vector2(16.0, 13.0)
+	badge_box.size = Vector2(126.0, 72.0)
+	badge_box.add_theme_stylebox_override("panel", _make_cartoon_style(badge_col, INK_DARK, 3, 5, 16, 0))
+	card.add_child(badge_box)
+
+	if badge_sub != "":
+		badge_box.add_child(_create_label(badge_top, Vector2(0.0, 6.0), Vector2(126.0, 38.0), display_font, 28, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 5))
+		badge_box.add_child(_create_label(badge_sub, Vector2(0.0, 44.0), Vector2(126.0, 20.0), font_bold, 13, Color(1.0, 1.0, 1.0, 0.94), HORIZONTAL_ALIGNMENT_CENTER))
 	else:
-		medal_col = Color("#94a3b8")
-		medal_top_text = "ENDED"
+		badge_box.add_child(_create_label(badge_top, Vector2(0.0, 14.0), Vector2(126.0, 44.0), display_font, 24, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 4))
 
-	var medal_box : Panel = Panel.new()
-	medal_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	medal_box.position = Vector2(14.0, 14.0)
-	medal_box.size = Vector2(88.0, 72.0)
-	medal_box.add_theme_stylebox_override("panel", _make_cartoon_style(medal_col, INK_DARK, 3, 5, 16, 0))
-	card_btn.add_child(medal_box)
-
-	if medal_sub_text != "":
-		medal_box.add_child(_create_label(medal_top_text, Vector2(0.0, 6.0), Vector2(88.0, 38.0), display_font, 28, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 5))
-		medal_box.add_child(_create_label(medal_sub_text, Vector2(0.0, 42.0), Vector2(88.0, 20.0), font_bold, 12, Color(1.0, 1.0, 1.0, 0.92), HORIZONTAL_ALIGNMENT_CENTER))
-	else:
-		medal_box.add_child(_create_label(medal_top_text, Vector2(0.0, 12.0), Vector2(88.0, 44.0), display_font, 20, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 4))
-
-	# Middle friendly story headline + players/date subline
+	# Center personal outcome headline + Role pill + Room/Date metadata (ZERO rival names or stats!)
 	var headline : String = ""
 	if status_str == "FINISHED" and final_rank == 1:
-		headline = "1st Place Victory!  •  " + role_name
+		headline = "Victory!  •  1st Place Finish"
 	elif status_str == "FINISHED" and final_rank > 1:
-		headline = _ordinal_text(final_rank) + " Place  •  " + role_name
+		headline = "Defeat  •  Finished " + _ordinal_text(final_rank) + " out of " + str(total_players)
 	elif status_str == "IN_PROGRESS":
-		headline = "Match In Progress  •  " + role_name
+		headline = "Match Currently In Progress"
 	else:
-		headline = "Waiting Room  •  " + role_name
+		headline = "Waiting Room"
 
-	var others_count : int = maxi(0, total_players - 1)
-	var players_phrase : String = ("With " + str(others_count) + (" other player" if others_count == 1 else " other players")) if others_count > 0 else "Solo room"
-	var subline : String = players_phrase + "  •  " + mode_friendly
+	card.add_child(_create_label(headline, Vector2(162.0, 15.0), Vector2(760.0, 34.0), font_bold, 21, INK_BODY))
+
+	var meta_row : HBoxContainer = HBoxContainer.new()
+	meta_row.position = Vector2(162.0, 52.0)
+	meta_row.size = Vector2(760.0, 30.0)
+	meta_row.add_theme_constant_override("separation", 12)
+	card.add_child(meta_row)
+
+	var role_colors : Array[Color] = _role_badge_colors(role_name)
+	meta_row.add_child(_create_pill_badge(role_name, role_colors[0], role_colors[1], role_colors[2], 12))
+
+	var meta_text : String = mode_friendly
 	if date_friendly != "":
-		subline += "  •  " + date_friendly
+		meta_text += "  •  " + date_friendly
+	var meta_lbl : Label = Label.new()
+	meta_lbl.text = meta_text
+	meta_lbl.add_theme_font_override("font", font_semibold)
+	meta_lbl.add_theme_font_size_override("font_size", 15)
+	meta_lbl.add_theme_color_override("font_color", INK_MUTED)
+	meta_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	meta_row.add_child(meta_lbl)
 
-	var hl_lbl : Label = _create_label(headline, Vector2(118.0, 18.0), Vector2(422.0, 32.0), font_bold, 18, INK_BODY)
-	hl_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card_btn.add_child(hl_lbl)
-
-	var sub_lbl : Label = _create_label(subline, Vector2(118.0, 52.0), Vector2(422.0, 26.0), font_semibold, 14, INK_MUTED)
-	sub_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card_btn.add_child(sub_lbl)
-
-	# Right Score + Interactive prompt
-	var score_str : String = "In Lobby"
+	# Right Personal Score (aligned cleanly inside 1446px row width)
+	var score_str : String = "—"
+	var score_sub : String = "Not finished"
+	var score_col : Color = INK_MUTED
 	if status_str == "FINISHED":
 		score_str = _format_bdt(final_score) + " BDT"
+		score_sub = "Your Winning Score" if is_victory else "Your Final Score"
+		score_col = Color("#c96f00") if is_victory else INK_BODY
 	elif status_str == "IN_PROGRESS":
 		score_str = "In Progress"
-	elif status_str == "ABORTED":
-		score_str = "Ended"
-	var score_col : Color = Color("#c96f00") if (status_str == "FINISHED" and final_rank == 1) else (INK_BODY if status_str == "FINISHED" else INK_MUTED)
-	var score_lbl : Label = _create_label(score_str, Vector2(540.0, 18.0), Vector2(190.0, 32.0), font_bold, 19, score_col, HORIZONTAL_ALIGNMENT_RIGHT)
-	score_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card_btn.add_child(score_lbl)
+		score_sub = "Live match"
 
-	var cta_text : String = "Showing Players ›" if is_selected else "View Players ›"
-	var cta_col : Color = Color("#c96f00") if is_selected else COLOR_CYAN
-	var cta_lbl : Label = _create_label(cta_text, Vector2(540.0, 52.0), Vector2(190.0, 26.0), font_bold, 13, cta_col, HORIZONTAL_ALIGNMENT_RIGHT)
-	cta_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card_btn.add_child(cta_lbl)
+	card.add_child(_create_label(score_str, Vector2(1080.0, 16.0), Vector2(344.0, 34.0), font_bold, 23, score_col, HORIZONTAL_ALIGNMENT_RIGHT))
+	card.add_child(_create_label(score_sub, Vector2(1080.0, 52.0), Vector2(344.0, 24.0), font_semibold, 14, INK_MUTED, HORIZONTAL_ALIGNMENT_RIGHT))
 
-	return card_btn
-
-
-func _on_match_card_clicked(match_id : int):
-	if match_id <= 0:
-		return
-	selected_match_id = match_id
-	_render_match_cards()
-	_load_selected_match_participants_async(match_id)
-
-
-func _load_selected_match_participants_async(match_id : int):
-	if match_id <= 0:
-		return
-
-	# Find the clicked match metadata from cached_history to update the top banner immediately
-	var clicked_match : Dictionary = {}
-	for i in range(cached_history.size()):
-		var candidate : Dictionary = cached_history[i] as Dictionary
-		if int(candidate.get("match_id", -1)) == match_id:
-			clicked_match = candidate
-			break
-	_update_detail_banner(clicked_match)
-
-	if cached_participants_by_match.has(match_id):
-		_render_participant_cards(cached_participants_by_match[match_id] as Array, str(clicked_match.get("status", "FINISHED")))
-		return
-
-	for child in detail_players_vbox.get_children():
-		child.queue_free()
-	var loading_lbl : Label = _create_label("Loading players in this match...", Vector2.ZERO, Vector2(600.0, 64.0), font_semibold, 16, INK_MUTED, HORIZONTAL_ALIGNMENT_CENTER)
-	loading_lbl.custom_minimum_size = Vector2(0.0, 64.0)
-	detail_players_vbox.add_child(loading_lbl)
-
-	var api_client : BackendApiClient = _get_api_client()
-	if api_client == null:
-		return
-
-	var recap_reply : Dictionary = await api_client.fetch_match_participants(match_id)
-	if not is_instance_valid(self):
-		return
-	# Ignore stale responses if the player clicked a different match meanwhile
-	if match_id != selected_match_id:
-		return
-
-	if recap_reply.get("ok", false) != true:
-		for child in detail_players_vbox.get_children():
-			child.queue_free()
-		var err_lbl : Label = _create_label("Could not load players for this match.", Vector2.ZERO, Vector2(600.0, 64.0), font_semibold, 15, COLOR_PINK, HORIZONTAL_ALIGNMENT_CENTER)
-		err_lbl.custom_minimum_size = Vector2(0.0, 64.0)
-		detail_players_vbox.add_child(err_lbl)
-		return
-
-	var participants : Array = recap_reply.get("participants", []) as Array
-	cached_participants_by_match[match_id] = participants
-	_render_participant_cards(participants, str(clicked_match.get("status", "FINISHED")))
-
-
-func _update_detail_banner(match_entry : Dictionary):
-	var status_str : String = str(match_entry.get("status", "LOBBY"))
-	var final_rank : int = int(match_entry.get("final_rank", 0))
-	var total_players : int = maxi(1, int(match_entry.get("total_players", 5)))
-	var mode_friendly : String = "Public Match" if str(match_entry.get("mode", "")) == "PUBLIC_RANDOM" else "Friends Room"
-	var join_code : String = str(match_entry.get("join_code", ""))
-	var date_friendly : String = _format_friendly_date_time(str(match_entry.get("started_at", "")))
-
-	var banner_col : Color = COLOR_BLUE
-	var title_text : String = "MATCH RECAP"
-	if status_str == "FINISHED" and final_rank == 1:
-		banner_col = COLOR_GOLD
-		title_text = "1ST PLACE VICTORY!"
-	elif status_str == "FINISHED" and final_rank > 1:
-		banner_col = COLOR_BLUE
-		title_text = "FINISHED #" + str(final_rank) + " OUT OF " + str(total_players)
-	elif status_str == "IN_PROGRESS":
-		banner_col = COLOR_GREEN
-		title_text = "MATCH IN PROGRESS"
-	else:
-		banner_col = COLOR_CYAN
-		title_text = "WAITING ROOM"
-
-	detail_banner_panel.add_theme_stylebox_override("panel", _make_cartoon_style(banner_col, INK_DARK, 3, 6, 18, 4))
-	detail_banner_title.text = title_text
-
-	var meta_parts : Array[String] = [mode_friendly]
-	if join_code != "":
-		meta_parts.append("Room " + join_code)
-	if date_friendly != "":
-		meta_parts.append(date_friendly)
-	detail_banner_meta.text = "  •  ".join(meta_parts)
-
-
-func _render_participant_cards(participants : Array, match_status : String):
-	for child in detail_players_vbox.get_children():
-		child.queue_free()
-
-	var p_count : int = participants.size()
-	detail_section_label.text = "WHO YOU PLAYED WITH  •  " + str(p_count) + (" PLAYER" if p_count == 1 else " PLAYERS")
-
-	if participants.is_empty():
-		var none_lbl : Label = _create_label("No players recorded in this room yet.", Vector2.ZERO, Vector2(600.0, 64.0), font_semibold, 15, INK_MUTED, HORIZONTAL_ALIGNMENT_CENTER)
-		none_lbl.custom_minimum_size = Vector2(0.0, 64.0)
-		detail_players_vbox.add_child(none_lbl)
-		return
-
-	var api_client : BackendApiClient = _get_api_client()
-	var my_user_id : int = api_client.current_user_id if api_client != null else -1
-
-	for i in range(participants.size()):
-		var p : Dictionary = participants[i] as Dictionary
-		var p_uid : int = int(p.get("user_id", -1))
-		var is_me : bool = (p_uid == my_user_id)
-		var p_rank : int = int(p.get("final_rank", 0))
-		var p_score : int = int(p.get("final_score", 0))
-		var p_name : String = str(p.get("display_name", "Player"))
-		var p_role : String = _shorten_role_name(str(p.get("role_name", "Unassigned")))
-		var is_winner : bool = bool(p.get("is_winner", false))
-
-		var card : Panel = Panel.new()
-		card.custom_minimum_size = Vector2(0.0, 84.0)
-		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var card_bg : Color = Color("#ecfdf5") if is_me else CREAM_CARD
-		var card_border : Color = COLOR_GREEN if is_me else CREAM_BORDER
-		card.add_theme_stylebox_override("panel", _make_cartoon_style(card_bg, card_border, 3 if is_me else 2, 5 if is_me else 4, 16, 0))
-		detail_players_vbox.add_child(card)
-
-		# Rank Medal
-		var rank_display : String = ("#" + str(p_rank)) if (match_status == "FINISHED" and p_rank > 0) else str(i + 1)
-		var rank_col : Color = COLOR_PLUM
-		if match_status == "FINISHED":
-			if p_rank == 1:
-				rank_col = COLOR_GOLD
-			elif p_rank == 2:
-				rank_col = COLOR_BLUE
-			elif p_rank == 3:
-				rank_col = COLOR_BRONZE
-		else:
-			rank_col = COLOR_CYAN
-
-		var rank_box : Panel = Panel.new()
-		rank_box.position = Vector2(14.0, 15.0)
-		rank_box.size = Vector2(54.0, 52.0)
-		rank_box.add_theme_stylebox_override("panel", _make_cartoon_style(rank_col, INK_DARK, 2, 4, 14, 0))
-		card.add_child(rank_box)
-		rank_box.add_child(_create_label(rank_display, Vector2.ZERO, Vector2(54.0, 48.0), display_font, 22, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 4))
-
-		# Player Name + YOU / WINNER chips
-		var name_row : HBoxContainer = HBoxContainer.new()
-		name_row.position = Vector2(82.0, 12.0)
-		name_row.size = Vector2(360.0, 30.0)
-		name_row.add_theme_constant_override("separation", 8)
-		card.add_child(name_row)
-
-		var name_lbl : Label = Label.new()
-		name_lbl.text = p_name
-		name_lbl.add_theme_font_override("font", font_bold)
-		name_lbl.add_theme_font_size_override("font_size", 18)
-		name_lbl.add_theme_color_override("font_color", INK_BODY)
-		name_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		name_row.add_child(name_lbl)
-
-		if is_me:
-			name_row.add_child(_create_pill_badge("YOU", COLOR_GREEN, Color("#128a48"), Color.WHITE, 11))
-		if is_winner:
-			name_row.add_child(_create_pill_badge("WINNER", Color("#fff3c4"), COLOR_GOLD, Color("#a15200"), 11))
-
-		# Role colored pill
-		var role_colors : Array[Color] = _role_badge_colors(p_role)
-		var role_pill : PanelContainer = _create_pill_badge(p_role, role_colors[0], role_colors[1], role_colors[2], 12)
-		role_pill.position = Vector2(82.0, 46.0)
-		card.add_child(role_pill)
-
-		# Right Score — privacy boundary: player sees their OWN exact BDT score; rivals' private BDT stays Admin-only!
-		var score_text : String = "—"
-		var sub_text : String = "Not finished"
-		var score_col : Color = INK_MUTED
-		if match_status == "FINISHED":
-			if is_me:
-				score_text = _format_bdt(p_score) + " BDT"
-				sub_text = "Your Final Score"
-				score_col = Color("#c96f00") if is_winner else INK_BODY
-			else:
-				score_text = "Private"
-				sub_text = "Admin audit only"
-				score_col = INK_MUTED
-		card.add_child(_create_label(score_text, Vector2(442.0, 14.0), Vector2(174.0, 30.0), font_bold, 19, score_col, HORIZONTAL_ALIGNMENT_RIGHT))
-		card.add_child(_create_label(
-			sub_text,
-			Vector2(442.0, 46.0), Vector2(174.0, 22.0), font_semibold, 12, INK_MUTED, HORIZONTAL_ALIGNMENT_RIGHT
-		))
+	return card
 
 
 # ==============================================================================
@@ -1086,7 +810,6 @@ func _on_save_name_pressed():
 	cached_profile = save_reply.get("profile", cached_profile) as Dictionary
 	cached_stats = save_reply.get("stats", cached_stats) as Dictionary
 	cached_history = save_reply.get("match_history", cached_history) as Array
-	cached_participants_by_match.clear()
 	_apply_profile_and_stats()
 	_rebuild_match_history_stage()
 
