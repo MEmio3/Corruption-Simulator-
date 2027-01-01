@@ -34,9 +34,10 @@ const JUMP_VELOCITY : float = 5.45
 const COYOTE_TIME_MAX : float = 0.12
 const JUMP_BUFFER_MAX : float = 0.12
 
-# Automatic stair/ghat step-up assist (smoothly climbs 15-36cm masonry & timber risers)
-const STEP_MAX_HEIGHT : float = 0.36
+# Automatic stair/ghat step-up & step-down assist (smoothly climbs 4-44cm masonry, ghat & plinth steps)
+const STEP_MAX_HEIGHT : float = 0.44
 const STEP_MIN_NORMAL_Y : float = 0.72
+const STEP_RAY_CLEARANCE : float = 0.06
 
 # Interactive water depth thresholds (measured as water_y - player_feet_y)
 const WATER_WADE_START_DEPTH : float = 0.04
@@ -79,6 +80,7 @@ var crosshair_dot : ColorRect = null
 # Controller active / input state
 var is_active_mode : bool = false
 var is_mouse_captured : bool = false
+var is_riding_ferry_boat : bool = false
 var yaw_radians : float = 0.0
 var pitch_radians : float = 0.0
 var _mouse_warp_ignore_timer : float = 0.0
@@ -375,6 +377,40 @@ func set_controller_active(active : bool, capture_mouse : bool = true):
 		push_idle_water_uniforms()
 
 
+# Lock or release player movement while seated inside a moving rural Nouka ferry boat!
+func set_boat_ride_lock(locked : bool, world_position : Vector3, yaw_rad : float):
+	is_riding_ferry_boat = locked
+	velocity = Vector3.ZERO
+	global_position = world_position
+	yaw_radians = yaw_rad
+	if locked:
+		pitch_radians = deg_to_rad(-4.0)
+	rotation = Vector3(0.0, yaw_radians, 0.0)
+	if body_collision_shape != null:
+		body_collision_shape.disabled = locked
+	if locked:
+		is_crouching = false
+		is_swimming = false
+		is_wading = false
+		was_in_water = false
+		landing_dip_y = 0.0
+		landing_dip_vel = 0.0
+		step_smooth_offset = 0.0
+	else:
+		if fp_camera != null:
+			fp_camera.rotation = Vector3(pitch_radians, 0.0, 0.0)
+
+
+# Update seated player transform gently with the Nouka boat's water motion (mouse look stays 360-deg free!)
+func update_boat_ride_pose(world_seat_position : Vector3, boat_pitch_rad : float, boat_roll_rad : float):
+	global_position = world_seat_position
+	velocity = Vector3.ZERO
+	if head_pivot != null:
+		head_pivot.position = Vector3(0.0, STAND_EYE_HEIGHT - 0.34, 0.0)
+	if fp_camera != null:
+		fp_camera.rotation = Vector3(pitch_radians + boat_pitch_rad * 0.45, 0.0, boat_roll_rad * 0.55)
+
+
 # Teleport local First-Person player cleanly to an assigned role's starting landmark
 func teleport_to_custom_spawn(world_position : Vector3, yaw_degrees : float, pitch_degrees : float = -2.0):
 	global_position = world_position
@@ -516,6 +552,9 @@ func _physics_process(delta : float):
 		_mouse_warp_ignore_timer = maxf(0.0, _mouse_warp_ignore_timer - delta)
 	if not is_active_mode:
 		return
+	if is_riding_ferry_boat:
+		update_interactive_water_fx(delta)
+		return
 
 	previous_vertical_velocity = velocity.y
 	update_water_submersion_state()
@@ -654,17 +693,26 @@ func process_ground_and_wading_physics(delta : float, input_vec : Vector2, want_
 		var eff_gravity : float = lerp(GRAVITY, GRAVITY * 0.62, wade_factor)
 		velocity.y -= eff_gravity * delta
 
-	# Automatic stair/ghat step-up assist when moving forward on ground
+	# Automatic stair/ghat step-up assist BEFORE move_and_slide when pushing into a riser
 	var pre_move_y : float = global_position.y
-	if is_on_floor() and horiz_vel.length() > 0.35 and velocity.y <= 0.1:
-		try_step_up_stair(horiz_vel * delta)
+	var stepped_up_stair : bool = false
+	if (is_on_floor() or was_on_floor) and not is_swimming and velocity.y <= 0.15:
+		var intent_dir : Vector3 = wish_dir
+		if intent_dir.length_squared() < 0.01 and horiz_vel.length() > 0.25:
+			intent_dir = horiz_vel.normalized()
+		if intent_dir.length_squared() > 0.01:
+			stepped_up_stair = try_step_up_stair(delta, intent_dir, maxf(horiz_vel.length(), target_speed * 0.5))
 
 	move_and_slide()
 
+	# Smooth step-down assist so descending stairs stays glued to steps instead of floating/bouncing
+	if not stepped_up_stair and was_on_floor and not is_on_floor() and not is_swimming and velocity.y <= 0.05:
+		try_snap_down_stair()
+
 	# Smooth any sudden step-up elevation change so the eye camera glides fluidly up stairs
 	var post_step_delta : float = global_position.y - pre_move_y
-	if is_on_floor() and post_step_delta > 0.04 and post_step_delta <= STEP_MAX_HEIGHT + 0.05 and velocity.y <= 0.1:
-		step_smooth_offset -= post_step_delta
+	if is_on_floor() and post_step_delta > 0.03 and post_step_delta <= STEP_MAX_HEIGHT + 0.06 and velocity.y <= 0.15:
+		step_smooth_offset = clampf(step_smooth_offset - post_step_delta, -STEP_MAX_HEIGHT, STEP_MAX_HEIGHT)
 
 	# Detect landing impact for organic knee-compression camera dip
 	if is_on_floor() and not was_on_floor:
@@ -680,31 +728,105 @@ func process_ground_and_wading_physics(delta : float, input_vec : Vector2, want_
 	was_on_floor = is_on_floor()
 
 
-# Probe and smoothly step onto genuine vertical stair/ghat risers (ignores gentle ground slopes!)
-func try_step_up_stair(motion_xz : Vector3):
+# Bulletproof FPS stair/curb/plinth step-up: detects any blocked riser (including capsule bottom
+# hemisphere contacts), probes the true tread height with vertical raycasts, verifies full capsule
+# clearance at the elevated step, and glides smoothly upward with zero jumping required!
+func try_step_up_stair(delta : float, move_dir_xz : Vector3, move_speed : float) -> bool:
+	var step_dir : Vector3 = Vector3(move_dir_xz.x, 0.0, move_dir_xz.z)
+	if step_dir.length_squared() < 0.0001:
+		return false
+	step_dir = step_dir.normalized()
+
+	# Probe at least 0.10m ahead so high framerates (100+ FPS) never miss a riser on tiny delta
+	var frame_dist : float = move_speed * delta
+	var check_dist : float = maxf(frame_dist + 0.04, 0.10)
 	var wall_col : KinematicCollision3D = KinematicCollision3D.new()
-	if not test_move(global_transform, motion_xz, wall_col):
-		return
-	# Only step up if hitting a steep riser face (normal.y < 0.45), not a gentle hill slope
-	if wall_col.get_normal().y > 0.45:
-		return
+	if not test_move(global_transform, step_dir * check_dist, wall_col):
+		return false
 
-	var up_transform : Transform3D = global_transform
-	var step_up_vec : Vector3 = Vector3(0.0, STEP_MAX_HEIGHT, 0.0)
-	if test_move(up_transform, step_up_vec):
-		return
-	up_transform.origin += step_up_vec
+	# Ignore gentle walkable ramps (floor_max_angle handles those natively)
+	if wall_col.get_normal().y >= STEP_MIN_NORMAL_Y:
+		return false
 
-	if test_move(up_transform, motion_xz):
-		return
-	up_transform.origin += motion_xz
+	var world_state : PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	if world_state == null:
+		return false
 
+	# Cast vertical tread-finder rays just ahead of the capsule's front rim (center + left/right fan)
+	var right_vec : Vector3 = Vector3(-step_dir.z, 0.0, step_dir.x)
+	var probe_offsets : Array[Vector3] = [
+		step_dir * (CAPSULE_RADIUS + 0.05),
+		step_dir * (CAPSULE_RADIUS + 0.12),
+		step_dir * (CAPSULE_RADIUS + 0.06) + right_vec * 0.14,
+		step_dir * (CAPSULE_RADIUS + 0.06) - right_vec * 0.14,
+	]
+
+	var best_step_y : float = -9999.0
+	var found_walkable_tread : bool = false
+	for offset_vec in probe_offsets:
+		var ray_origin : Vector3 = global_position + offset_vec + Vector3(0.0, STEP_MAX_HEIGHT + STEP_RAY_CLEARANCE, 0.0)
+		var ray_end : Vector3 = global_position + offset_vec + Vector3(0.0, 0.015, 0.0)
+		var ray_query : PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
+		ray_query.exclude = [get_rid()]
+		ray_query.hit_from_inside = false
+		var ray_hit : Dictionary = world_state.intersect_ray(ray_query)
+		if ray_hit.is_empty():
+			continue
+		var hit_normal : Vector3 = ray_hit["normal"]
+		if hit_normal.y < STEP_MIN_NORMAL_Y:
+			continue
+		var rise_height : float = float(ray_hit["position"].y) - global_position.y
+		if rise_height >= 0.02 and rise_height <= STEP_MAX_HEIGHT:
+			if not found_walkable_tread or float(ray_hit["position"].y) < best_step_y:
+				# Pick the lowest valid walkable tread right in front of us (never skip over steps!)
+				best_step_y = float(ray_hit["position"].y)
+				found_walkable_tread = true
+
+	if not found_walkable_tread:
+		return false
+
+	var exact_rise : float = (best_step_y - global_position.y) + 0.018
+	if exact_rise <= 0.02 or exact_rise > STEP_MAX_HEIGHT + 0.03:
+		return false
+
+	# Verify the full human capsule has clean headroom to rise onto this step
+	var lift_vec : Vector3 = Vector3(0.0, exact_rise, 0.0)
+	if test_move(global_transform, lift_vec):
+		return false
+
+	var lifted_xform : Transform3D = global_transform
+	lifted_xform.origin += lift_vec
+
+	# Verify the lifted capsule can actually advance forward onto the step (blocks sheer walls/railings!)
+	var forward_advance : float = maxf(frame_dist, 0.045)
+	var forward_col : KinematicCollision3D = KinematicCollision3D.new()
+	if test_move(lifted_xform, step_dir * forward_advance, forward_col):
+		# Allow tiny partial advance if approaching the next riser on tight staircases
+		var safe_travel : Vector3 = forward_col.get_travel()
+		if safe_travel.length() < 0.012:
+			return false
+		forward_advance = safe_travel.length()
+
+	# Apply smooth step-up (camera step_smooth_offset cancels visual snap automatically!)
+	global_position = lifted_xform.origin + step_dir * forward_advance
+	if velocity.y < 0.0:
+		velocity.y = 0.0
+	return true
+
+
+# Keep feet smoothly snapped to descending stair treads so walking downstairs never floats or bounces
+func try_snap_down_stair():
 	var down_col : KinematicCollision3D = KinematicCollision3D.new()
-	if test_move(up_transform, Vector3(0.0, -STEP_MAX_HEIGHT - 0.04, 0.0), down_col):
-		if down_col.get_normal().y >= STEP_MIN_NORMAL_Y:
-			var step_rise : float = STEP_MAX_HEIGHT - down_col.get_travel().length()
-			if step_rise > 0.03 and step_rise <= STEP_MAX_HEIGHT + 0.02:
-				global_position.y += step_rise + 0.008
+	var max_drop : float = STEP_MAX_HEIGHT + 0.04
+	if not test_move(global_transform, Vector3(0.0, -max_drop, 0.0), down_col):
+		return
+	if down_col.get_normal().y < STEP_MIN_NORMAL_Y:
+		return
+	var drop_dist : float = down_col.get_travel().length()
+	if drop_dist > 0.02 and drop_dist <= max_drop:
+		global_position.y -= drop_dist
+		step_smooth_offset = clampf(step_smooth_offset + drop_dist, -STEP_MAX_HEIGHT, STEP_MAX_HEIGHT)
+		apply_floor_snap()
 
 
 # Buoyant deep-water swimming, surface treading, diving (Ctrl/C), and shore-exit hop (Space)

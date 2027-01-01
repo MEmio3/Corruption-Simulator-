@@ -4074,16 +4074,16 @@ func attach_chairmans_office_gameplay_collisions(office_root : Node3D):
 	add_box_collider(collision_body, "B01_F2_FrontWall_Right", Vector3(6.43, 3.00, 0.30), Vector3(+5.53, 5.34, 1.31))
 
 	# 5. Walkable Interior 2-Story Dog-Leg Staircase Flights & Mid-Landings (GF +0.54 -> 2F +3.84 -> Roof +7.06!)
-	#    Flight 1 (Left half X=+0.44..+1.34): rises from Godot Z=+0.17 (Y=0.54) to Z=-2.53 (Y=2.19) -> slope 31.4 deg!
-	add_tilted_ramp_collider(collision_body, "B01_Stair_Flight1", Vector3(0.92, 0.16, 3.16), Vector3(0.89, 1.28, -1.18), -31.4)
+	#    Flight 1 (Left half X=+0.44..+1.34): rises from Godot Z=+0.17 (Y=0.54) to Z=-2.53 (Y=2.19) -> +31.4 deg!
+	add_tilted_ramp_collider(collision_body, "B01_Stair_Flight1", Vector3(0.92, 0.16, 3.16), Vector3(0.89, 1.28, -1.18), +31.4)
 	add_box_collider(collision_body, "B01_Stair_MidLanding1", Vector3(1.90, 0.18, 1.66), Vector3(1.38, 2.10, -3.35))
-	#    Flight 2 (Right half X=+1.42..+2.32): rises from Godot Z=-2.53 (Y=2.19) to Z=+0.17 (Y=3.84) -> slope +31.4 deg!
-	add_tilted_ramp_collider(collision_body, "B01_Stair_Flight2", Vector3(0.92, 0.16, 3.16), Vector3(1.87, 2.93, -1.18), +31.4)
-	#    Flight 3 (Left half): rises from Godot Z=+0.17 (Y=3.84) to Z=-2.53 (Y=5.45) -> slope -30.8 deg!
-	add_tilted_ramp_collider(collision_body, "B01_Stair_Flight3", Vector3(0.92, 0.16, 3.14), Vector3(0.89, 4.56, -1.18), -30.8)
+	#    Flight 2 (Right half X=+1.42..+2.32): rises from Godot Z=-2.53 (Y=2.19) to Z=+0.17 (Y=3.84) -> -31.4 deg!
+	add_tilted_ramp_collider(collision_body, "B01_Stair_Flight2", Vector3(0.92, 0.16, 3.16), Vector3(1.87, 2.93, -1.18), -31.4)
+	#    Flight 3 (Left half): rises from Godot Z=+0.17 (Y=3.84) to Z=-2.53 (Y=5.45) -> +30.8 deg!
+	add_tilted_ramp_collider(collision_body, "B01_Stair_Flight3", Vector3(0.92, 0.16, 3.14), Vector3(0.89, 4.56, -1.18), +30.8)
 	add_box_collider(collision_body, "B01_Stair_MidLanding2", Vector3(1.90, 0.18, 1.66), Vector3(1.38, 5.36, -3.35))
-	#    Flight 4 (Right half): rises from Godot Z=-2.53 (Y=5.45) to Z=+0.17 (Y=7.06) -> slope +30.8 deg!
-	add_tilted_ramp_collider(collision_body, "B01_Stair_Flight4", Vector3(0.92, 0.16, 3.14), Vector3(1.87, 6.17, -1.18), +30.8)
+	#    Flight 4 (Right half): rises from Godot Z=-2.53 (Y=5.45) to Z=+0.17 (Y=7.06) -> -30.8 deg!
+	add_tilted_ramp_collider(collision_body, "B01_Stair_Flight4", Vector3(0.92, 0.16, 3.14), Vector3(1.87, 6.17, -1.18), -30.8)
 
 	# 6. Walkable Rooftop Terrace Slab (split cleanly around stairwell void!) + Perimeter Parapet Guardrails + Mumty!
 	add_box_collider(collision_body, "B01_Roof_Slab_Left", Vector3(9.47, 0.24, 8.66), Vector3(-4.30, 6.94, -0.40))
@@ -5169,7 +5169,7 @@ func attach_health_clinic_main_gameplay_collisions(clinic_root : Node3D):
 	add_box_collider(collision_body, "B18_VerandaFloor_EastWing", Vector3(2.24, 0.52, 10.06), Vector3(4.635, 0.26, 4.425))
 
 	# 2. Walkable Front 3-Step Entrance Stairs Ramp (Godot X=-3.70, Z=-0.52..+0.52, rising toward -Z!)
-	add_tilted_ramp_collider(collision_body, "B18_FrontStairs_Ramp", Vector3(3.44, 0.14, 1.18), Vector3(-3.70, 0.22, 0.0), -26.5)
+	add_tilted_ramp_collider(collision_body, "B18_FrontStairs_Ramp", Vector3(3.44, 0.14, 1.18), Vector3(-3.70, 0.22, 0.0), +26.5)
 
 	# 3. Walkable Concrete Wheelchair Ramp & Top Landing (Godot X=-10.95..-5.75, Z=+0.05!)
 	add_box_collider(collision_body, "B18_Wheelchair_Landing", Vector3(1.12, 0.52, 1.14), Vector3(-10.40, 0.26, 0.05))
@@ -5431,10 +5431,10 @@ func attach_medicine_storage_shed_gameplay_collisions(shed_root : Node3D):
 	add_box_collider(collision_body, "B19_ConcreteSlab_Floor", Vector3(9.80, 0.26, 5.74), Vector3(0.0, 0.13, -0.49))
 
 	# 2. Walkable Gently Sloped Front Trolley Ramp (Godot X=-2.28..+1.96, Z=+2.38..+3.46, rises toward -Z!)
-	add_tilted_ramp_collider(collision_body, "B19_FrontTrolley_Ramp", Vector3(4.24, 0.12, 1.16), Vector3(-0.16, 0.10, 2.92), -13.5)
+	add_tilted_ramp_collider(collision_body, "B19_FrontTrolley_Ramp", Vector3(4.24, 0.12, 1.16), Vector3(-0.16, 0.10, 2.92), +13.5)
 
 	# 3. Walkable Right-Side 2-Step Concrete Stairs Ramp (Godot X=+2.60..+4.45, Z=+2.38..+3.02)
-	add_tilted_ramp_collider(collision_body, "B19_RightEntryStairs_Ramp", Vector3(1.85, 0.12, 0.72), Vector3(3.525, 0.10, 2.70), -21.5)
+	add_tilted_ramp_collider(collision_body, "B19_RightEntryStairs_Ramp", Vector3(1.85, 0.12, 0.72), Vector3(3.525, 0.10, 2.70), +21.5)
 
 	# 4. Left & Right Dwarf + Canvas Enclosure Walls (front opening Z=+2.15 stays 100% OPEN to walk inside!)
 	add_box_collider(collision_body, "B19_Wall_Left", Vector3(0.28, 3.00, 5.45), Vector3(-4.68, 1.76, -0.48))
@@ -5618,10 +5618,10 @@ func attach_vip_clinic_ward_gameplay_collisions(ward_root : Node3D):
 	add_box_collider(collision_body, "B20_GroundSlab_Floor", Vector3(12.10, 0.42, 6.78), Vector3(0.0, 0.21, -0.59))
 
 	# 2. Walkable Front 3-Step Concrete Stairs & Plank Ramp (Godot X=-1.65..+1.65, Z=+2.80..+3.72, rises toward -Z!)
-	add_tilted_ramp_collider(collision_body, "B20_FrontStairs_Ramp", Vector3(3.30, 0.12, 1.12), Vector3(0.0, 0.19, 3.26), -22.5)
+	add_tilted_ramp_collider(collision_body, "B20_FrontStairs_Ramp", Vector3(3.30, 0.12, 1.12), Vector3(0.0, 0.19, 3.26), +22.5)
 
 	# 3. Walkable 16-Step Raw-Concrete Staircase climbing Ground (Y=0.42) -> 2nd Floor (Y=3.62) at X=+4.85!
-	add_tilted_ramp_collider(collision_body, "B20_Staircase_ToFloor2", Vector3(1.36, 0.14, 4.75), Vector3(4.85, 1.98, -1.80), -42.5)
+	add_tilted_ramp_collider(collision_body, "B20_Staircase_ToFloor2", Vector3(1.36, 0.14, 4.75), Vector3(4.85, 1.98, -1.80), +42.5)
 
 	# 4. Walkable 2nd-Floor Open RCC Work Deck (with clean stairwell cutout X=+4.08..+5.60, Z=-3.58..-0.05!)
 	add_box_collider(collision_body, "B20_Floor2Slab_MainLeft", Vector3(10.13, 0.22, 6.78), Vector3(-0.985, 3.51, -0.59))
@@ -5843,8 +5843,8 @@ func attach_clinic_waiting_area_gameplay_collisions(wait_root : Node3D):
 	add_box_collider(collision_body, "B21_TerrazzoDeck_Floor", Vector3(15.60, 0.24, 5.96), Vector3(0.0, 0.12, -0.30))
 
 	# 2. Twin Walkable Wide 2-Step Front Entry Stairs Ramps (Godot Z=+2.68..+3.32, rising toward -Z!)
-	add_tilted_ramp_collider(collision_body, "B21_LeftWideStairs_Ramp", Vector3(5.30, 0.12, 0.72), Vector3(-3.15, 0.09, 3.00), -20.0)
-	add_tilted_ramp_collider(collision_body, "B21_RightWideStairs_Ramp", Vector3(3.70, 0.12, 0.72), Vector3(2.55, 0.09, 3.00), -20.0)
+	add_tilted_ramp_collider(collision_body, "B21_LeftWideStairs_Ramp", Vector3(5.30, 0.12, 0.72), Vector3(-3.15, 0.09, 3.00), +20.0)
+	add_tilted_ramp_collider(collision_body, "B21_RightWideStairs_Ramp", Vector3(3.70, 0.12, 0.72), Vector3(2.55, 0.09, 3.00), +20.0)
 
 	# 3. Low Rear & Side Dwarf Backrest Walls (front stays 100% OPEN & walkable!)
 	add_box_collider(collision_body, "B21_RearDwarfWall", Vector3(15.40, 1.25, 0.26), Vector3(0.0, 0.86, -2.99))
@@ -6093,8 +6093,8 @@ func attach_wholesaler_main_stall_gameplay_collisions(stall_root : Node3D):
 	add_box_collider(collision_body, "B11_AratDeck_Floor", Vector3(21.48, 0.52, 8.58), Vector3(0.0, 0.26, 0.0))
 
 	# 2. Twin Walkable Front 3-Riser Brick Stairways (Godot Z=+4.25..+5.18, rising toward -Z!)
-	add_tilted_ramp_collider(collision_body, "B11_LeftStairs_Ramp", Vector3(3.30, 0.14, 0.98), Vector3(-4.00, 0.24, 4.70), -27.0)
-	add_tilted_ramp_collider(collision_body, "B11_RightStairs_Ramp", Vector3(3.30, 0.14, 0.98), Vector3(4.00, 0.24, 4.70), -27.0)
+	add_tilted_ramp_collider(collision_body, "B11_LeftStairs_Ramp", Vector3(3.30, 0.14, 0.98), Vector3(-4.00, 0.24, 4.70), +27.0)
+	add_tilted_ramp_collider(collision_body, "B11_RightStairs_Ramp", Vector3(3.30, 0.14, 0.98), Vector3(4.00, 0.24, 4.70), +27.0)
 
 	# 3. Rear & Left/Right Corrugated Tin Walls (front veranda & hall stay 100% OPEN & walkable!)
 	add_box_collider(collision_body, "B11_RearWall_Solid", Vector3(20.30, 3.30, 0.24), Vector3(0.0, 2.15, -4.04))
@@ -6237,7 +6237,7 @@ func attach_secret_backroom_shed_gameplay_collisions(shed_root : Node3D):
 	add_box_collider(collision_body, "B12_TarpPallet_Deck", Vector3(4.12, 0.155, 2.00), Vector3(-2.30, 0.078, 2.25))
 
 	# 2. Walkable 2-Step Rough Timber Front Entry Stair Ramp leading cleanly into doorway (X=1.69, Z=1.10..1.85)
-	add_tilted_ramp_collider(collision_body, "B12_DoorEntry_Ramp", Vector3(1.72, 0.14, 0.88), Vector3(1.69, 0.24, 1.48), -28.0)
+	add_tilted_ramp_collider(collision_body, "B12_DoorEntry_Ramp", Vector3(1.72, 0.14, 0.88), Vector3(1.69, 0.24, 1.48), +28.0)
 
 	# 3. Corrugated Perimeter Walls (leaving doorway X=1.00..2.38 100% OPEN & walkable!)
 	add_box_collider(collision_body, "B12_FrontWall_Left", Vector3(5.22, 3.10, 0.24), Vector3(-1.60, 2.05, 1.10))
@@ -6385,8 +6385,8 @@ func attach_rice_and_onion_warehouse_gameplay_collisions(wh_root : Node3D):
 	add_box_collider(collision_body, "B13_LoadingDock_Slab", Vector3(15.60, 0.64, 8.50), Vector3(0.0, 0.32, 0.0))
 
 	# 2. Twin Walkable 3-Step Red-Brick Front Staircase Ramps (X = -3.35 & X = +3.55, Z = +4.25..+5.19)
-	add_tilted_ramp_collider(collision_body, "B13_LeftStair_Ramp",  Vector3(2.94, 0.16, 1.15), Vector3(-3.35, 0.30, 4.72), -34.0)
-	add_tilted_ramp_collider(collision_body, "B13_RightStair_Ramp", Vector3(2.94, 0.16, 1.15), Vector3( 3.55, 0.30, 4.72), -34.0)
+	add_tilted_ramp_collider(collision_body, "B13_LeftStair_Ramp",  Vector3(2.94, 0.16, 1.15), Vector3(-3.35, 0.30, 4.72), +34.0)
+	add_tilted_ramp_collider(collision_body, "B13_RightStair_Ramp", Vector3(2.94, 0.16, 1.15), Vector3( 3.55, 0.30, 4.72), +34.0)
 
 	# 3. Corrugated Perimeter Walls (leaving twin doorways [-4.70..-2.00] & [+2.20..+4.90] 100% OPEN!)
 	add_box_collider(collision_body, "B13_FrontWall_Left",   Vector3(2.90, 2.85, 0.24), Vector3(-6.17, 2.06, 2.35))
@@ -6561,7 +6561,7 @@ func attach_wholesaler_station_gameplay_collisions(st_root : Node3D):
 	add_box_collider(collision_body, "B14A_Plinth_Slab", Vector3(7.80, 0.56, 6.90), Vector3(0.0, 0.28, 0.0))
 
 	# 2. Walkable Centered 2-Step Red-Brick Front Stair Ramp (X = -0.35, Z = +3.45..+4.16)
-	add_tilted_ramp_collider(collision_body, "B14A_FrontStair_Ramp", Vector3(2.83, 0.16, 0.90), Vector3(-0.35, 0.26, 3.80), -34.0)
+	add_tilted_ramp_collider(collision_body, "B14A_FrontStair_Ramp", Vector3(2.83, 0.16, 0.90), Vector3(-0.35, 0.26, 3.80), +34.0)
 
 	# 3. Corrugated Perimeter Walls (Front Storefront 100% OPEN & walkable!)
 	add_box_collider(collision_body, "B14A_RearWall_Solid",  Vector3(7.80, 2.55, 0.22), Vector3( 0.00, 1.84, -3.30))
@@ -6712,7 +6712,7 @@ func attach_weighing_station_gameplay_collisions(ws_root : Node3D):
 	add_box_collider(collision_body, "B14B_Plinth_Slab", Vector3(7.40, 0.56, 6.80), Vector3(0.0, 0.28, 0.0))
 
 	# 2. Walkable Centered 2-Step Red-Brick Front Stair Ramp (X = -0.25, Z = +3.40..+4.11)
-	add_tilted_ramp_collider(collision_body, "B14B_FrontStair_Ramp", Vector3(2.86, 0.16, 0.90), Vector3(-0.25, 0.26, 3.75), -34.0)
+	add_tilted_ramp_collider(collision_body, "B14B_FrontStair_Ramp", Vector3(2.86, 0.16, 0.90), Vector3(-0.25, 0.26, 3.75), +34.0)
 
 	# 3. Corrugated Perimeter Walls (Front Storefront 100% OPEN & walkable!)
 	add_box_collider(collision_body, "B14B_RearWall_Solid",  Vector3(7.40, 2.55, 0.22), Vector3( 0.00, 1.84, -3.25))

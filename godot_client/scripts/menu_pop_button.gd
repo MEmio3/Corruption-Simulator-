@@ -23,29 +23,18 @@ const ICON_SVG_PATHS : Dictionary = {
 }
 
 var shine_overlay_rect : ColorRect = ColorRect.new()
+var caption_label_node : Label = null
 var elapsed_seconds : float = 0.0
 var shine_burst_timer : float = 1.0
 var active_bounce_tween : Tween = null
 var base_scale_vector : Vector2 = Vector2.ONE
 var outline_shade_color : Color = Color("#251638")
 var is_hero_pulse_button : bool = false
+var _signals_connected : bool = false
 
 
-# Configure caption, Solar Bold Duotone SVG icon, fill color, font, and size after setting position & size
-func setup_pop_button(
-	caption_text : String,
-	button_fill_color : Color,
-	display_font : Font,
-	font_size_points : int,
-	icon_type_name : String = "",
-	enable_hero_pulse : bool = false
-):
-	is_hero_pulse_button = enable_hero_pulse
-	text = ""
-	pivot_offset = size * 0.5
-	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-
-	var button_states : Array[String] = ["normal", "hover", "pressed", "focus", "hover_pressed"]
+func _apply_button_styles(button_fill_color : Color):
+	var button_states : Array[String] = ["normal", "hover", "pressed", "focus", "hover_pressed", "disabled"]
 	for i in range(button_states.size()):
 		var state_name : String = button_states[i]
 		var button_style : StyleBoxFlat = StyleBoxFlat.new()
@@ -69,7 +58,52 @@ func setup_pop_button(
 			button_style.border_color = Color("#ffec7a")
 			button_style.shadow_size = 0
 			button_style.border_width_bottom = 4
+		elif state_name == "disabled":
+			button_style.bg_color = button_fill_color.darkened(0.08)
+			button_style.border_color = Color(0.84, 0.84, 0.88, 0.65)
+			button_style.shadow_size = 4
+			button_style.shadow_offset = Vector2(2, 5)
+			button_style.border_width_bottom = 5
 		add_theme_stylebox_override(state_name, button_style)
+
+
+# Update an existing MenuPopButton's caption, color, pulse, and disabled state without rebuilding children
+func update_pop_button_state(
+	caption_text : String,
+	button_fill_color : Color,
+	enable_hero_pulse : bool,
+	is_button_disabled : bool
+):
+	disabled = is_button_disabled
+	is_hero_pulse_button = enable_hero_pulse and not is_button_disabled
+	_apply_button_styles(button_fill_color)
+	if caption_label_node != null and is_instance_valid(caption_label_node):
+		caption_label_node.text = caption_text
+	if is_button_disabled:
+		mouse_default_cursor_shape = Control.CURSOR_ARROW
+		shine_overlay_rect.visible = false
+		scale = Vector2.ONE
+		rotation = 0.0
+	else:
+		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		shine_overlay_rect.visible = true
+
+
+# Configure caption, Solar Bold Duotone SVG icon, fill color, font, and size after setting position & size
+func setup_pop_button(
+	caption_text : String,
+	button_fill_color : Color,
+	display_font : Font,
+	font_size_points : int,
+	icon_type_name : String = "",
+	enable_hero_pulse : bool = false,
+	animate_slide_in : bool = true
+):
+	is_hero_pulse_button = enable_hero_pulse
+	text = ""
+	pivot_offset = size * 0.5
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_apply_button_styles(button_fill_color)
 
 	# Sweeping glossy specular shine band
 	shine_overlay_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -80,7 +114,8 @@ func setup_pop_button(
 		var shine_material : ShaderMaterial = ShaderMaterial.new()
 		shine_material.shader = shine_shader
 		shine_overlay_rect.material = shine_material
-	add_child(shine_overlay_rect)
+	if shine_overlay_rect.get_parent() == null:
+		add_child(shine_overlay_rect)
 
 	# Optically centered icon + label lockup (zero awkward left-margin gap!)
 	var content_row : HBoxContainer = HBoxContainer.new()
@@ -137,15 +172,21 @@ func setup_pop_button(
 	caption_label.add_theme_color_override("font_shadow_color", Color("#1e1030b0"))
 	caption_label.add_theme_constant_override("shadow_offset_y", 3)
 	content_row.add_child(caption_label)
+	caption_label_node = caption_label
 
-	play_slide_in_animation()
-	mouse_entered.connect(_on_hover_bounce.bind(1.055))
-	mouse_exited.connect(_on_hover_bounce.bind(1.0))
-	button_down.connect(_on_hover_bounce.bind(0.92))
-	button_up.connect(_on_hover_bounce.bind(1.0))
+	if animate_slide_in:
+		play_slide_in_animation()
+	if not _signals_connected:
+		_signals_connected = true
+		mouse_entered.connect(_on_hover_bounce.bind(1.055))
+		mouse_exited.connect(_on_hover_bounce.bind(1.0))
+		button_down.connect(_on_hover_bounce.bind(0.92))
+		button_up.connect(_on_hover_bounce.bind(1.0))
 
 
 func _on_hover_bounce(target_scale_factor : float):
+	if disabled:
+		return
 	if target_scale_factor > 1.0:
 		shine_burst_timer = 0.0
 	if active_bounce_tween != null:
@@ -182,6 +223,6 @@ func _process(delta_seconds : float):
 		sweep_cycle = shine_burst_timer * 1.45
 	if shine_overlay_rect.material is ShaderMaterial:
 		(shine_overlay_rect.material as ShaderMaterial).set_shader_parameter("progress", sweep_cycle * 1.8 - 0.17)
-	if is_hero_pulse_button and not is_hovered() and not has_focus():
+	if is_hero_pulse_button and not disabled and not is_hovered() and not has_focus():
 		var pulse_wave : float = maxf(0.0, 1.0 - absf(sweep_cycle - 0.3) * 2.6)
 		scale = Vector2.ONE * (1.0 + 0.032 * pulse_wave)

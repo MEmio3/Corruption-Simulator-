@@ -1,7 +1,6 @@
 # File: godot_client/scripts/game_session.gd
-# Purpose: Persistent Autoload singleton bridging the dedicated MainMenu.tscn page and the
-#          3D Village_Map_corruption.tscn scene. Holds the shared BackendApiClient, active
-#          room/match state, multiplayer host/client settings, and clean scene switching.
+# Purpose: Persistent Autoload singleton bridging MainMenu.tscn, the 3D Grassy Fenced
+#          Waiting Circle (LobbyStage3D.tscn), and Village_Map_corruption.tscn.
 extends Node
 
 var api_client : BackendApiClient = null
@@ -17,7 +16,13 @@ func _ready():
 	add_child(api_client)
 
 
-# Transition cleanly from the dedicated Menu/Lobby page into the live 3D village
+# Transfer cleanly into the 3D Circular Fenced Grassy Waiting Yard after Play / Host / Join!
+func enter_waiting_circle_scene():
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	get_tree().change_scene_to_file("res://scenes/LobbyStage3D.tscn")
+
+
+# Transition cleanly into the live 3D village (free explore or active match)
 func enter_village_scene(start_as_match : bool, enable_enet : bool = false, host_ip : String = "127.0.0.1"):
 	is_active_match_session = start_as_match
 	is_free_explore_session = not start_as_match
@@ -26,7 +31,7 @@ func enter_village_scene(start_as_match : bool, enable_enet : bool = false, host
 	get_tree().change_scene_to_file("res://scenes/Village_Map_corruption.tscn")
 
 
-# Return cleanly from the 3D village back to the dedicated MainMenu page (e.g. pressing F2)
+# Return cleanly back to the standalone MainMenu.tscn page (e.g. pressing Leave or F2)
 func return_to_main_menu():
 	is_active_match_session = false
 	use_enet_multiplayer = false
