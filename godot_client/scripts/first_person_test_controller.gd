@@ -81,6 +81,7 @@ var is_active_mode : bool = false
 var is_mouse_captured : bool = false
 var yaw_radians : float = 0.0
 var pitch_radians : float = 0.0
+var _mouse_warp_ignore_timer : float = 0.0
 var current_walk_preset_index : int = 0
 var is_crouching : bool = false
 
@@ -358,6 +359,7 @@ func set_controller_active(active : bool, capture_mouse : bool = true):
 		if capture_mouse and DisplayServer.get_name() != "headless":
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 			is_mouse_captured = true
+			_mouse_warp_ignore_timer = 0.25
 		else:
 			is_mouse_captured = false
 		update_hud_banner()
@@ -371,6 +373,20 @@ func set_controller_active(active : bool, capture_mouse : bool = true):
 		if underwater_rect != null:
 			underwater_rect.visible = false
 		push_idle_water_uniforms()
+
+
+# Teleport local First-Person player cleanly to an assigned role's starting landmark
+func teleport_to_custom_spawn(world_position : Vector3, yaw_degrees : float, pitch_degrees : float = -2.0):
+	global_position = world_position
+	velocity = Vector3.ZERO
+	yaw_radians = deg_to_rad(yaw_degrees)
+	pitch_radians = deg_to_rad(pitch_degrees)
+	_mouse_warp_ignore_timer = 0.20
+	rotation.y = yaw_radians
+	if head_pivot != null:
+		head_pivot.rotation = Vector3(pitch_radians, 0.0, 0.0)
+	if fp_camera != null:
+		fp_camera.rotation = Vector3.ZERO
 
 
 # Switch seamlessly to the Free-Fly Overview Camera (pressing V)
@@ -392,6 +408,8 @@ func _unhandled_input(input_event : InputEvent):
 		return
 
 	if input_event is InputEventMouseMotion and is_mouse_captured:
+		if _mouse_warp_ignore_timer > 0.0:
+			return
 		var mm : InputEventMouseMotion = input_event as InputEventMouseMotion
 		yaw_radians -= mm.relative.x * MOUSE_SENSITIVITY
 		pitch_radians = clamp(pitch_radians - (mm.relative.y * MOUSE_SENSITIVITY), deg_to_rad(-84.0), deg_to_rad(84.0))
@@ -494,6 +512,8 @@ func update_camera_transform_immediate():
 
 
 func _physics_process(delta : float):
+	if _mouse_warp_ignore_timer > 0.0:
+		_mouse_warp_ignore_timer = maxf(0.0, _mouse_warp_ignore_timer - delta)
 	if not is_active_mode:
 		return
 

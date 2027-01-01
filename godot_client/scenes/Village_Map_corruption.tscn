@@ -20,6 +20,7 @@
 [ext_resource type="Material" path="res://materials/bengal_village_sky_material.tres" id="21_bsky"]
 [ext_resource type="Script" path="res://scripts/village_horizon_vista_loader.gd" id="22_hvst"]
 [ext_resource type="Script" path="res://scripts/village_market_villagers.gd" id="23_vmvg"]
+[ext_resource type="Script" path="res://scripts/village_multiplayer_sync.gd" id="25_vmps"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_am4tt"]
 sky_top_color = Color(0.60784316, 0.4862745, 0.42352942, 1)
@@ -738,3 +739,6 @@ start_active_on_play = true
 
 [node name="VillageMarketVillagers" type="Node3D" parent="."]
 script = ExtResource("23_vmvg")
+
+[node name="VillageMultiplayerSync" type="Node3D" parent="."]
+script = ExtResource("25_vmps")
