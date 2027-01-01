@@ -131,7 +131,7 @@ class VillageRound:
             self.vault[player["team_no"]] = int(player["vault_cash"])
             player.update(role=role, item="", expires=0.0, cooldown=0.0, offense=0,
                           zone="", warrant=0.0, warrant_notify_at=0.0, warrant_total=0.0,
-                          jail=0.0, slot=0, offer=0, unlocked=False,
+                          heat_bounty=False, jail=0.0, slot=0, offer=0, unlocked=False,
                           ko=False, escape=0.0, hits=0, fire=0.0, snitch_cd=0.0,
                           chanda_start=0.0, chanda_stall=-1, relief_start=0.0, stun=0.0, warnings=0,
                           marks=0, deposited=0, heat=float(player["heat"]),
@@ -431,6 +431,19 @@ class VillageRound:
         elif kind == "MISCONDUCT":
             actor.update(marks=actor["marks"] - 20.0, warnings=0)
             self.imprison(actor, at, at + 26.2)
+        elif kind == "HEAT_MAX_BOUNTY":
+            actor["heat_bounty"] = True
+            self._issue_warrant(actor, at, event.get("zone", "Most Wanted (100 Heat)"))
+        elif kind == "HEAT_BOUNTY_ESCAPED":
+            actor["heat_bounty"] = False
+        elif kind == "HEAT_ACC_JAIL":
+            last_idx = int(actor.get("chanda_stall", -1))
+            if last_idx >= 0:
+                self.chanda_last_stall = last_idx
+            self.chanda_base_at = at
+            self.chanda_seq += 1
+            actor["marks"] -= 15.0
+            self.imprison(actor, at, at + 1.2 + POLICE_CHANDA_JAIL_SECONDS)
         elif kind == "OFFER_BRIBE":
             actor["offer"] = amount
         elif kind == "JAIL_BRIBE":
@@ -460,8 +473,10 @@ class VillageRound:
         self.clear_hand(player)
         player.update(jail=deadline, slot=slot, ko=ko, stun=at + 2.5,
                       warrant=0.0, warrant_notify_at=0.0, warrant_total=0.0,
-                      offer=0, unlocked=False, escape=0.0, hits=0)
+                      heat_bounty=False, offer=0, unlocked=False, escape=0.0, hits=0)
         if player["role"] == "Police":
+            if player["heat"] >= 100.0:
+                player["heat"] = 60.0
             queued_offset = 0.0
             for other in sorted(self.seats.values(), key=lambda p: (p["warrant_notify_at"], p["user_id"])):
                 if other is player or other["warrant"] <= at:
@@ -480,15 +495,32 @@ class VillageRound:
                 queued_offset += REPORT_STAGGER_SECONDS
             self._clamp_crisis_spans_if_clear(at)
 
+    def _check_heat_bounty(self, player):
+        """At 100 Heat: non-Police get an automatic Most Wanted Police Bounty; Police get an ACC Jail raid!"""
+        if player["heat"] < 100.0 or player["jail"] > self.now:
+            return
+        if player["role"] == "Police":
+            fine = min(1500, player["pocket_cash"])
+            player["pocket_cash"] -= fine
+            self.record(player, "HEAT_ACC_JAIL", fine, heat=-50)
+        elif player["warrant"] <= self.now:
+            self.record(player, "HEAT_MAX_BOUNTY", zone="Most Wanted (100 Heat)")
+
     def record(self, actor, kind, amount=0, target=None, heat=0, **extra):
         """Only new events affect balances and accumulated heat."""
         if target is None:
             target = actor
+        actor_before = actor["heat"]
         actor["heat"] = min(100.0, max(0.0, actor["heat"] + heat))
         event = dict(actor=actor["user_id"], target=target["user_id"], kind=kind,
                      at=self.now, amount=amount, heat=heat, **extra)
         self.pending.append(event)
         self.observe(event)
+        if kind not in ("HEAT_MAX_BOUNTY", "HEAT_ACC_JAIL", "HEAT_BOUNTY_ESCAPED"):
+            if heat > 0 or (actor["heat"] >= 100.0 and actor["heat"] > actor_before):
+                self._check_heat_bounty(actor)
+            if target is not actor and target["heat"] >= 100.0:
+                self._check_heat_bounty(target)
 
     def pay(self, actor, kind, cash, heat=0):
         """The tax is additional income on Builder/Wholesaler earnings. Never changes fixed bills."""
@@ -537,6 +569,9 @@ class VillageRound:
         seller = self.seats[self.roles["Wholesaler"]]
         if seller["item"] == "magnet" and self.now >= self.magnet_deadline:
             self.record(seller, "CUSTOMER_CAUGHT", heat=25)
+        for p in self.seats.values():
+            if p["heat_bounty"] and p["warrant"] == 0.0 and p["jail"] <= self.now:
+                self.record(p, "HEAT_BOUNTY_ESCAPED", heat=-30)
 
     def active_escape(self):
         return next((p for p in self.seats.values() if p["escape"] > self.now), None)
@@ -835,7 +870,8 @@ class VillageRound:
                     rate = (0.45, 0.70, 1.0)[min(target["offense"], 2)]
                 seized = round(target["pocket_cash"] * rate)
                 target["pocket_cash"] -= seized
-                target["heat"] = max(0.0, target["heat"] - 30.0)
+                cool = 40.0 if (target["heat_bounty"] or target["heat"] >= 100.0) else 30.0
+                target["heat"] = max(0.0, target["heat"] - cool)
                 self.vault[2] += seized
                 actor["pocket_cash"] += 2500
                 self.record(actor, kind, seized, target)

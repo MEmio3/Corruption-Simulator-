@@ -302,10 +302,15 @@ func present(event : Dictionary):
 		"SNITCH_MISS":
 			if local_id == actor_id:
 				hud.toast("No contraband spotted  ·  15s phone camera cooldown", 2.8)
-		"POLICE_TASER_ARREST", "POLICE_SHOOT_ARREST", "MISCONDUCT":
+		"POLICE_TASER_ARREST", "POLICE_SHOOT_ARREST", "MISCONDUCT", "HEAT_ACC_JAIL":
 			actors.arrest(target_id, seats[target_id], float(event.at), current_time)
 			set_phone_if_local(target_id)
-			if kind == "MISCONDUCT" and actor_id == local_id:
+			if kind == "HEAT_ACC_JAIL":
+				if actor_id == local_id:
+					hud.toast("100 HEAT!  ·  ACC (দুদক) Raid! B22B Jail (20s)  ·  -%d BDT" % amount, 4.0)
+				else:
+					hud.toast("Police hit 100 Heat!  ·  ACC sent OC straight to B22B Jail!", 3.6)
+			elif kind == "MISCONDUCT" and actor_id == local_id:
 				hud.toast("Misconduct   ·   Fined %d BDT" % amount, 3)
 			elif actor_id == local_id:
 				if kind == "POLICE_TASER_ARREST":
@@ -314,6 +319,26 @@ func present(event : Dictionary):
 					hud.toast("Takedown  ·  +3,000 BDT")
 			elif target_id == local_id and kind == "POLICE_TASER_ARREST":
 				hud.toast("Arrested   ·   %d BDT seized" % amount)
+		"HEAT_MAX_BOUNTY":
+			var mw_role : String = str(seats[actor_id].role)
+			var mw_sec : int = 55 if mw_role == "Chairman" else 45
+			var mw_queued : bool = float(seats[actor_id].get("warrant_notify_at", 0.0)) > current_time + 0.5
+			if actor_id == local_id:
+				if mw_queued:
+					hud.toast("100 HEAT · MOST WANTED! %ds Bounty queued for Police release!" % mw_sec, 4.0)
+				else:
+					hud.toast("100 HEAT · MOST WANTED! Police hunting you (%ds)!" % mw_sec, 4.0)
+			elif me.role == "Police":
+				if mw_queued:
+					hud.toast("MOST WANTED QUEUED  ·  %s hit 100 Heat!" % str(seats[actor_id].display_name), 3.8)
+				else:
+					last_warrant = actor_id
+					hud.toast("MOST WANTED (100 HEAT)!  ·  Hunt %s (%s) · %ds" % [str(seats[actor_id].display_name), mw_role, mw_sec], 4.0)
+			else:
+				hud.toast("%s hit 100 Heat!  ·  MOST WANTED Police Bounty!" % str(seats[actor_id].display_name), 3.6)
+		"HEAT_BOUNTY_ESCAPED":
+			if actor_id == local_id:
+				hud.toast("Survived Most Wanted chase!  ·  Heat cooled to 70", 3.2)
 		"FALSE_TASE":
 			if age < 3:
 				actors.stumble(actors.avatar(target_id))

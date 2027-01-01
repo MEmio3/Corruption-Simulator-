@@ -397,6 +397,61 @@ def test_pending_warrant_queue_while_police_jailed():
     print("PASS Pending Warrant Queue (both queued while Police jailed & frozen on Police misconduct)")
 
 
+def test_heat_100_most_wanted_bounty():
+    # 1. Non-Police (Wholesaler) hits 100 Heat -> automatic 45s Most Wanted Police Bounty (no photo needed!)
+    #    Surviving the full 45s chase cools Heat by -30 (down to 70)!
+    room = Room()
+    a = room.action
+    a("Chairman", "FAIR_BUDGET")
+    a("Builder", "ACCEPT_GRANT")
+    # Trigger 4 customer-caught events (+25 heat each -> 100 Heat!)
+    for _ in range(4):
+        room.at_turn(1.5)
+        a("Wholesaler", "MAGNET_ON", "scale")
+    assert room.seats["Wholesaler"]["heat"] == 100.0
+    assert room.seats["Wholesaler"]["heat_bounty"]
+    assert abs(room.seats["Wholesaler"]["warrant"] - (room.time + 45.0)) < 0.05
+    # Survive 46s -> warrant expires & Heat cools -30 (to 70.0)!
+    room.refresh(46.0)
+    assert room.seats["Wholesaler"]["warrant"] == 0.0
+    assert not room.seats["Wholesaler"]["heat_bounty"]
+    assert room.seats["Wholesaler"]["heat"] == 70.0
+
+    # 2. Push back to 100 Heat (2 more catches: 70 -> 95 -> 100) -> Bounty re-triggers -> Police arrests & cools -40 (to 60)!
+    for _ in range(2):
+        room.at_turn(1.5)
+        a("Wholesaler", "MAGNET_ON", "scale")
+    assert room.seats["Wholesaler"]["heat"] == 100.0 and room.seats["Wholesaler"]["warrant"] > room.time
+    a("Police", "POLICE_TASER_ARREST", target="Wholesaler", route="arrest", distance=8.0)
+    assert room.seats["Wholesaler"]["jail"] > room.time
+    assert room.seats["Wholesaler"]["heat"] == 60.0 and not room.seats["Wholesaler"]["heat_bounty"]
+
+    # 3. Police hits 100 Heat -> ACC (DuDok) sends Police straight to B22B Jail (20s) + -1,500 BDT + cools to 50 Heat!
+    room.seats["Police"]["heat"] = 85.0
+    # Push Police +20 via misconduct -> actually use clean room2 with real chanda/bribe/false-tase events!
+    room2 = Room()
+    a2 = room2.action
+    a2("Chairman", "FAIR_BUDGET")
+    a2("Builder", "ACCEPT_GRANT")
+    # Build Police heat legitimately to 100: 4x false-tase misconduct (+20 each = 80) + 1x Reporter chanda bust (+35 -> 100)!
+    for _ in range(4):
+        a2("Police", "POLICE_TASER_ARREST", target="Reporter", route="arrest", distance=6.0)
+        room2.refresh(30.0)
+    assert room2.seats["Police"]["heat"] == 80.0
+    # One more misconduct (+20 -> 100) triggers HEAT_ACC_JAIL or next chanda (+14 -> 94) + misconduct (+20 -> 100)!
+    # Let's take 1 clean chanda (+14 -> 94), wait cooldown, take 1 more clean chanda (+14 -> 100 -> HEAT_ACC_JAIL)!
+    for _ in range(2):
+        if room2.live["chanda_stall"] < 0:
+            room2.refresh(room2.live["chanda_wait"] + 1.0)
+        sidx = room2.live["chanda_stall"]
+        a2("Police", "CHANDA_START", LOCATIONS["stalls"][sidx])
+        a2("Police", "CHANDA", LOCATIONS["stalls"][sidx], delta=3.6)
+    assert room2.seats["Police"]["jail"] > room2.time
+    assert room2.seats["Police"]["heat"] == 50.0
+    assert any(e["kind"] == "HEAT_ACC_JAIL" for e in room2.live["events"])
+    print("PASS Heat=100 Most Wanted Bounty (45s chase, -30 survive/-40 arrest cooldown & Police ACC Jail)")
+
+
 if __name__ == "__main__":
     if os.getenv("VILLAGE_TEST_DATABASE") != "yes":
         raise SystemExit("Point MYSQL_* at a disposable database and set VILLAGE_TEST_DATABASE=yes")
@@ -406,3 +461,4 @@ if __name__ == "__main__":
     test_all_player_phone_snitch()
     test_chairman_55s_and_multi_report_stagger()
     test_pending_warrant_queue_while_police_jailed()
+    test_heat_100_most_wanted_bounty()
