@@ -39,7 +39,10 @@ var zone_viewpoint_presets : Array = [
 	{"zone_name": "Construction Base & Bamboo Grove", "camera_position": Vector3(68.0, 28.0, -30.0), "yaw_degrees": -24.0, "pitch_degrees": -32.0},
 	{"zone_name": "Union Parishad Paving & VIP Fish Pond", "camera_position": Vector3(30.0, 22.0, 106.0), "yaw_degrees": 32.0, "pitch_degrees": -34.0},
 	{"zone_name": "Union Health Clinic Forecourt", "camera_position": Vector3(84.0, 24.0, 56.0), "yaw_degrees": -28.0, "pitch_degrees": -34.0},
-	{"zone_name": "Wide Village River & Reeds", "camera_position": Vector3(-48.0, 9.0, 2.0), "yaw_degrees": -54.0, "pitch_degrees": -18.0}
+	{"zone_name": "Wide Village River & Reeds", "camera_position": Vector3(-48.0, 9.0, 2.0), "yaw_degrees": -54.0, "pitch_degrees": -18.0},
+	{"zone_name": "Union Meadow", "camera_position": Vector3(2.3, 1.78, 37.0), "yaw_degrees": -110.4, "pitch_degrees": -4.7},
+	{"zone_name": "Chairman's Office Garden", "camera_position": Vector3(2.1, 1.58, 47.7), "yaw_degrees": 145.3, "pitch_degrees": -12.5},
+	{"zone_name": "Roadside Tin & Trees", "camera_position": Vector3(4.5, 1.78, 26.0), "yaw_degrees": -113.6, "pitch_degrees": -4.3}
 ]
 
 

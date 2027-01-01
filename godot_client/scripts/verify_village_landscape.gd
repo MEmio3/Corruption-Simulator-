@@ -9,6 +9,10 @@ var player : CharacterBody3D
 var field : Node3D
 var road : Node3D
 var failures : int = 0
+var terrain : VillageTerrainAndRoads = VillageTerrainAndRoads.new()
+var layout : Dictionary
+var meadow : Image
+var shrubs : PackedVector2Array = PackedVector2Array()
 
 
 # The loaded terrain, grass and controller are the actual playable nodes.
@@ -26,6 +30,9 @@ func check(passed : bool, reason : String):
 
 # Use fixed physics ticks. Attach only the landscape and controller.
 func run_checks():
+	layout = JSON.parse_string(FileAccess.get_file_as_string("res://data/map_blueprint_coordinates.json"))
+	meadow = load("res://textures/map_generated/meadow_field.res").get_image()
+	check(terrain.load_terrain_height_data(), "Missing terrain data.")
 	village = load("res://scenes/Village_Map_corruption.tscn").instantiate()
 	var required : Array = [
 		"VillageTerrainMesh", "RoadsAndCourtyards", "RealisticVillageGrassField",
@@ -49,6 +56,8 @@ func run_checks():
 	await travel("Across both shoulders", Vector2(-3.45, 31.0), Vector2(-3.45, 17.4), false)
 	await travel("Northern approach", Vector2(6.5, -106.0), Vector2(21.0, -106.0), true)
 	await travel("Open gate between tin stretches", Vector2(16.2, 27.3), Vector2(16.2, 34.0), false)
+	await travel("Brush past the meadow shrubs", Vector2(2.5, 35.07), Vector2(8.75, 35.07), false)
+	await travel("Test the nearby broadleaf trunk", Vector2(2.5, 34.25), Vector2(8.75, 34.25), false, true)
 	await travel("Test tin fence", Vector2(10.5, 27.0), Vector2(10.5, 33.0), false, true)
 	await travel("Test warning rail", Vector2(-3.6, 27.15), Vector2(-10.0, 27.15), false, true)
 	print("Landscape checks completed with ", failures, " failure(s).")
@@ -86,10 +95,13 @@ func check_trees():
 	var horizon : Node3D = village.get_node("VillageHorizonVista")
 	var expected : Array = [
 		"coconut_palm_a_hero_lod0.res", "betel_palm_hero_lod0.res",
-		"broadleaf_a.res", "broadleaf_b.res", "bamboo_a.res", "bamboo_b.res"
+		"broadleaf_a.res", "broadleaf_b.res", "broadleaf_c.res", "broadleaf_d.res",
+		"bamboo_a.res", "bamboo_b.res", "hedgerow.res"
 	]
 	var checked : Dictionary = {}
 	var palms : int = 0
+	var leafy_trees : int = 0
+	var bushes : int = 0
 	var count : int = 0
 	for area in [forest, horizon]:
 		var batches : Array = area.find_children("*", "MultiMeshInstance3D", true, false)
@@ -99,10 +111,20 @@ func check_trees():
 			var filename : String = mesh.resource_path.get_file()
 			check(filename in expected, "Unexpected tree " + filename)
 			check(batch.visibility_range_begin == 0.0, "Separate distance model for " + filename)
-			if area == forest:
+			if filename == "hedgerow.res":
+				check(area == forest, "Shrubs placed outside the village.")
+				bushes += batch.multimesh.instance_count
+				if DisplayServer.get_name() != "headless":
+					for index in range(batch.multimesh.instance_count):
+						var local : Transform3D = batch.multimesh.get_instance_transform(index)
+						var root_position : Vector3 = batch.to_global(local.origin)
+						shrubs.append(Vector2(root_position.x, root_position.z))
+			elif area == forest:
 				count += batch.multimesh.instance_count
 				if filename.begins_with("coconut"):
 					palms += batch.multimesh.instance_count
+				elif filename.begins_with("broadleaf"):
+					leafy_trees += batch.multimesh.instance_count
 			if checked.has(filename):
 				continue
 			checked[filename] = true
@@ -112,28 +134,105 @@ func check_trees():
 				triangles += surface.index_count / 3
 				if surface.has("lods") and not surface.lods.is_empty():
 					reduced = true
-			check(reduced and triangles < 45000, "Tree budget or distance levels missing for " + filename)
+			var budget : int = 45000
+			if filename.begins_with("broadleaf"):
+				budget = 16000
+				check_leaf_material(mesh, filename)
+			elif filename == "hedgerow.res":
+				budget = 3000
+			check(reduced and triangles < budget, "Tree budget or distance levels missing for " + filename)
 	var trunks : Node3D = forest.get_node("VillageTreeTrunkCollisions")
 	check(count == trunks.get_child_count(), "Tree collision count differs from the number of stems.")
 	check(palms == 129 and checked.size() == expected.size(), "Village canopy changed unexpectedly.")
-	print("Village stems ", count, " including ", palms, " coconuts. Shared models ", checked.size(), ".")
+	check(leafy_trees >= 150, "Too few leafy trees.")
+	for collider in trunks.get_children():
+		var base : Vector3 = collider.position - collider.basis.y * 1.5
+		check(growth_at(Vector2(base.x, base.z)) > 0.16, "Tree trunk on a path or building pad at " + str(base))
+	check_shrub_sites(bushes)
+	print("Village stems ", count, " including ", palms, " coconuts, ", leafy_trees, " broadleaf trees and ", shrubs.size(), " separate shrubs.")
+
+
+# The close leaves use their original images. More distant views must
+# retain whole pairs of triangles and the same shader for every level.
+func check_leaf_material(mesh : ArrayMesh, filename : String):
+	var found : bool = false
+	for surface in range(mesh.get_surface_count()):
+		var material : ShaderMaterial = mesh.surface_get_material(surface)
+		if not material.get_shader_parameter("is_foliage"):
+			continue
+		found = true
+		check(material.shader.resource_path == "res://shaders/village_tree_leaves.gdshader", "Unexpected leaves on " + filename)
+		check(material.get_shader_parameter("albedo_map") is Texture2D, "Missing leaf texture on " + filename)
+		var data : Dictionary = mesh.get("_surfaces")[surface]
+		var levels : Array = data.get("lods", [])
+		check(levels.size() >= 4, "Missing leaf reductions on " + filename)
+		for index in range(1, levels.size(), 2):
+			# All four broadleaf meshes use 16-bit indices.
+			check(levels[index].size() % 12 == 0, "Split leaf in " + filename)
+	check(found, "Empty crown on " + filename)
+
+
+# Use the same texel centres as the grass shader, including the outer row.
+func growth_at(point : Vector2) -> float:
+	var minimum : Vector2 = Vector2(terrain.world_x_min, terrain.world_z_min)
+	var maximum : Vector2 = Vector2(terrain.world_x_max, terrain.world_z_max)
+	var coordinate : Vector2 = (point - minimum) / (maximum - minimum)
+	var pixel : Vector2i = Vector2i((coordinate * Vector2(meadow.get_size() - Vector2i.ONE)).round())
+	if not Rect2i(Vector2i.ZERO, meadow.get_size()).has_point(pixel):
+		return 0.0
+	return meadow.get_pixelv(pixel).g
+
+
+# Headless Godot does not store the individual MultiMesh transforms.
+# With a graphics driver, also check every uploaded root against its site.
+func check_shrub_sites(bushes : int):
+	var sites : Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/village_shrubs.json"))
+	check(sites.shrubs.size() == bushes and bushes > 500, "Incomplete shrub layer.")
+	var expected : Dictionary = {}
+	for site in sites.shrubs:
+		var position : Vector2 = Vector2(site.x, site.z)
+		expected[Vector2i((position * 100.0).round())] = true
+		if DisplayServer.get_name() == "headless":
+			shrubs.append(position)
+	for point in shrubs:
+		check(growth_at(point) > 0.18, "Shrub root in a path or wall at " + str(point))
+		check(expected.erase(Vector2i((point * 100.0).round())), "Unexpected or repeated shrub at " + str(point))
+	check(expected.is_empty(), "Shrubs missing from the map.")
+	var office_count : int = 0
+	var homes : int = 0
+	for building in layout.buildings:
+		var home : bool = building.id.begins_with("B25") or building.id.begins_with("B26")
+		if not home and building.id != "B01":
+			continue
+		var center : Vector2 = Vector2(building.x, building.z)
+		var angle : float = deg_to_rad(building.rot)
+		var reach : Vector2 = Vector2(building.w, building.d) * 0.5 + Vector2.ONE * 2.3
+		var nearby : int = 0
+		for point in shrubs:
+			var local : Vector2 = (point - center).rotated(-angle)
+			if absf(local.x) <= reach.x and absf(local.y) <= reach.y:
+				nearby += 1
+		if home:
+			check(nearby >= 4, "Too little planting beside " + building.id)
+			homes += 1
+		else:
+			office_count = nearby
+	check(office_count >= 15, "Too little planting beside Building 1.")
+	print("Verified ", office_count, " shrubs around Building 1 and planting at ", homes, " homesteads.")
 
 
 # Find the closest point on the actual road centreline. The ends as well
 # as the centre of each straight panel must clear the shoulder on bends.
 func check_fences():
-	var ground : VillageTerrainAndRoads = VillageTerrainAndRoads.new()
-	var layout : Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/map_blueprint_coordinates.json"))
 	var line : Curve2D = Curve2D.new()
 	var half_width : float = 0.0
 	for route in layout.roads:
 		if route.road_type == "main_arterial":
 			half_width = route.width_m * 0.5
-			for point in ground.sample_catmull_rom_spline(route.points, 20, false):
+			for point in terrain.sample_catmull_rom_spline(route.points, 20, false):
 				line.add_point(point)
 	var total : float = 0.0
 	var runs : int = 0
-	var meadow : Image = load("res://textures/map_generated/meadow_field.res").get_image()
 	for body in road.get_children():
 		if not body.name.begins_with("TinFence_"):
 			continue
@@ -141,14 +240,20 @@ func check_fences():
 		total += shape.size.x
 		runs += 1
 		check(body.get_child_count() == 2, "Unexpected fence collision or mesh.")
+		var nearby : int = 0
+		var to_panel : Transform3D = body.global_transform.affine_inverse()
+		for root_position in shrubs:
+			var local : Vector3 = to_panel * Vector3(root_position.x, 0.0, root_position.y)
+			if absf(local.x) < shape.size.x * 0.5 + 1.0 and absf(local.z) < 2.2:
+				nearby += 1
+		check(nearby >= 2, "Missing plants beside " + str(body.name))
 		for step in range(17):
 			var local_x : float = (step / 16.0 - 0.5) * shape.size.x
 			var world : Vector3 = body.to_global(Vector3(local_x, 0.0, 0.0))
 			var point : Vector2 = Vector2(world.x, world.z)
 			var edge : float = line.get_closest_point(point).distance_to(point) - half_width
 			check(edge > 0.84 and edge < 2.42, "Fence outside the verge at " + str(point))
-			var texel : Vector2i = Vector2i(((point + Vector2(190.0, 115.0)) * 4.0).round())
-			check(meadow.get_pixelv(texel).g > 0.16, "Fence covers a path at " + str(point))
+			check(growth_at(point) > 0.16, "Fence covers a path at " + str(point))
 	check(runs >= 30 and total < 165.0, "Fence coverage should leave most of the verge open.")
 	print(runs, " separate fences covering ", snappedf(total, 0.1), " m.")
 

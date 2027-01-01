@@ -678,6 +678,8 @@ Every single enclosure across the village is specified by exact **material, heig
 
 ## 12.5 Vegetation, Roadside Props & Vespa Placement Schedule (Mapped 1:1 to Copied 3D Assets!)
 
+The botanical matrix below records the original asset plan. See [Village landscape](village_landscape.md) for the current playable map, active meshes, planting counts and rebuild commands. The live map uses four lighter broadleaf models and leaves mango and Krishnachura out of the planting list.
+
 ### Botanical Placement Matrix (`assets/models_3d/vegetation/`)
 | Vegetation Species | Exact Copied 3D Model Path | Count | Placement Zones on Map | Gameplay & Visual Role |
 | :--- | :--- | :--- | :--- | :--- |
