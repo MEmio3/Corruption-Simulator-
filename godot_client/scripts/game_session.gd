@@ -31,6 +31,12 @@ func enter_village_scene(start_as_match : bool, enable_enet : bool = false, host
 	get_tree().change_scene_to_file("res://scenes/Village_Map_corruption.tscn")
 
 
+# Transfer cleanly into the dedicated full-screen Player Career & Match History scene
+func enter_profile_scene():
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	get_tree().change_scene_to_file("res://scenes/PlayerProfile.tscn")
+
+
 # Return cleanly back to the standalone MainMenu.tscn page (e.g. pressing Leave or F2)
 func return_to_main_menu():
 	is_active_match_session = false

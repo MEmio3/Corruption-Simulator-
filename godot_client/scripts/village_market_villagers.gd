@@ -448,6 +448,14 @@ func _build_interact_prompt_hud():
 
 
 func _process(_delta : float):
+	# During live 5-player matches, match interactions (e.g. Police Hold [E] for Chanda) own [E] and bottom HUD!
+	var gs : Node = get_tree().root.get_node_or_null("GameSession")
+	if gs != null and bool(gs.get("is_active_match_session")):
+		_active_interact_target = {}
+		if _interact_prompt_panel != null:
+			_interact_prompt_panel.visible = false
+		return
+
 	if _player_ref == null:
 		_player_ref = get_tree().root.find_child("FirstPersonTestPlayer", true, false) as Node3D
 	if _player_ref == null or not is_instance_valid(_player_ref):

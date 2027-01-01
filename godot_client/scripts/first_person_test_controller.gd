@@ -1,9 +1,7 @@
 # File: godot_client/scripts/first_person_test_controller.gd
 # Purpose: Invisible First-Person Roaming Test-Run Controller for Village_Map_corruption.
 #          Provides grounded human-scale walking, running, crouching, jump + stair step-up,
-#          organic multi-axis head-bobbing & landing compression, AND full interactive water
-#          physics (wading drag, buoyant swimming, diving, GPU water shader ripples/wake,
-#          3D splash droplet bursts, and underwater caustic/fog immersion) across all 6 water bodies.
+#          wading, shore recovery and camera controls for exploration and live matches.
 
 extends CharacterBody3D
 
@@ -41,10 +39,8 @@ const STEP_RAY_CLEARANCE : float = 0.06
 
 # Interactive water depth thresholds (measured as water_y - player_feet_y)
 const WATER_WADE_START_DEPTH : float = 0.04
-const WATER_SWIM_START_DEPTH : float = 1.06
-const WATER_FLOAT_TARGET_DEPTH : float = 1.30
-const SWIM_SPEED : float = 2.85
-const SWIM_SPRINT_SPEED : float = 4.45
+const MAX_WADE_DEPTH : float = 0.55
+const DEEP_WATER_DEPTH : float = 0.75
 const WATER_DRAG_ACCEL : float = 6.2
 
 # Mouse look & camera FOV tuning
@@ -115,12 +111,17 @@ var in_water_submersion : float = 0.0
 var active_water_surface_y : float = -999.0
 var active_water_name : String = ""
 var is_wading : bool = false
-var is_swimming : bool = false
+var last_safe_shore_position : Vector3 = Vector3.ZERO
+var match_controls : bool = false
+var movement_locked : bool = false
+var shore_flash : ColorRect
+var shore_notice : Label
+var water_feedback : Tween
+@onready var village_ground : Node = get_node_or_null("../VillageBuildings")
 var was_in_water : bool = false
 var is_head_underwater : bool = false
 var underwater_blend : float = 0.0
 var wet_lens_blend : float = 0.0
-var swim_ripple_cooldown : float = 0.0
 var idle_water_ripple_cooldown : float = 0.0
 
 # Saved dry-air Environment fog settings for clean underwater restore
@@ -299,6 +300,20 @@ func build_underwater_and_hud_overlays():
 	crosshair_dot.offset_right = 2.0
 	crosshair_dot.offset_bottom = 2.0
 	overlay_layer.add_child(crosshair_dot)
+	shore_flash = ColorRect.new()
+	shore_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shore_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shore_flash.color = Color(0.72, 0.9, 0.97, 0.0)
+	overlay_layer.add_child(shore_flash)
+	shore_notice = Label.new()
+	shore_notice.text = "Deep river current! Returned to shore."
+	shore_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	shore_notice.add_theme_constant_override("outline_size", 6)
+	shore_notice.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	shore_notice.position = Vector2(-200, 92)
+	shore_notice.size = Vector2(400, 36)
+	shore_notice.visible = false
+	overlay_layer.add_child(shore_notice)
 
 
 # Auto-discover all water planes (VillageRiverWater, W02_Water..W06_Water) and cache their shader materials
@@ -390,7 +405,6 @@ func set_boat_ride_lock(locked : bool, world_position : Vector3, yaw_rad : float
 		body_collision_shape.disabled = locked
 	if locked:
 		is_crouching = false
-		is_swimming = false
 		is_wading = false
 		was_in_water = false
 		landing_dip_y = 0.0
@@ -416,17 +430,20 @@ func teleport_to_custom_spawn(world_position : Vector3, yaw_degrees : float, pit
 	global_position = world_position
 	velocity = Vector3.ZERO
 	yaw_radians = deg_to_rad(yaw_degrees)
+	if is_dry_ground(world_position):
+		last_safe_shore_position = world_position
 	pitch_radians = deg_to_rad(pitch_degrees)
 	_mouse_warp_ignore_timer = 0.20
 	rotation.y = yaw_radians
 	if head_pivot != null:
-		head_pivot.rotation = Vector3(pitch_radians, 0.0, 0.0)
-	if fp_camera != null:
-		fp_camera.rotation = Vector3.ZERO
+		head_pivot.rotation = Vector3.ZERO
+	update_camera_transform_immediate()
 
 
 # Switch seamlessly to the Free-Fly Overview Camera (pressing V)
 func switch_to_fly_overview_camera():
+	if match_controls:
+		return
 	set_controller_active(false, false)
 	if fly_camera_node != null:
 		if fly_camera_node.has_method("sync_and_activate_from_player"):
@@ -437,6 +454,16 @@ func switch_to_fly_overview_camera():
 		else:
 			fly_camera_node.current = true
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+
+# Ignore the synthetic mouse warp emitted when the phone closes.
+func capture_match_pointer(captured : bool):
+	is_mouse_captured = captured
+	if captured:
+		_mouse_warp_ignore_timer = 0.20
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _unhandled_input(input_event : InputEvent):
@@ -454,24 +481,20 @@ func _unhandled_input(input_event : InputEvent):
 	elif input_event is InputEventMouseButton:
 		var mb : InputEventMouseButton = input_event as InputEventMouseButton
 		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and not is_mouse_captured:
-			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-			is_mouse_captured = true
+			capture_match_pointer(true)
 
 	elif input_event is InputEventKey and input_event.pressed and not input_event.echo:
 		var ke : InputEventKey = input_event as InputEventKey
 		if ke.keycode == KEY_ESCAPE:
-			if is_mouse_captured:
-				Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-				is_mouse_captured = false
-			else:
-				Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-				is_mouse_captured = true
+			capture_match_pointer(not is_mouse_captured)
 		elif ke.keycode == KEY_F3:
 			if lighting_controller_node != null and lighting_controller_node.has_method("cycle_quality_tier"):
 				lighting_controller_node.cycle_quality_tier()
 				has_saved_air_fog = false
 		elif ke.keycode == KEY_F11 or (ke.keycode == KEY_ENTER and ke.alt_pressed):
 			toggle_fullscreen_mode()
+		elif match_controls:
+			return
 		elif ke.keycode == KEY_H:
 			toggle_hud_visibility()
 		elif ke.keycode == KEY_V:
@@ -521,6 +544,8 @@ func teleport_to_walk_preset(preset_index : int):
 			target_pos.y = hit["position"].y + 0.06
 
 	global_position = target_pos
+	if is_dry_ground(target_pos):
+		last_safe_shore_position = target_pos
 	velocity = Vector3.ZERO
 	yaw_radians = deg_to_rad(float(preset["yaw_deg"]))
 	pitch_radians = deg_to_rad(float(preset["pitch_deg"]))
@@ -556,8 +581,15 @@ func _physics_process(delta : float):
 		update_interactive_water_fx(delta)
 		return
 
+	if movement_locked:
+		velocity = Vector3.ZERO
+		update_camera_transform_immediate()
+		return
 	previous_vertical_velocity = velocity.y
 	update_water_submersion_state()
+	if in_water_submersion >= DEEP_WATER_DEPTH:
+		return_to_safe_shore()
+		return
 
 	# Gather movement keys (WASD + Arrow fallback)
 	var input_vec : Vector2 = Vector2.ZERO
@@ -573,17 +605,16 @@ func _physics_process(delta : float):
 		input_vec = input_vec.normalized()
 
 	var want_sprint : bool = Input.is_key_pressed(KEY_SHIFT)
-	var want_dive_or_crouch : bool = Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_C)
-	var jump_held : bool = Input.is_key_pressed(KEY_SPACE)
+	is_crouching = (Input.is_key_pressed(KEY_CTRL) or (not match_controls and Input.is_key_pressed(KEY_C))) and not want_sprint
 
 	if Input.is_key_pressed(KEY_SPACE):
-		if jump_buffer_timer <= 0.0 and not is_swimming:
+		if jump_buffer_timer <= 0.0:
 			jump_buffer_timer = JUMP_BUFFER_MAX
 	else:
 		jump_buffer_timer = max(jump_buffer_timer - delta, 0.0)
 
 	# Handle initial water entry splash (jumping or running straight into pond/river!)
-	if (is_wading or is_swimming) and not was_in_water:
+	if is_wading and not was_in_water:
 		var plunge_speed : float = abs(min(previous_vertical_velocity, 0.0))
 		var horiz_speed : float = Vector2(velocity.x, velocity.z).length()
 		var impact_strength : float = clamp(0.65 + (plunge_speed * 0.19) + (horiz_speed * 0.08), 0.65, 1.85)
@@ -593,20 +624,18 @@ func _physics_process(delta : float):
 		# Soften downward plunge velocity cleanly upon hitting deep water
 		if plunge_speed > 2.0:
 			velocity.y *= 0.35
-	was_in_water = is_wading or is_swimming
-
-	if is_swimming:
-		is_crouching = false
-		process_swimming_physics(delta, input_vec, want_sprint, jump_held, want_dive_or_crouch)
-	else:
-		is_crouching = want_dive_or_crouch and not want_sprint
-		process_ground_and_wading_physics(delta, input_vec, want_sprint)
+	was_in_water = is_wading
+	process_ground_and_wading_physics(delta, input_vec, want_sprint)
+	update_water_submersion_state()
+	if in_water_submersion >= DEEP_WATER_DEPTH or global_position.y < -12.0:
+		return_to_safe_shore()
+		return
+	if is_on_floor() and is_dry_ground(global_position):
+		last_safe_shore_position = global_position
 
 	# Keep inside 380x230m village world boundary cleanly
 	global_position.x = clamp(global_position.x, -186.0, 186.0)
 	global_position.z = clamp(global_position.z, -111.0, 111.0)
-	if global_position.y < -12.0:
-		teleport_to_walk_preset(current_walk_preset_index)
 
 	# Update head-bobbing, landing spring, FOV & underwater effects
 	update_head_bob_and_camera_feel(delta, input_vec, want_sprint)
@@ -633,8 +662,43 @@ func update_water_submersion_state():
 	in_water_submersion = best_submersion
 	active_water_surface_y = best_y
 	active_water_name = best_name
-	is_swimming = in_water_submersion >= WATER_SWIM_START_DEPTH
-	is_wading = (in_water_submersion >= WATER_WADE_START_DEPTH) and (not is_swimming)
+	is_wading = in_water_submersion >= WATER_WADE_START_DEPTH
+
+
+# A water plane also extends under the dry village. Test the actual bank
+# elevation so a deck over the channel never becomes the return point.
+func is_dry_ground(point : Vector3) -> bool:
+	for zone in water_zones:
+		if point.x < zone.min_x or point.x > zone.max_x or point.z < zone.min_z or point.z > zone.max_z:
+			continue
+		if point.y <= zone.water_y + 0.06:
+			return false
+		if village_ground != null and village_ground.sample_terrain_height_at_world_xz(point.x, point.z) <= zone.water_y + 0.06:
+			return false
+	return true
+
+
+# Face back along the incoming path and clear jump momentum on the same tick.
+func return_to_safe_shore():
+	var inland : Vector3 = last_safe_shore_position - global_position
+	emit_water_ripple(Vector2(global_position.x, global_position.z), 1.5)
+	emit_water_splash_burst(Vector3(global_position.x, active_water_surface_y, global_position.z), 32, 2.1)
+	global_position = last_safe_shore_position + Vector3.UP * 0.05
+	velocity = Vector3.ZERO
+	jump_buffer_timer = 0.0
+	coyote_timer = 0.0
+	step_smooth_offset = 0.0
+	was_in_water = false
+	set_look_angles_deg(rad_to_deg(atan2(-inland.x, -inland.z)), -4.0)
+	update_water_submersion_state()
+	if water_feedback != null:
+		water_feedback.kill()
+	shore_notice.visible = true
+	shore_flash.color.a = 0.64
+	water_feedback = create_tween()
+	water_feedback.tween_property(shore_flash, "color:a", 0.0, 0.32)
+	water_feedback.tween_interval(1.65)
+	water_feedback.tween_callback(shore_notice.hide)
 
 
 # Natural walking, sprinting, crouching, jumping, stair step-up & shallow water wading
@@ -655,7 +719,7 @@ func process_ground_and_wading_physics(delta : float, input_vec : Vector2, want_
 	# Progressive water wading drag (ankles feel light resistance, waist-deep feels weighty!)
 	var wade_factor : float = 0.0
 	if is_wading:
-		wade_factor = clamp((in_water_submersion - WATER_WADE_START_DEPTH) / (WATER_SWIM_START_DEPTH - WATER_WADE_START_DEPTH), 0.0, 1.0)
+		wade_factor = clamp((in_water_submersion - WATER_WADE_START_DEPTH) / (MAX_WADE_DEPTH - WATER_WADE_START_DEPTH), 0.0, 1.0)
 		target_speed *= lerp(0.92, 0.46, wade_factor)
 
 	var horiz_vel : Vector3 = Vector3(velocity.x, 0.0, velocity.z)
@@ -688,15 +752,13 @@ func process_ground_and_wading_physics(delta : float, input_vec : Vector2, want_
 			emit_water_ripple(Vector2(global_position.x, global_position.z), 0.95)
 			emit_water_splash_burst(Vector3(global_position.x, active_water_surface_y + 0.04, global_position.z), 16, 2.2)
 
-	# Gravity (softened slightly by buoyancy when wading waist-deep)
 	if not is_on_floor():
-		var eff_gravity : float = lerp(GRAVITY, GRAVITY * 0.62, wade_factor)
-		velocity.y -= eff_gravity * delta
+		velocity.y -= GRAVITY * delta
 
 	# Automatic stair/ghat step-up assist BEFORE move_and_slide when pushing into a riser
 	var pre_move_y : float = global_position.y
 	var stepped_up_stair : bool = false
-	if (is_on_floor() or was_on_floor) and not is_swimming and velocity.y <= 0.15:
+	if (is_on_floor() or was_on_floor) and velocity.y <= 0.15:
 		var intent_dir : Vector3 = wish_dir
 		if intent_dir.length_squared() < 0.01 and horiz_vel.length() > 0.25:
 			intent_dir = horiz_vel.normalized()
@@ -706,7 +768,7 @@ func process_ground_and_wading_physics(delta : float, input_vec : Vector2, want_
 	move_and_slide()
 
 	# Smooth step-down assist so descending stairs stays glued to steps instead of floating/bouncing
-	if not stepped_up_stair and was_on_floor and not is_on_floor() and not is_swimming and velocity.y <= 0.05:
+	if not stepped_up_stair and was_on_floor and not is_on_floor() and velocity.y <= 0.05:
 		try_snap_down_stair()
 
 	# Smooth any sudden step-up elevation change so the eye camera glides fluidly up stairs
@@ -829,68 +891,7 @@ func try_snap_down_stair():
 		apply_floor_snap()
 
 
-# Buoyant deep-water swimming, surface treading, diving (Ctrl/C), and shore-exit hop (Space)
-func process_swimming_physics(delta : float, input_vec : Vector2, want_sprint : bool, jump_held : bool, dive_held : bool):
-	coyote_timer = 0.0
-	was_on_floor = false
-
-	# 3D swim look direction (look down + W dives naturally; look level + W glides across surface!)
-	var cam_basis : Basis = fp_camera.global_transform.basis if fp_camera != null else global_transform.basis
-	var swim_forward : Vector3 = -cam_basis.z
-	var swim_right : Vector3 = cam_basis.x
-	swim_right.y = 0.0
-	if swim_right.length_squared() > 0.0001:
-		swim_right = swim_right.normalized()
-
-	# Prevent accidental upward launch out of water just by looking up while pressing W
-	if not is_head_underwater and swim_forward.y > 0.12:
-		swim_forward.y = 0.12
-		swim_forward = swim_forward.normalized()
-
-	var wish_3d : Vector3 = (swim_right * input_vec.x) - (swim_forward * input_vec.y)
-	var max_swim_speed : float = SWIM_SPRINT_SPEED if want_sprint else SWIM_SPEED
-	var target_vel : Vector3 = wish_3d * max_swim_speed
-
-	# Vertical buoyancy + Space swim up / Ctrl dive down
-	var depth_error : float = in_water_submersion - WATER_FLOAT_TARGET_DEPTH
-	var gentle_buoyancy : float = clamp(depth_error * 3.8, -1.6, 2.4)
-
-	if jump_held:
-		# Near water surface -> crisp upward surface hop so climbing onto ghat steps or riverbank feels effortless!
-		if in_water_submersion < WATER_FLOAT_TARGET_DEPTH + 0.25 and is_on_wall():
-			velocity.y = 4.9
-			target_vel.y = 4.9
-			emit_water_ripple(Vector2(global_position.x, global_position.z), 1.15)
-			emit_water_splash_burst(Vector3(global_position.x, active_water_surface_y + 0.04, global_position.z), 18, 2.2)
-		else:
-			target_vel.y = max(target_vel.y, 2.8)
-	elif dive_held:
-		target_vel.y = -2.65
-	else:
-		# Natural gentle buoyancy floats chin right above surface when not actively diving
-		if abs(input_vec.y) < 0.05 or not is_head_underwater:
-			target_vel.y += gentle_buoyancy
-
-	# Clamp top float height unless hopping onto shore so swimmer never bob-flies above surface
-	if not jump_held and global_position.y > (active_water_surface_y - WATER_SWIM_START_DEPTH - 0.08):
-		if target_vel.y > 0.0 and not is_on_wall():
-			target_vel.y *= 0.25
-
-	velocity = velocity.lerp(target_vel, clamp(WATER_DRAG_ACCEL * delta, 0.0, 1.0))
-	move_and_slide()
-
-	# Emit rhythmic swim stroke ripples & surface splash spray while swimming
-	var swim_speed_xz : float = Vector2(velocity.x, velocity.z).length()
-	swim_ripple_cooldown -= delta
-	if swim_speed_xz > 0.55 and swim_ripple_cooldown <= 0.0 and not is_head_underwater:
-		swim_ripple_cooldown = 0.48 if want_sprint else 0.68
-		var stroke_offset : Vector3 = (global_transform.basis.x * (0.35 if int(idle_breath_time * 3.0) % 2 == 0 else -0.35))
-		var splash_pos : Vector3 = Vector3(global_position.x + stroke_offset.x, active_water_surface_y + 0.03, global_position.z + stroke_offset.z)
-		emit_water_ripple(Vector2(splash_pos.x, splash_pos.z), 0.72 if want_sprint else 0.52)
-		emit_water_splash_burst(splash_pos, 10 if want_sprint else 6, 1.45)
-
-
-# Organic human head-bobbing (figure-8 walk/run gait, footfall water kicks, landing spring & swim swell)
+# Organic human head-bobbing, landing compression and footstep ripples.
 func update_head_bob_and_camera_feel(delta : float, input_vec : Vector2, want_sprint : bool):
 	idle_breath_time += delta
 
@@ -910,16 +911,7 @@ func update_head_bob_and_camera_feel(delta : float, input_vec : Vector2, want_sp
 	var target_roll : float = -input_vec.x * deg_to_rad(1.25)
 	var target_pitch_bob : float = 0.0
 
-	if is_swimming:
-		# Smooth rhythmic water-swell + gentle swimming stroke sway
-		var swim_t : float = clamp(horiz_speed / SWIM_SPEED, 0.0, 1.4)
-		gait_phase += delta * (2.6 + (swim_t * 3.8))
-		target_bob.y = (sin(gait_phase) * 0.048) + (sin(idle_breath_time * 1.9) * 0.022)
-		target_bob.x = cos(gait_phase * 0.5) * 0.036 * (0.35 + swim_t * 0.65)
-		target_roll += cos(gait_phase * 0.5) * deg_to_rad(1.8) * (0.35 + swim_t * 0.65)
-		target_pitch_bob = sin(gait_phase) * deg_to_rad(0.9)
-	# Smooth natural human figure-8 walk & sprint gait cycle (weighty, never jittery!)
-	elif is_on_floor() and horiz_speed > 0.25:
+	if is_on_floor() and horiz_speed > 0.25:
 		var speed_ratio : float = clamp(horiz_speed / WALK_SPEED, 0.0, 2.0)
 		var is_running : bool = want_sprint and horiz_speed > 4.6 and not is_crouching
 		var stride_freq : float = lerp(6.2, 9.2, clamp(speed_ratio, 0.0, 1.0))
@@ -978,7 +970,7 @@ func update_head_bob_and_camera_feel(delta : float, input_vec : Vector2, want_sp
 		var target_fov : float = BASE_FOV
 		if is_head_underwater:
 			target_fov = UNDERWATER_FOV
-		elif want_sprint and horiz_speed > 4.2 and not is_swimming:
+		elif want_sprint and horiz_speed > 4.2:
 			target_fov = SPRINT_FOV
 		fp_camera.fov = lerp(fp_camera.fov, target_fov, clamp(7.0 * delta, 0.0, 1.0))
 
@@ -995,14 +987,14 @@ func update_interactive_water_fx(delta : float):
 				slot["strength"] = 0.0
 
 	# Emit gentle ambient rings while standing or treading inside water
-	if is_wading or is_swimming:
+	if is_wading:
 		idle_water_ripple_cooldown -= delta
 		if idle_water_ripple_cooldown <= 0.0:
-			idle_water_ripple_cooldown = 1.15 if is_swimming else 1.65
-			emit_water_ripple(Vector2(global_position.x, global_position.z), 0.36 if is_swimming else 0.24)
+			idle_water_ripple_cooldown = 1.65
+			emit_water_ripple(Vector2(global_position.x, global_position.z), 0.24)
 
 	# Push live body wake + all 8 ripple rings to every village water ShaderMaterial
-	var submersion_intensity : float = clamp(in_water_submersion / 0.65, 0.0, 1.0) if (is_wading or is_swimming) else 0.0
+	var submersion_intensity : float = clamp(in_water_submersion / 0.65, 0.0, 1.0) if is_wading else 0.0
 	var horiz_speed : float = Vector2(velocity.x, velocity.z).length()
 	var wake_vec : Vector4 = Vector4(global_position.x, global_position.z, submersion_intensity, horiz_speed)
 
@@ -1015,7 +1007,7 @@ func update_interactive_water_fx(delta : float):
 
 	# Check exact eye camera elevation against active water surface for underwater immersion!
 	var eye_world_y : float = fp_camera.global_position.y if fp_camera != null else (global_position.y + current_eye_height)
-	var now_underwater : bool = (is_wading or is_swimming) and (eye_world_y < active_water_surface_y - 0.02)
+	var now_underwater : bool = is_wading and (eye_world_y < active_water_surface_y - 0.02)
 
 	if now_underwater and not is_head_underwater:
 		is_head_underwater = true
@@ -1254,15 +1246,13 @@ func get_live_village_area_name() -> String:
 
 
 func update_hud_banner():
-	if status_banner_label == null:
+	if match_controls or status_banner_label == null:
 		return
 
 	var state_text : String = "WALK"
 	var horiz_speed : float = Vector2(velocity.x, velocity.z).length()
 	if is_head_underwater:
 		state_text = "UNDERWATER (%.1fm)" % max(active_water_surface_y - (global_position.y + current_eye_height), 0.0)
-	elif is_swimming:
-		state_text = "SWIMMING"
 	elif is_wading:
 		state_text = "WADING (%.2fm)" % in_water_submersion
 	elif not is_on_floor():
@@ -1279,6 +1269,6 @@ func update_hud_banner():
 	status_banner_label.text = (
 		"First-Person Walk  |  %s  |  Area: %s  |  X=%.1fm  Y=%.2fm  Z=%.1fm\n"
 		% [state_text, spot_name, global_position.x, global_position.y, global_position.z]
-		+ "[WASD] Move | [Shift] Run | [Space] Jump/Swim | [Ctrl/C] Dive | [Tab] Teleport | [V] Fly | [F3] Quality | [F11] Fullscreen | [1/2/3] Sky | [%s]"
+		+ "[WASD] Move | [Shift] Run | [Space] Jump | [Ctrl/C] Crouch | [Tab] Teleport | [V] Fly | [F3] Quality | [F11] Fullscreen | [1/2/3] Sky | [%s]"
 		% [cursor_hint]
 	)

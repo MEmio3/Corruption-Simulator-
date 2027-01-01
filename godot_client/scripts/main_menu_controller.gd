@@ -218,26 +218,26 @@ func _add_pop_button(
 # PAGE 0: LOGIN SCREEN (Email / Username + Password + Sign Up / Forgot / Explore)
 # ==============================================================================
 func show_login_page(initial_notice : String = "", notice_color : Color = Color("#fff2b2")):
-	_clear_and_transition_page("LOGIN", 854.0)
+	_clear_and_transition_page("LOGIN", 896.0)
 
 	login_identifier_input = _add_styled_input(
 		"EMAIL OR USERNAME",
 		last_login_identifier,
-		LEFT_COLUMN_X, 434.0, LEFT_COLUMN_WIDTH, 58.0,
+		LEFT_COLUMN_X, 476.0, LEFT_COLUMN_WIDTH, 58.0,
 		"user", false, 64
 	)
 	login_password_input = _add_styled_input(
 		"PASSWORD",
 		"",
-		LEFT_COLUMN_X, 506.0, LEFT_COLUMN_WIDTH, 58.0,
+		LEFT_COLUMN_X, 548.0, LEFT_COLUMN_WIDTH, 58.0,
 		"lock", true, 64
 	)
 	login_password_input.text_submitted.connect(_on_login_password_submitted)
 
-	_add_pop_button("LOGIN",           LEFT_COLUMN_X,         584.0, LEFT_COLUMN_WIDTH, 80.0, COLOR_GOLD,   _on_login_pressed,         36, "play",    true)
-	_add_pop_button("SIGN UP",         LEFT_COLUMN_X,         684.0, 258.0,             66.0, COLOR_CYAN,   show_signup_page,          26, "user",    false)
-	_add_pop_button("FORGOT?",         LEFT_COLUMN_X + 282.0, 684.0, 258.0,             66.0, COLOR_PINK,   show_forgot_request_page,  26, "lock",    false)
-	_add_pop_button("EXPLORE VILLAGE", LEFT_COLUMN_X,         768.0, LEFT_COLUMN_WIDTH, 62.0, COLOR_VIOLET, _on_free_explore_pressed,  25, "explore", false)
+	_add_pop_button("LOGIN",           LEFT_COLUMN_X,         626.0, LEFT_COLUMN_WIDTH, 80.0, COLOR_GOLD,   _on_login_pressed,         36, "play",    true)
+	_add_pop_button("SIGN UP",         LEFT_COLUMN_X,         726.0, 258.0,             66.0, COLOR_CYAN,   show_signup_page,          26, "user",    false)
+	_add_pop_button("FORGOT?",         LEFT_COLUMN_X + 282.0, 726.0, 258.0,             66.0, COLOR_PINK,   show_forgot_request_page,  26, "lock",    false)
+	_add_pop_button("EXPLORE VILLAGE", LEFT_COLUMN_X,         810.0, LEFT_COLUMN_WIDTH, 62.0, COLOR_VIOLET, _on_free_explore_pressed,  25, "explore", false)
 
 	if initial_notice != "":
 		_set_status_message(initial_notice, notice_color)
@@ -247,58 +247,58 @@ func show_login_page(initial_notice : String = "", notice_color : Color = Color(
 # PAGE 0B: SIGN UP (Step 1 — Collect Account Details & Send 6-Digit Email OTP)
 # ==============================================================================
 func show_signup_page():
-	_clear_and_transition_page("SIGN_UP", 864.0)
+	_clear_and_transition_page("SIGN_UP", 904.0)
 
 	signup_display_name_input = _add_styled_input(
 		"DISPLAY NAME",
 		pending_signup_display_name,
-		LEFT_COLUMN_X, 428.0, LEFT_COLUMN_WIDTH, 52.0,
+		LEFT_COLUMN_X, 472.0, LEFT_COLUMN_WIDTH, 52.0,
 		"user", false, 32
 	)
 	signup_email_input = _add_styled_input(
 		"EMAIL ADDRESS",
 		pending_signup_email,
-		LEFT_COLUMN_X, 492.0, LEFT_COLUMN_WIDTH, 52.0,
+		LEFT_COLUMN_X, 536.0, LEFT_COLUMN_WIDTH, 52.0,
 		"globe", false, 64
 	)
 	signup_username_input = _add_styled_input(
 		"USERNAME",
 		pending_signup_username,
-		LEFT_COLUMN_X, 556.0, LEFT_COLUMN_WIDTH, 52.0,
+		LEFT_COLUMN_X, 600.0, LEFT_COLUMN_WIDTH, 52.0,
 		"user", false, 32
 	)
 	signup_password_input = _add_styled_input(
 		"PASSWORD (6+ CHARS)",
 		pending_signup_password,
-		LEFT_COLUMN_X, 620.0, LEFT_COLUMN_WIDTH, 52.0,
+		LEFT_COLUMN_X, 664.0, LEFT_COLUMN_WIDTH, 52.0,
 		"lock", true, 64
 	)
 
-	_add_pop_button("SEND 6-DIGIT OTP", LEFT_COLUMN_X,         692.0, LEFT_COLUMN_WIDTH, 74.0, COLOR_GOLD,   _on_signup_request_otp_pressed, 30, "shield", true)
-	_add_pop_button("BACK TO LOGIN",    LEFT_COLUMN_X + 110.0, 782.0, 320.0,             58.0, COLOR_VIOLET, show_login_page,                24, "back",   false)
+	_add_pop_button("SEND 6-DIGIT OTP", LEFT_COLUMN_X,         736.0, LEFT_COLUMN_WIDTH, 74.0, COLOR_GOLD,   _on_signup_request_otp_pressed, 30, "shield", true)
+	_add_pop_button("BACK TO LOGIN",    LEFT_COLUMN_X + 110.0, 826.0, 320.0,             58.0, COLOR_VIOLET, show_login_page,                24, "back",   false)
 
 
 # ==============================================================================
 # PAGE 0C: 6-DIGIT EMAIL OTP VERIFICATION (Step 2 of Sign Up)
 # ==============================================================================
 func show_verify_otp_page(notice_text : String = ""):
-	_clear_and_transition_page("VERIFY_OTP", 834.0)
+	_clear_and_transition_page("VERIFY_OTP", 878.0)
 
-	_add_cartoon_label("VERIFY 6-DIGIT EMAIL OTP", LEFT_COLUMN_X, 434.0, LEFT_COLUMN_WIDTH, 30, Color("#ffe37d"))
-	_add_cartoon_label("Code sent to " + pending_signup_email, LEFT_COLUMN_X, 476.0, LEFT_COLUMN_WIDTH, 20, Color("#d4e7ff"))
+	_add_cartoon_label("VERIFY 6-DIGIT EMAIL OTP", LEFT_COLUMN_X, 476.0, LEFT_COLUMN_WIDTH, 30, Color("#ffe37d"))
+	_add_cartoon_label("Code sent to " + pending_signup_email, LEFT_COLUMN_X, 518.0, LEFT_COLUMN_WIDTH, 20, Color("#d4e7ff"))
 
 	otp_code_input = _add_styled_input(
 		"0 0 0 0 0 0",
 		"",
-		LEFT_COLUMN_X, 518.0, LEFT_COLUMN_WIDTH, 72.0,
+		LEFT_COLUMN_X, 560.0, LEFT_COLUMN_WIDTH, 72.0,
 		"shield", false, 6
 	)
 	otp_code_input.add_theme_font_size_override("font_size", 34)
 	otp_code_input.text_submitted.connect(_on_signup_otp_submitted)
 
-	_add_pop_button("VERIFY & CREATE", LEFT_COLUMN_X,         614.0, LEFT_COLUMN_WIDTH, 78.0, COLOR_GREEN,  _on_verify_signup_otp_pressed, 31, "check", true)
-	_add_pop_button("RESEND OTP",      LEFT_COLUMN_X,         712.0, 258.0,             62.0, COLOR_CYAN,   _on_resend_signup_otp_pressed, 24, "clock", false)
-	_add_pop_button("BACK",            LEFT_COLUMN_X + 282.0, 712.0, 258.0,             62.0, COLOR_VIOLET, show_signup_page,              24, "back",  false)
+	_add_pop_button("VERIFY & CREATE", LEFT_COLUMN_X,         656.0, LEFT_COLUMN_WIDTH, 78.0, COLOR_GREEN,  _on_verify_signup_otp_pressed, 31, "check", true)
+	_add_pop_button("RESEND OTP",      LEFT_COLUMN_X,         754.0, 258.0,             62.0, COLOR_CYAN,   _on_resend_signup_otp_pressed, 24, "clock", false)
+	_add_pop_button("BACK",            LEFT_COLUMN_X + 282.0, 754.0, 258.0,             62.0, COLOR_VIOLET, show_signup_page,              24, "back",  false)
 
 	if notice_text != "":
 		_set_status_message(notice_text, Color("#a9f0be"))
@@ -308,28 +308,28 @@ func show_verify_otp_page(notice_text : String = ""):
 # PAGE 0D: FORGOT PASSWORD (Step 1: Email -> Step 2: 6-Digit Reset OTP + Password)
 # ==============================================================================
 func show_forgot_request_page():
-	_clear_and_transition_page("FORGOT_REQUEST", 812.0)
+	_clear_and_transition_page("FORGOT_REQUEST", 854.0)
 
-	_add_cartoon_label("RESET YOUR PASSWORD", LEFT_COLUMN_X, 444.0, LEFT_COLUMN_WIDTH, 32, Color("#ffe37d"))
+	_add_cartoon_label("RESET YOUR PASSWORD", LEFT_COLUMN_X, 484.0, LEFT_COLUMN_WIDTH, 32, Color("#ffe37d"))
 	forgot_email_input = _add_styled_input(
 		"REGISTERED EMAIL",
 		pending_reset_email,
-		LEFT_COLUMN_X, 504.0, LEFT_COLUMN_WIDTH, 64.0,
+		LEFT_COLUMN_X, 544.0, LEFT_COLUMN_WIDTH, 64.0,
 		"globe", false, 64
 	)
 
-	_add_pop_button("SEND RESET OTP", LEFT_COLUMN_X,         594.0, LEFT_COLUMN_WIDTH, 78.0, COLOR_PINK,   _on_forgot_request_otp_pressed, 31, "shield", true)
-	_add_pop_button("BACK TO LOGIN",  LEFT_COLUMN_X + 110.0, 694.0, 320.0,             62.0, COLOR_VIOLET, show_login_page,                24, "back",   false)
+	_add_pop_button("SEND RESET OTP", LEFT_COLUMN_X,         634.0, LEFT_COLUMN_WIDTH, 78.0, COLOR_PINK,   _on_forgot_request_otp_pressed, 31, "shield", true)
+	_add_pop_button("BACK TO LOGIN",  LEFT_COLUMN_X + 110.0, 734.0, 320.0,             62.0, COLOR_VIOLET, show_login_page,                24, "back",   false)
 
 
 func show_forgot_confirm_page(notice_text : String = ""):
-	_clear_and_transition_page("FORGOT_CONFIRM", 838.0)
+	_clear_and_transition_page("FORGOT_CONFIRM", 880.0)
 
-	_add_cartoon_label("ENTER RESET CODE & NEW PASSWORD", LEFT_COLUMN_X, 432.0, LEFT_COLUMN_WIDTH, 26, Color("#ffe37d"))
+	_add_cartoon_label("ENTER RESET CODE & NEW PASSWORD", LEFT_COLUMN_X, 474.0, LEFT_COLUMN_WIDTH, 26, Color("#ffe37d"))
 	forgot_otp_input = _add_styled_input(
 		"6-DIGIT RESET OTP",
 		"",
-		LEFT_COLUMN_X, 482.0, LEFT_COLUMN_WIDTH, 60.0,
+		LEFT_COLUMN_X, 524.0, LEFT_COLUMN_WIDTH, 60.0,
 		"shield", false, 6
 	)
 	forgot_otp_input.add_theme_font_size_override("font_size", 30)
@@ -337,12 +337,12 @@ func show_forgot_confirm_page(notice_text : String = ""):
 	forgot_new_password_input = _add_styled_input(
 		"NEW PASSWORD (6+ CHARS)",
 		"",
-		LEFT_COLUMN_X, 558.0, LEFT_COLUMN_WIDTH, 60.0,
+		LEFT_COLUMN_X, 600.0, LEFT_COLUMN_WIDTH, 60.0,
 		"lock", true, 64
 	)
 
-	_add_pop_button("UPDATE PASSWORD", LEFT_COLUMN_X,         640.0, LEFT_COLUMN_WIDTH, 76.0, COLOR_GOLD,   _on_forgot_confirm_reset_pressed, 30, "check", true)
-	_add_pop_button("BACK",            LEFT_COLUMN_X + 120.0, 736.0, 300.0,             58.0, COLOR_VIOLET, show_forgot_request_page,         24, "back",  false)
+	_add_pop_button("UPDATE PASSWORD", LEFT_COLUMN_X,         682.0, LEFT_COLUMN_WIDTH, 76.0, COLOR_GOLD,   _on_forgot_confirm_reset_pressed, 30, "check", true)
+	_add_pop_button("BACK",            LEFT_COLUMN_X + 120.0, 778.0, 300.0,             58.0, COLOR_VIOLET, show_forgot_request_page,         24, "back",  false)
 
 	if notice_text != "":
 		_set_status_message(notice_text, Color("#a9f0be"))
@@ -352,82 +352,132 @@ func show_forgot_confirm_page(notice_text : String = ""):
 # PAGE 1: SIGNED-IN HOME SCREEN (Account Badge + LOGOUT + PLAY / HOST / JOIN)
 # ==============================================================================
 func show_home_page():
-	_clear_and_transition_page("HOME", 842.0)
+	_clear_and_transition_page("HOME", 886.0)
 
 	var api_client : BackendApiClient = _get_api_client()
 	var signed_in_name : String = "Villager"
 	if api_client != null and api_client.current_display_name != "":
 		signed_in_name = api_client.current_display_name
 
-	# Sleek signed-in account pill (left) + dedicated LOGOUT button (right)
-	_add_signed_in_account_pill(signed_in_name, LEFT_COLUMN_X, 444.0, 352.0, 62.0)
-	_add_pop_button("LOGOUT", LEFT_COLUMN_X + 368.0, 444.0, 172.0, 62.0, COLOR_PINK, _on_logout_pressed, 23, "leave", false)
+	# Sleek clickable Account Pill (opens separate PlayerProfile.tscn!) + LOGOUT (24px gap matching HOST/JOIN!)
+	_add_signed_in_account_pill(signed_in_name, LEFT_COLUMN_X, 482.0, 344.0, 62.0)
+	_add_pop_button("LOGOUT", LEFT_COLUMN_X + 368.0, 482.0, 172.0, 62.0, COLOR_PINK, _on_logout_pressed, 23, "leave", false)
 
-	_add_pop_button("PLAY",            LEFT_COLUMN_X,         532.0, LEFT_COLUMN_WIDTH, 86.0, COLOR_GOLD,   _on_play_pressed,         38, "play",    true)
-	_add_pop_button("HOST",            LEFT_COLUMN_X,         644.0, 258.0,             74.0, COLOR_PINK,   _on_host_private_pressed, 30, "host",    false)
-	_add_pop_button("JOIN",            LEFT_COLUMN_X + 282.0, 644.0, 258.0,             74.0, COLOR_CYAN,   show_join_room_page,      30, "join",    false)
-	_add_pop_button("EXPLORE VILLAGE", LEFT_COLUMN_X,         744.0, LEFT_COLUMN_WIDTH, 66.0, COLOR_VIOLET, _on_free_explore_pressed, 26, "explore", false)
+	_add_pop_button("PLAY",            LEFT_COLUMN_X,         570.0, LEFT_COLUMN_WIDTH, 86.0, COLOR_GOLD,   _on_play_pressed,         38, "play",    true)
+	_add_pop_button("HOST",            LEFT_COLUMN_X,         682.0, 258.0,             74.0, COLOR_PINK,   _on_host_private_pressed, 30, "host",    false)
+	_add_pop_button("JOIN",            LEFT_COLUMN_X + 282.0, 682.0, 258.0,             74.0, COLOR_CYAN,   show_join_room_page,      30, "join",    false)
+	_add_pop_button("EXPLORE VILLAGE", LEFT_COLUMN_X,         782.0, LEFT_COLUMN_WIDTH, 66.0, COLOR_VIOLET, _on_free_explore_pressed, 26, "explore", false)
+
+
+func _on_open_profile_pressed():
+	var game_session : Node = _get_game_session()
+	if game_session != null:
+		game_session.enter_profile_scene()
 
 
 func _add_signed_in_account_pill(player_display_name : String, pos_x : float, pos_y : float, box_width : float, box_height : float):
-	var pill_panel : PanelContainer = PanelContainer.new()
-	pill_panel.position = Vector2(pos_x, pos_y)
-	pill_panel.size = Vector2(box_width, box_height)
-	pill_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pill_btn : Button = Button.new()
+	pill_btn.position = Vector2(pos_x, pos_y)
+	pill_btn.size = Vector2(box_width, box_height)
+	pill_btn.text = ""
+	pill_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	pill_btn.pressed.connect(_on_open_profile_pressed)
 
-	var pill_style : StyleBoxFlat = StyleBoxFlat.new()
-	pill_style.bg_color = Color("#211638eb")
-	pill_style.border_color = Color("#ffd56b")
-	pill_style.set_border_width_all(3)
-	pill_style.set_corner_radius_all(20)
-	pill_style.content_margin_left = 18.0
-	pill_style.content_margin_right = 18.0
-	pill_style.shadow_color = Color(0.08, 0.04, 0.16, 0.45)
-	pill_style.shadow_size = 7
-	pill_panel.add_theme_stylebox_override("panel", pill_style)
-	page_layer.add_child(pill_panel)
+	var normal_style : StyleBoxFlat = StyleBoxFlat.new()
+	normal_style.bg_color = Color("#211638eb")
+	normal_style.border_color = Color("#ffd56b")
+	normal_style.set_border_width_all(3)
+	normal_style.set_corner_radius_all(20)
+	normal_style.content_margin_left = 18.0
+	normal_style.content_margin_right = 16.0
+	normal_style.shadow_color = Color(0.08, 0.04, 0.16, 0.45)
+	normal_style.shadow_size = 7
+
+	var hover_style : StyleBoxFlat = normal_style.duplicate() as StyleBoxFlat
+	hover_style.bg_color = Color("#2f1f52f4")
+	hover_style.border_color = Color.WHITE
+
+	var pressed_style : StyleBoxFlat = normal_style.duplicate() as StyleBoxFlat
+	pressed_style.bg_color = Color("#18102bf4")
+	pressed_style.border_color = Color("#ffec8b")
+
+	pill_btn.add_theme_stylebox_override("normal", normal_style)
+	pill_btn.add_theme_stylebox_override("hover", hover_style)
+	pill_btn.add_theme_stylebox_override("pressed", pressed_style)
+	pill_btn.add_theme_stylebox_override("focus", hover_style)
+	page_layer.add_child(pill_btn)
 
 	var pill_row : HBoxContainer = HBoxContainer.new()
+	pill_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pill_row.set_anchors_preset(Control.PRESET_FULL_RECT)
+	pill_row.offset_left = 16.0
+	pill_row.offset_right = -14.0
 	pill_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	pill_row.add_theme_constant_override("separation", 12)
-	pill_panel.add_child(pill_row)
+	pill_row.add_theme_constant_override("separation", 10)
+	pill_btn.add_child(pill_row)
 
 	if ResourceLoader.exists("res://ui/icons/user.svg"):
 		var user_tex : Texture2D = load("res://ui/icons/user.svg") as Texture2D
 		if user_tex != null:
 			var icon_rect : TextureRect = TextureRect.new()
+			icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			icon_rect.texture = user_tex
 			icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			icon_rect.custom_minimum_size = Vector2(28.0, 28.0)
+			icon_rect.custom_minimum_size = Vector2(26.0, 26.0)
 			icon_rect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			icon_rect.modulate = Color("#ffd56b")
 			pill_row.add_child(icon_rect)
 
 	var name_label : Label = Label.new()
+	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	name_label.text = player_display_name
 	name_label.clip_text = true
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	if display_font != null:
 		name_label.add_theme_font_override("font", display_font)
-	name_label.add_theme_font_size_override("font_size", 26)
+	name_label.add_theme_font_size_override("font_size", 24)
 	name_label.add_theme_color_override("font_color", Color.WHITE)
 	pill_row.add_child(name_label)
+
+	var badge_panel : PanelContainer = PanelContainer.new()
+	badge_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var badge_style : StyleBoxFlat = StyleBoxFlat.new()
+	badge_style.bg_color = Color("#342459")
+	badge_style.border_color = Color("#ffd56b")
+	badge_style.set_border_width_all(2)
+	badge_style.set_corner_radius_all(10)
+	badge_style.content_margin_left = 10.0
+	badge_style.content_margin_right = 10.0
+	badge_style.content_margin_top = 3.0
+	badge_style.content_margin_bottom = 3.0
+	badge_panel.add_theme_stylebox_override("panel", badge_style)
+	pill_row.add_child(badge_panel)
+
+	var badge_lbl : Label = Label.new()
+	badge_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge_lbl.text = "PROFILE"
+	if display_font != null:
+		badge_lbl.add_theme_font_override("font", display_font)
+	badge_lbl.add_theme_font_size_override("font_size", 15)
+	badge_lbl.add_theme_color_override("font_color", Color("#ffe37d"))
+	badge_panel.add_child(badge_lbl)
 
 
 # ==============================================================================
 # PAGE 2: ENTER ROOM CODE -> TRANSFERS STRAIGHT TO 3D FENCED GRASSY CIRCLE!
 # ==============================================================================
 func show_join_room_page():
-	_clear_and_transition_page("JOIN_ROOM", 842.0)
+	_clear_and_transition_page("JOIN_ROOM", 884.0)
 
-	_add_cartoon_label("ENTER ROOM CODE", LEFT_COLUMN_X, 452.0, LEFT_COLUMN_WIDTH, 34, Color("#ffe37d"))
-	room_code_input = _add_styled_input("A B C 1 2 3", "", LEFT_COLUMN_X, 514.0, LEFT_COLUMN_WIDTH, 74.0, "", false, 8)
+	_add_cartoon_label("ENTER ROOM CODE", LEFT_COLUMN_X, 488.0, LEFT_COLUMN_WIDTH, 34, Color("#ffe37d"))
+	room_code_input = _add_styled_input("A B C 1 2 3", "", LEFT_COLUMN_X, 550.0, LEFT_COLUMN_WIDTH, 74.0, "", false, 8)
 	room_code_input.add_theme_font_size_override("font_size", 34)
 
-	_add_pop_button("JOIN ROOM", LEFT_COLUMN_X,         616.0, LEFT_COLUMN_WIDTH, 80.0, COLOR_CYAN,   _on_join_by_code_pressed, 33, "join", true)
-	_add_pop_button("BACK",      LEFT_COLUMN_X + 120.0, 724.0, 300.0,             62.0, COLOR_VIOLET, show_home_page,           26, "back", false)
+	_add_pop_button("JOIN ROOM", LEFT_COLUMN_X,         652.0, LEFT_COLUMN_WIDTH, 80.0, COLOR_CYAN,   _on_join_by_code_pressed, 33, "join", true)
+	_add_pop_button("BACK",      LEFT_COLUMN_X + 120.0, 760.0, 300.0,             62.0, COLOR_VIOLET, show_home_page,           26, "back", false)
 
 
 # ==============================================================================
@@ -466,6 +516,15 @@ func _on_login_pressed():
 	show_home_page()
 
 
+func _is_valid_email_address(candidate_email : String) -> bool:
+	var cleaned : String = candidate_email.strip_edges()
+	if cleaned.length() < 5 or cleaned.length() > 120 or cleaned.contains(" "):
+		return false
+	var email_regex : RegEx = RegEx.new()
+	email_regex.compile("^[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}$")
+	return email_regex.search(cleaned) != null
+
+
 func _on_signup_request_otp_pressed():
 	if is_busy_request:
 		return
@@ -477,8 +536,8 @@ func _on_signup_request_otp_pressed():
 	if pending_signup_display_name.length() < 2:
 		_set_status_message("Display name must be at least 2 characters.", Color("#ffb2b2"))
 		return
-	if not pending_signup_email.contains("@") or not pending_signup_email.contains("."):
-		_set_status_message("Enter a valid email address for your 6-digit OTP.", Color("#ffb2b2"))
+	if not _is_valid_email_address(pending_signup_email):
+		_set_status_message("Enter a valid email like name@gmail.com (no spaces).", Color("#ffb2b2"))
 		return
 	if pending_signup_username.length() < 3:
 		_set_status_message("Username must be at least 3 characters.", Color("#ffb2b2"))
@@ -567,8 +626,8 @@ func _on_forgot_request_otp_pressed():
 	if is_busy_request:
 		return
 	pending_reset_email = forgot_email_input.text.strip_edges().to_lower()
-	if not pending_reset_email.contains("@") or not pending_reset_email.contains("."):
-		_set_status_message("Enter your registered email address.", Color("#ffb2b2"))
+	if not _is_valid_email_address(pending_reset_email):
+		_set_status_message("Enter a valid email like name@gmail.com.", Color("#ffb2b2"))
 		return
 
 	var api_client : BackendApiClient = _get_api_client()

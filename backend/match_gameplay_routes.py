@@ -9,6 +9,7 @@
 import random
 import time
 from flask import Blueprint, jsonify, request
+from village_match_sql import serve_village
 from database_connection import (
     open_database_connection,
     open_dictionary_cursor,
@@ -179,6 +180,25 @@ def get_active_warrants_for_match(match_id):
 # ==============================================================================
 # FEATURE #6: 15-MINUTE 3-CYCLE QUOTA LIFECYCLE & UNPREDICTABLE GRANTS
 # ==============================================================================
+# Keep the same five action routes and state endpoint. Only live village rounds
+# use the timed rules. A client cannot opt out after a room has started.
+@match_gameplay_blueprint.before_request
+def dispatch_village_input():
+    operations = {
+        "get_live_match_state": "state",
+        "commit_corruption_action": "commit",
+        "submit_snitch_and_issue_40s_warrant": "snitch",
+        "execute_arrest_or_photo_bust": "arrest",
+        "transfer_cash_to_stash_or_vault": "cash",
+        "execute_inter_player_interaction": "transfer",
+    }
+    operation = operations.get(request.endpoint.split(".")[-1])
+    if operation and request.method != "OPTIONS":
+        return serve_village(request.view_args["match_id"], operation, CYCLE_DEFINITIONS,
+                             roll_random_taka_thousand, pick_unused_daily_event)
+    return None
+
+
 @match_gameplay_blueprint.route("/api/matches/<int:match_id>/cycles/start", methods=["POST"])
 def start_match_quota_cycle(match_id):
     request_payload = request.get_json(silent=True)
@@ -186,6 +206,9 @@ def start_match_quota_cycle(match_id):
         request_payload = {}
 
     requested_round_number = int(request_payload.get("round_no", 1))
+    live_village = request_payload.get("live_village") is True
+    if live_village and requested_round_number != 1:
+        return jsonify(ok=False, message="Village quotas advance automatically."), 409
     if requested_round_number < 1 or requested_round_number > 3:
         return jsonify({"ok": False, "message": "Cycle number must be 1, 2, or 3."}), 400
 
@@ -219,6 +242,12 @@ def start_match_quota_cycle(match_id):
         if match_row["status"] == "FINISHED" or match_row["status"] == "ABORTED":
             return jsonify({"ok": False, "message": "Cannot start a cycle on a finished or aborted match."}), 409
 
+        if requested_round_number > 1:
+            database_cursor.execute("SELECT phase FROM ROUND WHERE match_id=%s AND round_no=1", (match_id,))
+            first_round = database_cursor.fetchone()
+            if first_round and first_round["phase"].startswith("VILLAGE_"):
+                return jsonify(ok=False, message="Village quotas advance automatically."), 409
+
         # Prevent duplicate round creation
         duplicate_round_sql = (
             "SELECT round_no FROM ROUND WHERE match_id = %s AND round_no = %s"
@@ -241,6 +270,8 @@ def start_match_quota_cycle(match_id):
         # Step 3: Pick a non-repeating Daily Bulletin Event (Feature #11) and insert ROUND
         chosen_event = pick_unused_daily_event(database_cursor, match_id)
         initial_phase_name = "OPENING_20S_GRANT"
+        if live_village:
+            initial_phase_name = "VILLAGE_LOADING"
         insert_round_sql = (
             "INSERT INTO ROUND (match_id, round_no, project_id, phase, daily_event, outcome) "
             "VALUES (%s, %s, %s, %s, %s, NULL)"
@@ -275,6 +306,9 @@ def start_match_quota_cycle(match_id):
             )
             database_cursor.execute(joined_players_sql, (match_id,))
             seated_players = database_cursor.fetchall()
+            if live_village and (len(seated_players) != 5 or
+                                 sorted(p["team_no"] for p in seated_players) != [1, 1, 1, 2, 2]):
+                return jsonify(ok=False, message="Waiting for all five seats."), 409
             if len(seated_players) == 0:
                 database_connection.rollback()
                 return jsonify({"ok": False, "message": "Cannot start match with zero players."}), 400
@@ -298,6 +332,8 @@ def start_match_quota_cycle(match_id):
 
             # Optional explicit role overrides (helpful for practice/demo testing)
             explicit_role_map = request_payload.get("role_assignments", {})
+            if live_village:
+                explicit_role_map = {}
 
             syndicate_cursor = 0
             authority_cursor = 0
@@ -334,7 +370,7 @@ def start_match_quota_cycle(match_id):
                 # Police starts with 1,500 BDT; Contractor starts at 0 waiting for Politician's bKash transfer!
                 starting_pocket_cash = 0
                 assigned_role_name = assigned_role_row["role_name"]
-                if "Politician" in assigned_role_name:
+                if "Politician" in assigned_role_name and not live_village:
                     starting_pocket_cash = rolled_grant_taka
                 elif "Wholesaler" in assigned_role_name:
                     starting_pocket_cash = 6000

@@ -20,6 +20,7 @@ const ICON_SVG_PATHS : Dictionary = {
 	"clock":   "res://ui/icons/clock.svg",
 	"shield":  "res://ui/icons/shield.svg",
 	"bot":     "res://ui/icons/bot.svg",
+	"refresh": "res://ui/icons/refresh.svg",
 }
 
 var shine_overlay_rect : ColorRect = ColorRect.new()

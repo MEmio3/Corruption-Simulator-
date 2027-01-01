@@ -420,6 +420,8 @@ func leave_current_room() -> Dictionary:
 # Feature #6 & #11: Start Cycle 1, 2, or 3 with fresh randomized Ministry Grant & Daily Event
 func start_match_cycle(round_number : int, optional_role_assignments : Dictionary = {}) -> Dictionary:
 	var request_body : Dictionary = {"round_no": round_number}
+	if round_number == 1 and optional_role_assignments.is_empty():
+		request_body["live_village"] = true
 	if not optional_role_assignments.is_empty():
 		request_body["role_assignments"] = optional_role_assignments
 	var server_reply : Dictionary = await send_json_request(
@@ -465,7 +467,8 @@ func commit_corruption_action(
 	action_type_text : String,
 	cash_delta_taka : int,
 	heat_delta_value : float,
-	target_user_id : int = -1
+	target_user_id : int = -1,
+	village : Dictionary = {}
 ) -> Dictionary:
 	var resolved_target_id : int = target_user_id
 	if resolved_target_id < 0:
@@ -475,6 +478,7 @@ func commit_corruption_action(
 		"target_id": resolved_target_id,
 		"action_type": action_type_text,
 		"cash_delta": cash_delta_taka,
+		"village": village,
 		"amount": abs(cash_delta_taka),
 		"heat_delta": heat_delta_value,
 	}
@@ -486,12 +490,13 @@ func commit_corruption_action(
 
 
 # Feature #8: Submit snitch tip -> boosts suspect Heat & issues 40-second Police Capture Warrant
-func submit_snitch_warrant(target_suspect_id : int, heat_spike_value : float = 35.0) -> Dictionary:
+func submit_snitch_warrant(target_suspect_id : int, heat_spike_value : float = 35.0, action_type : String = "SNITCH_WARRANT_ALERT", village : Dictionary = {}) -> Dictionary:
 	var request_body : Dictionary = {
 		"initiator_id": current_user_id,
 		"target_id": target_suspect_id,
-		"action_type": "SNITCH_WARRANT_ALERT",
+		"action_type": action_type,
 		"heat_spike": heat_spike_value,
+		"village": village,
 	}
 	return await send_json_request(
 		"/api/matches/" + str(current_match_id) + "/snitch",
@@ -501,11 +506,12 @@ func submit_snitch_warrant(target_suspect_id : int, heat_spike_value : float = 3
 
 
 # Feature #8: Execute Police Taser Arrest / 10s Pistol Takedown / Reporter Photo Bust
-func execute_arrest_or_bust(target_suspect_id : int, bust_action_type : String) -> Dictionary:
+func execute_arrest_or_bust(target_suspect_id : int, bust_action_type : String, village : Dictionary = {}) -> Dictionary:
 	var request_body : Dictionary = {
 		"initiator_id": current_user_id,
 		"target_id": target_suspect_id,
 		"action_type": bust_action_type,
+		"village": village,
 	}
 	return await send_json_request(
 		"/api/matches/" + str(current_match_id) + "/arrest",
@@ -515,10 +521,11 @@ func execute_arrest_or_bust(target_suspect_id : int, bust_action_type : String) 
 
 
 # Feature #9: Bank Pocket Cash to Hidden Stash (0% fee) or Syndicate Quota Vault (10% fee)
-func transfer_cash_to_stash_or_vault(transfer_type_text : String, amount_taka : int) -> Dictionary:
+func transfer_cash_to_stash_or_vault(transfer_type_text : String, amount_taka : int, village : Dictionary = {}) -> Dictionary:
 	var request_body : Dictionary = {
 		"user_id": current_user_id,
 		"transfer_type": transfer_type_text,
+		"village": village,
 		"amount": amount_taka,
 	}
 	return await send_json_request(
@@ -534,7 +541,8 @@ func execute_inter_player_transfer(
 	interaction_type : String,
 	amount_taka : int,
 	initiator_heat_delta : float = 0.0,
-	target_heat_delta : float = 0.0
+	target_heat_delta : float = 0.0,
+	village : Dictionary = {}
 ) -> Dictionary:
 	var request_body : Dictionary = {
 		"initiator_id": current_user_id,
@@ -543,9 +551,58 @@ func execute_inter_player_transfer(
 		"amount": amount_taka,
 		"initiator_heat_delta": initiator_heat_delta,
 		"target_heat_delta": target_heat_delta,
+		"village": village,
 	}
 	return await send_json_request(
 		"/api/matches/" + str(current_match_id) + "/interactions/transfer",
 		HTTPClient.METHOD_POST,
 		request_body
 	)
+
+
+# Feature #3: Fetch full Player Profile, Career Stats & 5-table JOIN Match History
+func fetch_player_profile(target_user_id : int = -1) -> Dictionary:
+	var lookup_user_id : int = target_user_id
+	if lookup_user_id <= 0:
+		lookup_user_id = current_user_id
+	if lookup_user_id <= 0:
+		return {"ok": false, "message": "Please log in first to view your profile."}
+	return await send_json_request(
+		"/api/players/" + str(lookup_user_id) + "/profile",
+		HTTPClient.METHOD_GET
+	)
+
+
+# Feature #3: Update Player display name inside PLAYER table atomically
+func update_player_display_name(new_display_name : String) -> Dictionary:
+	if current_user_id <= 0:
+		return {"ok": false, "message": "Please log in first."}
+	var request_body : Dictionary = {
+		"display_name": new_display_name.strip_edges(),
+	}
+	var server_reply : Dictionary = await send_json_request(
+		"/api/players/" + str(current_user_id) + "/profile",
+		HTTPClient.METHOD_PUT,
+		request_body
+	)
+	if server_reply.get("ok", false) == true:
+		var profile_dict : Dictionary = server_reply.get("profile", {}) as Dictionary
+		if profile_dict.has("display_name"):
+			current_display_name = str(profile_dict.get("display_name", current_display_name))
+			session_updated.emit()
+	return server_reply
+
+
+# Feature #3: Fetch all participants, roles, ranks & scores for one clicked match
+func fetch_match_participants(target_match_id : int) -> Dictionary:
+	if target_match_id <= 0:
+		return {"ok": false, "message": "Invalid match selected."}
+	return await send_json_request(
+		"/api/matches/" + str(target_match_id) + "/participants",
+		HTTPClient.METHOD_GET
+	)
+
+
+# Feature #12 Companion: Fetch All-Time Village Leaderboard
+func fetch_village_leaderboard() -> Dictionary:
+	return await send_json_request("/api/leaderboard", HTTPClient.METHOD_GET)

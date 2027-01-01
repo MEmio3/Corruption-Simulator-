@@ -7,33 +7,36 @@ extends Node3D
 
 const MULTIPLAYER_DEFAULT_PORT : int = 7777
 const TRANSFORM_SYNC_INTERVAL_SECONDS : float = 0.06
+const VillageMatch = preload("res://scripts/village_match.gd")
+var match_game : VillageMatch
+var reconnect_after : float = 0.0
 
 # Verified canonical starting landmarks inside Village_Map_corruption for all 5 roles
 const ROLE_SPAWN_LANDMARKS : Dictionary = {
 	"Chairman": {
-		"landmark_name": "Union Parishad Courtyard (B01)",
+		"landmark_name": "Union Parishad Plaza (B01/B02)",
 		"position": Vector3(4.5, 0.35, 67.5),
-		"yaw_degrees": 180.0,
+		"yaw_degrees": 48.0,
 	},
 	"Builder": {
 		"landmark_name": "Material Supply Depot (B06)",
-		"position": Vector3(84.0, 0.35, -68.0),
-		"yaw_degrees": -35.0,
+		"position": Vector3(76.0, 0.06, -73.0),
+		"yaw_degrees": 105.0,
 	},
 	"Wholesaler": {
-		"landmark_name": "Village Haat Main Aroth (B11)",
-		"position": Vector3(-101.5, 0.35, 22.0),
-		"yaw_degrees": 152.0,
+		"landmark_name": "Haat Weighing Station (B14B)",
+		"position": Vector3(-77.52, 0.61, 27.32),
+		"yaw_degrees": 118.0,
 	},
 	"Police": {
 		"landmark_name": "Thana Checkpost & Jail (B22/B22B)",
-		"position": Vector3(14.0, 0.35, 21.5),
+		"position": Vector3(23.0, 0.06, 18.0),
 		"yaw_degrees": 12.0,
 	},
 	"Reporter": {
 		"landmark_name": "Press Booth & Ferry Approach (B23)",
-		"position": Vector3(-15.5, 0.35, 21.0),
-		"yaw_degrees": 20.0,
+		"position": Vector3(2.0, 0.06, 15.0),
+		"yaw_degrees": 63.0,
 	},
 }
 
@@ -73,6 +76,16 @@ func _bootstrap_village_session_from_menu():
 		var old_debug_panel : Control = parent_scene.find_child("TopStatusPanel", true, false) as Control
 		if old_debug_panel != null:
 			old_debug_panel.visible = false
+		var counter : Control = parent_scene.find_child("TopRightFpsCounterPanel", true, false)
+		if counter != null:
+			counter.hide()
+		if api_client_reference == null:
+			return
+		if not api_client_reference.latest_match_state.has("village"):
+			await api_client_reference.fetch_live_match_state()
+		if not api_client_reference.latest_match_state.has("village"):
+			gs.return_to_main_menu()
+			return
 
 		if gs.use_enet_multiplayer and api_client_reference != null:
 			if api_client_reference.is_match_host:
@@ -82,6 +95,10 @@ func _bootstrap_village_session_from_menu():
 
 		if api_client_reference != null and not api_client_reference.latest_match_state.is_empty():
 			spawn_match_roles_from_state(api_client_reference.latest_match_state)
+			match_game = VillageMatch.new()
+			match_game.name = "VillageMatch"
+			add_child(match_game)
+			match_game.setup(self)
 
 
 func _unhandled_input(input_event : InputEvent):
@@ -166,7 +183,7 @@ func spawn_match_roles_from_state(match_state_dictionary : Dictionary):
 		if local_player_controller == null:
 			local_player_controller = root_scene.find_child("FirstPersonTestPlayer", true, false) as Node3D
 		if buildings_loader_reference == null:
-			buildings_loader_reference = root_scene.find_child("VillageBuildingsLoader", true, false)
+			buildings_loader_reference = root_scene.get_node_or_null("VillageBuildings")
 
 	var players_list : Array = match_state_dictionary.get("players", [])
 	var local_user_id : int = -1
@@ -186,7 +203,7 @@ func spawn_match_roles_from_state(match_state_dictionary : Dictionary):
 		# Ground cleanly onto exact terrain elevation at the landmark
 		if buildings_loader_reference != null and buildings_loader_reference.has_method("sample_terrain_height_at_world_xz"):
 			var ground_y : float = float(buildings_loader_reference.call("sample_terrain_height_at_world_xz", spawn_position.x, spawn_position.z))
-			spawn_position.y = ground_y + 0.05
+			spawn_position.y = maxf(spawn_position.y, ground_y + 0.05)
 
 		if seat_user_id == local_user_id:
 			# Teleport local First-Person camera/controller directly to THEIR role's starting landmark!
@@ -201,7 +218,7 @@ func spawn_match_roles_from_state(match_state_dictionary : Dictionary):
 				seat_role_name,
 				model_key,
 				spawn_position,
-				deg_to_rad(spawn_yaw_degrees),
+				deg_to_rad(spawn_yaw_degrees) + PI,
 				i
 			)
 
@@ -257,6 +274,7 @@ func _spawn_single_role_avatar(
 	nameplate_label.position = Vector3(0.0, 1.94, 0.0)
 	nameplate_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	nameplate_label.pixel_size = 0.0034
+	nameplate_label.visibility_range_end = 20.0
 	nameplate_label.font_size = 30
 	nameplate_label.text = display_name_text + "\n[" + model_key + "]"
 	nameplate_label.modulate = Color(1.0, 0.96, 0.82, 1.0)
@@ -285,7 +303,20 @@ func get_role_avatar_animator(target_user_id : int) -> ClayCharacterAnimator:
 	return entry.get("animator", null) as ClayCharacterAnimator
 
 
+# A guest may finish loading before the host has opened the LAN socket.
+func network_connected() -> bool:
+	return is_network_active and _enet_peer != null and _enet_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
+
+
 func _process(delta_seconds : float):
+	if match_game != null and match_game.hud.finished:
+		return
+	if is_network_active and not network_connected():
+		reconnect_after -= delta_seconds
+		if reconnect_after <= 0 and not api_client_reference.is_match_host and _enet_peer.get_connection_status() == MultiplayerPeer.CONNECTION_DISCONNECTED:
+			reconnect_after = 2.0
+			join_multiplayer_host(_session().multiplayer_host_ip)
+		return
 	# 1. Smoothly interpolate remote multiplayer clay avatars toward their latest synced poses
 	for user_id_key in spawned_role_avatars.keys():
 		var avatar_entry : Dictionary = spawned_role_avatars[user_id_key]
@@ -298,7 +329,10 @@ func _process(delta_seconds : float):
 			var target_pos : Vector3 = avatar_entry["target_position"]
 			var target_yaw : float = float(avatar_entry["target_yaw"])
 			var target_speed : float = float(avatar_entry["target_speed"])
-			anim_node.global_position = anim_node.global_position.lerp(target_pos, clampf(delta_seconds * 12.0, 0.0, 1.0))
+			if anim_node.global_position.distance_squared_to(target_pos) > 25.0:
+				anim_node.global_position = target_pos
+			else:
+				anim_node.global_position = anim_node.global_position.lerp(target_pos, clampf(delta_seconds * 12.0, 0.0, 1.0))
 			anim_node.rotation.y = lerp_angle(anim_node.rotation.y, target_yaw, clampf(delta_seconds * 12.0, 0.0, 1.0))
 			anim_node.update_locomotion(target_speed)
 
@@ -307,6 +341,8 @@ func _process(delta_seconds : float):
 		return
 	if api_client_reference.current_user_id < 0:
 		return
+	if multiplayer.get_peers().is_empty():
+		return
 
 	_sync_elapsed_seconds = _sync_elapsed_seconds + delta_seconds
 	if _sync_elapsed_seconds >= TRANSFORM_SYNC_INTERVAL_SECONDS:
@@ -314,15 +350,18 @@ func _process(delta_seconds : float):
 		_previous_local_position = local_player_controller.global_position
 		_sync_elapsed_seconds = 0.0
 		rpc_sync_player_pose.rpc(
+			api_client_reference.current_match_id,
 			api_client_reference.current_user_id,
 			local_player_controller.global_position,
-			local_player_controller.rotation.y,
+			local_player_controller.rotation.y + PI,
 			measured_speed
 		)
 
 
 @rpc("any_peer", "unreliable_ordered")
-func rpc_sync_player_pose(sender_user_id : int, world_position : Vector3, yaw_rad : float, move_speed : float):
+func rpc_sync_player_pose(match_id : int, sender_user_id : int, world_position : Vector3, yaw_rad : float, move_speed : float):
+	if api_client_reference.current_match_id != match_id or not world_position.is_finite():
+		return
 	if not spawned_role_avatars.has(sender_user_id):
 		return
 	var avatar_entry : Dictionary = spawned_role_avatars[sender_user_id]
