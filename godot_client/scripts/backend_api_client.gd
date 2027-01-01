@@ -142,7 +142,7 @@ func login_player_account(identifier_text : String, password_text : String) -> D
 		return server_reply
 
 	# Only when /api/auth/login is not merged yet (HTTP 404), use clean local dev sign-in so UI stays testable!
-	if http_status_code == 404:
+	if http_status_code == 404 and not server_reply.has("message"):
 		var derived_name : String = _derive_display_name_from_identifier(cleaned_identifier)
 		var derived_username : String = derived_name.to_lower().replace(" ", "_")
 		var fallback_reply : Dictionary = await sign_in_player_account(derived_username, derived_name)
@@ -153,6 +153,114 @@ func login_player_account(identifier_text : String, password_text : String) -> D
 			fallback_reply["dev_fallback"] = true
 		return fallback_reply
 
+	return server_reply
+
+
+# Direct Sign-Up (no SMTP OTP on demo-showcase branch) -> creates real USER + PLAYER rows in MySQL!
+func register_direct_account(
+	display_name_text : String,
+	email_text : String,
+	username_text : String,
+	password_text : String
+) -> Dictionary:
+	var request_body : Dictionary = {
+		"display_name": display_name_text.strip_edges(),
+		"email": email_text.strip_edges().to_lower(),
+		"username": username_text.strip_edges(),
+		"password": password_text,
+	}
+	var server_reply : Dictionary = await send_json_request(
+		"/api/auth/register/direct",
+		HTTPClient.METHOD_POST,
+		request_body
+	)
+	if server_reply.get("ok", false) == true:
+		is_using_local_auth_fallback = false
+		_apply_authenticated_user_payload(server_reply)
+	return server_reply
+
+
+# Demo Showcase API (real MySQL GAME_MATCH / TEAM / JOINS / PROJECT / ROUND / PLAYS / ACTS!)
+func prepare_demo_showcase_room() -> Dictionary:
+	var server_reply : Dictionary = await send_json_request(
+		"/api/demo/prepare",
+		HTTPClient.METHOD_POST,
+		{"user_id": current_user_id}
+	)
+	if server_reply.get("ok", false) == true:
+		current_match_id = int(server_reply.get("match_id", -1))
+		current_join_code = str(server_reply.get("join_code", ""))
+		current_team_number = 1
+		is_match_host = true
+		latest_roster_list = server_reply.get("roster", [])
+		session_updated.emit()
+	return server_reply
+
+
+func join_demo_bot_to_room(bot_user_id : int, bot_team_no : int) -> Dictionary:
+	if current_match_id <= 0:
+		return {"ok": false}
+	var server_reply : Dictionary = await send_json_request(
+		"/api/demo/" + str(current_match_id) + "/join_bot",
+		HTTPClient.METHOD_POST,
+		{"user_id": bot_user_id, "team_no": bot_team_no}
+	)
+	if server_reply.get("ok", false) == true:
+		latest_roster_list = server_reply.get("roster", [])
+		session_updated.emit()
+	return server_reply
+
+
+func start_demo_showcase_match() -> Dictionary:
+	if current_match_id <= 0:
+		return {"ok": false}
+	var server_reply : Dictionary = await send_json_request(
+		"/api/demo/" + str(current_match_id) + "/start",
+		HTTPClient.METHOD_POST,
+		{"user_id": current_user_id}
+	)
+	if server_reply.get("ok", false) == true:
+		latest_match_state = server_reply
+		var cycle_info : Dictionary = server_reply.get("cycle", {})
+		current_round_number = int(cycle_info.get("round_no", 1))
+		var players_list : Array = server_reply.get("players", [])
+		for i in range(players_list.size()):
+			var p_row : Dictionary = players_list[i]
+			if int(p_row.get("user_id", -1)) == current_user_id:
+				current_role_id = int(p_row.get("role_id", 0))
+				current_role_name = str(p_row.get("role_name", "Construction Worker"))
+				current_team_number = int(p_row.get("team_no", 1))
+				break
+		match_state_updated.emit(server_reply)
+		session_updated.emit()
+	return server_reply
+
+
+func trigger_demo_script_step(step_name : String) -> Dictionary:
+	if current_match_id <= 0:
+		return {"ok": false}
+	var server_reply : Dictionary = await send_json_request(
+		"/api/demo/" + str(current_match_id) + "/script_step",
+		HTTPClient.METHOD_POST,
+		{"step": step_name}
+	)
+	if server_reply.get("ok", false) == true:
+		latest_match_state = server_reply
+		session_updated.emit()
+	return server_reply
+
+
+func finish_demo_showcase_match() -> Dictionary:
+	if current_match_id <= 0:
+		return {"ok": false}
+	var server_reply : Dictionary = await send_json_request(
+		"/api/demo/" + str(current_match_id) + "/finish",
+		HTTPClient.METHOD_POST,
+		{"user_id": current_user_id}
+	)
+	if server_reply.get("ok", false) == true:
+		latest_match_state = server_reply
+		session_updated.emit()
 	return server_reply
 
 

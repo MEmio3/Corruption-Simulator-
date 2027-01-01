@@ -38,9 +38,10 @@ def create_flask_application():
     flask_app.register_blueprint(game_lobby_blueprint)
     flask_app.register_blueprint(match_gameplay_blueprint)
 
-    # Gracefully auto-register Abrar's blueprints whenever present in backend/
+    # Gracefully auto-register Abrar's blueprints & demo-showcase blueprint whenever present in backend/
     optional_blueprints = [
         ("authentication_routes", "authentication_blueprint"),
+        ("demo_showcase_routes", "demo_showcase_blueprint"),
         ("admin_console_routes", "admin_console_blueprint"),
         ("profile_and_leaderboard_routes", "profile_and_leaderboard_blueprint"),
         ("role_and_notification_routes", "role_and_notification_blueprint"),

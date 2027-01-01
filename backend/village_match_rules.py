@@ -327,6 +327,8 @@ class VillageRound:
             actor.update(cooldown=at + 45, marks=actor["marks"] + 3.5)
         elif kind == "CHANDA_START":
             actor.update(item="cash", chanda_start=at, chanda_stall=int(amount), expires=at + 6.0)
+        elif kind == "DEMO_CHANDA_LOOP":
+            actor.update(item="cash", chanda_start=at, chanda_stall=int(amount), expires=at + 24.0)
         elif kind == "CHANDA_CANCEL":
             self.clear_hand(actor)
         elif kind == "CHANDA":

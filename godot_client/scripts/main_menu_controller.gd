@@ -234,10 +234,9 @@ func show_login_page(initial_notice : String = "", notice_color : Color = Color(
 	)
 	login_password_input.text_submitted.connect(_on_login_password_submitted)
 
-	_add_pop_button("LOGIN",           LEFT_COLUMN_X,         626.0, LEFT_COLUMN_WIDTH, 80.0, COLOR_GOLD,   _on_login_pressed,         36, "play",    true)
-	_add_pop_button("SIGN UP",         LEFT_COLUMN_X,         726.0, 258.0,             66.0, COLOR_CYAN,   show_signup_page,          26, "user",    false)
-	_add_pop_button("FORGOT?",         LEFT_COLUMN_X + 282.0, 726.0, 258.0,             66.0, COLOR_PINK,   show_forgot_request_page,  26, "lock",    false)
-	_add_pop_button("EXPLORE VILLAGE", LEFT_COLUMN_X,         810.0, LEFT_COLUMN_WIDTH, 62.0, COLOR_VIOLET, _on_free_explore_pressed,  25, "explore", false)
+	_add_pop_button("LOGIN",           LEFT_COLUMN_X, 626.0, LEFT_COLUMN_WIDTH, 80.0, COLOR_GOLD,   _on_login_pressed,        36, "play",    true)
+	_add_pop_button("SIGN UP",         LEFT_COLUMN_X, 722.0, LEFT_COLUMN_WIDTH, 66.0, COLOR_CYAN,   show_signup_page,         28, "user",    false)
+	_add_pop_button("EXPLORE VILLAGE", LEFT_COLUMN_X, 804.0, LEFT_COLUMN_WIDTH, 62.0, COLOR_VIOLET, _on_free_explore_pressed, 25, "explore", false)
 
 	if initial_notice != "":
 		_set_status_message(initial_notice, notice_color)
@@ -274,8 +273,8 @@ func show_signup_page():
 		"lock", true, 64
 	)
 
-	_add_pop_button("SEND 6-DIGIT OTP", LEFT_COLUMN_X,         736.0, LEFT_COLUMN_WIDTH, 74.0, COLOR_GOLD,   _on_signup_request_otp_pressed, 30, "shield", true)
-	_add_pop_button("BACK TO LOGIN",    LEFT_COLUMN_X + 110.0, 826.0, 320.0,             58.0, COLOR_VIOLET, show_login_page,                24, "back",   false)
+	_add_pop_button("CREATE ACCOUNT", LEFT_COLUMN_X,         736.0, LEFT_COLUMN_WIDTH, 74.0, COLOR_GREEN,  _on_signup_direct_pressed, 30, "check", true)
+	_add_pop_button("BACK TO LOGIN",  LEFT_COLUMN_X + 110.0, 826.0, 320.0,             58.0, COLOR_VIOLET, show_login_page,           24, "back",  false)
 
 
 # ==============================================================================
@@ -363,10 +362,11 @@ func show_home_page():
 	_add_signed_in_account_pill(signed_in_name, LEFT_COLUMN_X, 482.0, 344.0, 62.0)
 	_add_pop_button("LOGOUT", LEFT_COLUMN_X + 368.0, 482.0, 172.0, 62.0, COLOR_PINK, _on_logout_pressed, 23, "leave", false)
 
-	_add_pop_button("PLAY",            LEFT_COLUMN_X,         570.0, LEFT_COLUMN_WIDTH, 86.0, COLOR_GOLD,   _on_play_pressed,         38, "play",    true)
-	_add_pop_button("HOST",            LEFT_COLUMN_X,         682.0, 258.0,             74.0, COLOR_PINK,   _on_host_private_pressed, 30, "host",    false)
-	_add_pop_button("JOIN",            LEFT_COLUMN_X + 282.0, 682.0, 258.0,             74.0, COLOR_CYAN,   show_join_room_page,      30, "join",    false)
-	_add_pop_button("EXPLORE VILLAGE", LEFT_COLUMN_X,         782.0, LEFT_COLUMN_WIDTH, 66.0, COLOR_VIOLET, _on_free_explore_pressed, 26, "explore", false)
+	_add_pop_button("DEMO PLAY",       LEFT_COLUMN_X,         570.0, 258.0,             84.0, COLOR_GREEN,  _on_demo_play_pressed,    32, "play",    true)
+	_add_pop_button("PLAY",            LEFT_COLUMN_X + 282.0, 570.0, 258.0,             84.0, COLOR_GOLD,   _on_play_pressed,         34, "play",    false)
+	_add_pop_button("HOST",            LEFT_COLUMN_X,         680.0, 258.0,             74.0, COLOR_PINK,   _on_host_private_pressed, 30, "host",    false)
+	_add_pop_button("JOIN",            LEFT_COLUMN_X + 282.0, 680.0, 258.0,             74.0, COLOR_CYAN,   show_join_room_page,      30, "join",    false)
+	_add_pop_button("EXPLORE VILLAGE", LEFT_COLUMN_X,         780.0, LEFT_COLUMN_WIDTH, 66.0, COLOR_VIOLET, _on_free_explore_pressed, 26, "explore", false)
 
 
 func _on_open_profile_pressed():
@@ -523,6 +523,71 @@ func _is_valid_email_address(candidate_email : String) -> bool:
 	var email_regex : RegEx = RegEx.new()
 	email_regex.compile("^[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}$")
 	return email_regex.search(cleaned) != null
+
+
+func _on_signup_direct_pressed():
+	if is_busy_request:
+		return
+	pending_signup_display_name = signup_display_name_input.text.strip_edges()
+	pending_signup_email = signup_email_input.text.strip_edges().to_lower()
+	pending_signup_username = signup_username_input.text.strip_edges()
+	pending_signup_password = signup_password_input.text
+
+	if pending_signup_display_name.length() < 2:
+		_set_status_message("Display name must be at least 2 characters.", Color("#ffb2b2"))
+		return
+	if not _is_valid_email_address(pending_signup_email):
+		_set_status_message("Enter a valid email like name@gmail.com.", Color("#ffb2b2"))
+		return
+	if pending_signup_username.length() < 3 or pending_signup_username.contains(" "):
+		_set_status_message("Username must be 3+ characters with no spaces.", Color("#ffb2b2"))
+		return
+	if pending_signup_password.length() < 4:
+		_set_status_message("Password must be at least 4 characters.", Color("#ffb2b2"))
+		return
+
+	var api_client : BackendApiClient = _get_api_client()
+	if api_client == null:
+		return
+
+	is_busy_request = true
+	_set_status_message("Creating your account in MySQL...", Color("#fff2b2"))
+	var reg_reply : Dictionary = await api_client.register_direct_account(
+		pending_signup_display_name,
+		pending_signup_email,
+		pending_signup_username,
+		pending_signup_password
+	)
+	if reg_reply.get("ok", false) != true:
+		_set_status_message(str(reg_reply.get("message", "Could not create account.")), Color("#ffb2b2"))
+		is_busy_request = false
+		return
+
+	last_login_identifier = pending_signup_username
+	pending_signup_password = ""
+	show_home_page()
+
+
+func _on_demo_play_pressed():
+	if is_busy_request:
+		return
+	var game_session : Node = _get_game_session()
+	var api_client : BackendApiClient = _get_api_client()
+	if game_session == null or api_client == null or not api_client.is_authenticated:
+		show_login_page("Please log in to start Demo Play.", Color("#ffb2b2"))
+		return
+
+	is_busy_request = true
+	_set_status_message("Preparing 5-player Demo Showcase in MySQL...", Color("#a9f0be"))
+	var prep_reply : Dictionary = await api_client.prepare_demo_showcase_room()
+	if prep_reply.get("ok", false) != true:
+		_set_status_message(str(prep_reply.get("message", "Could not start Demo Showcase.")), Color("#ffb2b2"))
+		is_busy_request = false
+		return
+
+	game_session.is_demo_showcase_session = true
+	game_session.demo_bots_queue = prep_reply.get("demo_bots", [])
+	game_session.enter_waiting_circle_scene()
 
 
 func _on_signup_request_otp_pressed():

@@ -6,6 +6,8 @@ extends Node
 var api_client : BackendApiClient = null
 var is_active_match_session : bool = false
 var is_free_explore_session : bool = false
+var is_demo_showcase_session : bool = false
+var demo_bots_queue : Array = []
 var multiplayer_host_ip : String = "127.0.0.1"
 var use_enet_multiplayer : bool = false
 
@@ -40,6 +42,8 @@ func enter_profile_scene():
 # Return cleanly back to the standalone MainMenu.tscn page (e.g. pressing Leave or F2)
 func return_to_main_menu():
 	is_active_match_session = false
+	is_demo_showcase_session = false
+	demo_bots_queue = []
 	use_enet_multiplayer = false
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")

@@ -106,6 +106,13 @@ var is_loading_village_scene : bool = false
 var loading_reveal_timer : float = 0.0
 var loading_bar_progress : float = 0.0
 
+# Demo Showcase 10-second waiting yard controller (NPC bots join MySQL & roam inside the circle!)
+var is_demo_mode : bool = false
+var demo_countdown_seconds : float = 10.0
+var demo_bot_next_index : int = 0
+var demo_bot_join_busy : bool = false
+var demo_npc_wander : Dictionary = {}
+
 
 func _get_game_session() -> Node:
 	return get_node_or_null("/root/GameSession")
@@ -130,6 +137,12 @@ func _ready():
 	_align_grass_bands_to_camera()
 
 	var game_session : Node = _get_game_session()
+	if game_session != null and bool(game_session.get("is_demo_showcase_session")):
+		is_demo_mode = true
+		demo_countdown_seconds = 10.0
+		demo_bot_next_index = 0
+		if status_toast_label != null:
+			status_toast_label.text = "DEMO SHOWCASE · Players joining waiting yard (10s)..."
 	if game_session != null and game_session.api_client != null:
 		var initial_roster : Array = game_session.api_client.latest_roster_list
 		if initial_roster.size() == 0 and game_session.api_client.current_user_id > 0:
@@ -969,12 +982,136 @@ func _spawn_random_player_in_circle(
 		"slot_index": slot_index,
 		"is_local": is_local_player,
 	}
+	if not is_local_player and is_demo_mode:
+		demo_npc_wander[player_user_id] = {
+			"target": _pick_random_circle_point(),
+			"pause": randf_range(0.3, 1.1),
+			"speed": randf_range(1.25, 1.75),
+		}
+
+
+func _pick_random_circle_point() -> Vector3:
+	var ang : float = randf_range(0.0, TAU)
+	var rad : float = sqrt(randf()) * (WALK_LIMIT_RADIUS_METERS - 0.55)
+	return Vector3(cos(ang) * rad, 0.0, sin(ang) * rad)
+
+
+func _update_demo_npc_roaming(delta_seconds : float):
+	for uid in spawned_circle_players.keys():
+		var entry : Dictionary = spawned_circle_players[uid]
+		if bool(entry.get("is_local", false)):
+			continue
+		var anim : ClayCharacterAnimator = entry.get("animator", null) as ClayCharacterAnimator
+		if anim == null or not is_instance_valid(anim):
+			continue
+		if not demo_npc_wander.has(uid):
+			demo_npc_wander[uid] = {
+				"target": _pick_random_circle_point(),
+				"pause": randf_range(0.2, 0.9),
+				"speed": randf_range(1.25, 1.75),
+			}
+		var st : Dictionary = demo_npc_wander[uid]
+		if float(st["pause"]) > 0.0:
+			st["pause"] = float(st["pause"]) - delta_seconds
+			anim.update_locomotion(0.0)
+			continue
+		var cur_p : Vector3 = anim.global_position
+		var tgt_p : Vector3 = st["target"]
+		var diff : Vector3 = Vector3(tgt_p.x - cur_p.x, 0.0, tgt_p.z - cur_p.z)
+		if diff.length() < 0.35:
+			st["target"] = _pick_random_circle_point()
+			st["pause"] = randf_range(0.4, 1.35)
+			anim.update_locomotion(0.0)
+			continue
+		var dir : Vector3 = diff.normalized()
+		var spd : float = float(st["speed"])
+		var next_p : Vector3 = cur_p + dir * spd * delta_seconds
+		# Gentle anti-overlap separation inside the circular bamboo yard
+		for other_uid in spawned_circle_players.keys():
+			if other_uid == uid:
+				continue
+			var o_anim : Node3D = spawned_circle_players[other_uid].get("animator", null) as Node3D
+			if o_anim == null or not is_instance_valid(o_anim):
+				continue
+			var away : Vector2 = Vector2(next_p.x - o_anim.global_position.x, next_p.z - o_anim.global_position.z)
+			var d_bet : float = away.length()
+			if d_bet < PLAYER_SEPARATION_METERS:
+				var pdir : Vector2 = (away / d_bet) if d_bet > 0.001 else Vector2(1.0, 0.0)
+				var push : float = (PLAYER_SEPARATION_METERS - d_bet) * 0.65
+				next_p.x += pdir.x * push
+				next_p.z += pdir.y * push
+		var fl : float = Vector2(next_p.x, next_p.z).length()
+		if fl > WALK_LIMIT_RADIUS_METERS - 0.15:
+			var sc : float = (WALK_LIMIT_RADIUS_METERS - 0.15) / fl
+			next_p.x *= sc
+			next_p.z *= sc
+		next_p.y = 0.0
+		anim.global_position = next_p
+		var yaw : float = atan2(dir.x, dir.z)
+		anim.rotation.y = lerp_angle(anim.rotation.y, yaw, clampf(delta_seconds * 8.5, 0.0, 1.0))
+		anim.update_locomotion(spd)
+
+
+func _tick_demo_showcase_lobby(delta_seconds : float):
+	var gs : Node = _get_game_session()
+	if gs == null or gs.api_client == null or is_loading_village_scene:
+		return
+	demo_countdown_seconds = maxf(0.0, demo_countdown_seconds - delta_seconds)
+	if wait_timer_label != null and is_instance_valid(wait_timer_label):
+		wait_timer_label.text = "00:%02d" % ceili(demo_countdown_seconds)
+	if status_toast_label != null and is_instance_valid(status_toast_label):
+		status_toast_label.text = "DEMO SHOWCASE · Starting in %ds (%d/5 players in circle)" % [ceili(demo_countdown_seconds), latest_player_count]
+
+	# Stagger the 4 seeded demo NPCs joining MySQL JOINS table at 1.4s, 3.1s, 4.8s, 6.5s!
+	var bots : Array = gs.demo_bots_queue
+	var join_times : Array[float] = [1.4, 3.1, 4.8, 6.5]
+	if demo_bot_next_index < bots.size() and not demo_bot_join_busy:
+		var elapsed_demo : float = 10.0 - demo_countdown_seconds
+		if elapsed_demo >= join_times[mini(demo_bot_next_index, join_times.size() - 1)]:
+			demo_bot_join_busy = true
+			var b_info : Dictionary = bots[demo_bot_next_index]
+			demo_bot_next_index += 1
+			_join_single_demo_bot_async(int(b_info.get("user_id", -1)), int(b_info.get("team_no", 1)))
+
+	if demo_countdown_seconds <= 0.0 and not is_start_request_busy:
+		_start_demo_showcase_match_now()
+
+
+func _join_single_demo_bot_async(bot_uid : int, bot_team : int):
+	var gs : Node = _get_game_session()
+	if gs != null and gs.api_client != null:
+		var reply : Dictionary = await gs.api_client.join_demo_bot_to_room(bot_uid, bot_team)
+		if reply.get("ok", false) == true:
+			sync_circle_players_from_roster(reply.get("roster", []))
+	demo_bot_join_busy = false
+
+
+func _start_demo_showcase_match_now():
+	if is_start_request_busy:
+		return
+	is_start_request_busy = true
+	var gs : Node = _get_game_session()
+	if gs == null or gs.api_client == null:
+		is_start_request_busy = false
+		return
+	_show_loading_screen("DEMO SHOWCASE STARTING...", "Assigning you as Construction Worker...")
+	var start_reply : Dictionary = await gs.api_client.start_demo_showcase_match()
+	if start_reply.get("ok", false) != true:
+		loading_overlay.visible = false
+		if status_toast_label != null:
+			status_toast_label.text = str(start_reply.get("message", "Could not start demo match."))
+		is_start_request_busy = false
+		return
+	_reveal_secret_role_and_load_village()
 
 
 func _refresh_start_button_readiness():
 	var is_room_full : bool = (latest_player_count >= REQUIRED_PLAYER_COUNT)
 	if host_start_button != null and is_instance_valid(host_start_button):
-		if is_room_full:
+		if is_demo_mode:
+			host_start_button.modulate = Color.WHITE
+			host_start_button.update_pop_button_state("START DEMO NOW", COLOR_GREEN, true, false)
+		elif is_room_full:
 			host_start_button.modulate = Color.WHITE
 			host_start_button.update_pop_button_state("START MATCH", COLOR_GREEN, true, false)
 		else:
@@ -983,7 +1120,9 @@ func _refresh_start_button_readiness():
 			host_start_button.update_pop_button_state(waiting_caption, COLOR_DISABLED_GREY, false, true)
 
 	if guest_waiting_label != null and is_instance_valid(guest_waiting_label):
-		if is_room_full:
+		if is_demo_mode:
+			guest_waiting_label.text = ""
+		elif is_room_full:
 			guest_waiting_label.text = "Room full! Waiting for host to start..."
 		else:
 			guest_waiting_label.text = "Waiting for players (%d / %d)..." % [latest_player_count, REQUIRED_PLAYER_COUNT]
@@ -994,6 +1133,12 @@ func _refresh_start_button_readiness():
 # ==============================================================================
 func _on_copy_room_code_pressed():
 	var game_session : Node = _get_game_session()
+	if game_session != null and bool(game_session.get("is_demo_showcase_session")):
+		is_demo_mode = true
+		demo_countdown_seconds = 10.0
+		demo_bot_next_index = 0
+		if status_toast_label != null:
+			status_toast_label.text = "DEMO SHOWCASE · Players joining waiting yard (10s)..."
 	if game_session != null and game_session.api_client != null:
 		DisplayServer.clipboard_set(game_session.api_client.current_join_code)
 		if copy_button_label != null:
@@ -1007,6 +1152,12 @@ func _on_leave_circle_pressed():
 	if is_loading_village_scene:
 		return
 	var game_session : Node = _get_game_session()
+	if game_session != null and bool(game_session.get("is_demo_showcase_session")):
+		is_demo_mode = true
+		demo_countdown_seconds = 10.0
+		demo_bot_next_index = 0
+		if status_toast_label != null:
+			status_toast_label.text = "DEMO SHOWCASE · Players joining waiting yard (10s)..."
 	if game_session != null and game_session.api_client != null:
 		await game_session.api_client.leave_current_room()
 	if game_session != null:
@@ -1014,6 +1165,9 @@ func _on_leave_circle_pressed():
 
 
 func _on_start_match_pressed():
+	if is_demo_mode:
+		_start_demo_showcase_match_now()
+		return
 	if is_start_request_busy or latest_player_count < REQUIRED_PLAYER_COUNT:
 		return
 	is_start_request_busy = true
@@ -1072,12 +1226,16 @@ func _reveal_secret_role_and_load_village():
 # ==============================================================================
 func _process(delta_seconds : float):
 	if not is_loading_village_scene:
-		elapsed_wait_seconds = elapsed_wait_seconds + delta_seconds
-		var total_secs : int = int(floor(elapsed_wait_seconds))
-		var mins : int = int(total_secs / 60)
-		var secs : int = total_secs % 60
-		if wait_timer_label != null and is_instance_valid(wait_timer_label):
-			wait_timer_label.text = "%02d:%02d" % [mins, secs]
+		if is_demo_mode:
+			_tick_demo_showcase_lobby(delta_seconds)
+			_update_demo_npc_roaming(delta_seconds)
+		else:
+			elapsed_wait_seconds = elapsed_wait_seconds + delta_seconds
+			var total_secs : int = int(floor(elapsed_wait_seconds))
+			var mins : int = int(total_secs / 60)
+			var secs : int = total_secs % 60
+			if wait_timer_label != null and is_instance_valid(wait_timer_label):
+				wait_timer_label.text = "%02d:%02d" % [mins, secs]
 
 	if local_player_animator != null and is_instance_valid(local_player_animator) and not is_loading_village_scene:
 		_update_local_circle_stroll(delta_seconds)
@@ -1088,7 +1246,7 @@ func _process(delta_seconds : float):
 			grass_ring_materials[0].set_shader_parameter("player_trail", grass_foot_trail)
 
 	var game_session : Node = _get_game_session()
-	if not is_loading_village_scene and game_session != null and game_session.api_client.current_match_id > 0:
+	if not is_loading_village_scene and not is_demo_mode and game_session != null and game_session.api_client.current_match_id > 0:
 		roster_poll_timer = roster_poll_timer + delta_seconds
 		if roster_poll_timer >= 1.5:
 			roster_poll_timer = 0.0

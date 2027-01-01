@@ -57,6 +57,12 @@ var exit_requested : bool = false
 var next_fire : float = 0.0
 var last_warrant : int = -1
 var announced_warrants : Dictionary = {}
+var demo_mode_active : bool = false
+var demo_script_elapsed : float = 0.0
+var demo_skim_sent : bool = false
+var demo_road_skim_sent : bool = false
+var demo_chanda_refresh_timer : float = 0.0
+var demo_script_busy : bool = false
 
 
 func setup(controller : Node):
@@ -64,6 +70,8 @@ func setup(controller : Node):
 	api = controller.api_client_reference
 	local_id = api.current_user_id
 	player = controller.local_player_controller
+	var gs_chk : Node = get_node_or_null("/root/GameSession")
+	demo_mode_active = (gs_chk != null and bool(gs_chk.get("is_demo_showcase_session")))
 	ferry = controller.get_parent().get_node("VillageFerrySystem")
 	player.match_controls = true
 	player.movement_locked = true
@@ -462,6 +470,16 @@ func phone_action(action : String):
 		sync.stop_multiplayer_session()
 		get_node("/root/GameSession").return_to_main_menu()
 		return
+	if action == "FINISH_DEMO":
+		if pending_input:
+			return
+		pending_input = true
+		set_phone(false)
+		var fin_reply : Dictionary = await api.finish_demo_showcase_match()
+		pending_input = false
+		if fin_reply.get("ok", false) == true:
+			apply_snapshot(fin_reply)
+		return
 	if pending_input:
 		return
 	if action == "SEND_GRANT":
@@ -840,6 +858,10 @@ func update_objectives():
 		hud.hint = "Click to snap & snitch to Police   ·   T or ESC to close"
 	elif me.role != "Police" and me.role != "Reporter" and float(me.get("snitch_cd", 0.0)) <= current_time and not hud.hint.contains("[T]"):
 		hud.hint = (hud.hint + "   ·   T  Phone Snitch") if not hud.hint.is_empty() else "T    Phone Snitch Camera (15 m)"
+	if demo_mode_active and roles.has("Police"):
+		var pol_demo : Dictionary = seats.get(int(roles.Police), {})
+		if str(pol_demo.get("item", "")) == "cash" and current_time < float(pol_demo.get("expires", 0.0)):
+			guide(locations.stalls[3], "OC Rafi · চাঁদা (Snitch [T])", Hud.RED)
 
 
 func builder_objective():
@@ -986,7 +1008,39 @@ func update_phone():
 		detail = "B02 vault   ·   %d m" % int(player.global_position.distance_to(Actors.point(locations.vault)))
 		if me.role != "Police" and float(me.get("snitch_cd", 0.0)) <= current_time:
 			buttons.append(["OPEN_SNITCH_CAM", "Snap & Snitch  [T]", "shield"])
+	if demo_mode_active and buttons.size() < 4:
+		buttons.append(["FINISH_DEMO", "Finish Demo Match (Save #1)", "check"])
 	hud.phone_menu(title, detail, buttons)
+
+
+func _tick_demo_showcase_npcs(delta : float):
+	if not demo_mode_active or demo_script_busy or hud.finished or float(live.get("start", 0.0)) <= 0.0:
+		return
+	demo_script_elapsed += delta
+	if not demo_skim_sent and str(live.get("grant", "")) == "" and demo_script_elapsed >= 2.0:
+		demo_skim_sent = true
+		_run_demo_step_async("CHAIRMAN_SKIM")
+		return
+	if not demo_road_skim_sent and int(live.get("completed", 0)) >= 5 and str(live.get("road_grant", "")) == "":
+		demo_road_skim_sent = true
+		_run_demo_step_async("CHAIRMAN_SKIM")
+		return
+	# Keep Demo Police cleanly looping Stall B15T4 Chanda (with glowing floating money & 0 payout) for snitching!
+	demo_chanda_refresh_timer -= delta
+	if demo_script_elapsed >= 3.2 and demo_chanda_refresh_timer <= 0.0 and roles.has("Police"):
+		var pol_s : Dictionary = seats.get(int(roles.Police), {})
+		var need_loop : bool = (str(pol_s.get("item", "")) != "cash" or (float(pol_s.get("expires", 0.0)) - current_time) < 7.5)
+		if need_loop and not actors.evidence_until.has(int(roles.Police)):
+			demo_chanda_refresh_timer = 7.0
+			_run_demo_step_async("POLICE_CHANDA_LOOP")
+
+
+func _run_demo_step_async(step_name : String):
+	demo_script_busy = true
+	var reply : Dictionary = await api.trigger_demo_script_step(step_name)
+	if is_inside_tree() and reply.get("ok", false) == true:
+		apply_snapshot(reply)
+	demo_script_busy = false
 
 
 # Derive short deadlines locally between reconciliations. No HTTP polling here.
@@ -1000,6 +1054,8 @@ func _process(delta : float):
 	player.movement_locked = locked() or hud.phone_open or hud.grant_modal_open or hud.audit_modal_open or exit_requested
 	if float(live.start) > 0:
 		actors.update_counter(current_time - float(live.start), int(live.customer_done))
+		if demo_mode_active:
+			_tick_demo_showcase_npcs(delta)
 	escape_id = -1
 	hud.escape_left = 0
 	for uid in seats:

@@ -199,11 +199,22 @@ func spawn_match_roles_from_state(match_state_dictionary : Dictionary):
 		var spawn_info : Dictionary = ROLE_SPAWN_LANDMARKS.get(model_key, ROLE_SPAWN_LANDMARKS["Chairman"])
 		var spawn_position : Vector3 = spawn_info["position"]
 		var spawn_yaw_degrees : float = float(spawn_info["yaw_degrees"])
+		var custom_npc_yaw : float = deg_to_rad(spawn_yaw_degrees) + PI
 
 		# Ground cleanly onto exact terrain elevation at the landmark
 		if buildings_loader_reference != null and buildings_loader_reference.has_method("sample_terrain_height_at_world_xz"):
 			var ground_y : float = float(buildings_loader_reference.call("sample_terrain_height_at_world_xz", spawn_position.x, spawn_position.z))
 			spawn_position.y = maxf(spawn_position.y, ground_y + 0.05)
+
+		# In Demo Showcase mode, always place Demo Police cleanly OUTSIDE Stall B15T4 barricade for the snitch loop!
+		var gs_demo : Node = _session()
+		if gs_demo != null and bool(gs_demo.get("is_demo_showcase_session")) and model_key == "Police" and seat_user_id != local_user_id:
+			var stall_b15t4 : Node3D = root_scene.find_child("HaatCentralCanopy_B15T4", true, false) as Node3D if root_scene != null else null
+			if stall_b15t4 != null:
+				spawn_position = stall_b15t4.to_global(Vector3(0.15, 0.02, 2.55))
+				custom_npc_yaw = stall_b15t4.global_rotation.y + PI
+			else:
+				spawn_position = Vector3(-96.85, 0.05, 24.9)
 
 		if seat_user_id == local_user_id:
 			# Teleport local First-Person camera/controller directly to THEIR role's starting landmark!
@@ -218,7 +229,7 @@ func spawn_match_roles_from_state(match_state_dictionary : Dictionary):
 				seat_role_name,
 				model_key,
 				spawn_position,
-				deg_to_rad(spawn_yaw_degrees) + PI,
+				custom_npc_yaw,
 				i
 			)
 

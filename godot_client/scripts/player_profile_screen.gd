@@ -1026,12 +1026,22 @@ func _render_participant_cards(participants : Array, match_status : String):
 		role_pill.position = Vector2(82.0, 46.0)
 		card.add_child(role_pill)
 
-		# Right Score
-		var score_text : String = (_format_bdt(p_score) + " BDT") if match_status == "FINISHED" else "—"
-		var score_col : Color = Color("#c96f00") if is_winner else (INK_BODY if match_status == "FINISHED" else INK_MUTED)
+		# Right Score — privacy boundary: player sees their OWN exact BDT score; rivals' private BDT stays Admin-only!
+		var score_text : String = "—"
+		var sub_text : String = "Not finished"
+		var score_col : Color = INK_MUTED
+		if match_status == "FINISHED":
+			if is_me:
+				score_text = _format_bdt(p_score) + " BDT"
+				sub_text = "Your Final Score"
+				score_col = Color("#c96f00") if is_winner else INK_BODY
+			else:
+				score_text = "Private"
+				sub_text = "Admin audit only"
+				score_col = INK_MUTED
 		card.add_child(_create_label(score_text, Vector2(442.0, 14.0), Vector2(174.0, 30.0), font_bold, 19, score_col, HORIZONTAL_ALIGNMENT_RIGHT))
 		card.add_child(_create_label(
-			"Final Score" if match_status == "FINISHED" else "Not finished",
+			sub_text,
 			Vector2(442.0, 46.0), Vector2(174.0, 22.0), font_semibold, 12, INK_MUTED, HORIZONTAL_ALIGNMENT_RIGHT
 		))
 
