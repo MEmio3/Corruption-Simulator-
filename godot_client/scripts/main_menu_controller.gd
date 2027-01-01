@@ -1,8 +1,12 @@
 # File: godot_client/scripts/main_menu_controller.gd
-# Purpose: Clean standalone Start & Join Menu (MainMenu.tscn):
-#          - Page 1 (HOME): Illustrated village river backdrop + YOUR NAME + PLAY / HOST / JOIN / EXPLORE
-#          - Page 2 (JOIN_ROOM): Enter 6-letter Room Code -> transfers directly to the 3D Fenced Grassy Circle!
-#          - NO 2D room box, NO AI Rival rows, NO Quota/Role cards, NO 3D showcase on 1st screen.
+# Purpose: Clean standalone Authentication & Lobby Entry Menu (MainMenu.tscn):
+#          - Page 0 (LOGIN): Email/Username + Password -> LOGIN / SIGN UP / FORGOT? / EXPLORE VILLAGE
+#          - Page 0B (SIGN_UP): Display Name, Email, Username, Password -> Request 6-Digit Email OTP
+#          - Page 0C (VERIFY_OTP): 6-Digit OTP Verification -> Account Created -> HOME
+#          - Page 0D (FORGOT_REQUEST & FORGOT_CONFIRM): Email -> 6-Digit Reset OTP + New Password
+#          - Page 1 (HOME): Signed-In Account Badge + LOGOUT button + PLAY / HOST / JOIN / EXPLORE
+#          - Page 2 (JOIN_ROOM): 6-letter Room Code -> transfers straight to 3D Fenced Grassy Circle!
+#          Wired directly to Abrar's Feature #1 /api/auth/* routes with clean 404 local preview fallback.
 class_name MainMenuController
 extends Control
 
@@ -10,22 +14,50 @@ const COLOR_GOLD : Color = Color("#ff9e0c")
 const COLOR_PINK : Color = Color("#ff2474")
 const COLOR_CYAN : Color = Color("#00b7d5")
 const COLOR_VIOLET : Color = Color("#6644c6")
+const COLOR_GREEN : Color = Color("#1ec76b")
+
+const LEFT_COLUMN_X : float = 122.0
+const LEFT_COLUMN_WIDTH : float = 540.0
 
 var display_font : Font = null
 var cast_backdrop : MenuCastBackdrop = null
 var page_layer : Control = null
-
 var status_message_label : Label = null
-var player_name_input : LineEdit = null
+
+# Active page input references
+var login_identifier_input : LineEdit = null
+var login_password_input : LineEdit = null
+var signup_display_name_input : LineEdit = null
+var signup_email_input : LineEdit = null
+var signup_username_input : LineEdit = null
+var signup_password_input : LineEdit = null
+var otp_code_input : LineEdit = null
+var forgot_email_input : LineEdit = null
+var forgot_otp_input : LineEdit = null
+var forgot_new_password_input : LineEdit = null
 var room_code_input : LineEdit = null
 
-var saved_player_name : String = "Maruf"
-var current_page_name : String = "HOME"
+# Preserved pending registration / password reset details between OTP steps
+var pending_signup_display_name : String = ""
+var pending_signup_email : String = ""
+var pending_signup_username : String = ""
+var pending_signup_password : String = ""
+var pending_reset_email : String = ""
+var last_login_identifier : String = ""
+
+var current_page_name : String = "LOGIN"
 var is_busy_request : bool = false
 
 
 func _get_game_session() -> Node:
 	return get_node_or_null("/root/GameSession")
+
+
+func _get_api_client() -> BackendApiClient:
+	var game_session : Node = _get_game_session()
+	if game_session != null and game_session.api_client != null:
+		return game_session.api_client as BackendApiClient
+	return null
 
 
 func _ready():
@@ -43,15 +75,14 @@ func _ready():
 	page_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(page_layer)
 
-	var game_session : Node = _get_game_session()
-	if game_session != null and game_session.api_client != null:
-		if game_session.api_client.current_display_name != "":
-			saved_player_name = game_session.api_client.current_display_name
+	var api_client : BackendApiClient = _get_api_client()
+	if api_client != null and api_client.is_authenticated and api_client.current_user_id > 0:
+		show_home_page()
+	else:
+		show_login_page()
 
-	show_home_page()
 
-
-func _clear_and_transition_page(next_page_name : String):
+func _clear_and_transition_page(next_page_name : String, status_y : float = 846.0):
 	current_page_name = next_page_name
 	is_busy_request = false
 	for child_node in page_layer.get_children():
@@ -65,10 +96,24 @@ func _clear_and_transition_page(next_page_name : String):
 	intro_tween.tween_property(page_layer, "position:y", 0.0, 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	intro_tween.tween_property(page_layer, "modulate:a", 1.0, 0.16)
 
-	status_message_label = _add_cartoon_label("", 122.0, 842.0, 540.0, 22, Color("#fff2b2"))
+	status_message_label = _add_cartoon_label("", LEFT_COLUMN_X, status_y, LEFT_COLUMN_WIDTH, 21, Color("#fff2b2"))
 
 
-func _add_cartoon_label(caption_text : String, pos_x : float, pos_y : float, box_width : float, points : int, text_color : Color = Color.WHITE) -> Label:
+func _set_status_message(message_text : String, text_color : Color = Color("#fff2b2")):
+	if status_message_label == null or not is_instance_valid(status_message_label):
+		return
+	status_message_label.text = message_text
+	status_message_label.add_theme_color_override("font_color", text_color)
+
+
+func _add_cartoon_label(
+	caption_text : String,
+	pos_x : float,
+	pos_y : float,
+	box_width : float,
+	points : int,
+	text_color : Color = Color.WHITE
+) -> Label:
 	var label_node : Label = Label.new()
 	label_node.text = caption_text
 	label_node.position = Vector2(pos_x, pos_y)
@@ -94,19 +139,23 @@ func _add_styled_input(
 	pos_x : float,
 	pos_y : float,
 	box_width : float,
-	box_height : float = 62.0,
-	with_user_icon : bool = false
+	box_height : float = 58.0,
+	icon_key : String = "",
+	is_password_field : bool = false,
+	max_characters : int = 64
 ) -> LineEdit:
 	var input_field : LineEdit = LineEdit.new()
 	input_field.placeholder_text = placeholder_text
 	input_field.text = initial_text
+	input_field.secret = is_password_field
+	input_field.secret_character = "•"
 	input_field.position = Vector2(pos_x, pos_y)
 	input_field.size = Vector2(box_width, box_height)
 	input_field.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	input_field.max_length = 28
+	input_field.max_length = max_characters
 	if display_font != null:
 		input_field.add_theme_font_override("font", display_font)
-	input_field.add_theme_font_size_override("font_size", 26)
+	input_field.add_theme_font_size_override("font_size", 24)
 	input_field.add_theme_color_override("font_color", Color.WHITE)
 	input_field.add_theme_color_override("font_placeholder_color", Color(0.84, 0.78, 0.92, 0.68))
 
@@ -115,6 +164,8 @@ func _add_styled_input(
 	input_style.border_color = Color("#ffd56b")
 	input_style.set_border_width_all(3)
 	input_style.set_corner_radius_all(20)
+	input_style.content_margin_left = 54.0
+	input_style.content_margin_right = 54.0
 	input_style.shadow_color = Color(0.08, 0.04, 0.16, 0.45)
 	input_style.shadow_size = 7
 	input_field.add_theme_stylebox_override("normal", input_style)
@@ -124,18 +175,20 @@ func _add_styled_input(
 	input_field.add_theme_stylebox_override("focus", focus_style)
 	page_layer.add_child(input_field)
 
-	if with_user_icon and ResourceLoader.exists("res://ui/icons/user.svg"):
-		var user_tex : Texture2D = load("res://ui/icons/user.svg") as Texture2D
-		if user_tex != null:
-			var user_icon : TextureRect = TextureRect.new()
-			user_icon.texture = user_tex
-			user_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			user_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			user_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			user_icon.position = Vector2(pos_x + 22.0, pos_y + (box_height - 30.0) * 0.5)
-			user_icon.size = Vector2(30.0, 30.0)
-			user_icon.modulate = Color("#ffd56b")
-			page_layer.add_child(user_icon)
+	if icon_key != "":
+		var icon_path : String = "res://ui/icons/" + icon_key + ".svg"
+		if ResourceLoader.exists(icon_path):
+			var icon_tex : Texture2D = load(icon_path) as Texture2D
+			if icon_tex != null:
+				var icon_rect : TextureRect = TextureRect.new()
+				icon_rect.texture = icon_tex
+				icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				icon_rect.position = Vector2(pos_x + 20.0, pos_y + (box_height - 28.0) * 0.5)
+				icon_rect.size = Vector2(28.0, 28.0)
+				icon_rect.modulate = Color("#ffd56b")
+				page_layer.add_child(icon_rect)
 
 	return input_field
 
@@ -162,71 +215,437 @@ func _add_pop_button(
 
 
 # ==============================================================================
-# PAGE 1: CLEAN HOME SCREEN (Simple Previous Layout — ZERO 3D Showcase!)
+# PAGE 0: LOGIN SCREEN (Email / Username + Password + Sign Up / Forgot / Explore)
+# ==============================================================================
+func show_login_page(initial_notice : String = "", notice_color : Color = Color("#fff2b2")):
+	_clear_and_transition_page("LOGIN", 854.0)
+
+	login_identifier_input = _add_styled_input(
+		"EMAIL OR USERNAME",
+		last_login_identifier,
+		LEFT_COLUMN_X, 434.0, LEFT_COLUMN_WIDTH, 58.0,
+		"user", false, 64
+	)
+	login_password_input = _add_styled_input(
+		"PASSWORD",
+		"",
+		LEFT_COLUMN_X, 506.0, LEFT_COLUMN_WIDTH, 58.0,
+		"lock", true, 64
+	)
+	login_password_input.text_submitted.connect(_on_login_password_submitted)
+
+	_add_pop_button("LOGIN",           LEFT_COLUMN_X,         584.0, LEFT_COLUMN_WIDTH, 80.0, COLOR_GOLD,   _on_login_pressed,         36, "play",    true)
+	_add_pop_button("SIGN UP",         LEFT_COLUMN_X,         684.0, 258.0,             66.0, COLOR_CYAN,   show_signup_page,          26, "user",    false)
+	_add_pop_button("FORGOT?",         LEFT_COLUMN_X + 282.0, 684.0, 258.0,             66.0, COLOR_PINK,   show_forgot_request_page,  26, "lock",    false)
+	_add_pop_button("EXPLORE VILLAGE", LEFT_COLUMN_X,         768.0, LEFT_COLUMN_WIDTH, 62.0, COLOR_VIOLET, _on_free_explore_pressed,  25, "explore", false)
+
+	if initial_notice != "":
+		_set_status_message(initial_notice, notice_color)
+
+
+# ==============================================================================
+# PAGE 0B: SIGN UP (Step 1 — Collect Account Details & Send 6-Digit Email OTP)
+# ==============================================================================
+func show_signup_page():
+	_clear_and_transition_page("SIGN_UP", 864.0)
+
+	signup_display_name_input = _add_styled_input(
+		"DISPLAY NAME",
+		pending_signup_display_name,
+		LEFT_COLUMN_X, 428.0, LEFT_COLUMN_WIDTH, 52.0,
+		"user", false, 32
+	)
+	signup_email_input = _add_styled_input(
+		"EMAIL ADDRESS",
+		pending_signup_email,
+		LEFT_COLUMN_X, 492.0, LEFT_COLUMN_WIDTH, 52.0,
+		"globe", false, 64
+	)
+	signup_username_input = _add_styled_input(
+		"USERNAME",
+		pending_signup_username,
+		LEFT_COLUMN_X, 556.0, LEFT_COLUMN_WIDTH, 52.0,
+		"user", false, 32
+	)
+	signup_password_input = _add_styled_input(
+		"PASSWORD (6+ CHARS)",
+		pending_signup_password,
+		LEFT_COLUMN_X, 620.0, LEFT_COLUMN_WIDTH, 52.0,
+		"lock", true, 64
+	)
+
+	_add_pop_button("SEND 6-DIGIT OTP", LEFT_COLUMN_X,         692.0, LEFT_COLUMN_WIDTH, 74.0, COLOR_GOLD,   _on_signup_request_otp_pressed, 30, "shield", true)
+	_add_pop_button("BACK TO LOGIN",    LEFT_COLUMN_X + 110.0, 782.0, 320.0,             58.0, COLOR_VIOLET, show_login_page,                24, "back",   false)
+
+
+# ==============================================================================
+# PAGE 0C: 6-DIGIT EMAIL OTP VERIFICATION (Step 2 of Sign Up)
+# ==============================================================================
+func show_verify_otp_page(notice_text : String = ""):
+	_clear_and_transition_page("VERIFY_OTP", 834.0)
+
+	_add_cartoon_label("VERIFY 6-DIGIT EMAIL OTP", LEFT_COLUMN_X, 434.0, LEFT_COLUMN_WIDTH, 30, Color("#ffe37d"))
+	_add_cartoon_label("Code sent to " + pending_signup_email, LEFT_COLUMN_X, 476.0, LEFT_COLUMN_WIDTH, 20, Color("#d4e7ff"))
+
+	otp_code_input = _add_styled_input(
+		"0 0 0 0 0 0",
+		"",
+		LEFT_COLUMN_X, 518.0, LEFT_COLUMN_WIDTH, 72.0,
+		"shield", false, 6
+	)
+	otp_code_input.add_theme_font_size_override("font_size", 34)
+	otp_code_input.text_submitted.connect(_on_signup_otp_submitted)
+
+	_add_pop_button("VERIFY & CREATE", LEFT_COLUMN_X,         614.0, LEFT_COLUMN_WIDTH, 78.0, COLOR_GREEN,  _on_verify_signup_otp_pressed, 31, "check", true)
+	_add_pop_button("RESEND OTP",      LEFT_COLUMN_X,         712.0, 258.0,             62.0, COLOR_CYAN,   _on_resend_signup_otp_pressed, 24, "clock", false)
+	_add_pop_button("BACK",            LEFT_COLUMN_X + 282.0, 712.0, 258.0,             62.0, COLOR_VIOLET, show_signup_page,              24, "back",  false)
+
+	if notice_text != "":
+		_set_status_message(notice_text, Color("#a9f0be"))
+
+
+# ==============================================================================
+# PAGE 0D: FORGOT PASSWORD (Step 1: Email -> Step 2: 6-Digit Reset OTP + Password)
+# ==============================================================================
+func show_forgot_request_page():
+	_clear_and_transition_page("FORGOT_REQUEST", 812.0)
+
+	_add_cartoon_label("RESET YOUR PASSWORD", LEFT_COLUMN_X, 444.0, LEFT_COLUMN_WIDTH, 32, Color("#ffe37d"))
+	forgot_email_input = _add_styled_input(
+		"REGISTERED EMAIL",
+		pending_reset_email,
+		LEFT_COLUMN_X, 504.0, LEFT_COLUMN_WIDTH, 64.0,
+		"globe", false, 64
+	)
+
+	_add_pop_button("SEND RESET OTP", LEFT_COLUMN_X,         594.0, LEFT_COLUMN_WIDTH, 78.0, COLOR_PINK,   _on_forgot_request_otp_pressed, 31, "shield", true)
+	_add_pop_button("BACK TO LOGIN",  LEFT_COLUMN_X + 110.0, 694.0, 320.0,             62.0, COLOR_VIOLET, show_login_page,                24, "back",   false)
+
+
+func show_forgot_confirm_page(notice_text : String = ""):
+	_clear_and_transition_page("FORGOT_CONFIRM", 838.0)
+
+	_add_cartoon_label("ENTER RESET CODE & NEW PASSWORD", LEFT_COLUMN_X, 432.0, LEFT_COLUMN_WIDTH, 26, Color("#ffe37d"))
+	forgot_otp_input = _add_styled_input(
+		"6-DIGIT RESET OTP",
+		"",
+		LEFT_COLUMN_X, 482.0, LEFT_COLUMN_WIDTH, 60.0,
+		"shield", false, 6
+	)
+	forgot_otp_input.add_theme_font_size_override("font_size", 30)
+
+	forgot_new_password_input = _add_styled_input(
+		"NEW PASSWORD (6+ CHARS)",
+		"",
+		LEFT_COLUMN_X, 558.0, LEFT_COLUMN_WIDTH, 60.0,
+		"lock", true, 64
+	)
+
+	_add_pop_button("UPDATE PASSWORD", LEFT_COLUMN_X,         640.0, LEFT_COLUMN_WIDTH, 76.0, COLOR_GOLD,   _on_forgot_confirm_reset_pressed, 30, "check", true)
+	_add_pop_button("BACK",            LEFT_COLUMN_X + 120.0, 736.0, 300.0,             58.0, COLOR_VIOLET, show_forgot_request_page,         24, "back",  false)
+
+	if notice_text != "":
+		_set_status_message(notice_text, Color("#a9f0be"))
+
+
+# ==============================================================================
+# PAGE 1: SIGNED-IN HOME SCREEN (Account Badge + LOGOUT + PLAY / HOST / JOIN)
 # ==============================================================================
 func show_home_page():
-	_clear_and_transition_page("HOME")
+	_clear_and_transition_page("HOME", 842.0)
 
-	player_name_input = _add_styled_input("YOUR NAME", saved_player_name, 122.0, 444.0, 540.0, 62.0, true)
+	var api_client : BackendApiClient = _get_api_client()
+	var signed_in_name : String = "Villager"
+	if api_client != null and api_client.current_display_name != "":
+		signed_in_name = api_client.current_display_name
 
-	_add_pop_button("PLAY",            122.0, 532.0, 540.0, 86.0, COLOR_GOLD,   _on_play_pressed,         38, "play", true)
-	_add_pop_button("HOST",            122.0, 644.0, 258.0, 74.0, COLOR_PINK,   _on_host_private_pressed, 30, "host", false)
-	_add_pop_button("JOIN",            404.0, 644.0, 258.0, 74.0, COLOR_CYAN,   show_join_room_page,      30, "join", false)
-	_add_pop_button("EXPLORE VILLAGE", 122.0, 744.0, 540.0, 66.0, COLOR_VIOLET, _on_free_explore_pressed, 26, "explore", false)
+	# Sleek signed-in account pill (left) + dedicated LOGOUT button (right)
+	_add_signed_in_account_pill(signed_in_name, LEFT_COLUMN_X, 444.0, 352.0, 62.0)
+	_add_pop_button("LOGOUT", LEFT_COLUMN_X + 368.0, 444.0, 172.0, 62.0, COLOR_PINK, _on_logout_pressed, 23, "leave", false)
+
+	_add_pop_button("PLAY",            LEFT_COLUMN_X,         532.0, LEFT_COLUMN_WIDTH, 86.0, COLOR_GOLD,   _on_play_pressed,         38, "play",    true)
+	_add_pop_button("HOST",            LEFT_COLUMN_X,         644.0, 258.0,             74.0, COLOR_PINK,   _on_host_private_pressed, 30, "host",    false)
+	_add_pop_button("JOIN",            LEFT_COLUMN_X + 282.0, 644.0, 258.0,             74.0, COLOR_CYAN,   show_join_room_page,      30, "join",    false)
+	_add_pop_button("EXPLORE VILLAGE", LEFT_COLUMN_X,         744.0, LEFT_COLUMN_WIDTH, 66.0, COLOR_VIOLET, _on_free_explore_pressed, 26, "explore", false)
+
+
+func _add_signed_in_account_pill(player_display_name : String, pos_x : float, pos_y : float, box_width : float, box_height : float):
+	var pill_panel : PanelContainer = PanelContainer.new()
+	pill_panel.position = Vector2(pos_x, pos_y)
+	pill_panel.size = Vector2(box_width, box_height)
+	pill_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var pill_style : StyleBoxFlat = StyleBoxFlat.new()
+	pill_style.bg_color = Color("#211638eb")
+	pill_style.border_color = Color("#ffd56b")
+	pill_style.set_border_width_all(3)
+	pill_style.set_corner_radius_all(20)
+	pill_style.content_margin_left = 18.0
+	pill_style.content_margin_right = 18.0
+	pill_style.shadow_color = Color(0.08, 0.04, 0.16, 0.45)
+	pill_style.shadow_size = 7
+	pill_panel.add_theme_stylebox_override("panel", pill_style)
+	page_layer.add_child(pill_panel)
+
+	var pill_row : HBoxContainer = HBoxContainer.new()
+	pill_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	pill_row.add_theme_constant_override("separation", 12)
+	pill_panel.add_child(pill_row)
+
+	if ResourceLoader.exists("res://ui/icons/user.svg"):
+		var user_tex : Texture2D = load("res://ui/icons/user.svg") as Texture2D
+		if user_tex != null:
+			var icon_rect : TextureRect = TextureRect.new()
+			icon_rect.texture = user_tex
+			icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon_rect.custom_minimum_size = Vector2(28.0, 28.0)
+			icon_rect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			icon_rect.modulate = Color("#ffd56b")
+			pill_row.add_child(icon_rect)
+
+	var name_label : Label = Label.new()
+	name_label.text = player_display_name
+	name_label.clip_text = true
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if display_font != null:
+		name_label.add_theme_font_override("font", display_font)
+	name_label.add_theme_font_size_override("font_size", 26)
+	name_label.add_theme_color_override("font_color", Color.WHITE)
+	pill_row.add_child(name_label)
 
 
 # ==============================================================================
 # PAGE 2: ENTER ROOM CODE -> TRANSFERS STRAIGHT TO 3D FENCED GRASSY CIRCLE!
 # ==============================================================================
 func show_join_room_page():
-	_save_typed_name()
-	_clear_and_transition_page("JOIN_ROOM")
+	_clear_and_transition_page("JOIN_ROOM", 842.0)
 
-	_add_cartoon_label("ENTER ROOM CODE", 122.0, 452.0, 540.0, 34, Color("#ffe37d"))
-	room_code_input = _add_styled_input("A B C 1 2 3", "", 122.0, 514.0, 540.0, 74.0, false)
+	_add_cartoon_label("ENTER ROOM CODE", LEFT_COLUMN_X, 452.0, LEFT_COLUMN_WIDTH, 34, Color("#ffe37d"))
+	room_code_input = _add_styled_input("A B C 1 2 3", "", LEFT_COLUMN_X, 514.0, LEFT_COLUMN_WIDTH, 74.0, "", false, 8)
 	room_code_input.add_theme_font_size_override("font_size", 34)
-	room_code_input.max_length = 8
 
-	_add_pop_button("JOIN ROOM", 122.0, 616.0, 540.0, 80.0, COLOR_CYAN,   _on_join_by_code_pressed, 33, "join", true)
-	_add_pop_button("BACK",      242.0, 724.0, 300.0, 62.0, COLOR_VIOLET, show_home_page,           26, "back", false)
-
-
-func _save_typed_name():
-	if player_name_input != null and is_instance_valid(player_name_input):
-		var cleaned_name : String = player_name_input.text.strip_edges()
-		if cleaned_name.length() > 0:
-			saved_player_name = cleaned_name
+	_add_pop_button("JOIN ROOM", LEFT_COLUMN_X,         616.0, LEFT_COLUMN_WIDTH, 80.0, COLOR_CYAN,   _on_join_by_code_pressed, 33, "join", true)
+	_add_pop_button("BACK",      LEFT_COLUMN_X + 120.0, 724.0, 300.0,             62.0, COLOR_VIOLET, show_home_page,           26, "back", false)
 
 
-func _ensure_player_signed_in() -> bool:
-	_save_typed_name()
-	if saved_player_name.length() < 2:
-		status_message_label.text = "Please enter your name (at least 2 letters)."
-		return false
-	var game_session : Node = _get_game_session()
-	if game_session == null or game_session.api_client == null:
-		return false
-	status_message_label.text = "Connecting..."
-	var safe_username : String = saved_player_name.to_lower().replace(" ", "_")
-	var login_reply : Dictionary = await game_session.api_client.sign_in_player_account(safe_username, saved_player_name)
-	if login_reply.get("ok", false) != true:
-		status_message_label.text = "Unable to connect right now. Try Explore Village or retry."
-		return false
-	return true
+# ==============================================================================
+# AUTHENTICATION ACTION HANDLERS (LOGIN / SIGN UP + OTP / FORGOT / LOGOUT)
+# ==============================================================================
+func _on_login_password_submitted(_submitted_text : String):
+	_on_login_pressed()
 
 
-# PLAY: Joins an open public circle or opens one, then transfers directly into the 3D Grassy Circle!
-func _on_play_pressed():
+func _on_login_pressed():
 	if is_busy_request:
 		return
+	var identifier_text : String = login_identifier_input.text.strip_edges()
+	var password_text : String = login_password_input.text
+	if identifier_text.length() < 2:
+		_set_status_message("Enter your email or username.", Color("#ffb2b2"))
+		return
+	if password_text.length() < 4:
+		_set_status_message("Enter your password (at least 4 characters).", Color("#ffb2b2"))
+		return
+
+	var api_client : BackendApiClient = _get_api_client()
+	if api_client == null:
+		return
+
 	is_busy_request = true
-	if not await _ensure_player_signed_in():
+	last_login_identifier = identifier_text
+	_set_status_message("Signing in...", Color("#fff2b2"))
+
+	var login_reply : Dictionary = await api_client.login_player_account(identifier_text, password_text)
+	if login_reply.get("ok", false) != true:
+		_set_status_message(str(login_reply.get("message", "Invalid email, username, or password.")), Color("#ffb2b2"))
 		is_busy_request = false
 		return
 
+	show_home_page()
+
+
+func _on_signup_request_otp_pressed():
+	if is_busy_request:
+		return
+	pending_signup_display_name = signup_display_name_input.text.strip_edges()
+	pending_signup_email = signup_email_input.text.strip_edges().to_lower()
+	pending_signup_username = signup_username_input.text.strip_edges()
+	pending_signup_password = signup_password_input.text
+
+	if pending_signup_display_name.length() < 2:
+		_set_status_message("Display name must be at least 2 characters.", Color("#ffb2b2"))
+		return
+	if not pending_signup_email.contains("@") or not pending_signup_email.contains("."):
+		_set_status_message("Enter a valid email address for your 6-digit OTP.", Color("#ffb2b2"))
+		return
+	if pending_signup_username.length() < 3:
+		_set_status_message("Username must be at least 3 characters.", Color("#ffb2b2"))
+		return
+	if pending_signup_password.length() < 6:
+		_set_status_message("Password must be at least 6 characters.", Color("#ffb2b2"))
+		return
+
+	var api_client : BackendApiClient = _get_api_client()
+	if api_client == null:
+		return
+
+	is_busy_request = true
+	_set_status_message("Sending 6-digit verification code...", Color("#fff2b2"))
+	var otp_reply : Dictionary = await api_client.request_signup_email_otp(
+		pending_signup_display_name,
+		pending_signup_email,
+		pending_signup_username,
+		pending_signup_password
+	)
+	if otp_reply.get("ok", false) != true:
+		_set_status_message(str(otp_reply.get("message", "Could not send verification code.")), Color("#ffb2b2"))
+		is_busy_request = false
+		return
+
+	show_verify_otp_page(str(otp_reply.get("message", "Check your inbox for the 6-digit code.")))
+
+
+func _on_signup_otp_submitted(_submitted_text : String):
+	_on_verify_signup_otp_pressed()
+
+
+func _on_verify_signup_otp_pressed():
+	if is_busy_request:
+		return
+	var entered_otp : String = otp_code_input.text.strip_edges().replace(" ", "")
+	if entered_otp.length() != 6 or not entered_otp.is_valid_int():
+		_set_status_message("Enter the exact 6-digit numeric code.", Color("#ffb2b2"))
+		return
+
+	var api_client : BackendApiClient = _get_api_client()
+	if api_client == null:
+		return
+
+	is_busy_request = true
+	_set_status_message("Verifying code & creating account...", Color("#fff2b2"))
+	var verify_reply : Dictionary = await api_client.verify_signup_email_otp(
+		pending_signup_email,
+		entered_otp,
+		pending_signup_display_name,
+		pending_signup_username,
+		pending_signup_password
+	)
+	if verify_reply.get("ok", false) != true:
+		_set_status_message(str(verify_reply.get("message", "Invalid or expired 6-digit OTP.")), Color("#ffb2b2"))
+		is_busy_request = false
+		return
+
+	last_login_identifier = pending_signup_username
+	pending_signup_password = ""
+	show_home_page()
+
+
+func _on_resend_signup_otp_pressed():
+	if is_busy_request:
+		return
+	var api_client : BackendApiClient = _get_api_client()
+	if api_client == null:
+		return
+	is_busy_request = true
+	_set_status_message("Resending 6-digit code...", Color("#fff2b2"))
+	var resend_reply : Dictionary = await api_client.request_signup_email_otp(
+		pending_signup_display_name,
+		pending_signup_email,
+		pending_signup_username,
+		pending_signup_password
+	)
+	is_busy_request = false
+	if resend_reply.get("ok", false) == true:
+		_set_status_message(str(resend_reply.get("message", "Fresh 6-digit OTP sent to your email.")), Color("#a9f0be"))
+	else:
+		_set_status_message(str(resend_reply.get("message", "Could not resend OTP right now.")), Color("#ffb2b2"))
+
+
+func _on_forgot_request_otp_pressed():
+	if is_busy_request:
+		return
+	pending_reset_email = forgot_email_input.text.strip_edges().to_lower()
+	if not pending_reset_email.contains("@") or not pending_reset_email.contains("."):
+		_set_status_message("Enter your registered email address.", Color("#ffb2b2"))
+		return
+
+	var api_client : BackendApiClient = _get_api_client()
+	if api_client == null:
+		return
+
+	is_busy_request = true
+	_set_status_message("Sending password reset OTP...", Color("#fff2b2"))
+	var reset_reply : Dictionary = await api_client.request_password_reset_otp(pending_reset_email)
+	if reset_reply.get("ok", false) != true:
+		_set_status_message(str(reset_reply.get("message", "Could not send password reset code.")), Color("#ffb2b2"))
+		is_busy_request = false
+		return
+
+	show_forgot_confirm_page(str(reset_reply.get("message", "Enter the 6-digit code sent to your email.")))
+
+
+func _on_forgot_confirm_reset_pressed():
+	if is_busy_request:
+		return
+	var reset_otp_code : String = forgot_otp_input.text.strip_edges().replace(" ", "")
+	var new_password_text : String = forgot_new_password_input.text
+	if reset_otp_code.length() != 6 or not reset_otp_code.is_valid_int():
+		_set_status_message("Enter the 6-digit numeric reset OTP.", Color("#ffb2b2"))
+		return
+	if new_password_text.length() < 6:
+		_set_status_message("New password must be at least 6 characters.", Color("#ffb2b2"))
+		return
+
+	var api_client : BackendApiClient = _get_api_client()
+	if api_client == null:
+		return
+
+	is_busy_request = true
+	_set_status_message("Updating your password...", Color("#fff2b2"))
+	var confirm_reply : Dictionary = await api_client.confirm_password_reset_with_otp(
+		pending_reset_email,
+		reset_otp_code,
+		new_password_text
+	)
+	if confirm_reply.get("ok", false) != true:
+		_set_status_message(str(confirm_reply.get("message", "Could not reset password.")), Color("#ffb2b2"))
+		is_busy_request = false
+		return
+
+	last_login_identifier = pending_reset_email
+	show_login_page(str(confirm_reply.get("message", "Password updated! Sign in with your new password.")), Color("#a9f0be"))
+
+
+func _on_logout_pressed():
+	if is_busy_request:
+		return
+	var api_client : BackendApiClient = _get_api_client()
+	if api_client == null:
+		show_login_page()
+		return
+	is_busy_request = true
+	_set_status_message("Signing out...", Color("#fff2b2"))
+	await api_client.logout_player_account()
+	show_login_page("You have been logged out.", Color("#a9f0be"))
+
+
+# ==============================================================================
+# PLAY / HOST / JOIN / EXPLORE HANDLERS (SIGNED-IN HOME SCREEN)
+# ==============================================================================
+func _on_play_pressed():
+	if is_busy_request:
+		return
 	var game_session : Node = _get_game_session()
-	status_message_label.text = "Finding a village circle..."
-	var join_reply : Dictionary = await game_session.api_client.join_village_room("", 0)
+	var api_client : BackendApiClient = _get_api_client()
+	if game_session == null or api_client == null or not api_client.is_authenticated:
+		show_login_page("Please log in to play.", Color("#ffb2b2"))
+		return
+
+	is_busy_request = true
+	_set_status_message("Finding a village circle...", Color("#fff2b2"))
+	var join_reply : Dictionary = await api_client.join_village_room("", 0)
 	if join_reply.get("ok", false) == true:
 		game_session.enter_waiting_circle_scene()
 		return
@@ -234,63 +653,61 @@ func _on_play_pressed():
 	var random_team_no : int = 1
 	if randi() % 5 >= 3:
 		random_team_no = 2
-	var create_reply : Dictionary = await game_session.api_client.create_village_room("PUBLIC_RANDOM", random_team_no)
+	var create_reply : Dictionary = await api_client.create_village_room("PUBLIC_RANDOM", random_team_no)
 	if create_reply.get("ok", false) != true:
-		status_message_label.text = "Could not open circle right now."
+		_set_status_message("Could not open circle right now.", Color("#ffb2b2"))
 		is_busy_request = false
 		return
 	game_session.enter_waiting_circle_scene()
 
 
-# HOST: Opens a private room & transfers immediately into the 3D Grassy Fenced Circle!
 func _on_host_private_pressed():
 	if is_busy_request:
 		return
-	is_busy_request = true
-	if not await _ensure_player_signed_in():
-		is_busy_request = false
+	var game_session : Node = _get_game_session()
+	var api_client : BackendApiClient = _get_api_client()
+	if game_session == null or api_client == null or not api_client.is_authenticated:
+		show_login_page("Please log in to host a room.", Color("#ffb2b2"))
 		return
 
-	var game_session : Node = _get_game_session()
-	status_message_label.text = "Opening your village circle..."
+	is_busy_request = true
+	_set_status_message("Opening your village circle...", Color("#fff2b2"))
 	var random_team_no : int = 1
 	if randi() % 5 >= 3:
 		random_team_no = 2
-	var create_reply : Dictionary = await game_session.api_client.create_village_room("PRIVATE_ROOM", random_team_no)
+	var create_reply : Dictionary = await api_client.create_village_room("PRIVATE_ROOM", random_team_no)
 	if create_reply.get("ok", false) != true:
-		status_message_label.text = "Could not create room right now."
+		_set_status_message("Could not create room right now.", Color("#ffb2b2"))
 		is_busy_request = false
 		return
 	game_session.enter_waiting_circle_scene()
 
 
-# JOIN BY CODE: Joins the room code & transfers immediately into the 3D Grassy Fenced Circle!
 func _on_join_by_code_pressed():
 	if is_busy_request:
 		return
-	is_busy_request = true
-	if not await _ensure_player_signed_in():
-		is_busy_request = false
+	var game_session : Node = _get_game_session()
+	var api_client : BackendApiClient = _get_api_client()
+	if game_session == null or api_client == null or not api_client.is_authenticated:
+		show_login_page("Please log in to join a room.", Color("#ffb2b2"))
 		return
 
 	var entered_code : String = room_code_input.text.strip_edges().replace(" ", "").to_upper()
 	if entered_code.length() < 4:
-		status_message_label.text = "Enter the 6-letter room code from your host."
-		is_busy_request = false
+		_set_status_message("Enter the 6-letter room code from your host.", Color("#ffb2b2"))
 		return
 
-	var game_session : Node = _get_game_session()
-	status_message_label.text = "Joining circle..."
-	var join_reply : Dictionary = await game_session.api_client.join_village_room(entered_code, 0)
+	is_busy_request = true
+	_set_status_message("Joining circle...", Color("#fff2b2"))
+	var join_reply : Dictionary = await api_client.join_village_room(entered_code, 0)
 	if join_reply.get("ok", false) != true:
-		status_message_label.text = str(join_reply.get("message", "Room code not found."))
+		_set_status_message(str(join_reply.get("message", "Room code not found.")), Color("#ffb2b2"))
 		is_busy_request = false
 		return
 	game_session.enter_waiting_circle_scene()
 
 
 func _on_free_explore_pressed():
-	_save_typed_name()
 	var game_session : Node = _get_game_session()
 	if game_session != null:
 		game_session.enter_village_scene(false, false, "127.0.0.1")

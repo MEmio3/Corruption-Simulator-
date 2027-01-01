@@ -67,9 +67,13 @@ void vertex()
 	float emerge = smoothstep(0.28 + offset, 0.72 + offset, smoothstep(fade_distances.x, fade_distances.y, distance_to_eye));
 	float recede = 1.0 - smoothstep(0.28 + offset, 0.72 + offset, smoothstep(fade_distances.z, fade_distances.w, distance_to_eye));
 	float visible_width = emerge * recede * smoothstep(0.01, 0.36, field.g);
-	bool outside = any(greaterThan(abs(root), world_size * 0.5));
+	// The outer meadow continues the height of the last survey samples.
+	// Stagger its end by blade so no ruler-straight edge appears in the field.
+	vec2 past_border = abs(root) - world_size * 0.5;
+	float outside = max(past_border.x, past_border.y);
+	visible_width *= 1.0 - smoothstep(5.0 + offset * 6.0, 11.8, outside);
 
-	if (outside || visible_width < 0.015)
+	if (visible_width < 0.015)
 	{
 		// Collapse all vertices of this blade together. No transparent fragments.
 		VERTEX = vec3(0.0);

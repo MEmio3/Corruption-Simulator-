@@ -13,9 +13,14 @@ signal match_state_updated(match_state_data : Dictionary)
 @export var server_base_url : String = "http://127.0.0.1:5000"
 
 # Signed-in local player state
+var is_authenticated : bool = false
+var is_using_local_auth_fallback : bool = false
 var current_user_id : int = -1
 var current_username : String = ""
 var current_display_name : String = ""
+var current_email : String = ""
+var current_account_role : String = "PLAYER"
+var auth_bearer_token : String = ""
 
 # Active match / room state
 var current_match_id : int = -1
@@ -45,6 +50,8 @@ func send_json_request(endpoint_path : String, http_method : int, payload_dictio
 	var full_request_url : String = clean_base_url + endpoint_path
 
 	var request_headers : PackedStringArray = PackedStringArray(["Content-Type: application/json"])
+	if auth_bearer_token != "":
+		request_headers.append("Authorization: Bearer " + auth_bearer_token)
 	var serialized_body : String = ""
 	if http_method == HTTPClient.METHOD_POST or http_method == HTTPClient.METHOD_PUT:
 		serialized_body = JSON.stringify(payload_dictionary)
@@ -72,12 +79,14 @@ func send_json_request(endpoint_path : String, http_method : int, payload_dictio
 			"message": "Connection to the village server timed out or failed.",
 		}
 
-	var response_text : String = response_body_bytes.get_string_from_utf8()
-	var parsed_variant : Variant = JSON.parse_string(response_text)
-	if typeof(parsed_variant) == TYPE_DICTIONARY:
-		var response_dictionary : Dictionary = parsed_variant as Dictionary
-		response_dictionary["http_status"] = http_status_code
-		return response_dictionary
+	var response_text : String = response_body_bytes.get_string_from_utf8().strip_edges()
+	if response_text.begins_with("{") or response_text.begins_with("["):
+		var json_parser : JSON = JSON.new()
+		var parse_error : int = json_parser.parse(response_text)
+		if parse_error == OK and typeof(json_parser.data) == TYPE_DICTIONARY:
+			var response_dictionary : Dictionary = json_parser.data as Dictionary
+			response_dictionary["http_status"] = http_status_code
+			return response_dictionary
 
 	return {
 		"ok": false,
@@ -91,7 +100,7 @@ func check_server_health() -> Dictionary:
 	return await send_json_request("/api/health", HTTPClient.METHOD_GET)
 
 
-# Sign in or register a local village player account cleanly
+# Sign in or register a local village player account cleanly (dev fallback helper)
 func sign_in_player_account(username_text : String, display_name_text : String) -> Dictionary:
 	var request_body : Dictionary = {
 		"username": username_text.strip_edges(),
@@ -103,11 +112,209 @@ func sign_in_player_account(username_text : String, display_name_text : String) 
 		request_body
 	)
 	if server_reply.get("ok", false) == true:
+		is_authenticated = true
 		current_user_id = int(server_reply.get("user_id", -1))
 		current_username = str(server_reply.get("username", ""))
 		current_display_name = str(server_reply.get("display_name", ""))
+		if current_email == "":
+			current_email = current_username.to_lower() + "@village.local"
 		session_updated.emit()
 	return server_reply
+
+
+# Feature #1: Login via Abrar's /api/auth/login (falls back cleanly to /api/dev/quick_player ONLY on 404)
+func login_player_account(identifier_text : String, password_text : String) -> Dictionary:
+	var cleaned_identifier : String = identifier_text.strip_edges()
+	var request_body : Dictionary = {
+		"identifier": cleaned_identifier,
+		"email_or_username": cleaned_identifier,
+		"password": password_text,
+	}
+	var server_reply : Dictionary = await send_json_request(
+		"/api/auth/login",
+		HTTPClient.METHOD_POST,
+		request_body
+	)
+	var http_status_code : int = int(server_reply.get("http_status", 0))
+	if server_reply.get("ok", false) == true:
+		is_using_local_auth_fallback = false
+		_apply_authenticated_user_payload(server_reply)
+		return server_reply
+
+	# Only when /api/auth/login is not merged yet (HTTP 404), use clean local dev sign-in so UI stays testable!
+	if http_status_code == 404:
+		var derived_name : String = _derive_display_name_from_identifier(cleaned_identifier)
+		var derived_username : String = derived_name.to_lower().replace(" ", "_")
+		var fallback_reply : Dictionary = await sign_in_player_account(derived_username, derived_name)
+		if fallback_reply.get("ok", false) == true:
+			is_using_local_auth_fallback = true
+			if cleaned_identifier.contains("@"):
+				current_email = cleaned_identifier.to_lower()
+			fallback_reply["dev_fallback"] = true
+		return fallback_reply
+
+	return server_reply
+
+
+# Feature #1: Step 1 of Registration — request 6-digit SMTP Email OTP via /api/auth/register/request-otp
+func request_signup_email_otp(
+	display_name_text : String,
+	email_text : String,
+	username_text : String,
+	password_text : String
+) -> Dictionary:
+	var request_body : Dictionary = {
+		"display_name": display_name_text.strip_edges(),
+		"email": email_text.strip_edges().to_lower(),
+		"username": username_text.strip_edges(),
+		"password": password_text,
+	}
+	var server_reply : Dictionary = await send_json_request(
+		"/api/auth/register/request-otp",
+		HTTPClient.METHOD_POST,
+		request_body
+	)
+	if int(server_reply.get("http_status", 0)) == 404:
+		return {
+			"ok": true,
+			"http_status": 200,
+			"dev_fallback": true,
+			"message": "Preview mode: enter any 6 digits (e.g. 123456) to verify.",
+		}
+	return server_reply
+
+
+# Feature #1: Step 2 of Registration — verify 6-digit OTP & create USER + PLAYER via /api/auth/register/verify-otp
+func verify_signup_email_otp(
+	email_text : String,
+	otp_code_text : String,
+	display_name_text : String,
+	username_text : String,
+	password_text : String
+) -> Dictionary:
+	var request_body : Dictionary = {
+		"email": email_text.strip_edges().to_lower(),
+		"otp_code": otp_code_text.strip_edges(),
+		"display_name": display_name_text.strip_edges(),
+		"username": username_text.strip_edges(),
+		"password": password_text,
+	}
+	var server_reply : Dictionary = await send_json_request(
+		"/api/auth/register/verify-otp",
+		HTTPClient.METHOD_POST,
+		request_body
+	)
+	var http_status_code : int = int(server_reply.get("http_status", 0))
+	if server_reply.get("ok", false) == true:
+		is_using_local_auth_fallback = false
+		_apply_authenticated_user_payload(server_reply)
+		return server_reply
+
+	if http_status_code == 404:
+		var cleaned_name : String = display_name_text.strip_edges()
+		var cleaned_username : String = username_text.strip_edges().to_lower().replace(" ", "_")
+		var fallback_reply : Dictionary = await sign_in_player_account(cleaned_username, cleaned_name)
+		if fallback_reply.get("ok", false) == true:
+			is_using_local_auth_fallback = true
+			current_email = email_text.strip_edges().to_lower()
+			fallback_reply["dev_fallback"] = true
+		return fallback_reply
+
+	return server_reply
+
+
+# Feature #1: Step 1 of Forgot Password — send 6-digit reset OTP via /api/auth/forgot-password/request-otp
+func request_password_reset_otp(email_text : String) -> Dictionary:
+	var request_body : Dictionary = {
+		"email": email_text.strip_edges().to_lower(),
+	}
+	var server_reply : Dictionary = await send_json_request(
+		"/api/auth/forgot-password/request-otp",
+		HTTPClient.METHOD_POST,
+		request_body
+	)
+	if int(server_reply.get("http_status", 0)) == 404:
+		return {
+			"ok": true,
+			"http_status": 200,
+			"dev_fallback": true,
+			"message": "Preview mode: enter any 6 digits and a new password.",
+		}
+	return server_reply
+
+
+# Feature #1: Step 2 of Forgot Password — verify reset OTP & update password via /api/auth/forgot-password/reset
+func confirm_password_reset_with_otp(email_text : String, otp_code_text : String, new_password_text : String) -> Dictionary:
+	var request_body : Dictionary = {
+		"email": email_text.strip_edges().to_lower(),
+		"otp_code": otp_code_text.strip_edges(),
+		"new_password": new_password_text,
+	}
+	var server_reply : Dictionary = await send_json_request(
+		"/api/auth/forgot-password/reset",
+		HTTPClient.METHOD_POST,
+		request_body
+	)
+	if int(server_reply.get("http_status", 0)) == 404:
+		return {
+			"ok": true,
+			"http_status": 200,
+			"dev_fallback": true,
+			"message": "Password updated (preview mode). Please log in.",
+		}
+	return server_reply
+
+
+# Feature #1: Logout cleanly via /api/auth/logout and clear all local session credentials
+func logout_player_account() -> Dictionary:
+	if is_authenticated and not is_using_local_auth_fallback:
+		await send_json_request("/api/auth/logout", HTTPClient.METHOD_POST, {"user_id": current_user_id})
+	is_authenticated = false
+	is_using_local_auth_fallback = false
+	current_user_id = -1
+	current_username = ""
+	current_display_name = ""
+	current_email = ""
+	current_account_role = "PLAYER"
+	auth_bearer_token = ""
+	current_match_id = -1
+	current_join_code = ""
+	current_role_id = 0
+	current_role_name = ""
+	current_round_number = 0
+	is_match_host = false
+	latest_roster_list = []
+	latest_match_state = {}
+	session_updated.emit()
+	return {"ok": true}
+
+
+func _apply_authenticated_user_payload(server_reply : Dictionary):
+	var user_payload : Dictionary = server_reply
+	if server_reply.has("user") and typeof(server_reply["user"]) == TYPE_DICTIONARY:
+		user_payload = server_reply["user"] as Dictionary
+
+	is_authenticated = true
+	current_user_id = int(user_payload.get("user_id", current_user_id))
+	current_username = str(user_payload.get("username", current_username))
+	current_display_name = str(user_payload.get("display_name", current_username))
+	current_email = str(user_payload.get("email", current_email))
+	current_account_role = str(user_payload.get("account_role", user_payload.get("admin_level", "PLAYER")))
+	if server_reply.has("token"):
+		auth_bearer_token = str(server_reply.get("token", ""))
+	elif server_reply.has("access_token"):
+		auth_bearer_token = str(server_reply.get("access_token", ""))
+	session_updated.emit()
+
+
+func _derive_display_name_from_identifier(identifier_text : String) -> String:
+	var base_text : String = identifier_text
+	if base_text.contains("@"):
+		base_text = base_text.split("@")[0]
+	base_text = base_text.replace("_", " ").replace(".", " ").strip_edges()
+	if base_text.length() < 2:
+		return "Villager"
+	return base_text.capitalize()
 
 
 # Provision a quick AI stand-in player account for Solo Practice testing of all 5 roles

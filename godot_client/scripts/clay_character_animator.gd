@@ -184,6 +184,12 @@ func apply_clay_color_variant(
 
 	var src_mesh : ArrayMesh = mi.mesh as ArrayMesh
 	var dst_mesh : ArrayMesh = ArrayMesh.new()
+	# Rebuilding only the nearest triangles drops the imported distance
+	# levels and facial shapes. Keep the mesh data and change colour bytes.
+	var surfaces : Array = src_mesh.get("_surfaces")
+	dst_mesh.blend_shape_mode = src_mesh.blend_shape_mode
+	for shape_index in range(src_mesh.get_blend_shape_count()):
+		dst_mesh.add_blend_shape(src_mesh.get_blend_shape_name(shape_index))
 
 	# Measured linear base-cluster centers for each villager GLB
 	var base_skin : Color = Color(0.69, 0.22, 0.07)
@@ -203,7 +209,10 @@ func apply_clay_color_variant(
 		var cols : PackedColorArray = arrays[Mesh.ARRAY_COLOR]
 		var verts : PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		if cols.size() == verts.size() and cols.size() > 0:
-			var new_cols : PackedColorArray = cols.duplicate()
+			var packed : PackedByteArray = surfaces[s_idx].attribute_data
+			var format : int = src_mesh.surface_get_format(s_idx)
+			var stride : int = RenderingServer.mesh_surface_get_format_attribute_stride(format, verts.size())
+			var offset : int = RenderingServer.mesh_surface_get_format_offset(format, verts.size(), Mesh.ARRAY_COLOR)
 			for i in range(cols.size()):
 				var c : Color = cols[i]
 				var vy : float = verts[i].y
@@ -223,7 +232,7 @@ func apply_clay_color_variant(
 						is_shirt = (c.r > 0.72 and c.g > 0.28 and c.b < 0.10)
 
 				if is_shirt:
-					new_cols[i] = _remap_zone_color(c, base_shirt, target_shirt)
+					packed.encode_u32(offset + i * stride, _remap_zone_color(c, base_shirt, target_shirt).to_abgr32())
 					continue
 
 				# 2. PANTS / LUNGI zone (y in 0.10..0.52)
@@ -237,7 +246,7 @@ func apply_clay_color_variant(
 						is_pants = (vy <= 0.46 and c.r >= 0.06 and c.r <= 0.24 and c.g <= 0.10 and c.b <= 0.06)
 
 				if is_pants:
-					new_cols[i] = _remap_zone_color(c, base_pants, target_pants)
+					packed.encode_u32(offset + i * stride, _remap_zone_color(c, base_pants, target_pants).to_abgr32())
 					continue
 
 				# 3. SKIN zone (head, neck, arms, hands, ankles — excludes hair/mustache/pupils/mouth!)
@@ -248,21 +257,14 @@ func apply_clay_color_variant(
 					and (c.g / maxf(c.r, 0.001)) >= 0.21
 				)
 				if is_skin:
-					new_cols[i] = _remap_zone_color(c, base_skin, target_skin)
+					packed.encode_u32(offset + i * stride, _remap_zone_color(c, base_skin, target_skin).to_abgr32())
+			surfaces[s_idx].attribute_data = packed
 
-			arrays[Mesh.ARRAY_COLOR] = new_cols
-
-		dst_mesh.add_surface_from_arrays(
-			src_mesh.surface_get_primitive_type(s_idx),
-			arrays,
-			[],
-			{},
-			src_mesh.surface_get_format(s_idx)
-		)
 		var orig_mat : Material = mi.get_active_material(s_idx)
 		if orig_mat != null:
-			dst_mesh.surface_set_material(s_idx, orig_mat)
+			surfaces[s_idx].material = orig_mat
 
+	dst_mesh.set("_surfaces", surfaces)
 	mi.mesh = dst_mesh
 	_tune_clay_surface_materials(character_model)
 
