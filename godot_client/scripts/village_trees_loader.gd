@@ -1,14 +1,16 @@
 # File: godot_client/scripts/village_trees_loader.gd
-# Purpose: Place the village's imported palms, broadleaf trees and bamboo.
+# Purpose: Place the village's imported palms, broadleaf trees, bamboo and bushes.
 # All distance levels use the same trunk, crown, textures and wind animation.
 @tool
 extends Node3D
 
 const TreeBatches = preload("res://scripts/village_tree_batches.gd")
 const TREE_LAYOUT_PATH : String = "res://data/village_groves.json"
+const SHRUB_LAYOUT_PATH : String = "res://data/village_shrubs.json"
 const TRUNK_RADIUS : Dictionary = {
 	"coconut_palm_a": 0.22, "coconut_palm_b": 0.20, "betel_palm": 0.13,
-	"broadleaf_a": 0.19, "broadleaf_b": 0.18, "bamboo_a": 0.14, "bamboo_b": 0.13
+	"broadleaf_a": 0.19, "broadleaf_b": 0.18, "broadleaf_c": 0.31, "broadleaf_d": 0.20,
+	"bamboo_a": 0.14, "bamboo_b": 0.13
 }
 # Offsets within one stand. The first two columns are relative X and Z,
 # the third is the stem's height multiplier.
@@ -87,7 +89,23 @@ func load_and_populate_village_trees():
 			batches.add_tree(model, placement)
 			if trunks != null and TRUNK_RADIUS.has(model):
 				add_trunk(trunks, model, placement, height)
+	add_shrubs(batches, ground)
 	batches.populate(self, false)
+
+
+# Clusters of soft shrubs can be walked through. Each record carries root
+# position, yaw and independent width and height so the outlines vary.
+func add_shrubs(batches : TreeBatches, ground : VillageTerrainAndRoads):
+	var layout : Variant = JSON.parse_string(FileAccess.get_file_as_string(SHRUB_LAYOUT_PATH))
+	if not layout is Dictionary or not layout.has("shrubs"):
+		push_error("Invalid shrub locations. Run bake_village_shrubs.gd.")
+		return
+	for site in layout.shrubs:
+		var height : float = ground.sample_terrain_height(site.x, site.z)
+		var origin : Vector3 = Vector3(site.x, height - 0.065, site.z)
+		var orientation : Basis = Basis(Vector3.UP, deg_to_rad(site.yaw_deg))
+		var scale : Vector3 = Vector3(site.width, site.height, site.width)
+		batches.add_tree("hedgerow", Transform3D(orientation.scaled(scale), origin))
 
 
 # Follow the lower trunk where it leans. A narrow capsule per bamboo stem

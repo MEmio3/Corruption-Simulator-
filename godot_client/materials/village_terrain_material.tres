@@ -3,6 +3,7 @@
 [ext_resource type="Shader" path="res://shaders/village_terrain.gdshader" id="1_shader"]
 [ext_resource type="Texture2D" path="res://textures/map_generated/meadow_field.res" id="2_meadow_field"]
 [ext_resource type="Texture2D" path="res://textures/map_generated/road_wear.res" id="3_road_wear"]
+[ext_resource type="Texture2D" path="res://textures/map_generated/plant_shade.res" id="15_plant_shade"]
 [ext_resource type="Texture2D" path="res://textures/polyhaven/dirt_floor/albedo.jpg" id="4_earth_albedo_texture"]
 [ext_resource type="Texture2D" path="res://textures/polyhaven/dirt_floor/normal.png" id="5_earth_normal_texture"]
 [ext_resource type="Texture2D" path="res://textures/polyhaven/dirt_floor/roughness.png" id="6_earth_roughness_texture"]
@@ -19,6 +20,7 @@
 shader = ExtResource("1_shader")
 shader_parameter/meadow_field = ExtResource("2_meadow_field")
 shader_parameter/road_wear = ExtResource("3_road_wear")
+shader_parameter/plant_shade = ExtResource("15_plant_shade")
 shader_parameter/earth_albedo_texture = ExtResource("4_earth_albedo_texture")
 shader_parameter/earth_normal_texture = ExtResource("5_earth_normal_texture")
 shader_parameter/earth_roughness_texture = ExtResource("6_earth_roughness_texture")

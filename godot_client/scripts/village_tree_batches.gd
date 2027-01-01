@@ -9,12 +9,15 @@ const MODELS : Dictionary = {
 	"betel_palm": "betel_palm_hero_lod0",
 	"broadleaf_a": "broadleaf_a",
 	"broadleaf_b": "broadleaf_b",
+	"broadleaf_c": "broadleaf_c",
+	"broadleaf_d": "broadleaf_d",
+	"hedgerow": "hedgerow",
 	"bamboo_a": "bamboo_a",
 	"bamboo_b": "bamboo_b"
 }
 
 var groups : Dictionary = {}
-var tile_size : float = 36.0
+var tile_size : float = 42.0
 
 
 # Group trees by model and neighbourhood. The GPU can skip whole groups
@@ -29,7 +32,10 @@ func add_tree(model : String, placement : Transform3D):
 		push_error("Unknown village tree model " + model)
 		return
 	var position : Vector3 = placement.origin
-	var tile : Vector2i = Vector2i(floori(position.x / tile_size), floori(position.z / tile_size))
+	var width : float = tile_size
+	if model == "hedgerow":
+		width = 20.0
+	var tile : Vector2i = Vector2i(floori(position.x / width), floori(position.z / width))
 	if not groups.has(model):
 		groups[model] = {}
 	if not groups[model].has(tile):
@@ -69,6 +75,11 @@ func populate(parent : Node3D, horizon : bool) -> Array:
 				trees.lod_bias = 0.65
 				trees.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				trees.visibility_range_end = 330.0
+			elif model == "hedgerow":
+				# A 20 m tile can extend 14 m beyond its centre. Keep it
+				# visible until its last shrub has faded into the ground.
+				trees.visibility_range_end = 98.0
+				trees.visibility_range_end_margin = 3.0
 			parent.add_child(trees)
 			instances.append(trees)
 	return instances

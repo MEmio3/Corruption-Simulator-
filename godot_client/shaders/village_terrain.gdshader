@@ -6,6 +6,7 @@ render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
 #include "res://shaders/village_soil.gdshaderinc"
 
+uniform sampler2D plant_shade : hint_default_black, filter_linear, repeat_disable;
 uniform sampler2D grass_albedo_texture : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D grass_normal_texture : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D meadow_detail_albedo_texture : source_color, filter_linear_mipmap, repeat_enable;
@@ -46,6 +47,11 @@ vec3 meadow_floor(vec2 position, vec4 field, out vec3 leaf_normal)
 	color *= mix(0.81, 1.03, field.a);
 	float breeze = sin(dot(position, vec2(0.714, 0.482)) - TIME * 2.021);
 	float distant = smoothstep(12.0, 34.0, camera_distance);
+	// Once the individual blades recede, keep the soil under each
+	// trunk and shrub in soft shade, including on the Low preset.
+	vec2 shade_size = vec2(textureSize(plant_shade, 0));
+	vec2 shade_uv = ((position / world_size + 0.5) * (shade_size - 1.0) + 0.5) / shade_size;
+	color *= 1.0 - 0.49 * texture(plant_shade, shade_uv).r;
 	return color * mix(0.80, 1.06 + breeze * 0.052, distant);
 }
 
