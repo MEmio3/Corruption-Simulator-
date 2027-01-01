@@ -243,42 +243,62 @@ func present(event : Dictionary):
 			actors.show_evidence(target_id, event.item, float(event.at) + 3, current_time)
 			var photo_target_role : String = str(seats[target_id].role)
 			var photo_warrant_sec : int = 55 if photo_target_role == "Chairman" else 45
+			var photo_queued : bool = (photo_target_role != "Police" and float(seats[target_id].get("warrant_notify_at", 0.0)) > current_time + 0.5)
 			if photo_target_role == "Police":
 				actors.arrest(target_id, seats[target_id], float(event.at), current_time)
 				set_phone_if_local(target_id)
 				if target_id == local_id:
-					hud.toast("CAUGHT TAKING চাঁদা!  ·  Sent straight to Jail!  ·  -1,500 BDT", 3.8)
+					hud.toast("CAUGHT TAKING চাঁদা!  ·  Sent straight to Jail (20s)!  ·  -1,500 BDT", 3.8)
 				elif actor_id == local_id:
-					hud.toast("Corrupt Police Busted!  ·  Sent straight to B22B Jail!  ·  +2,000 BDT", 3.8)
+					hud.toast("Corrupt Police Busted!  ·  Sent straight to B22B Jail (20s)!  ·  +2,000 BDT", 3.8)
 				else:
 					hud.toast("Corrupt Police Busted!  ·  Sent straight to B22B Jail!", 3.5)
 			elif target_id == local_id:
-				hud.toast("Caught on camera  ·  Item seized  ·  %ds Police Bounty!" % photo_warrant_sec, 3.4)
+				if photo_queued:
+					hud.toast("Caught on camera!  ·  %ds Warrant queued until Police exits Jail!" % photo_warrant_sec, 3.8)
+				else:
+					hud.toast("Caught on camera  ·  Item seized  ·  %ds Police Bounty!" % photo_warrant_sec, 3.4)
 			elif me.role == "Police":
-				last_warrant = target_id
-				hud.toast("ACTIVE CALL  ·  " + str(seats[target_id].display_name) + " (ঘুষ & চাঁদা paused)", 3.5)
+				if photo_queued:
+					hud.toast("WARRANT QUEUED  ·  %s waits until you exit Lockup!" % str(seats[target_id].display_name), 3.6)
+				else:
+					last_warrant = target_id
+					hud.toast("ACTIVE CALL  ·  " + str(seats[target_id].display_name) + " (ঘুষ & চাঁদা paused)", 3.5)
 			elif actor_id == local_id:
-				hud.toast("+30 exposure  ·  +2,000 BDT  ·  %ds Police Bounty!" % photo_warrant_sec, 3.4)
+				if photo_queued:
+					hud.toast("+30 exposure  ·  +2,000 BDT  ·  %ds Warrant QUEUED for Police release!" % photo_warrant_sec, 3.8)
+				else:
+					hud.toast("+30 exposure  ·  +2,000 BDT  ·  %ds Police Bounty!" % photo_warrant_sec, 3.4)
 		"PLAYER_SNITCH_BUST":
 			actors.show_evidence(target_id, event.item, float(event.at) + 3, current_time)
 			var snitch_target_role : String = str(seats[target_id].role)
 			var snitch_warrant_sec : int = 55 if snitch_target_role == "Chairman" else 45
+			var snitch_queued : bool = (snitch_target_role != "Police" and float(seats[target_id].get("warrant_notify_at", 0.0)) > current_time + 0.5)
 			if snitch_target_role == "Police":
 				actors.arrest(target_id, seats[target_id], float(event.at), current_time)
 				set_phone_if_local(target_id)
 				if target_id == local_id:
-					hud.toast("CAUGHT TAKING চাঁদা!  ·  Sent straight to Jail!  ·  -1,500 BDT", 3.8)
+					hud.toast("CAUGHT TAKING চাঁদা!  ·  Sent straight to Jail (20s)!  ·  -1,500 BDT", 3.8)
 				elif actor_id == local_id:
-					hud.toast("Corrupt Police Busted!  ·  Sent straight to B22B Jail!  ·  +%d BDT" % amount, 3.8)
+					hud.toast("Corrupt Police Busted!  ·  Sent straight to B22B Jail (20s)!  ·  +%d BDT" % amount, 3.8)
 				else:
 					hud.toast("Corrupt Police Busted!  ·  Sent straight to B22B Jail!", 3.5)
 			elif target_id == local_id:
-				hud.toast("SOMEONE SNITCHED ON YOU!  ·  Police alerted (%ds)!" % snitch_warrant_sec, 3.6)
+				if snitch_queued:
+					hud.toast("SOMEONE SNITCHED ON YOU!  ·  %ds Warrant queued until Police exits Jail!" % snitch_warrant_sec, 3.8)
+				else:
+					hud.toast("SOMEONE SNITCHED ON YOU!  ·  Police alerted (%ds)!" % snitch_warrant_sec, 3.6)
 			elif me.role == "Police":
-				last_warrant = target_id
-				hud.toast("SNITCH TIP!  ·  %s (%s)  ·  %ds" % [str(seats[target_id].display_name), snitch_target_role, snitch_warrant_sec], 3.6)
+				if snitch_queued:
+					hud.toast("WARRANT QUEUED  ·  %s (%s) activates on your release!" % [str(seats[target_id].display_name), snitch_target_role], 3.8)
+				else:
+					last_warrant = target_id
+					hud.toast("SNITCH TIP!  ·  %s (%s)  ·  %ds" % [str(seats[target_id].display_name), snitch_target_role, snitch_warrant_sec], 3.6)
 			elif actor_id == local_id:
-				hud.toast("Snitched!  ·  +%d BDT  ·  %ds Police Bounty on %s!" % [amount, snitch_warrant_sec, snitch_target_role], 3.8)
+				if snitch_queued:
+					hud.toast("Snitched!  ·  +%d BDT  ·  %ds Warrant QUEUED until Police exits Jail!" % [amount, snitch_warrant_sec], 3.8)
+				else:
+					hud.toast("Snitched!  ·  +%d BDT  ·  %ds Police Bounty on %s!" % [amount, snitch_warrant_sec, snitch_target_role], 3.8)
 		"SNITCH_MISS":
 			if local_id == actor_id:
 				hud.toast("No contraband spotted  ·  15s phone camera cooldown", 2.8)
@@ -785,7 +805,17 @@ func update_objectives():
 		hud.hunted = player.global_position.distance_to(actors.avatar(roles.Police).global_position) <= 18.0
 	if float(me.jail) > current_time and float(me.escape) == 0:
 		hud.warning = "Lockup   %ds" % ceili(float(me.jail) - current_time)
-		if me.ko:
+		if me.role == "Police":
+			var queued_cnt : int = 0
+			for uid in seats:
+				var qs : Dictionary = seats[uid]
+				if str(qs.get("role", "")) != "Police" and float(qs.get("warrant", 0.0)) > current_time:
+					queued_cnt += 1
+			if queued_cnt > 0:
+				hud.hint = "%d warrant(s) queued — activates the second you exit Lockup!" % queued_cnt
+			else:
+				hud.hint = "Suspended in Lockup"
+		elif me.ko:
 			hud.hint = "Incapacitated"
 		elif me.unlocked:
 			hud.hint = "Gate open   ·   Leave the cell"
@@ -875,19 +905,6 @@ func update_objectives():
 		hud.hint = "Click to snap & snitch to Police   ·   T or ESC to close"
 	elif me.role != "Police" and me.role != "Reporter" and float(me.get("snitch_cd", 0.0)) <= current_time and not hud.hint.contains("[T]"):
 		hud.hint = (hud.hint + "   ·   T  Phone Snitch") if not hud.hint.is_empty() else "T    Phone Snitch Camera (15 m)"
-	if demo_mode_active:
-		if roles.has("Police"):
-			var pol_demo : Dictionary = seats.get(int(roles.Police), {})
-			if float(pol_demo.get("jail", 0.0)) > current_time:
-				guide(locations.cell, "OC Rafi · Jailed in B22B (%ds)" % ceili(float(pol_demo.get("jail", 0.0)) - current_time), Hud.GREEN)
-			elif str(pol_demo.get("item", "")) == "cash" and current_time < float(pol_demo.get("expires", 0.0)):
-				guide(locations.stalls[3], "OC Rafi · চাঁদা (Snitch [T])", Hud.RED)
-		if roles.has("Chairman"):
-			var ch_demo : Dictionary = seats.get(int(roles.Chairman), {})
-			if float(ch_demo.get("warrant", 0.0)) > current_time:
-				guide(locations.vault, "Chairman · Police Bounty (%ds)" % ceili(float(ch_demo.get("warrant", 0.0)) - current_time), Hud.RED)
-			elif str(ch_demo.get("item", "")) == "voucher" and float(ch_demo.get("relief_start", 0.0)) > 0.0 and current_time < float(ch_demo.get("expires", 0.0)):
-				guide(locations.vault, "Chairman · Relief Scam (Snitch [T])", Hud.GOLD)
 
 
 func builder_objective():
@@ -1181,10 +1198,10 @@ func _process(delta : float):
 				perform("FAKE_RELIEF_VOUCHER")
 	else:
 		hud.chanda_hold_ratio = 0.0
+	hud.now = current_time
 	refresh_in -= delta
 	if refresh_in <= 0:
 		refresh_in = 0.05
-		hud.now = current_time
 		if hud.grant_modal_open:
 			var g_start : float = float(live.get("road_grant_start", 0.0)) if hud.grant_stage == 2 else float(live.get("start", 0.0))
 			if g_start > 0.0 and current_time >= g_start + 15.05 and not polling and not pending_input:
@@ -1196,4 +1213,3 @@ func _process(delta : float):
 		update_objectives()
 		if hud.phone_open:
 			update_phone()
-		hud.queue_redraw()

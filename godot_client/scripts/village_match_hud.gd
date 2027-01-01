@@ -102,6 +102,8 @@ var chanda_hold_ratio : float = 0.0
 var hold_label : String = "HOLD E  ·  COLLECTING চাঁদা"
 var hold_duration : float = 3.5
 var guides : Array = []
+var _guide_edge_y : Dictionary = {}
+var _last_delta : float = 0.016
 var eye : Camera3D
 var note : String = ""
 var note_until : int = 0
@@ -111,6 +113,7 @@ var styles : Dictionary = {}
 
 func _ready():
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	process_priority = 100
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	face.font_names = PackedStringArray(["Segoe UI", "Nirmala UI", "Noto Sans Bengali", "Arial"])
 	face.font_weight = 500
@@ -517,6 +520,12 @@ func _has_phone_ping() -> bool:
 	if float(me.get("jail", 0.0)) > now and float(me.get("escape", 0.0)) == 0.0 and not bool(me.get("ko", false)) and not bool(me.get("unlocked", false)) and int(me.get("offer", 0)) == 0 and str(me.get("role", "")) != "Police" and int(me.get("pocket_cash", 0)) > 0:
 		return true
 	return false
+
+
+func _process(delta : float):
+	_last_delta = clampf(delta, 0.001, 0.05)
+	if not me.is_empty():
+		queue_redraw()
 
 
 func _draw():
@@ -998,51 +1007,102 @@ func _draw_hint_caption(center_x : float, baseline_y : float, raw_hint : String)
 
 
 # ==============================================================================
-# 6. WAYPOINT GUIDES & REPORTER VIEWFINDER
+# 6. WAYPOINT GUIDES & REPORTER VIEWFINDER (FRAME-LOCKED 60-144 FPS, ZERO JITTER)
 # ==============================================================================
 func _draw_guides():
 	if eye == null:
 		return
-	var used : Array[Vector2] = []
+	var margin_x : float = 96.0
+	var margin_top : float = 128.0
+	var margin_bot : float = size.y - 118.0
+	var smooth_t : float = clampf(_last_delta * 14.0, 0.0, 1.0)
+	var active_keys : Dictionary = {}
+	var left_edge_ys : Array[float] = []
+	var right_edge_ys : Array[float] = []
+
 	for target in guides:
-		var point : Vector3 = target[0] + Vector3.UP * 1.12
-		var meters : float = eye.global_position.distance_to(point)
-		if meters < 2.4:
+		var world_pt : Vector3 = target[0] + Vector3.UP * 1.28
+		var meters : float = eye.global_position.distance_to(world_pt)
+		if meters < 2.2:
 			continue
-		var local : Vector3 = eye.to_local(point)
-		var screen : Vector2 = eye.unproject_position(point)
-		if local.z >= -0.01:
-			screen = Vector2(size.x - 135.0, size.y * 0.53)
-			if local.x < 0.0:
-				screen.x = 135.0
-		var dir : float = 0.0
-		if screen.x <= 135.0:
-			dir = -1.0
-		if screen.x >= size.x - 135.0:
-			dir = 1.0
-		screen = screen.clamp(Vector2(135.0, 230.0), size - Vector2(135.0, 230.0))
-		for existing in used:
-			if absf(screen.x - existing.x) < 210.0 and absf(screen.y - existing.y) < 50.0:
-				screen.y += 52.0
-		used.append(screen)
-
+		var label_core : String = str(target[1]).replace("   ", " ").strip_edges()
+		active_keys[label_core] = true
 		var tag_col : Color = target[2] as Color
-		var caption : String = "%s  %dm" % [str(target[1]).replace("   ", " "), roundi(meters)]
-		var w : float = bold.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 28.0
-		var tag_rect : Rect2 = Rect2(screen - Vector2(w * 0.5, 34.0), Vector2(w, 30.0))
-		draw_style_box(_box(CREAM, INK, 2, 4, 11, 3), tag_rect)
-		draw_circle(tag_rect.position + Vector2(11.0, 14.0), 4.0, tag_col)
-		_draw_text_pop(bold, caption, Vector2(tag_rect.position.x + 8.0, tag_rect.position.y + 20.0), 14, INK, w - 12.0, HORIZONTAL_ALIGNMENT_CENTER)
+		var dist_str : String = "%dm" % roundi(meters)
 
-		var arrow : Vector2 = screen + Vector2(0.0, 5.0)
-		if dir != 0.0:
-			arrow = screen + Vector2(dir * (w * 0.5 + 8.0), -18.0)
-		var angle : float = -dir * PI * 0.5
-		draw_colored_polygon(PackedVector2Array([
-			arrow + Vector2(0, 6).rotated(angle),
-			arrow + Vector2(-6, -4).rotated(angle),
-			arrow + Vector2(6, -4).rotated(angle),
-		]), INK)
+		var local : Vector3 = eye.to_local(world_pt)
+		var is_in_front : bool = local.z < -0.05
+		var raw_screen : Vector2 = eye.unproject_position(world_pt) if is_in_front else Vector2(-9999.0, -9999.0)
+		var is_on_screen : bool = (
+			is_in_front
+			and raw_screen.x >= margin_x
+			and raw_screen.x <= size.x - margin_x
+			and raw_screen.y >= margin_top
+			and raw_screen.y <= margin_bot
+		)
+
+		if is_on_screen:
+			# Rock-solid 1:1 world-projected pin directly above the 3D object (zero lag, zero vertical jump!)
+			var anchor : Vector2 = Vector2(roundf(raw_screen.x), roundf(raw_screen.y))
+			_guide_edge_y[label_core] = anchor.y
+
+			# Crisp glowing world beacon diamond right over the target
+			var d_pts : PackedVector2Array = PackedVector2Array([
+				anchor + Vector2(0.0, -6.5),
+				anchor + Vector2(6.5, 0.0),
+				anchor + Vector2(0.0, 6.5),
+				anchor + Vector2(-6.5, 0.0),
+			])
+			draw_colored_polygon(PackedVector2Array([
+				anchor + Vector2(0.0, -8.5),
+				anchor + Vector2(8.5, 0.0),
+				anchor + Vector2(0.0, 8.5),
+				anchor + Vector2(-8.5, 0.0),
+			]), Color(INK.r, INK.g, INK.b, 0.85))
+			draw_colored_polygon(d_pts, tag_col)
+
+			# Sleek compact translucent dark-slate tag floating calmly above the diamond (stable width!)
+			var title_w : float = bold.get_string_size(label_core, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+			var pill_w : float = maxf(88.0, title_w + 56.0)
+			var pill_h : float = 26.0
+			var pill_rect : Rect2 = Rect2(anchor.x - pill_w * 0.5, anchor.y - 40.0, pill_w, pill_h)
+			draw_style_box(_box(Color(0.11, 0.09, 0.08, 0.78), Color(tag_col.r, tag_col.g, tag_col.b, 0.90), 2, 2, 13, 0), pill_rect)
+			draw_circle(pill_rect.position + Vector2(12.0, pill_h * 0.5), 3.8, tag_col)
+			draw_string(bold, pill_rect.position + Vector2(21.0, 18.0), label_core, HORIZONTAL_ALIGNMENT_LEFT, title_w + 4.0, 13, Color.WHITE)
+			draw_string(bold, Vector2(pill_rect.end.x - 42.0, pill_rect.position.y + 18.0), dist_str, HORIZONTAL_ALIGNMENT_RIGHT, 34.0, 12, tag_col.lightened(0.32))
+		else:
+			# Subtle, smooth off-screen edge compass chip (glides smoothly along the left/right screen margin!)
+			var go_left : bool = (local.x < 0.0) if not is_in_front else (raw_screen.x < size.x * 0.5)
+			var target_y : float = clampf(raw_screen.y, 200.0, size.y - 180.0) if is_in_front else clampf(size.y * 0.50 - (local.y / maxf(1.0, absf(local.x) + absf(local.z))) * 240.0, 200.0, size.y - 180.0)
+			var edge_list : Array[float] = left_edge_ys if go_left else right_edge_ys
+			for taken_y in edge_list:
+				if absf(target_y - taken_y) < 34.0:
+					target_y = taken_y + 34.0
+			target_y = clampf(target_y, 200.0, size.y - 150.0)
+			edge_list.append(target_y)
+			var smooth_y : float = lerpf(float(_guide_edge_y.get(label_core, target_y)), target_y, smooth_t)
+			_guide_edge_y[label_core] = smooth_y
+
+			var title_w : float = bold.get_string_size(label_core, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+			var pill_w : float = maxf(92.0, title_w + 54.0)
+			var pill_h : float = 26.0
+			var edge_x : float = 28.0 if go_left else (size.x - 28.0 - pill_w)
+			var pill_rect : Rect2 = Rect2(edge_x, roundf(smooth_y - pill_h * 0.5), pill_w, pill_h)
+			draw_style_box(_box(Color(0.11, 0.09, 0.08, 0.68), Color(tag_col.r, tag_col.g, tag_col.b, 0.72), 2, 2, 13, 0), pill_rect)
+			var chev_x : float = (pill_rect.position.x - 9.0) if go_left else (pill_rect.end.x + 9.0)
+			var chev_dir : float = -1.0 if go_left else 1.0
+			var chev_cy : float = pill_rect.position.y + pill_h * 0.5
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(chev_x + chev_dir * 6.0, chev_cy),
+				Vector2(chev_x - chev_dir * 3.0, chev_cy - 5.5),
+				Vector2(chev_x - chev_dir * 3.0, chev_cy + 5.5),
+			]), tag_col)
+			draw_string(bold, pill_rect.position + Vector2(12.0, 18.0), label_core, HORIZONTAL_ALIGNMENT_LEFT, title_w + 4.0, 13, Color(1.0, 1.0, 1.0, 0.92))
+			draw_string(bold, Vector2(pill_rect.end.x - 42.0, pill_rect.position.y + 18.0), dist_str, HORIZONTAL_ALIGNMENT_RIGHT, 34.0, 12, tag_col.lightened(0.28))
+
+	for old_k in _guide_edge_y.keys():
+		if not active_keys.has(old_k):
+			_guide_edge_y.erase(old_k)
 
 
 func _draw_finder(center : Vector2):

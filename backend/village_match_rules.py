@@ -15,6 +15,7 @@ MAX_SKIM_PCT = 55
 SAFE_SKIM_PCT = 25
 WARRANT_SECONDS = 45
 CHAIRMAN_WARRANT_SECONDS = 55
+POLICE_CHANDA_JAIL_SECONDS = 20.0
 REPORT_STAGGER_SECONDS = 5.0
 SNITCH_RANGE = 15.0
 SNITCH_COOLDOWN = 45.0
@@ -162,13 +163,15 @@ class VillageRound:
         return CHAIRMAN_WARRANT_SECONDS if player["role"] == "Chairman" else WARRANT_SECONDS
 
     def _issue_warrant(self, target, at, zone):
-        """Supports multiple concurrent warrants; staggers new reports by +5s if Police is already on a call."""
+        """Supports multiple concurrent warrants; queues warrants until Police exits jail if Police is locked up!"""
         dur = self.warrant_duration(target)
+        police = self.seats.get(self.roles.get("Police"))
+        base_start = max(at, police["jail"]) if (police and police["jail"] > at) else at
         already_busy = any(
-            p["role"] != "Police" and p != target and p["warrant"] > at
+            p["role"] != "Police" and p != target and p["warrant"] > base_start
             for p in self.seats.values()
         )
-        notify_at = at + REPORT_STAGGER_SECONDS if already_busy else at
+        notify_at = base_start + REPORT_STAGGER_SECONDS if already_busy else base_start
         target.update(
             warrant=notify_at + dur,
             warrant_notify_at=notify_at,
@@ -385,7 +388,7 @@ class VillageRound:
                     self.chanda_last_stall = last_idx
                 self.chanda_base_at = at
                 self.chanda_seq += 1
-                self.imprison(target, at, at + 1.2 + 25.0)
+                self.imprison(target, at, at + 1.2 + POLICE_CHANDA_JAIL_SECONDS)
                 actor["marks"] += 8.0
             else:
                 target["relief_start"] = 0.0
@@ -403,7 +406,7 @@ class VillageRound:
                     self.chanda_last_stall = last_idx
                 self.chanda_base_at = at
                 self.chanda_seq += 1
-                self.imprison(target, at, at + 1.2 + 25.0)
+                self.imprison(target, at, at + 1.2 + POLICE_CHANDA_JAIL_SECONDS)
                 actor.update(fire=at + 0.45, marks=actor["marks"] + 30)
             else:
                 self.clear_hand(target)
@@ -448,7 +451,7 @@ class VillageRound:
             actor["deposited"] += amount
 
     def imprison(self, player, at, deadline, ko=False):
-        """Reserve a distinct spot behind the moving bars for each prisoner."""
+        """Reserve a distinct spot behind the moving bars; pause/queue warrants if Police is jailed."""
         occupied = {p["slot"] for p in self.seats.values()
                     if p["jail"] > at and p != player and not p["escape"]}
         slot = next((i for i in range(4) if i not in occupied), 0)
@@ -458,6 +461,24 @@ class VillageRound:
         player.update(jail=deadline, slot=slot, ko=ko, stun=at + 2.5,
                       warrant=0.0, warrant_notify_at=0.0, warrant_total=0.0,
                       offer=0, unlocked=False, escape=0.0, hits=0)
+        if player["role"] == "Police":
+            queued_offset = 0.0
+            for other in sorted(self.seats.values(), key=lambda p: (p["warrant_notify_at"], p["user_id"])):
+                if other is player or other["warrant"] <= at:
+                    continue
+                if other["warrant_notify_at"] < at:
+                    remaining = max(10.0, other["warrant"] - at)
+                else:
+                    remaining = max(10.0, other["warrant"] - other["warrant_notify_at"])
+                new_notify = deadline + queued_offset
+                other.update(
+                    warrant_notify_at=new_notify,
+                    warrant=new_notify + remaining,
+                    warrant_total=remaining,
+                )
+                self._begin_crisis_span(new_notify, new_notify + remaining)
+                queued_offset += REPORT_STAGGER_SECONDS
+            self._clamp_crisis_spans_if_clear(at)
 
     def record(self, actor, kind, amount=0, target=None, heat=0, **extra):
         """Only new events affect balances and accumulated heat."""
@@ -906,5 +927,12 @@ class VillageRound:
                  "notify_at": p["warrant_notify_at"], "total_seconds": p["warrant_total"]}
                 for p in self.seats.values()
                 if p["role"] != "Police" and p["warrant"] > self.now and self.now >= p["warrant_notify_at"]
+            ],
+            "pending_warrants": [
+                {"target_user_id": p["user_id"], "role": p["role"], "display_name": p["display_name"],
+                 "zone": p["zone"], "activates_in": max(0.0, p["warrant_notify_at"] - self.now),
+                 "total_seconds": p["warrant_total"]}
+                for p in self.seats.values()
+                if p["role"] != "Police" and p["warrant"] > self.now and self.now < p["warrant_notify_at"]
             ],
         }

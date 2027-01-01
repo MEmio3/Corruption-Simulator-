@@ -354,6 +354,49 @@ def test_chairman_55s_and_multi_report_stagger():
     print("PASS 55s Chairman warrant, heaviest 60%/35s punishment & +5s multi-report stagger")
 
 
+def test_pending_warrant_queue_while_police_jailed():
+    # Case A: Police caught taking chanda -> jailed 20s -> Chairman snitched while Police is locked up
+    #         -> Chairman's 55s warrant stays QUEUED (not lost!) and starts at full 55s when Police exits jail!
+    room = Room()
+    a = room.action
+    a("Chairman", "FAIR_BUDGET")
+    a("Builder", "ACCEPT_GRANT")
+    if room.live["chanda_stall"] < 0:
+        room.refresh(room.live["chanda_wait"] + 1.0)
+    st_idx = room.live["chanda_stall"]
+    a("Police", "CHANDA_START", LOCATIONS["stalls"][st_idx])
+    a("Builder", "PLAYER_SNITCH_BUST", target="Police", route="snitch", distance=8.0, delta=1.0)
+    pol_release = room.seats["Police"]["jail"]
+    assert abs((pol_release - room.time) - 21.2) < 0.05
+    # 4s later (Police still in B22B Jail!), Chairman stamps voucher and gets snapped by Reporter!
+    a("Chairman", "STAMP_VOUCHER", "desk", delta=4.0)
+    a("Reporter", "REPORTER_PHOTO_BUST", target="Chairman", route="arrest", distance=8.0)
+    assert room.seats["Chairman"]["jail"] == 0.0
+    assert abs(room.seats["Chairman"]["warrant_notify_at"] - pol_release) < 0.05
+    assert abs(room.seats["Chairman"]["warrant"] - (pol_release + 55.0)) < 0.05
+    # Advance right to Police release -> Chairman's full 55.0s warrant activates immediately!
+    room.refresh((pol_release - room.time) + 0.1)
+    assert room.seats["Police"]["jail"] == 0.0
+    assert room.seats["Chairman"]["warrant"] > room.time + 54.0 and room.live["crisis_active"]
+    # Police can now arrest Chairman cleanly on that queued warrant!
+    a("Police", "POLICE_TASER_ARREST", target="Chairman", route="arrest", distance=8.0)
+    assert room.seats["Chairman"]["jail"] > room.time
+
+    # Case B: Police ALREADY has an active warrant on Builder, then false-tases Reporter -> jailed!
+    #         Builder's remaining warrant time is frozen & re-queued until Police exits jail!
+    room.refresh(5.0)
+    a("Builder", "TAKE_BAMBOO", room.live["pickups"][1])
+    a("Reporter", "REPORTER_PHOTO_BUST", target="Builder", route="arrest", distance=8.0)
+    room.refresh(10.0)
+    # Builder had ~35s left -> Police false-tases innocent Reporter -> Police jailed for 26.2s!
+    a("Police", "POLICE_TASER_ARREST", target="Reporter", route="arrest", distance=6.0)
+    pol_rel2 = room.seats["Police"]["jail"]
+    assert pol_rel2 > room.time
+    assert abs(room.seats["Builder"]["warrant_notify_at"] - pol_rel2) < 0.05
+    assert room.seats["Builder"]["warrant"] >= pol_rel2 + 34.0
+    print("PASS Pending Warrant Queue (both queued while Police jailed & frozen on Police misconduct)")
+
+
 if __name__ == "__main__":
     if os.getenv("VILLAGE_TEST_DATABASE") != "yes":
         raise SystemExit("Point MYSQL_* at a disposable database and set VILLAGE_TEST_DATABASE=yes")
@@ -362,3 +405,4 @@ if __name__ == "__main__":
     test_slider_and_audit()
     test_all_player_phone_snitch()
     test_chairman_55s_and_multi_report_stagger()
+    test_pending_warrant_queue_while_police_jailed()
