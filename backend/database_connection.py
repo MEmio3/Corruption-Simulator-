@@ -1,57 +1,47 @@
+# =============================================================================
 # File: backend/database_connection.py
-# Purpose: Opens clean raw MySQL connections using mysql-connector-python ONLY.
-# Rule: Strictly NO ORM anywhere in this project — every query runs raw parameterized SQL.
+# Purpose: Connects Python to our local MySQL database using ONLY mysql.connector.
+#          No ORM (no SQLAlchemy) — every query in this project is raw SQL.
+# =============================================================================
 
-import os
 import mysql.connector
-from dotenv import load_dotenv
 
-# Load local environment settings from backend/.env if the file exists
-load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
+# Local XAMPP MySQL settings
+DB_HOST = "127.0.0.1"
+DB_PORT = 3306
+DB_USER = "root"
+DB_PASSWORD = ""
+DB_NAME = "corruption_simulator"
 
 
-# Open and return a fresh MySQL database connection with autocommit disabled for safe transactions
-def open_database_connection(use_live_pool=False):
-    mysql_host_address = os.getenv("MYSQL_HOST", "127.0.0.1")
-    mysql_port_number = int(os.getenv("MYSQL_PORT", "3306"))
-    mysql_username = os.getenv("MYSQL_USER", "root")
-    mysql_password = os.getenv("MYSQL_PASSWORD", "")
-    mysql_database_name = os.getenv("MYSQL_DATABASE", "corruption_simulator")
-
-    # Reuse local connections for short, time-sensitive match moves. Calling
-    # close() returns the connection to the connector's pool after each request.
-    options = {}
-    if use_live_pool:
-        options = {"pool_name": "village_live", "pool_size": 10, "pool_reset_session": True}
-    database_connection = mysql.connector.connect(
-        host=mysql_host_address,
-        port=mysql_port_number,
-        user=mysql_username,
-        password=mysql_password,
-        database=mysql_database_name,
+# Open a fresh MySQL connection (autocommit=False so we save with commit() or undo with rollback())
+def open_database_connection():
+    connection = mysql.connector.connect(
+        host=DB_HOST,
+        port=DB_PORT,
+        user=DB_USER,
+        password=DB_PASSWORD,
+        database=DB_NAME,
         autocommit=False,
         charset="utf8mb4",
-        collation="utf8mb4_unicode_ci",
-        **options,
     )
-    return database_connection
+    return connection
 
 
-# Open a dictionary cursor so every returned MySQL row maps cleanly by column name
-def open_dictionary_cursor(database_connection):
-    database_cursor = database_connection.cursor(dictionary=True)
-    return database_cursor
+# Open a dictionary cursor so every row comes back like {"username": "maruf", "user_id": 7}
+def open_dictionary_cursor(connection):
+    return connection.cursor(dictionary=True)
 
 
-# Safely close cursor and connection without masking any earlier error
-def close_database_resources(database_cursor, database_connection):
-    if database_cursor is not None:
+# Safely close the cursor and connection when a route finishes
+def close_database_resources(cursor, connection):
+    if cursor is not None:
         try:
-            database_cursor.close()
+            cursor.close()
         except Exception:
             pass
-    if database_connection is not None:
+    if connection is not None:
         try:
-            database_connection.close()
+            connection.close()
         except Exception:
             pass

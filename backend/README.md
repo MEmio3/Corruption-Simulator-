@@ -1,16 +1,27 @@
 # Backend & Raw MySQL 8 Database Layer (`backend/`)
 
-> **CSE370 Rule:** Python `Flask` + **MySQL 8.x ONLY (`mysql-connector-python`, STRICTLY NO ORM)**. Maps 1-to-1 to the **13 updated CSE370 database features** in [`../docs/PROJECT_FEATURES.md`](../docs/PROJECT_FEATURES.md).
+> **CSE370 Rule:** Beginner-friendly Python **Flask** + **MySQL 8** (`mysql-connector-python` only — **NO ORM**, no CORS middleware, no `dotenv`, no JavaScript in Admin Panel).
 
-## Official 13-Feature File Ownership Split (`docs/TEAM_WORK_SPLIT.md`)
-- **Shared Prerequisites (Setup — Not Counted as Features):**
-  - `schema_setup.sql` (Maruf — frozen 14-table 3NF DDL)
-  - `app.py`, `database_connection.py`, `.env.example`, `seed_demo_data.sql`, `test_api_endpoints.py` (Abrar)
-- **Maruf (`MEmio3`) — Official Features `#4, #6, #7, #8, #9, #10, #11` (7 Core In-Game SQL Features):**
-  - `game_lobby_routes.py` — **#4** Lobby & Match Management (`INNER JOIN` + `LEFT JOIN TEAM` + `COUNT`/`GROUP BY`)
-  - `match_gameplay_routes.py` — **#6** 15-Min Round & State Tracking, **#7** Corruption Action Management, **#8** Heat/Raid/Arrest Tracking (`CASE WHEN`), **#9** Money Laundering & Stash/Vault Transfers (`SUM()`), **#10** Player Interaction & Backstabbing (self-referencing `LEFT JOIN`), **#11** Random Daily Events
-- **Abrar — Official Features `#1, #2, #3, #5, #12, #13` (6 Account, Profile, Role, Scoring, Notification & Admin Features):**
-  - `email_service.py` & `authentication_routes.py` — **#1** Login, Registration, 6-Digit Email OTP, Welcome Email, Forgot Password (`DELETE` session revocation + RBAC `LEFT JOIN` + active ban check)
-  - `admin_console_routes.py` + `templates/` + `static/` — **#2** Admin Dashboard, All-Users `LEFT JOIN`/`GROUP BY` Directory, Transactional Warn/Ban/Unban, Role Win-Rate / Scam Economy / Raid Audit Multi-Table Analytics & Live Match Abort
-  - `profile_and_leaderboard_routes.py` — **#3** Player Profile Management (**5-table `JOIN` + `LEFT JOIN TEAM`**) & **#12** Scoring & All-Time Leaderboard (`SUM`/`AVG`/`MAX`/`GROUP BY`)
-  - `role_and_notification_routes.py` — **#5** Role Management (CRUD + secret match role assignment) & **#13** Notifications (`INSERT ... SELECT` batch dispatch + unread feed)
+## How to Run Locally
+1. Start MySQL (XAMPP) and ensure the `corruption_simulator` database is created from `schema_setup.sql`.
+2. Install the 2 required packages:
+   ```bash
+   pip install -r backend/requirements.txt
+   ```
+3. Run the Flask server:
+   ```bash
+   python backend/app.py
+   ```
+   - Game API runs on `http://127.0.0.1:5000/api/...`
+   - Web Admin Panel runs on `http://127.0.0.1:5000/admin` (Default Super Admin: `admin` / `admin123`)
+
+## File Map (Simple 1-Line Summary of Every File)
+- `database_connection.py` — Connects Python to local XAMPP MySQL (`corruption_simulator`) with raw SQL cursors.
+- `app.py` — Main Flask server that registers our 5 Blueprint route files and serves `/api/health`.
+- `demo_showcase_routes.py` — Direct Sign-Up, Login (with live Ban check), and 1-Laptop 5-Player Demo Match APIs.
+- `game_lobby_routes.py` — Create/Join/Leave 5-player rooms, join codes, team balancing, and room rosters.
+- `match_gameplay_routes.py` — Start cycles, live match state, actions, snitches, arrests, stashes/vaults, transfers, and daily events.
+- `village_match_sql.py` — Reads and writes live 3D village match state (`GAME_MATCH`, `ROUND`, `PLAYS`, `TEAM`, `ACTS`, `JOINS`).
+- `village_match_rules.py` — Plain Python rules engine for the 12-minute village match (construction, grants, heat bounties, warrants, jail).
+- `profile_and_leaderboard_routes.py` — Player Profile stats, Career Match History, display name edit, match participants, and leaderboard.
+- `admin_console_routes.py` + `templates/admin/` + `static/admin/` — Dark-themed Flask Admin Panel with Dashboard Reports, Player Search/Ban/Delete, Full 5-Player Match Reports, Ban Log, and 3-Tier Staff Accounts (`Super Admin`, `Admin`, `Moderator`).

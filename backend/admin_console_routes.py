@@ -98,9 +98,7 @@ def get_portrait_file(role_or_level, user_id):
 def format_time(dt_value):
     if dt_value is None:
         return "-"
-    if hasattr(dt_value, "strftime"):
-        return dt_value.strftime("%Y-%m-%d %H:%M")
-    return str(dt_value)
+    return str(dt_value)[:16]
 
 
 # Read logged-in staff identity and exact permissions from Flask's session cookie.
