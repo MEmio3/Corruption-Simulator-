@@ -15,7 +15,13 @@ uniform vec3 monsoon_stain_color : source_color = vec3(0.64, 0.58, 0.50);
 uniform vec3 sun_bleached_color : source_color = vec3(1.04, 1.02, 0.98);
 uniform float weathering_blend : hint_range(0.0, 1.0) = 0.58;
 
+global uniform sampler2D village_sun_shadow_map : filter_linear, repeat_disable;
+global uniform vec4 village_baked_shadow_params;
+global uniform vec3 village_baked_shadow_tint;
+
 varying vec3 local_slab_position;
+varying vec2 world_slab_xz;
+varying float camera_distance;
 
 
 float hash_3d_concrete(vec3 grid_cell) {
@@ -50,6 +56,9 @@ float value_noise_concrete(vec3 sample_point) {
 
 void vertex() {
 	local_slab_position = VERTEX;
+	vec3 world_p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	world_slab_xz = world_p.xz;
+	camera_distance = distance(CAMERA_POSITION_WORLD, world_p);
 }
 
 
@@ -64,9 +73,23 @@ void fragment() {
 	float mottle_factor = smoothstep(0.32, 0.72, mottle_low * 0.68 + mottle_high * 0.32);
 	vec3 weathering_tint = mix(monsoon_stain_color, sun_bleached_color, mottle_factor);
 
-	ALBEDO = mix(concrete_albedo, concrete_albedo * weathering_tint, weathering_blend);
+	float baked_sun_sh = 0.0;
+	if (village_baked_shadow_params.x > 0.001) {
+		vec2 norm = world_slab_xz / vec2(380.0, 230.0) + 0.5;
+		if (norm.x >= 0.0 && norm.x <= 1.0 && norm.y >= 0.0 && norm.y <= 1.0) {
+			vec2 sz = vec2(textureSize(village_sun_shadow_map, 0));
+			vec2 uv = (norm * (sz - 1.0) + 0.5) / sz;
+			float dist_blend = (village_baked_shadow_params.z <= 0.5)
+				? 1.0
+				: smoothstep(village_baked_shadow_params.y, village_baked_shadow_params.z, camera_distance);
+			baked_sun_sh = texture(village_sun_shadow_map, uv).r * dist_blend * village_baked_shadow_params.x;
+		}
+	}
+
+	ALBEDO = mix(concrete_albedo, concrete_albedo * weathering_tint, weathering_blend) * mix(vec3(1.0), village_baked_shadow_tint, baked_sun_sh);
 	METALLIC = 0.0;
 	ROUGHNESS = clamp(concrete_roughness * 0.92 + 0.08, 0.45, 0.98);
 	NORMAL_MAP = texture(concrete_normal_texture, scaled_uv).rgb;
 	NORMAL_MAP_DEPTH = normal_strength;
+	SPECULAR = 0.25 * (1.0 - baked_sun_sh * 0.85);
 }

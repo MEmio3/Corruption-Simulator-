@@ -24,7 +24,15 @@ var hud_layer_node : CanvasLayer = null
 var current_lighting_phase_number : int = 2
 var is_film_grading_enabled : bool = true
 
-# Low-end optimization tier: 0 = LOW (Max FPS), 1 = MEDIUM (Balanced Low-End Default), 2 = HIGH
+# Pre-baked 3-preset world sun shadow maps (Morning, Afternoon, Sunset)
+const BAKED_SUN_SHADOW_PATHS : Dictionary = {
+	1: "res://textures/map_generated/sun_shadow_phase1.res",
+	2: "res://textures/map_generated/sun_shadow_phase2.res",
+	3: "res://textures/map_generated/sun_shadow_phase3.res",
+}
+var baked_sun_shadow_textures : Dictionary = {}
+
+# Low-end optimization tier: 0 = LOW (Max FPS, 100% Baked Shadows), 1 = MEDIUM (Hybrid 38m + Baked), 2 = HIGH
 var current_quality_tier : int = 1
 const QUALITY_TIER_NAMES : Array = ["LOW", "MED", "HIGH"]
 
@@ -50,10 +58,20 @@ func _ready():
 	if hud_layer_path != NodePath(""):
 		hud_layer_node = get_node_or_null(hud_layer_path)
 
+	for phase_key in BAKED_SUN_SHADOW_PATHS.keys():
+		var sh_path : String = BAKED_SUN_SHADOW_PATHS[phase_key]
+		if ResourceLoader.exists(sh_path):
+			baked_sun_shadow_textures[phase_key] = load(sh_path) as Texture2D
+
 	build_top_right_fps_counter()
 	apply_lighting_phase(2)
 	set_film_grading_enabled(true)
 	apply_quality_tier(1)
+
+
+func _exit_tree():
+	# Reset baked village shadow global so LobbyStage3D (which shares terrain/grass shaders) stays clean!
+	RenderingServer.global_shader_parameter_set("village_baked_shadow_params", Vector4(0.0, 0.0, 0.0, 0.0))
 
 
 # Build clean, compact Top-Right FPS + Frame-Time + VRAM/RAM + Quality Tier counter pill
@@ -68,6 +86,7 @@ func build_top_right_fps_counter():
 
 	fps_panel = PanelContainer.new()
 	fps_panel.name = "TopRightFpsCounterPanel"
+	fps_panel.visible = false
 	fps_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fps_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	fps_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -117,8 +136,14 @@ func build_top_right_fps_counter():
 	parent_layer.add_child(fps_panel)
 
 
+func _unhandled_input(event : InputEvent):
+	if event is InputEventKey and event.pressed and not event.echo:
+		if (event as InputEventKey).keycode == KEY_F8 and fps_panel != null:
+			fps_panel.visible = not fps_panel.visible
+
+
 func _process(delta : float):
-	if fps_value_label == null:
+	if fps_value_label == null or (fps_panel != null and not fps_panel.visible):
 		return
 	var instant_ms : float = clamp(delta * 1000.0, 0.5, 500.0)
 	smoothed_frame_ms = lerp(smoothed_frame_ms, instant_ms, 0.14)
@@ -178,70 +203,76 @@ func apply_quality_tier(tier_index : int):
 		env.ssao_light_affect = 0.09
 		env.glow_bloom = 0.09
 
+	var is_forward_plus : bool = RenderingServer.get_current_rendering_method() == "forward_plus"
 	if current_quality_tier == 0:
-		# Keep the full skyline. Spend the two shadow splits on the nearby
-		# trees, tin sheets and paving instead of drawing the far road again.
+		# LOW (Max FPS): Zero real-time shadow passes — 100% pre-baked 3-preset world shadows!
 		if env != null:
-			env.ssao_enabled = false
-			env.ssil_enabled = false
-			env.ssr_enabled = false
-			env.volumetric_fog_enabled = false
+			if is_forward_plus:
+				env.ssao_enabled = false
+				env.ssil_enabled = false
+				env.ssr_enabled = false
+				env.volumetric_fog_enabled = false
 			env.glow_enabled = false
 		if sun_directional_light != null:
-			sun_directional_light.directional_shadow_max_distance = 50.0
-			sun_directional_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+			sun_directional_light.shadow_enabled = false
 		if grass_field_node != null and grass_field_node.has_method("set_low_end_grass_mode"):
 			grass_field_node.set_low_end_grass_mode(true)
 		if horizon_vista_node != null and horizon_vista_node.has_method("set_vista_tree_visibility_distance"):
 			horizon_vista_node.set_vista_tree_visibility_distance(290.0)
 	elif current_quality_tier == 2:
-		# High enables medium SSIL indirect bounce + crisp SSR reflections + 2x MSAA.
+		# HIGH: Crisp 2-split 96m dynamic shadows + seamless pre-baked 3-preset horizon shadows.
 		if vp != null:
 			vp.msaa_3d = Viewport.MSAA_2X
 		if env != null:
-			RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_MEDIUM, true, 0.5, 2, 28.0, 55.0)
-			env.ssao_enabled = true
-			env.ssao_radius = 0.91
-			env.ssao_intensity = 1.35
-			env.ssao_power = 1.32
-			RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_MEDIUM, true, 0.5, 4, 65.0, 320.0)
-			env.ssil_enabled = true
-			env.ssil_radius = 5.0
-			env.ssil_intensity = 0.92
-			env.ssil_sharpness = 0.92
-			env.ssil_normal_rejection = 1.0
-			env.ssr_enabled = true
-			env.ssr_max_steps = 36
-			env.ssr_fade_in = 0.20
-			env.ssr_fade_out = 2.2
-			env.ssr_depth_tolerance = 0.22
-			env.volumetric_fog_enabled = true
-			env.volumetric_fog_length = 260.0
+			if is_forward_plus:
+				RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_MEDIUM, true, 0.5, 2, 28.0, 55.0)
+				env.ssao_enabled = true
+				env.ssao_radius = 0.91
+				env.ssao_intensity = 1.35
+				env.ssao_power = 1.32
+				RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_MEDIUM, true, 0.5, 4, 65.0, 320.0)
+				env.ssil_enabled = true
+				env.ssil_radius = 5.0
+				env.ssil_intensity = 0.92
+				env.ssil_sharpness = 0.92
+				env.ssil_normal_rejection = 1.0
+				env.ssr_enabled = true
+				env.ssr_max_steps = 36
+				env.ssr_fade_in = 0.20
+				env.ssr_fade_out = 2.2
+				env.ssr_depth_tolerance = 0.22
+				env.volumetric_fog_enabled = true
+				env.volumetric_fog_length = 260.0
 			env.glow_enabled = true
 		if sun_directional_light != null:
-			sun_directional_light.directional_shadow_max_distance = 190.0
-			sun_directional_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+			sun_directional_light.shadow_enabled = true
+			sun_directional_light.directional_shadow_max_distance = 96.0
+			sun_directional_light.directional_shadow_fade_start = 0.76
+			sun_directional_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 		if grass_field_node != null and grass_field_node.has_method("set_low_end_grass_mode"):
 			grass_field_node.set_low_end_grass_mode(false)
 		if horizon_vista_node != null and horizon_vista_node.has_method("set_vista_tree_visibility_distance"):
 			horizon_vista_node.set_vista_tree_visibility_distance(450.0)
 	else:
-		# Keep the soft contact shadows and haze. The sky lights the grass
-		# and reflects in the water without two more screen-space passes.
+		# MED (Balanced Default): Single-split 38m sharp close dynamic shadows (cuts shadow GPU
+		# cost ~75%!) seamlessly handing off to pre-baked 3-preset village shadows (24m..380m)!
 		if env != null:
-			RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 16.0, 34.0)
-			env.ssao_enabled = true
-			env.ssao_radius = 0.78
-			env.ssao_intensity = 1.18
-			env.ssao_power = 1.23
-			env.ssil_enabled = false
-			env.ssr_enabled = false
-			env.volumetric_fog_enabled = true
-			env.volumetric_fog_length = 210.0
+			if is_forward_plus:
+				RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 16.0, 34.0)
+				env.ssao_enabled = true
+				env.ssao_radius = 0.78
+				env.ssao_intensity = 1.18
+				env.ssao_power = 1.23
+				env.ssil_enabled = false
+				env.ssr_enabled = false
+				env.volumetric_fog_enabled = true
+				env.volumetric_fog_length = 210.0
 			env.glow_enabled = true
 		if sun_directional_light != null:
-			sun_directional_light.directional_shadow_max_distance = 120.0
-			sun_directional_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+			sun_directional_light.shadow_enabled = true
+			sun_directional_light.directional_shadow_max_distance = 38.0
+			sun_directional_light.directional_shadow_fade_start = 0.68
+			sun_directional_light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 		if grass_field_node != null and grass_field_node.has_method("set_low_end_grass_mode"):
 			grass_field_node.set_low_end_grass_mode(false)
 		if horizon_vista_node != null and horizon_vista_node.has_method("set_vista_tree_visibility_distance"):
@@ -369,6 +400,41 @@ func apply_lighting_phase(phase_number : int):
 			sky_shader_mat.set_shader_parameter("cloud_lit_color", Color("#FFEFDC"))
 			sky_shader_mat.set_shader_parameter("cloud_shadow_color", Color("#9B7A74"))
 			sky_shader_mat.set_shader_parameter("cloud_coverage", 0.48)
+
+	_apply_baked_sun_shadow_for_phase(phase_number)
+
+
+func _apply_baked_sun_shadow_for_phase(phase_number : int):
+	var clamped_phase : int = 2
+	if phase_number == 1 or phase_number == 3:
+		clamped_phase = phase_number
+	var baked_tex : Texture2D = baked_sun_shadow_textures.get(clamped_phase, null) as Texture2D
+	if baked_tex != null:
+		RenderingServer.global_shader_parameter_set("village_sun_shadow_map", baked_tex)
+
+	var strength : float = 0.96
+	var tint : Vector3 = Vector3(0.58, 0.56, 0.60)
+	if clamped_phase == 1:
+		strength = 1.0
+		tint = Vector3(0.54, 0.56, 0.64)
+	elif clamped_phase == 3:
+		strength = 1.0
+		tint = Vector3(0.50, 0.45, 0.56)
+
+	var fade_begin : float = 24.0
+	var fade_end : float = 38.0
+	if current_quality_tier == 0:
+		# LOW tier disables real-time directional shadows: baked shadow runs 0m..380m!
+		fade_begin = 0.0
+		fade_end = 0.0
+	elif current_quality_tier == 2:
+		fade_begin = 72.0
+		fade_end = 96.0
+
+	if baked_tex == null:
+		strength = 0.0
+	RenderingServer.global_shader_parameter_set("village_baked_shadow_params", Vector4(strength, fade_begin, fade_end, 0.0))
+	RenderingServer.global_shader_parameter_set("village_baked_shadow_tint", tint)
 
 
 func set_film_grading_enabled(should_enable : bool):

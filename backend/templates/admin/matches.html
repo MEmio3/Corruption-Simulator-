@@ -1,0 +1,83 @@
+{% extends "admin/base.html" %}
+{% block title %}Matches{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Matches</h1>
+        <p>Inspect scoreboards and player activity across all village matches.</p>
+    </div>
+</div>
+
+<div class="card">
+    <form method="GET" action="{{ url_for('admin_console.admin_matches_page') }}" class="filter-bar">
+        <input
+            type="text"
+            name="code"
+            class="input-field"
+            style="width: 220px;"
+            value="{{ code_search }}"
+            placeholder="Room code (e.g. ZFMPCS)"
+        >
+        <select name="status" class="select-field">
+            <option value="ALL" {% if status_filter == 'ALL' %}selected{% endif %}>All Status</option>
+            <option value="FINISHED" {% if status_filter == 'FINISHED' %}selected{% endif %}>Finished</option>
+            <option value="IN_PROGRESS" {% if status_filter == 'IN_PROGRESS' %}selected{% endif %}>In Progress</option>
+            <option value="LOBBY" {% if status_filter == 'LOBBY' %}selected{% endif %}>Lobby</option>
+            <option value="ABORTED" {% if status_filter == 'ABORTED' %}selected{% endif %}>Aborted</option>
+        </select>
+        <button type="submit" class="btn btn-green">Filter</button>
+        {% if code_search or status_filter != 'ALL' %}
+            <a href="{{ url_for('admin_console.admin_matches_page') }}" class="btn btn-outline">Reset</a>
+        {% endif %}
+    </form>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Match</th>
+                    <th>Room Code</th>
+                    <th>Mode</th>
+                    <th>Status</th>
+                    <th>Players</th>
+                    <th>Actions</th>
+                    <th>Started</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in matches %}
+                <tr>
+                    <td><strong>Match {{ m.match_id }}</strong></td>
+                    <td><code>{{ m.join_code }}</code></td>
+                    <td>{{ m.mode }}</td>
+                    <td><span class="badge badge-{{ m.status|lower }}">{{ m.status }}</span></td>
+                    <td>{{ m.player_count }} / 5</td>
+                    <td>{{ m.act_count }}</td>
+                    <td class="muted">{{ m.started_text }}</td>
+                    <td>
+                        <div class="action-row">
+                            <a href="{{ url_for('admin_console.admin_match_detail_page', match_id=m.match_id) }}" class="btn btn-outline btn-sm">
+                                View
+                            </a>
+                            {% if admin.can_delete_players %}
+                            <form method="POST"
+                                  action="{{ url_for('admin_console.admin_delete_match', match_id=m.match_id) }}"
+                                  class="inline-form">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="muted">No matches found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

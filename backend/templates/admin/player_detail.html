@@ -1,0 +1,254 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ player.display_name }} — Player{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ player.display_name }}</h1>
+        <p>@{{ player.username }} · {{ player.email }}</p>
+    </div>
+    <a href="{{ url_for('admin_console.admin_players_page') }}" class="btn btn-outline">
+        &larr; Back to Players
+    </a>
+</div>
+
+<!-- Player Identity Banner -->
+<div class="card">
+    <div class="player-banner">
+        <div class="avatar-cell" style="gap: 14px;">
+            <img class="avatar-lg" src="{{ url_for('static', filename='admin/portraits/' + player.avatar) }}" alt="Player Portrait">
+            <div>
+                <div class="player-banner-name">{{ player.display_name }}</div>
+                <div class="muted" style="font-size: 13px; margin-top: 2px;">
+                    User ID {{ player.user_id }} · @{{ player.username }} · {{ player.email }}
+                </div>
+                <div class="muted" style="margin-top: 4px;">
+                    Joined {{ player.created_text }} · Favorite Role: {{ player.favorite_role }}
+                </div>
+            </div>
+        </div>
+        <div style="text-align: right;">
+            <span class="badge badge-{{ player.account_status|lower }}" style="font-size: 13px; padding: 5px 12px;">
+                {{ player.account_status }}
+            </span>
+            {% if player.moderation_reason and player.account_status == 'Banned' %}
+                <div class="muted" style="margin-top: 6px; max-width: 280px;">{{ player.moderation_reason }}</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Career Summary -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Matches</div>
+        <div class="stat-value">{{ player.matches_played }}</div>
+        <div class="stat-sub">{{ player.finished_matches }} finished</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Wins</div>
+        <div class="stat-value">{{ player.total_wins }} ({{ player.win_rate }}%)</div>
+        <div class="stat-sub">1st-place finishes</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Best Position</div>
+        <div class="stat-value">{% if player.best_rank > 0 %}Rank {{ player.best_rank }}{% else %}-{% endif %}</div>
+        <div class="stat-sub">Out of 5 players</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Best Score</div>
+        <div class="stat-value">{{ "{:,}".format(player.best_score or 0) }}</div>
+        <div class="stat-sub">Highest BDT earned</div>
+    </div>
+</div>
+
+<!-- Access Control (Ban/Unban) & Profile Edit (Admin / Super Admin only) -->
+<div class="{% if admin.can_delete_players %}two-col-grid{% endif %}">
+    <div class="card">
+        <div class="card-title">
+            <span>{% if player.account_status == 'Banned' %}Unban Player{% else %}Ban Player{% endif %}</span>
+        </div>
+
+        {% if player.account_status == 'Banned' %}
+        <p class="muted" style="margin-bottom: 14px; font-size: 13px;">
+            This account is currently blocked from signing in.
+        </p>
+        <form method="POST" action="{{ url_for('admin_console.admin_moderate_player', target_user_id=player.user_id) }}">
+            <input type="hidden" name="account_status" value="Active">
+            <input type="hidden" name="return_to" value="detail">
+            <div class="form-group">
+                <label for="unban_reason">Note (optional)</label>
+                <input id="unban_reason" name="action_reason" type="text" class="input-field" placeholder="Reason for lifting ban">
+            </div>
+            <button type="submit" class="btn btn-green">Unban Player</button>
+        </form>
+        {% else %}
+        <p class="muted" style="margin-bottom: 14px; font-size: 13px;">
+            Blocks @{{ player.username }} from signing into the game.
+        </p>
+        <form method="POST" action="{{ url_for('admin_console.admin_moderate_player', target_user_id=player.user_id) }}">
+            <input type="hidden" name="account_status" value="Banned">
+            <input type="hidden" name="return_to" value="detail">
+            <div class="form-group">
+                <label for="ban_reason">Reason</label>
+                <input id="ban_reason" name="action_reason" type="text" class="input-field" placeholder="Enter ban reason" required>
+            </div>
+            <button type="submit" class="btn btn-danger">Ban Player</button>
+        </form>
+        {% endif %}
+    </div>
+
+    {% if admin.can_delete_players %}
+    <div class="card">
+        <div class="card-title">
+            <span>Edit Account</span>
+        </div>
+        <form method="POST" action="{{ url_for('admin_console.admin_update_player', target_user_id=player.user_id) }}">
+            <div class="form-group">
+                <label for="display_name">Display Name</label>
+                <input id="display_name" name="display_name" type="text" class="input-field" value="{{ player.display_name }}" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" class="input-field" value="{{ player.email }}" required>
+            </div>
+            <button type="submit" class="btn btn-green">Save Changes</button>
+        </form>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Match History -->
+<div class="card">
+    <div class="card-title">
+        <span>Match History</span>
+        <span class="card-hint">{{ match_history|length }} matches</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Match</th>
+                    <th>Status</th>
+                    <th>Role</th>
+                    <th>Team</th>
+                    <th>Rank</th>
+                    <th>Score</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mh in match_history %}
+                <tr>
+                    <td>
+                        <strong>Match {{ mh.match_id }}</strong> · <code>{{ mh.join_code }}</code>
+                        <div class="muted">{{ mh.started_text }}</div>
+                    </td>
+                    <td><span class="badge badge-{{ mh.status|lower }}">{{ mh.status }}</span></td>
+                    <td>{{ mh.role_name }}</td>
+                    <td>{{ mh.team_name or '-' }}</td>
+                    <td>{% if mh.final_rank > 0 %}<strong>Rank {{ mh.final_rank }} of 5</strong>{% else %}-{% endif %}</td>
+                    <td><strong>{{ "{:,}".format(mh.final_score or 0) }}</strong> BDT</td>
+                    <td>
+                        <a href="{{ url_for('admin_console.admin_match_detail_page', match_id=mh.match_id) }}" class="btn btn-outline btn-sm">
+                            Open
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="muted">No matches played yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Recent Actions & Ban History -->
+<div class="two-col-grid">
+    <div class="card">
+        <div class="card-title">
+            <span>Recent Actions</span>
+            <span class="card-hint">Latest {{ recent_acts|length }}</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Match</th>
+                        <th>Action</th>
+                        <th>Target</th>
+                        <th>BDT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for act in recent_acts %}
+                    <tr>
+                        <td>Match {{ act.match_id }}</td>
+                        <td><code>{{ act.action_type }}</code></td>
+                        <td>{{ act.target_name }}</td>
+                        <td>{{ "{:,}".format(act.amount or 0) }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="muted">No actions recorded yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <span>Ban History</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Reason</th>
+                        <th>Staff</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mod in ban_history %}
+                    <tr>
+                        <td><span class="badge badge-{{ mod.account_status|lower }}">{{ mod.account_status }}</span></td>
+                        <td>{{ mod.action_reason }}</td>
+                        <td>@{{ mod.admin_username }}</td>
+                        <td class="muted">{{ mod.updated_text }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="muted">Clean record — never banned.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% if admin.can_delete_players %}
+<!-- Delete Player (Admin & Super Admin Only) -->
+<div class="card card-danger">
+    <div class="player-banner">
+        <div>
+            <div class="card-title card-title-danger" style="margin-bottom: 4px;">
+                <span>Delete Account</span>
+            </div>
+            <p class="muted" style="font-size: 13px;">
+                Permanently remove {{ player.display_name }} and all their game history.
+            </p>
+        </div>
+        <form method="POST" action="{{ url_for('admin_console.admin_delete_player', target_user_id=player.user_id) }}">
+            <button type="submit" class="btn btn-danger">Delete Player</button>
+        </form>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

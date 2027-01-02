@@ -1,24 +1,16 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://bbv3egykqpdoo"]
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://bbv3egykqpdoo"]
 
-[ext_resource type="Texture2D" uid="uid://bun1ea773ewah" path="res://textures/polyhaven/concrete_pavement/albedo.jpg" id="1_n4gih"]
-[ext_resource type="Texture2D" uid="uid://b1dw2ve7bwksl" path="res://textures/polyhaven/concrete_pavement/ao.png" id="2_5ncvt"]
-[ext_resource type="Texture2D" uid="uid://dync7d3f5mek4" path="res://textures/polyhaven/concrete_pavement/height_pom.png" id="3_iffs1"]
-[ext_resource type="Texture2D" uid="uid://bqq2v0hg2kctr" path="res://textures/polyhaven/concrete_pavement/normal.png" id="4_5x033"]
-[ext_resource type="Texture2D" uid="uid://y5670h8lp27i" path="res://textures/polyhaven/concrete_pavement/roughness.png" id="5_fvbbm"]
+[ext_resource type="Shader" path="res://shaders/village_courtyard_pom.gdshader" id="1_shdr"]
+[ext_resource type="Texture2D" uid="uid://bun1ea773ewah" path="res://textures/polyhaven/concrete_pavement/albedo.jpg" id="2_alb"]
+[ext_resource type="Texture2D" uid="uid://bqq2v0hg2kctr" path="res://textures/polyhaven/concrete_pavement/normal.png" id="3_nrm"]
+[ext_resource type="Texture2D" uid="uid://y5670h8lp27i" path="res://textures/polyhaven/concrete_pavement/roughness.png" id="4_rgh"]
 
 [resource]
-albedo_color = Color(1.02, 0.98, 0.92, 1)
-albedo_texture = ExtResource("1_n4gih")
-roughness = 0.88
-roughness_texture = ExtResource("5_fvbbm")
-normal_enabled = true
-normal_scale = 1.15
-normal_texture = ExtResource("4_5x033")
-ao_enabled = true
-ao_light_affect = 0.4
-ao_texture = ExtResource("2_5ncvt")
-heightmap_enabled = true
-heightmap_scale = 1.2
-heightmap_deep_parallax = false
-heightmap_texture = ExtResource("3_iffs1")
-texture_filter = 5
+render_priority = 0
+shader = ExtResource("1_shdr")
+shader_parameter/albedo_tint = Color(1.02, 0.98, 0.92, 1)
+shader_parameter/normal_scale = 1.15
+shader_parameter/roughness_scale = 0.88
+shader_parameter/albedo_texture = ExtResource("2_alb")
+shader_parameter/normal_texture = ExtResource("3_nrm")
+shader_parameter/roughness_texture = ExtResource("4_rgh")

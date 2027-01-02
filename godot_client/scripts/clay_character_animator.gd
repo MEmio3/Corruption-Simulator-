@@ -29,6 +29,9 @@ const WALK_REFERENCE_SPEED_MPS : float = 0.92
 
 # One shared rounded parchment speech-bubble texture with downward tail (~128 KB total for all villagers!)
 static var _shared_bubble_tex : ImageTexture = null
+# Shared untinted clay PBR material so BaseMaterial3D shader refcount never thrashes 0 -> 1 across spawns!
+static var _shared_untinted_clay_mat : StandardMaterial3D = null
+static var _shared_taser_flash_mat : StandardMaterial3D = null
 
 
 # Runs strictly AFTER AnimationPlayer & BEFORE GPU skinning for organic independent head/chest turning!
@@ -93,7 +96,7 @@ var _taser_flash_tween : Tween = null
 
 
 # Attach an already-instantiated clay GLB model as child and configure all 8 animations cleanly
-func setup_character_model(model_instance : Node3D, random_seed_offset : int = 0) -> bool:
+func setup_character_model(model_instance : Node3D, random_seed_offset : int = 0, skip_std_material_tune : bool = false) -> bool:
 	if model_instance == null:
 		return false
 	character_model = model_instance
@@ -107,7 +110,8 @@ func setup_character_model(model_instance : Node3D, random_seed_offset : int = 0
 		return false
 
 	_configure_animation_loop_modes()
-	_tune_clay_surface_materials(character_model)
+	if not skip_std_material_tune:
+		_tune_clay_surface_materials(character_model)
 	_attach_head_look_modifier()
 
 	if not animation_player.animation_finished.is_connected(_on_animation_finished):
@@ -165,10 +169,13 @@ func _find_first_mesh_instance(root_node : Node) -> MeshInstance3D:
 	return null
 
 
+const CLAY_VARIANT_SHADER : Shader = preload("res://shaders/clay_variant_recolor.gdshader")
+
+
 # ==============================================================================
-# VERTEX-COLOR SKIN & DRESS VARIANT RECOLORING (ZERO EXTRA GLBs / ZERO TEXTURES!)
-# Surgically shifts skin tone, shirt/panjabi color, and lungi/pants color while
-# preserving smooth baked clay AO and leaving eyes, hair, mustache & mouth untouched!
+# GPU VERTEX-COLOR SKIN & DRESS VARIANT RECOLORING (ZERO MESH COPIES / ZERO OOM!)
+# Shares the base ArrayMesh across all 21+ villagers while shifting skin, shirt,
+# and lungi colors on the GPU — preserving baked clay AO, LODs & blend shapes!
 # ==============================================================================
 func apply_clay_color_variant(
 	base_role_key : String,
@@ -179,106 +186,38 @@ func apply_clay_color_variant(
 	if character_model == null:
 		return
 	var mi : MeshInstance3D = _find_first_mesh_instance(character_model)
-	if mi == null or not (mi.mesh is ArrayMesh):
+	if mi == null or mi.mesh == null:
 		return
 
-	var src_mesh : ArrayMesh = mi.mesh as ArrayMesh
-	var dst_mesh : ArrayMesh = ArrayMesh.new()
-	# Rebuilding only the nearest triangles drops the imported distance
-	# levels and facial shapes. Keep the mesh data and change colour bytes.
-	var surfaces : Array = src_mesh.get("_surfaces")
-	dst_mesh.blend_shape_mode = src_mesh.blend_shape_mode
-	for shape_index in range(src_mesh.get_blend_shape_count()):
-		dst_mesh.add_blend_shape(src_mesh.get_blend_shape_name(shape_index))
-
-	# Measured linear base-cluster centers for each villager GLB
-	var base_skin : Color = Color(0.69, 0.22, 0.07)
-	var base_shirt : Color = Color(0.69, 0.09, 0.04)
-	var base_pants : Color = Color(0.04, 0.05, 0.13)
+	var role_variant : int = 0
+	var base_skin : Vector3 = Vector3(0.69, 0.22, 0.07)
+	var base_shirt : Vector3 = Vector3(0.69, 0.09, 0.04)
+	var base_pants : Vector3 = Vector3(0.04, 0.05, 0.13)
 	if base_role_key == "Villager02":
-		base_skin = Color(0.68, 0.21, 0.08)
-		base_shirt = Color(0.92, 0.72, 0.46)
-		base_pants = Color(0.04, 0.14, 0.06)
+		role_variant = 1
+		base_skin = Vector3(0.68, 0.21, 0.08)
+		base_shirt = Vector3(0.92, 0.72, 0.46)
+		base_pants = Vector3(0.04, 0.14, 0.06)
 	elif base_role_key == "Villager03":
-		base_skin = Color(0.60, 0.17, 0.06)
-		base_shirt = Color(0.91, 0.39, 0.02)
-		base_pants = Color(0.10, 0.04, 0.02)
+		role_variant = 2
+		base_skin = Vector3(0.60, 0.17, 0.06)
+		base_shirt = Vector3(0.91, 0.39, 0.02)
+		base_pants = Vector3(0.10, 0.04, 0.02)
 
-	for s_idx in range(src_mesh.get_surface_count()):
-		var arrays : Array = src_mesh.surface_get_arrays(s_idx)
-		var cols : PackedColorArray = arrays[Mesh.ARRAY_COLOR]
-		var verts : PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-		if cols.size() == verts.size() and cols.size() > 0:
-			var packed : PackedByteArray = surfaces[s_idx].attribute_data
-			var format : int = src_mesh.surface_get_format(s_idx)
-			var stride : int = RenderingServer.mesh_surface_get_format_attribute_stride(format, verts.size())
-			var offset : int = RenderingServer.mesh_surface_get_format_offset(format, verts.size(), Mesh.ARRAY_COLOR)
-			for i in range(cols.size()):
-				var c : Color = cols[i]
-				var vy : float = verts[i].y
+	var smat : ShaderMaterial = ShaderMaterial.new()
+	smat.shader = CLAY_VARIANT_SHADER
+	smat.set_shader_parameter("role_variant", role_variant)
+	smat.set_shader_parameter("base_skin", base_skin)
+	smat.set_shader_parameter("base_shirt", base_shirt)
+	smat.set_shader_parameter("base_pants", base_pants)
+	smat.set_shader_parameter("target_skin", Vector3(target_skin.r, target_skin.g, target_skin.b))
+	smat.set_shader_parameter("target_shirt", Vector3(target_shirt.r, target_shirt.g, target_shirt.b))
+	smat.set_shader_parameter("target_pants", Vector3(target_pants.r, target_pants.g, target_pants.b))
+	smat.set_shader_parameter("taser_flash", 0.0)
 
-				# Keep eye sclera (near-white) untouched!
-				if c.r > 0.85 and c.g > 0.80 and c.b > 0.76:
-					continue
-
-				# 1. SHIRT / KURTA zone (y in 0.42..1.08)
-				var is_shirt : bool = false
-				if vy >= 0.42 and vy <= 1.08:
-					if base_role_key == "Villager01":
-						is_shirt = (c.r > 0.48 and c.g < 0.14 and c.b < 0.09)
-					elif base_role_key == "Villager02":
-						is_shirt = (c.r > 0.72 and c.g > 0.50 and c.b > 0.30)
-					elif base_role_key == "Villager03":
-						is_shirt = (c.r > 0.72 and c.g > 0.28 and c.b < 0.10)
-
-				if is_shirt:
-					packed.encode_u32(offset + i * stride, _remap_zone_color(c, base_shirt, target_shirt).to_abgr32())
-					continue
-
-				# 2. PANTS / LUNGI zone (y in 0.10..0.52)
-				var is_pants : bool = false
-				if vy >= 0.10 and vy <= 0.52:
-					if base_role_key == "Villager01":
-						is_pants = (c.b > c.r * 1.8 and c.b > 0.08)
-					elif base_role_key == "Villager02":
-						is_pants = (c.g > c.r * 1.8 and c.g > 0.08)
-					elif base_role_key == "Villager03":
-						is_pants = (vy <= 0.46 and c.r >= 0.06 and c.r <= 0.24 and c.g <= 0.10 and c.b <= 0.06)
-
-				if is_pants:
-					packed.encode_u32(offset + i * stride, _remap_zone_color(c, base_pants, target_pants).to_abgr32())
-					continue
-
-				# 3. SKIN zone (head, neck, arms, hands, ankles — excludes hair/mustache/pupils/mouth!)
-				var is_skin : bool = (
-					c.r >= 0.45 and c.r <= 0.82
-					and c.g >= 0.12 and c.g <= 0.32
-					and c.b >= 0.02 and c.b <= 0.14
-					and (c.g / maxf(c.r, 0.001)) >= 0.21
-				)
-				if is_skin:
-					packed.encode_u32(offset + i * stride, _remap_zone_color(c, base_skin, target_skin).to_abgr32())
-			surfaces[s_idx].attribute_data = packed
-
-		var orig_mat : Material = mi.get_active_material(s_idx)
-		if orig_mat != null:
-			surfaces[s_idx].material = orig_mat
-
-	dst_mesh.set("_surfaces", surfaces)
-	mi.mesh = dst_mesh
-	_tune_clay_surface_materials(character_model)
-
-
-func _remap_zone_color(orig : Color, base_ref : Color, target_col : Color) -> Color:
-	var orig_lum : float = maxf(0.02, orig.r * 0.30 + orig.g * 0.59 + orig.b * 0.11)
-	var base_lum : float = maxf(0.02, base_ref.r * 0.30 + base_ref.g * 0.59 + base_ref.b * 0.11)
-	var shade_ratio : float = clampf(orig_lum / base_lum, 0.62, 1.25)
-	return Color(
-		clampf(target_col.r * shade_ratio, 0.0, 1.0),
-		clampf(target_col.g * shade_ratio, 0.0, 1.0),
-		clampf(target_col.b * shade_ratio, 0.0, 1.0),
-		orig.a
-	)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	for s_idx in range(mi.mesh.get_surface_count()):
+		mi.set_surface_override_material(s_idx, smat)
 
 
 # ==============================================================================
@@ -436,21 +375,39 @@ func _configure_animation_loop_modes():
 			anim.loop_mode = Animation.LOOP_NONE
 
 
+static func _get_shared_untinted_clay_material() -> StandardMaterial3D:
+	if _shared_untinted_clay_mat == null:
+		_shared_untinted_clay_mat = StandardMaterial3D.new()
+		_shared_untinted_clay_mat.vertex_color_use_as_albedo = true
+		_shared_untinted_clay_mat.roughness = 0.78
+		_shared_untinted_clay_mat.metallic = 0.0
+		_shared_untinted_clay_mat.metallic_specular = 0.28
+	return _shared_untinted_clay_mat
+
+
+static func _get_shared_taser_flash_material() -> StandardMaterial3D:
+	if _shared_taser_flash_mat == null:
+		_shared_taser_flash_mat = StandardMaterial3D.new()
+		_shared_taser_flash_mat.vertex_color_use_as_albedo = true
+		_shared_taser_flash_mat.roughness = 0.78
+		_shared_taser_flash_mat.metallic = 0.0
+		_shared_taser_flash_mat.metallic_specular = 0.28
+		_shared_taser_flash_mat.emission_enabled = true
+		_shared_taser_flash_mat.emission = Color(0.45, 0.85, 1.0, 1.0)
+		_shared_taser_flash_mat.emission_energy_multiplier = 2.4
+	return _shared_taser_flash_mat
+
+
 # Tune clay vertex-colored PBR materials for crisp matte hand-sculpted softness under SSIL
+# Shares one static StandardMaterial3D across untinted characters so Vulkan never recompiles per spawn!
 func _tune_clay_surface_materials(node : Node):
 	if node is MeshInstance3D:
 		var mi : MeshInstance3D = node as MeshInstance3D
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		if mi.mesh != null:
+			var shared_mat : StandardMaterial3D = _get_shared_untinted_clay_material()
 			for s_idx in range(mi.mesh.get_surface_count()):
-				var mat : Material = mi.get_active_material(s_idx)
-				if mat is StandardMaterial3D:
-					var clay_mat : StandardMaterial3D = (mat as StandardMaterial3D).duplicate() as StandardMaterial3D
-					clay_mat.vertex_color_use_as_albedo = true
-					clay_mat.roughness = clampf(clay_mat.roughness, 0.68, 0.86)
-					clay_mat.metallic = 0.0
-					clay_mat.metallic_specular = 0.28
-					mi.set_surface_override_material(s_idx, clay_mat)
+				mi.set_surface_override_material(s_idx, shared_mat)
 	for child in node.get_children():
 		_tune_clay_surface_materials(child)
 
@@ -647,39 +604,52 @@ func play_ragdoll_reverse_getup(on_finished : Callable = Callable(), getup_speed
 func _flash_taser_electric_jolt():
 	if character_model == null:
 		return
-	var clay_mats : Array[StandardMaterial3D] = []
-	_collect_clay_mats(character_model, clay_mats)
-	if clay_mats.is_empty():
+	var std_meshes : Array[MeshInstance3D] = []
+	var shader_mats : Array[ShaderMaterial] = []
+	_collect_clay_flash_targets(character_model, std_meshes, shader_mats)
+	if std_meshes.is_empty() and shader_mats.is_empty():
 		return
 	if _taser_flash_tween != null and _taser_flash_tween.is_running():
 		_taser_flash_tween.kill()
+	var flash_mat : StandardMaterial3D = _get_shared_taser_flash_material()
+	var base_mat : StandardMaterial3D = _get_shared_untinted_clay_material()
 	_taser_flash_tween = create_tween()
 	for _pulse in range(3):
 		_taser_flash_tween.tween_callback(func():
-			for m in clay_mats:
-				m.emission_enabled = true
-				m.emission = Color(0.45, 0.85, 1.0, 1.0)
-				m.emission_energy_multiplier = 2.4
+			for mi in std_meshes:
+				if is_instance_valid(mi) and mi.mesh != null:
+					for s_idx in range(mi.mesh.get_surface_count()):
+						mi.set_surface_override_material(s_idx, flash_mat)
+			for sm in shader_mats:
+				sm.set_shader_parameter("taser_flash", 1.0)
 		)
 		_taser_flash_tween.tween_interval(0.08)
 		_taser_flash_tween.tween_callback(func():
-			for m in clay_mats:
-				m.emission_enabled = false
-				m.emission_energy_multiplier = 0.0
+			for mi in std_meshes:
+				if is_instance_valid(mi) and mi.mesh != null:
+					for s_idx in range(mi.mesh.get_surface_count()):
+						mi.set_surface_override_material(s_idx, base_mat)
+			for sm in shader_mats:
+				sm.set_shader_parameter("taser_flash", 0.0)
 		)
 		_taser_flash_tween.tween_interval(0.07)
 
 
-func _collect_clay_mats(node : Node, out_mats : Array[StandardMaterial3D]):
+func _collect_clay_flash_targets(node : Node, out_std_meshes : Array[MeshInstance3D], out_shader_mats : Array[ShaderMaterial]):
 	if node is MeshInstance3D:
 		var mi : MeshInstance3D = node as MeshInstance3D
 		if mi.mesh != null:
+			var has_std : bool = false
 			for s_idx in range(mi.mesh.get_surface_count()):
 				var m : Material = mi.get_surface_override_material(s_idx)
-				if m is StandardMaterial3D:
-					out_mats.append(m as StandardMaterial3D)
+				if m is ShaderMaterial:
+					out_shader_mats.append(m as ShaderMaterial)
+				else:
+					has_std = true
+			if has_std:
+				out_std_meshes.append(mi)
 	for child in node.get_children():
-		_collect_clay_mats(child, out_mats)
+		_collect_clay_flash_targets(child, out_std_meshes, out_shader_mats)
 
 
 func _complete_ragdoll_fall():

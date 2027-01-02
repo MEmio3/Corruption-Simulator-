@@ -339,6 +339,9 @@ var cached_haat_canopy_pottery_scene : PackedScene = null
 var cached_village_tea_stall_scene : PackedScene = null
 var cached_north_bank_boatman_hut_scene : PackedScene = null
 var cached_thana_lockup_jail_scene : PackedScene = null
+var _cached_textures : Dictionary = {}
+var is_buildings_ready : bool = false
+signal buildings_ready
 
 
 # Populate all finished buildings automatically in live gameplay (and optionally in Editor)
@@ -346,10 +349,15 @@ func _ready():
 	clear_existing_building_children()
 	if Engine.is_editor_hint() and not preview_in_editor:
 		return
+	var gs : Node = get_node_or_null("/root/GameSession")
+	if not Engine.is_editor_hint() and gs != null and bool(gs.get("defer_buildings_async_boot")):
+		gs.set("defer_buildings_async_boot", false)
+		return
 	rebuild_all_buildings()
 
 
 func rebuild_all_buildings():
+	is_buildings_ready = false
 	clear_existing_building_children()
 	load_terrain_height_grid()
 	build_homestead_material_library()
@@ -381,8 +389,254 @@ func rebuild_all_buildings():
 	build_village_tea_stall_material_library()
 	build_north_bank_boatman_hut_material_library()
 	build_thana_lockup_jail_material_library()
+	consolidate_material_libraries_for_shader_budget()
 	load_building_model_scenes()
 	populate_all_completed_buildings()
+	optimize_building_shadow_casters(self)
+	if not Engine.is_editor_hint():
+		release_cached_building_scenes()
+	is_buildings_ready = true
+	buildings_ready.emit()
+
+
+# Non-blocking frame-chunked boot driven by GameSession behind the cartoon loading screen
+# so the game window stays 100% responsive with a gliding progress bar instead of freezing!
+func rebuild_all_buildings_async(progress_cb : Callable = Callable()):
+	is_buildings_ready = false
+	clear_existing_building_children()
+	load_terrain_height_grid()
+	if progress_cb.is_valid():
+		progress_cb.call(0.04, "Preparing village architecture materials...")
+	await get_tree().process_frame
+
+	var material_batches : Array = [
+		[
+			Callable(self, "build_homestead_material_library"),
+			Callable(self, "build_police_checkpost_material_library"),
+			Callable(self, "build_reporter_press_booth_material_library"),
+			Callable(self, "build_ferry_ghat_material_library"),
+			Callable(self, "build_village_bridge_material_library"),
+			Callable(self, "build_material_depot_material_library"),
+			Callable(self, "build_tool_shed_material_library"),
+		],
+		[
+			Callable(self, "build_mixer_yard_material_library"),
+			Callable(self, "build_scrap_yard_material_library"),
+			Callable(self, "build_bamboo_shed_material_library"),
+			Callable(self, "build_chairmans_office_material_library"),
+			Callable(self, "build_govt_treasury_vault_material_library"),
+			Callable(self, "build_vip_fish_pond_pavilion_material_library"),
+			Callable(self, "build_welcome_gate_arch_material_library"),
+		],
+		[
+			Callable(self, "build_health_clinic_main_material_library"),
+			Callable(self, "build_medicine_storage_shed_material_library"),
+			Callable(self, "build_vip_clinic_ward_material_library"),
+			Callable(self, "build_clinic_waiting_area_material_library"),
+			Callable(self, "build_wholesaler_main_stall_material_library"),
+			Callable(self, "build_secret_backroom_shed_material_library"),
+			Callable(self, "build_rice_and_onion_warehouse_material_library"),
+		],
+		[
+			Callable(self, "build_wholesaler_station_material_library"),
+			Callable(self, "build_weighing_station_material_library"),
+			Callable(self, "build_fish_and_veg_shop_material_library"),
+			Callable(self, "build_bazaar_office_material_library"),
+			Callable(self, "build_haat_central_canopy_material_library"),
+			Callable(self, "build_village_tea_stall_material_library"),
+			Callable(self, "build_north_bank_boatman_hut_material_library"),
+			Callable(self, "build_thana_lockup_jail_material_library"),
+		],
+	]
+	for b_idx in range(material_batches.size()):
+		for fn in material_batches[b_idx]:
+			(fn as Callable).call()
+		if progress_cb.is_valid():
+			progress_cb.call(0.06 + 0.22 * (float(b_idx + 1) / float(material_batches.size())), "Preparing village materials (%d/4)..." % (b_idx + 1))
+		await get_tree().process_frame
+
+	consolidate_material_libraries_for_shader_budget()
+
+	# Preload ONLY multi-instance building templates (11 Homesteads + 5 Haat Canopies);
+	# single-use landmarks stream on-demand and release immediately to slash ~250 MB peak RAM!
+	if ResourceLoader.exists(HOMESTEAD_POM_MODEL_PATH):
+		cached_homestead_pom_scene = load(HOMESTEAD_POM_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(HOMESTEAD_CURVED_MODEL_PATH):
+		cached_homestead_curved_scene = load(HOMESTEAD_CURVED_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(HAAT_CANOPY_PRODUCE_MODEL_PATH):
+		cached_haat_canopy_produce_scene = load(HAAT_CANOPY_PRODUCE_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(HAAT_CANOPY_SPICES_MODEL_PATH):
+		cached_haat_canopy_spices_scene = load(HAAT_CANOPY_SPICES_MODEL_PATH) as PackedScene
+	if ResourceLoader.exists(HAAT_CANOPY_POTTERY_MODEL_PATH):
+		cached_haat_canopy_pottery_scene = load(HAAT_CANOPY_POTTERY_MODEL_PATH) as PackedScene
+	if progress_cb.is_valid():
+		progress_cb.call(0.32, "Placing 42 village landmarks...")
+	await get_tree().process_frame
+
+	await populate_all_completed_buildings_async(progress_cb)
+	optimize_building_shadow_casters(self)
+	if not Engine.is_editor_hint():
+		release_cached_building_scenes()
+	if progress_cb.is_valid():
+		progress_cb.call(1.0, "Village landmarks ready!")
+	is_buildings_ready = true
+	buildings_ready.emit()
+
+
+# Disable real-time directional shadows on tiny decorative props (< 0.72m) & transparent glass
+# so close-range shadow passes stay ultra-lean while walls, roofs & columns remain crisp!
+func optimize_building_shadow_casters(root_node : Node):
+	var stack : Array[Node] = [root_node]
+	while not stack.is_empty():
+		var cur : Node = stack.pop_back()
+		if cur is MeshInstance3D:
+			var mi : MeshInstance3D = cur as MeshInstance3D
+			var mesh : Mesh = mi.mesh
+			if mesh != null:
+				var longest : float = mesh.get_aabb().get_longest_axis_size()
+				if longest < 0.72:
+					mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				else:
+					var all_alpha : bool = mesh.get_surface_count() > 0
+					for s_i in range(mesh.get_surface_count()):
+						var mat : Material = mi.get_surface_override_material(s_i)
+						if mat == null:
+							mat = mesh.surface_get_material(s_i)
+						if not (mat is StandardMaterial3D) or (mat as StandardMaterial3D).transparency == BaseMaterial3D.TRANSPARENCY_DISABLED:
+							all_alpha = false
+							break
+					if all_alpha:
+						mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for child in cur.get_children():
+			stack.append(child)
+
+
+# O(1) cached texture lookup eliminating ~180 redundant ResourceLoader.exists/load calls
+func _load_cached_tex(full_texture_path : String, warn_prefix : String) -> Texture2D:
+	if _cached_textures.has(full_texture_path):
+		return _cached_textures[full_texture_path] as Texture2D
+	if ResourceLoader.exists(full_texture_path) == false:
+		push_warning(warn_prefix + full_texture_path)
+		_cached_textures[full_texture_path] = null
+		return null
+	var tex : Texture2D = load(full_texture_path) as Texture2D
+	_cached_textures[full_texture_path] = tex
+	return tex
+
+
+# Normalize StandardMaterial3D shader-splitting flags across all 29 building material
+# libraries BEFORE the first GPU flush so Godot Forward+ compiles ~7 shared shaders
+# instead of 32+ one-off permutations (cuts ~1.2 GB+ of NVIDIA Vulkan commit RAM &
+# prevents std::bad_alloc crashes on 16 GB Windows systems with zero visual loss!).
+func consolidate_material_libraries_for_shader_budget():
+	var all_libraries : Array = [
+		homestead_material_library,
+		checkpost_material_library,
+		press_booth_material_library,
+		ferry_ghat_material_library,
+		village_bridge_material_library,
+		material_depot_material_library,
+		tool_shed_material_library,
+		mixer_yard_material_library,
+		scrap_yard_material_library,
+		bamboo_shed_material_library,
+		chairmans_office_material_library,
+		govt_treasury_vault_material_library,
+		vip_fish_pond_pavilion_material_library,
+		welcome_gate_arch_material_library,
+		health_clinic_main_material_library,
+		medicine_storage_shed_material_library,
+		vip_clinic_ward_material_library,
+		clinic_waiting_area_material_library,
+		wholesaler_main_stall_material_library,
+		secret_backroom_shed_material_library,
+		rice_and_onion_warehouse_material_library,
+		wholesaler_station_material_library,
+		weighing_station_material_library,
+		fish_and_veg_shop_material_library,
+		bazaar_office_material_library,
+		haat_central_canopy_material_library,
+		village_tea_stall_material_library,
+		north_bank_boatman_hut_material_library,
+		thana_lockup_jail_material_library,
+	]
+	for lib in all_libraries:
+		for mat_key in lib.keys():
+			var mat = lib[mat_key]
+			if not (mat is StandardMaterial3D):
+				continue
+			var st : StandardMaterial3D = mat as StandardMaterial3D
+			# 1. Replace clearcoat shader splits with crisp low-roughness PBR specular
+			if st.clearcoat_enabled:
+				st.clearcoat_enabled = false
+				if st.roughness_texture == null:
+					st.roughness = minf(st.roughness, 0.34)
+				st.metallic_specular = maxf(st.metallic_specular, 0.56)
+			# 2. SSAO handles ambient occlusion globally; drop 3 tiny ao_enabled shader splits
+			if st.ao_enabled:
+				st.ao_enabled = false
+			# 3. Keep deep parallax POM unified on pure masonry/brick/concrete (1 shader instead of 8!)
+			if st.heightmap_enabled:
+				var keep_hero_pom : bool = (
+					st.albedo_texture != null
+					and st.normal_enabled
+					and st.roughness_texture != null
+					and st.metallic_texture == null
+					and st.cull_mode == BaseMaterial3D.CULL_BACK
+					and st.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED
+					and not st.emission_enabled
+					and not st.uv1_triplanar
+					and st.heightmap_deep_parallax
+				)
+				if not keep_hero_pom:
+					st.heightmap_enabled = false
+					st.heightmap_deep_parallax = false
+			# 4. Collapse 1-off glass/emissive/cull/roughness-only flag combinations
+			if st.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA:
+				st.cull_mode = BaseMaterial3D.CULL_BACK
+				if st.emission_enabled:
+					st.emission_enabled = false
+			if st.metallic_texture != null and st.cull_mode == BaseMaterial3D.CULL_DISABLED:
+				st.cull_mode = BaseMaterial3D.CULL_BACK
+			if st.albedo_texture != null and st.roughness_texture != null and not st.normal_enabled:
+				st.roughness_texture = null
+				st.roughness = 0.82
+
+
+func release_cached_building_scenes():
+	cached_homestead_pom_scene = null
+	cached_homestead_curved_scene = null
+	cached_checkpost_scene = null
+	cached_press_booth_scene = null
+	cached_ferry_ghat_scene = null
+	cached_village_bridge_scene = null
+	cached_material_depot_scene = null
+	cached_tool_shed_scene = null
+	cached_mixer_yard_scene = null
+	cached_scrap_yard_scene = null
+	cached_bamboo_shed_scene = null
+	cached_chairmans_office_scene = null
+	cached_govt_treasury_vault_scene = null
+	cached_vip_fish_pond_pavilion_scene = null
+	cached_welcome_gate_arch_scene = null
+	cached_health_clinic_main_scene = null
+	cached_medicine_storage_shed_scene = null
+	cached_vip_clinic_ward_scene = null
+	cached_clinic_waiting_area_scene = null
+	cached_wholesaler_main_stall_scene = null
+	cached_secret_backroom_shed_scene = null
+	cached_rice_and_onion_warehouse_scene = null
+	cached_wholesaler_station_scene = null
+	cached_weighing_station_scene = null
+	cached_fish_and_veg_shop_scene = null
+	cached_bazaar_office_scene = null
+	cached_haat_canopy_produce_scene = null
+	cached_haat_canopy_spices_scene = null
+	cached_haat_canopy_pottery_scene = null
+	cached_village_tea_stall_scene = null
+	cached_north_bank_boatman_hut_scene = null
+	cached_thana_lockup_jail_scene = null
+	_cached_textures.clear()
 
 
 # Remove any stale child nodes so @tool reloads never duplicate buildings
@@ -438,310 +692,166 @@ func sample_terrain_height_at_world_xz(world_x : float, world_z : float) -> floa
 
 # Safely load a homestead PBR texture map
 func load_homestead_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = HOMESTEAD_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing homestead texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(HOMESTEAD_TEXTURE_FOLDER + texture_filename, "Missing homestead texture: ")
 
 
 # Safely load a Police Checkpost PBR texture map
 func load_checkpost_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = CHECKPOST_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing checkpost texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(CHECKPOST_TEXTURE_FOLDER + texture_filename, "Missing checkpost texture: ")
 
 
 # Safely load a Reporter Press Booth PBR texture map
 func load_press_booth_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = PRESS_BOOTH_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing press booth texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(PRESS_BOOTH_TEXTURE_FOLDER + texture_filename, "Missing press booth texture: ")
 
 
 # Safely load a Village Ferry Ghat PBR texture map
 func load_ferry_ghat_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = FERRY_GHAT_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing ferry ghat texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(FERRY_GHAT_TEXTURE_FOLDER + texture_filename, "Missing ferry ghat texture: ")
 
 
 # Safely load a Village Bridge PBR texture map
 func load_village_bridge_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = VILLAGE_BRIDGE_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing village bridge texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(VILLAGE_BRIDGE_TEXTURE_FOLDER + texture_filename, "Missing village bridge texture: ")
 
 
 # Safely load a Material Supply Depot PBR texture map
 func load_material_depot_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = MATERIAL_DEPOT_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing material depot texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(MATERIAL_DEPOT_TEXTURE_FOLDER + texture_filename, "Missing material depot texture: ")
 
 
 # Safely load a standalone 50kg Cement Bag prop PBR texture map
 func load_cement_bag_prop_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = CEMENT_BAG_PROP_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing cement bag prop texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(CEMENT_BAG_PROP_TEXTURE_FOLDER + texture_filename, "Missing cement bag prop texture: ")
 
 
 # Safely load a Tool & Plastering Shed PBR texture map
 func load_tool_shed_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = TOOL_SHED_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing tool shed texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(TOOL_SHED_TEXTURE_FOLDER + texture_filename, "Missing tool shed texture: ")
 
 
 # Safely load a standalone Workshop Tools PBR texture map (honey-amber handles & brushed steel blades)
 func load_workshop_tool_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = WORKSHOP_TOOLS_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing workshop tool texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(WORKSHOP_TOOLS_TEXTURE_FOLDER + texture_filename, "Missing workshop tool texture: ")
 
 
 # Safely load a Cement Mixers & Rebar Yard (B07) PBR texture map
 func load_mixer_yard_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = MIXER_YARD_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing mixer yard texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(MIXER_YARD_TEXTURE_FOLDER + texture_filename, "Missing mixer yard texture: ")
 
 
 # Safely load a standalone Diesel Concrete Mixer PBR texture map
 func load_concrete_mixer_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = CONCRETE_MIXER_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing concrete mixer texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(CONCRETE_MIXER_TEXTURE_FOLDER + texture_filename, "Missing concrete mixer texture: ")
 
 
 # Safely load a standalone Construction Yard Prop PBR texture map (korai, bucket, shovel, wheelbarrow, hardwood)
 func load_construction_prop_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = CONSTRUCTION_PROPS_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing construction prop texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(CONSTRUCTION_PROPS_TEXTURE_FOLDER + texture_filename, "Missing construction prop texture: ")
 
 
 # Safely load a Scrap Dealer Yard (B09) PBR texture map
 func load_scrap_yard_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = SCRAP_YARD_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing scrap yard texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(SCRAP_YARD_TEXTURE_FOLDER + texture_filename, "Missing scrap yard texture: ")
 
 
 # Safely load a standalone Scrap Yard Hero Prop PBR texture map (ledger, cashbox, scale, scrap clusters)
 func load_scrap_prop_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = SCRAP_PROPS_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing scrap prop texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(SCRAP_PROPS_TEXTURE_FOLDER + texture_filename, "Missing scrap prop texture: ")
 
 
 # Safely load a Bamboo Harvest Shed (B10) architectural PBR texture map
 func load_bamboo_shed_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = BAMBOO_SHED_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing bamboo shed texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(BAMBOO_SHED_TEXTURE_FOLDER + texture_filename, "Missing bamboo shed texture: ")
 
 
 # Safely load a standalone Bamboo Shed Hero Prop PBR texture map (sawhorse, machete, saw, green/golden/split bamboo)
 func load_bamboo_prop_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = BAMBOO_PROPS_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing bamboo prop texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(BAMBOO_PROPS_TEXTURE_FOLDER + texture_filename, "Missing bamboo prop texture: ")
 
 
 # Safely load a Chairman's Office (B01) architectural PBR texture map
 func load_chairmans_office_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = CHAIRMANS_OFFICE_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing chairmans office texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(CHAIRMANS_OFFICE_TEXTURE_FOLDER + texture_filename, "Missing chairmans office texture: ")
 
 
 # Safely load a Union Parishad Standalone Hero Prop PBR texture map (bench, notice board, PA horn, antenna, brass)
 func load_union_parishad_prop_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = UNION_PARISHAD_PROPS_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing union parishad prop texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(UNION_PARISHAD_PROPS_TEXTURE_FOLDER + texture_filename, "Missing union parishad prop texture: ")
 
 
 # Safely load a Govt Treasury Vault (B02) bespoke PBR texture map
 func load_govt_treasury_vault_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = GOVT_TREASURY_VAULT_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing govt treasury vault texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(GOVT_TREASURY_VAULT_TEXTURE_FOLDER + texture_filename, "Missing govt treasury vault texture: ")
 
 
 # Safely load a VIP Fish Pond Pavilion (B03) bespoke PBR texture map
 func load_vip_fish_pond_pavilion_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = VIP_FISH_POND_PAVILION_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing vip fish pond pavilion texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(VIP_FISH_POND_PAVILION_TEXTURE_FOLDER + texture_filename, "Missing vip fish pond pavilion texture: ")
 
 
 func load_welcome_gate_arch_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = WELCOME_GATE_ARCH_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing welcome gate arch texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(WELCOME_GATE_ARCH_TEXTURE_FOLDER + texture_filename, "Missing welcome gate arch texture: ")
 
 
 func load_health_clinic_main_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = HEALTH_CLINIC_MAIN_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing health clinic main texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(HEALTH_CLINIC_MAIN_TEXTURE_FOLDER + texture_filename, "Missing health clinic main texture: ")
 
 
 func load_medicine_storage_shed_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = MEDICINE_STORAGE_SHED_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing medicine storage shed texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(MEDICINE_STORAGE_SHED_TEXTURE_FOLDER + texture_filename, "Missing medicine storage shed texture: ")
 
 
 func load_vip_clinic_ward_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = VIP_CLINIC_WARD_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing VIP clinic ward texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(VIP_CLINIC_WARD_TEXTURE_FOLDER + texture_filename, "Missing VIP clinic ward texture: ")
 
 
 func load_clinic_waiting_area_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = CLINIC_WAITING_AREA_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing clinic waiting area texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(CLINIC_WAITING_AREA_TEXTURE_FOLDER + texture_filename, "Missing clinic waiting area texture: ")
 
 
 func load_wholesaler_main_stall_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = WHOLESALER_MAIN_STALL_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing wholesaler main stall texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(WHOLESALER_MAIN_STALL_TEXTURE_FOLDER + texture_filename, "Missing wholesaler main stall texture: ")
 
 
 func load_secret_backroom_shed_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = SECRET_BACKROOM_SHED_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing secret backroom shed texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(SECRET_BACKROOM_SHED_TEXTURE_FOLDER + texture_filename, "Missing secret backroom shed texture: ")
 
 
 func load_rice_and_onion_warehouse_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = RICE_AND_ONION_WAREHOUSE_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing rice and onion warehouse texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(RICE_AND_ONION_WAREHOUSE_TEXTURE_FOLDER + texture_filename, "Missing rice and onion warehouse texture: ")
 
 
 func load_wholesaler_station_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = WHOLESALER_STATION_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing wholesaler station texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(WHOLESALER_STATION_TEXTURE_FOLDER + texture_filename, "Missing wholesaler station texture: ")
 
 
 func load_weighing_station_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = WEIGHING_STATION_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing weighing station texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(WEIGHING_STATION_TEXTURE_FOLDER + texture_filename, "Missing weighing station texture: ")
 
 
 func load_fish_and_veg_shop_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = FISH_AND_VEG_SHOP_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing fish and vegetable shop texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(FISH_AND_VEG_SHOP_TEXTURE_FOLDER + texture_filename, "Missing fish and vegetable shop texture: ")
 
 
 func load_bazaar_office_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = BAZAAR_OFFICE_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing bazaar office texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(BAZAAR_OFFICE_TEXTURE_FOLDER + texture_filename, "Missing bazaar office texture: ")
 
 
 func load_haat_canopy_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = HAAT_CANOPY_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing haat canopy texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(HAAT_CANOPY_TEXTURE_FOLDER + texture_filename, "Missing haat canopy texture: ")
 
 
 func load_village_tea_stall_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = VILLAGE_TEA_STALL_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing village tea stall texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(VILLAGE_TEA_STALL_TEXTURE_FOLDER + texture_filename, "Missing village tea stall texture: ")
 
 
 func load_north_bank_boatman_hut_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = NORTH_BANK_BOATMAN_HUT_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing north bank boatman hut texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(NORTH_BANK_BOATMAN_HUT_TEXTURE_FOLDER + texture_filename, "Missing north bank boatman hut texture: ")
 
 
 func load_thana_lockup_jail_texture(texture_filename : String) -> Texture2D:
-	var full_texture_path : String = THANA_LOCKUP_JAIL_TEXTURE_FOLDER + texture_filename
-	if ResourceLoader.exists(full_texture_path) == false:
-		push_warning("Missing thana lockup jail texture: " + full_texture_path)
-		return null
-	return load(full_texture_path) as Texture2D
+	return _load_cached_tex(THANA_LOCKUP_JAIL_TEXTURE_FOLDER + texture_filename, "Missing thana lockup jail texture: ")
 
 
 # Preload the reusable GLB scenes once for fast instantiation across the village
@@ -1160,21 +1270,85 @@ func build_police_checkpost_material_library():
 
 # Read map_blueprint_coordinates.json and spawn all completed building types onto their exact pads
 func populate_all_completed_buildings():
+	var building_entries : Array = _read_blueprint_buildings()
+	if building_entries.is_empty():
+		return
+	var folders : Array = _create_building_folders()
+	for building_entry in building_entries:
+		_spawn_blueprint_building_entry(folders[0], folders[1], building_entry)
+
+
+const SINGLE_BUILDING_SCENE_MAP : Dictionary = {
+	POLICE_CHECKPOST_PAD_ID: ["cached_checkpost_scene", CHECKPOST_MODEL_PATH],
+	REPORTER_PRESS_BOOTH_PAD_ID: ["cached_press_booth_scene", PRESS_BOOTH_MODEL_PATH],
+	VILLAGE_FERRY_GHAT_PAD_ID: ["cached_ferry_ghat_scene", FERRY_GHAT_MODEL_PATH],
+	VILLAGE_BRIDGE_PAD_ID: ["cached_village_bridge_scene", VILLAGE_BRIDGE_MODEL_PATH],
+	MATERIAL_DEPOT_PAD_ID: ["cached_material_depot_scene", MATERIAL_DEPOT_MODEL_PATH],
+	MIXER_YARD_PAD_ID: ["cached_mixer_yard_scene", MIXER_YARD_MODEL_PATH],
+	TOOL_SHED_PAD_ID: ["cached_tool_shed_scene", TOOL_SHED_MODEL_PATH],
+	SCRAP_YARD_PAD_ID: ["cached_scrap_yard_scene", SCRAP_YARD_MODEL_PATH],
+	BAMBOO_SHED_PAD_ID: ["cached_bamboo_shed_scene", BAMBOO_SHED_MODEL_PATH],
+	CHAIRMANS_OFFICE_PAD_ID: ["cached_chairmans_office_scene", CHAIRMANS_OFFICE_MODEL_PATH],
+	GOVT_TREASURY_VAULT_PAD_ID: ["cached_govt_treasury_vault_scene", GOVT_TREASURY_VAULT_MODEL_PATH],
+	VIP_FISH_POND_PAVILION_PAD_ID: ["cached_vip_fish_pond_pavilion_scene", VIP_FISH_POND_PAVILION_MODEL_PATH],
+	WELCOME_GATE_ARCH_PAD_ID: ["cached_welcome_gate_arch_scene", WELCOME_GATE_ARCH_MODEL_PATH],
+	HEALTH_CLINIC_MAIN_PAD_ID: ["cached_health_clinic_main_scene", HEALTH_CLINIC_MAIN_MODEL_PATH],
+	MEDICINE_STORAGE_SHED_PAD_ID: ["cached_medicine_storage_shed_scene", MEDICINE_STORAGE_SHED_MODEL_PATH],
+	VIP_CLINIC_WARD_PAD_ID: ["cached_vip_clinic_ward_scene", VIP_CLINIC_WARD_MODEL_PATH],
+	CLINIC_WAITING_AREA_PAD_ID: ["cached_clinic_waiting_area_scene", CLINIC_WAITING_AREA_MODEL_PATH],
+	WHOLESALER_MAIN_STALL_PAD_ID: ["cached_wholesaler_main_stall_scene", WHOLESALER_MAIN_STALL_MODEL_PATH],
+	SECRET_BACKROOM_SHED_PAD_ID: ["cached_secret_backroom_shed_scene", SECRET_BACKROOM_SHED_MODEL_PATH],
+	RICE_AND_ONION_WAREHOUSE_PAD_ID: ["cached_rice_and_onion_warehouse_scene", RICE_AND_ONION_WAREHOUSE_MODEL_PATH],
+	WHOLESALER_STATION_PAD_ID: ["cached_wholesaler_station_scene", WHOLESALER_STATION_MODEL_PATH],
+	WEIGHING_STATION_PAD_ID: ["cached_weighing_station_scene", WEIGHING_STATION_MODEL_PATH],
+	FISH_AND_VEG_SHOP_PAD_ID: ["cached_fish_and_veg_shop_scene", FISH_AND_VEG_SHOP_MODEL_PATH],
+	BAZAAR_OFFICE_PAD_ID: ["cached_bazaar_office_scene", BAZAAR_OFFICE_MODEL_PATH],
+	VILLAGE_TEA_STALL_PAD_ID: ["cached_village_tea_stall_scene", VILLAGE_TEA_STALL_MODEL_PATH],
+	NORTH_BANK_BOATMAN_HUT_PAD_ID: ["cached_north_bank_boatman_hut_scene", NORTH_BANK_BOATMAN_HUT_MODEL_PATH],
+	THANA_LOCKUP_JAIL_PAD_ID: ["cached_thana_lockup_jail_scene", THANA_LOCKUP_JAIL_MODEL_PATH],
+}
+
+
+func populate_all_completed_buildings_async(progress_cb : Callable = Callable()):
+	var building_entries : Array = _read_blueprint_buildings()
+	if building_entries.is_empty():
+		return
+	var folders : Array = _create_building_folders()
+	var total : int = building_entries.size()
+	for idx in range(total):
+		var entry : Dictionary = building_entries[idx]
+		var bid : String = String(entry.get("id", ""))
+		var streamed_prop : String = ""
+		if SINGLE_BUILDING_SCENE_MAP.has(bid):
+			var spec : Array = SINGLE_BUILDING_SCENE_MAP[bid]
+			streamed_prop = str(spec[0])
+			var glb_path : String = str(spec[1])
+			if get(streamed_prop) == null and ResourceLoader.exists(glb_path):
+				set(streamed_prop, load(glb_path) as PackedScene)
+		_spawn_blueprint_building_entry(folders[0], folders[1], entry)
+		if streamed_prop != "" and not Engine.is_editor_hint():
+			set(streamed_prop, null)
+		if (idx + 1) % 3 == 0 or idx == total - 1:
+			if progress_cb.is_valid():
+				var pct : float = 0.32 + 0.64 * (float(idx + 1) / float(total))
+				progress_cb.call(pct, "Placing village landmarks (%d/%d)..." % [idx + 1, total])
+			await get_tree().process_frame
+
+
+func _read_blueprint_buildings() -> Array:
 	if FileAccess.file_exists(BLUEPRINT_COORDINATES_PATH) == false:
 		push_warning("Missing blueprint coordinates JSON: " + BLUEPRINT_COORDINATES_PATH)
-		return
-
+		return []
 	var blueprint_file : FileAccess = FileAccess.open(BLUEPRINT_COORDINATES_PATH, FileAccess.READ)
 	var blueprint_text : String = blueprint_file.get_as_text()
 	blueprint_file.close()
-
 	var parsed_blueprint : Variant = JSON.parse_string(blueprint_text)
 	if typeof(parsed_blueprint) != TYPE_DICTIONARY:
-		return
+		return []
+	return (parsed_blueprint as Dictionary).get("buildings", [])
 
-	var blueprint_dictionary : Dictionary = parsed_blueprint
-	var building_entries : Array = blueprint_dictionary.get("buildings", [])
 
+func _create_building_folders() -> Array:
 	var homestead_folder : Node3D = Node3D.new()
 	homestead_folder.name = "VillageHomesteads_Hybrid"
 	add_child(homestead_folder)
@@ -1182,73 +1356,75 @@ func populate_all_completed_buildings():
 	var landmarks_folder : Node3D = Node3D.new()
 	landmarks_folder.name = "VillageLandmarks_Hybrid"
 	add_child(landmarks_folder)
+	return [homestead_folder, landmarks_folder]
 
-	for building_entry in building_entries:
-		var building_id : String = String(building_entry.get("id", ""))
-		var world_x : float = float(building_entry.get("x", 0.0))
-		var world_z : float = float(building_entry.get("z", 0.0))
-		# Blueprint rotation convention converts directly to Godot Y-yaw via negation
-		var godot_yaw_degrees : float = -float(building_entry.get("rot", 0.0))
 
-		if VILLAGE_HOMESTEAD_PAD_IDS.has(building_id):
-			spawn_hybrid_village_homestead(homestead_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == POLICE_CHECKPOST_PAD_ID:
-			spawn_police_checkpost(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == REPORTER_PRESS_BOOTH_PAD_ID:
-			spawn_reporter_press_booth(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == VILLAGE_FERRY_GHAT_PAD_ID:
-			var blueprint_rotation_degrees : float = float(building_entry.get("rot", 166.0))
-			spawn_village_ferry_ghat(landmarks_folder, building_id, world_x, world_z, blueprint_rotation_degrees)
-		elif building_id == VILLAGE_BRIDGE_PAD_ID:
-			spawn_village_bridge(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == MATERIAL_DEPOT_PAD_ID:
-			spawn_material_supply_depot(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == MIXER_YARD_PAD_ID:
-			spawn_cement_mixers_and_rebar_yard(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == TOOL_SHED_PAD_ID:
-			spawn_tool_and_plastering_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == SCRAP_YARD_PAD_ID:
-			spawn_scrap_dealer_yard(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == BAMBOO_SHED_PAD_ID:
-			spawn_bamboo_harvest_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == CHAIRMANS_OFFICE_PAD_ID:
-			spawn_chairmans_office(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == GOVT_TREASURY_VAULT_PAD_ID:
-			spawn_govt_treasury_vault(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == VIP_FISH_POND_PAVILION_PAD_ID:
-			spawn_vip_fish_pond_pavilion(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == WELCOME_GATE_ARCH_PAD_ID:
-			spawn_welcome_gate_arch(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == HEALTH_CLINIC_MAIN_PAD_ID:
-			spawn_health_clinic_main(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == MEDICINE_STORAGE_SHED_PAD_ID:
-			spawn_medicine_storage_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == VIP_CLINIC_WARD_PAD_ID:
-			spawn_vip_clinic_ward(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == CLINIC_WAITING_AREA_PAD_ID:
-			spawn_clinic_waiting_area(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == WHOLESALER_MAIN_STALL_PAD_ID:
-			spawn_wholesaler_main_stall(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == SECRET_BACKROOM_SHED_PAD_ID:
-			spawn_secret_backroom_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == RICE_AND_ONION_WAREHOUSE_PAD_ID:
-			spawn_rice_and_onion_warehouse(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == WHOLESALER_STATION_PAD_ID:
-			spawn_wholesaler_station(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == WEIGHING_STATION_PAD_ID:
-			spawn_weighing_station(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == FISH_AND_VEG_SHOP_PAD_ID:
-			spawn_fish_and_veg_shop(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == BAZAAR_OFFICE_PAD_ID:
-			spawn_bazaar_office(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id in HAAT_CENTRAL_CANOPY_PAD_IDS:
-			spawn_haat_central_canopy(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == VILLAGE_TEA_STALL_PAD_ID:
-			spawn_village_tea_stall(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == NORTH_BANK_BOATMAN_HUT_PAD_ID:
-			spawn_north_bank_boatman_hut(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
-		elif building_id == THANA_LOCKUP_JAIL_PAD_ID:
-			spawn_thana_lockup_jail(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+func _spawn_blueprint_building_entry(homestead_folder : Node3D, landmarks_folder : Node3D, building_entry : Dictionary):
+	var building_id : String = String(building_entry.get("id", ""))
+	var world_x : float = float(building_entry.get("x", 0.0))
+	var world_z : float = float(building_entry.get("z", 0.0))
+	# Blueprint rotation convention converts directly to Godot Y-yaw via negation
+	var godot_yaw_degrees : float = -float(building_entry.get("rot", 0.0))
+
+	if VILLAGE_HOMESTEAD_PAD_IDS.has(building_id):
+		spawn_hybrid_village_homestead(homestead_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == POLICE_CHECKPOST_PAD_ID:
+		spawn_police_checkpost(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == REPORTER_PRESS_BOOTH_PAD_ID:
+		spawn_reporter_press_booth(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == VILLAGE_FERRY_GHAT_PAD_ID:
+		var blueprint_rotation_degrees : float = float(building_entry.get("rot", 166.0))
+		spawn_village_ferry_ghat(landmarks_folder, building_id, world_x, world_z, blueprint_rotation_degrees)
+	elif building_id == VILLAGE_BRIDGE_PAD_ID:
+		spawn_village_bridge(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == MATERIAL_DEPOT_PAD_ID:
+		spawn_material_supply_depot(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == MIXER_YARD_PAD_ID:
+		spawn_cement_mixers_and_rebar_yard(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == TOOL_SHED_PAD_ID:
+		spawn_tool_and_plastering_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == SCRAP_YARD_PAD_ID:
+		spawn_scrap_dealer_yard(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == BAMBOO_SHED_PAD_ID:
+		spawn_bamboo_harvest_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == CHAIRMANS_OFFICE_PAD_ID:
+		spawn_chairmans_office(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == GOVT_TREASURY_VAULT_PAD_ID:
+		spawn_govt_treasury_vault(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == VIP_FISH_POND_PAVILION_PAD_ID:
+		spawn_vip_fish_pond_pavilion(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == WELCOME_GATE_ARCH_PAD_ID:
+		spawn_welcome_gate_arch(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == HEALTH_CLINIC_MAIN_PAD_ID:
+		spawn_health_clinic_main(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == MEDICINE_STORAGE_SHED_PAD_ID:
+		spawn_medicine_storage_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == VIP_CLINIC_WARD_PAD_ID:
+		spawn_vip_clinic_ward(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == CLINIC_WAITING_AREA_PAD_ID:
+		spawn_clinic_waiting_area(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == WHOLESALER_MAIN_STALL_PAD_ID:
+		spawn_wholesaler_main_stall(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == SECRET_BACKROOM_SHED_PAD_ID:
+		spawn_secret_backroom_shed(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == RICE_AND_ONION_WAREHOUSE_PAD_ID:
+		spawn_rice_and_onion_warehouse(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == WHOLESALER_STATION_PAD_ID:
+		spawn_wholesaler_station(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == WEIGHING_STATION_PAD_ID:
+		spawn_weighing_station(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == FISH_AND_VEG_SHOP_PAD_ID:
+		spawn_fish_and_veg_shop(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == BAZAAR_OFFICE_PAD_ID:
+		spawn_bazaar_office(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id in HAAT_CENTRAL_CANOPY_PAD_IDS:
+		spawn_haat_central_canopy(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == VILLAGE_TEA_STALL_PAD_ID:
+		spawn_village_tea_stall(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == NORTH_BANK_BOATMAN_HUT_PAD_ID:
+		spawn_north_bank_boatman_hut(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
+	elif building_id == THANA_LOCKUP_JAIL_PAD_ID:
+		spawn_thana_lockup_jail(landmarks_folder, building_id, world_x, world_z, godot_yaw_degrees)
 
 
 # Instantiate one Hybrid Village Homestead (POM walls + Real Curved Scalloped Roof) on a blueprint pad

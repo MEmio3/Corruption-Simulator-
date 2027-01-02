@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — Corruption Simulator Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/admin.css') }}">
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-box">
+            <div class="login-brand">Corruption Simulator</div>
+            <h1>Admin Sign In</h1>
+            <p class="subtitle">Sign in with your staff account to continue.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, text in messages %}
+                        <div class="flash-box flash-{{ category }}">{{ text }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% if error_text %}
+                <div class="flash-box flash-error">{{ error_text }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('admin_console.admin_login_page') }}">
+                <div class="form-group">
+                    <label for="identifier">Username or Email</label>
+                    <input
+                        id="identifier"
+                        name="identifier"
+                        type="text"
+                        class="input-field"
+                        value="{{ typed_username }}"
+                        placeholder="admin"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        class="input-field"
+                        placeholder="Enter password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-green" style="width: 100%; padding: 10px;">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="demo-hint">
+                Super Admin: <strong>admin</strong> / <strong>admin123</strong>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

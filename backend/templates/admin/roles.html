@@ -1,0 +1,136 @@
+{% extends "admin/base.html" %}
+{% block title %}Staff Accounts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Staff Accounts</h1>
+        <p>Manage Admin and Moderator access. Only one Super Admin exists.</p>
+    </div>
+</div>
+
+<!-- Staff List + Add Form (Super Admin Only) -->
+<div class="{% if admin.can_manage_staff %}two-col-grid{% endif %}">
+    <div class="card">
+        <div class="card-title">
+            <span>Team Members</span>
+            <span class="card-hint">{{ admin_staff|length }} total</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Staff</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        {% if admin.can_manage_staff %}
+                        <th></th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for st in admin_staff %}
+                    <tr>
+                        <td>
+                            <div class="avatar-cell">
+                                <span class="staff-initial">{{ st.username[:1] }}</span>
+                                <div>
+                                    <strong>{{ st.username }}</strong>
+                                    <div class="muted">ID {{ st.user_id }} · {{ st.created_text }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ st.email }}</td>
+                        <td>
+                            <span class="badge {% if st.admin_level == 'SUPER_ADMIN' %}badge-active{% elif st.admin_level == 'GAME_ADMIN' %}badge-amber{% else %}badge-neutral{% endif %}">
+                                {{ st.level_label }}
+                            </span>
+                        </td>
+                        {% if admin.can_manage_staff %}
+                        <td>
+                            {% if st.admin_level != 'SUPER_ADMIN' %}
+                            <form method="POST" action="{{ url_for('admin_console.admin_delete_staff', staff_user_id=st.user_id) }}" class="inline-form">
+                                <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                            </form>
+                            {% else %}
+                            <span class="muted">Owner</span>
+                            {% endif %}
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% if admin.can_manage_staff %}
+    <div class="card">
+        <div class="card-title">
+            <span>Add Staff</span>
+        </div>
+        <form method="POST" action="{{ url_for('admin_console.admin_add_staff') }}">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" class="input-field" placeholder="e.g. abrar_admin" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" class="input-field" placeholder="e.g. abrar@village.local" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" class="input-field" placeholder="Minimum 4 characters" required>
+            </div>
+            <div class="form-group">
+                <label for="admin_level">Role</label>
+                <select id="admin_level" name="admin_level" class="select-field">
+                    <option value="GAME_ADMIN">Admin — Ban, Unban &amp; Delete Players</option>
+                    <option value="MODERATOR">Moderator — Ban &amp; Unban Only</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-green">Add Staff</button>
+        </form>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Permissions Overview -->
+<div class="card">
+    <div class="card-title">
+        <span>Permissions</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Role</th>
+                    <th>Ban / Unban</th>
+                    <th>Edit / Delete Players &amp; Matches</th>
+                    <th>Manage Staff</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge badge-active">Super Admin</span></td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-amber">Admin</span></td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-neutral">Moderator</span></td>
+                    <td>Yes</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

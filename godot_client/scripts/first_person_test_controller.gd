@@ -72,6 +72,8 @@ var overlay_layer : CanvasLayer = null
 var underwater_rect : ColorRect = null
 var underwater_shader_mat : ShaderMaterial = null
 var crosshair_dot : ColorRect = null
+const VillageExploreHudScript = preload("res://scripts/village_explore_hud.gd")
+var explore_hud : Control = null
 
 # Controller active / input state
 var is_active_mode : bool = false
@@ -186,6 +188,8 @@ func resolve_scene_references():
 		ground_markers_root_node = get_node_or_null(ground_markers_root_path) as Node3D
 	if status_banner_label_path != NodePath(""):
 		status_banner_label = get_node_or_null(status_banner_label_path) as Label
+		if status_banner_label != null and status_banner_label.get_parent() is Control:
+			(status_banner_label.get_parent() as Control).visible = false
 
 
 # Build invisible human-scale collision capsule + head bob pivot + eye Camera3D
@@ -314,6 +318,16 @@ func build_underwater_and_hud_overlays():
 	shore_notice.size = Vector2(400, 36)
 	shore_notice.visible = false
 	overlay_layer.add_child(shore_notice)
+
+	# Mount the cartoon game-matched Explore Village HUD (auto-hides during live 5-player matches)
+	var hud_host : Node = get_parent().get_node_or_null("InspectorHudLayer") if get_parent() != null else null
+	if hud_host == null:
+		hud_host = overlay_layer
+	explore_hud = VillageExploreHudScript.new()
+	explore_hud.name = "VillageExploreHud"
+	var ferry_ref : Node = get_parent().get_node_or_null("VillageFerrySystem") if get_parent() != null else null
+	explore_hud.call("setup", self, fly_camera_node, lighting_controller_node, ferry_ref)
+	hud_host.add_child(explore_hud)
 
 
 # Auto-discover all water planes (VillageRiverWater, W02_Water..W06_Water) and cache their shader materials
@@ -491,6 +505,10 @@ func _unhandled_input(input_event : InputEvent):
 			if lighting_controller_node != null and lighting_controller_node.has_method("cycle_quality_tier"):
 				lighting_controller_node.cycle_quality_tier()
 				has_saved_air_fog = false
+				if explore_hud != null and not match_controls:
+					var qn : Array = ["LOW", "MED", "HIGH"]
+					var qt : int = clampi(int(lighting_controller_node.get("current_quality_tier")), 0, 2)
+					explore_hud.call("show_toast", "Graphics Quality: " + qn[qt])
 		elif ke.keycode == KEY_F11 or (ke.keycode == KEY_ENTER and ke.alt_pressed):
 			toggle_fullscreen_mode()
 		elif match_controls:
@@ -499,9 +517,13 @@ func _unhandled_input(input_event : InputEvent):
 			toggle_hud_visibility()
 		elif ke.keycode == KEY_V:
 			switch_to_fly_overview_camera()
+			if explore_hud != null:
+				explore_hud.call("show_toast", "Free-Fly Camera  ·  Hold Right-Click to look")
 		elif ke.keycode == KEY_TAB:
 			var next_idx : int = (current_walk_preset_index + 1) % walk_spawn_presets.size()
 			teleport_to_walk_preset(next_idx)
+			if explore_hud != null:
+				explore_hud.call("show_toast", "Visited: " + get_live_village_area_name().split("(")[0].strip_edges())
 		elif ke.keycode == KEY_M:
 			if ground_markers_root_node != null:
 				ground_markers_root_node.visible = not ground_markers_root_node.visible
@@ -512,10 +534,16 @@ func _unhandled_input(input_event : InputEvent):
 				lighting_controller_node.set_film_grading_enabled(not lighting_controller_node.is_film_grading_enabled)
 		elif ke.keycode == KEY_1:
 			apply_lighting_and_sync_fog(1)
+			if explore_hud != null:
+				explore_hud.call("show_toast", "Sky: Morning Mist")
 		elif ke.keycode == KEY_2:
 			apply_lighting_and_sync_fog(2)
+			if explore_hud != null:
+				explore_hud.call("show_toast", "Sky: Sunlit Village Afternoon")
 		elif ke.keycode == KEY_3:
 			apply_lighting_and_sync_fog(3)
+			if explore_hud != null:
+				explore_hud.call("show_toast", "Sky: Golden Village Sunset")
 
 
 func apply_lighting_and_sync_fog(phase_num : int):
@@ -1169,20 +1197,22 @@ func apply_underwater_environment_fog():
 	if world_environment_node == null or world_environment_node.environment == null:
 		return
 	var env : Environment = world_environment_node.environment
+	var is_forward_plus : bool = RenderingServer.get_current_rendering_method() == "forward_plus"
 	if not has_saved_air_fog:
 		saved_fog_color = env.fog_light_color
 		saved_fog_density = env.fog_density
 		saved_fog_begin = env.fog_depth_begin
 		saved_fog_end = env.fog_depth_end
 		saved_fog_sky_affect = env.fog_sky_affect
-		saved_vol_fog_enabled = env.volumetric_fog_enabled
+		saved_vol_fog_enabled = env.volumetric_fog_enabled if is_forward_plus else false
 		has_saved_air_fog = true
 	env.fog_light_color = Color(0.08, 0.38, 0.42)
 	env.fog_density = 0.065
 	env.fog_depth_begin = 0.4
 	env.fog_depth_end = 16.5
 	env.fog_sky_affect = 0.65
-	env.volumetric_fog_enabled = false
+	if is_forward_plus:
+		env.volumetric_fog_enabled = false
 
 
 func restore_air_environment_fog():
@@ -1195,7 +1225,8 @@ func restore_air_environment_fog():
 		env.fog_depth_begin = saved_fog_begin
 		env.fog_depth_end = saved_fog_end
 		env.fog_sky_affect = saved_fog_sky_affect
-		env.volumetric_fog_enabled = saved_vol_fog_enabled
+		if RenderingServer.get_current_rendering_method() == "forward_plus":
+			env.volumetric_fog_enabled = saved_vol_fog_enabled
 
 
 func _process(_delta : float):
@@ -1212,9 +1243,8 @@ func toggle_fullscreen_mode():
 
 
 func toggle_hud_visibility():
-	if status_banner_label != null and status_banner_label.get_parent() is Control:
-		var panel : Control = status_banner_label.get_parent() as Control
-		panel.visible = not panel.visible
+	if explore_hud != null and is_instance_valid(explore_hud):
+		explore_hud.call("toggle_guide")
 
 
 func get_live_village_area_name() -> String:

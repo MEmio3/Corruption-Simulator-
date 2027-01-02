@@ -1,0 +1,166 @@
+{% extends "admin/base.html" %}
+{% block title %}Match {{ match.match_id }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Match {{ match.match_id }} · Room {{ match.join_code }}</h1>
+        <p>Full 5-player scoreboard and match activity.</p>
+    </div>
+    <a href="{{ url_for('admin_console.admin_matches_page') }}" class="btn btn-outline">
+        &larr; Back to Matches
+    </a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Status</div>
+        <div class="stat-value" style="font-size: 18px;">
+            <span class="badge badge-{{ match.status|lower }}" style="font-size: 13px;">{{ match.status }}</span>
+        </div>
+        <div class="stat-sub">{{ match.mode }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Started</div>
+        <div class="stat-value" style="font-size: 17px;">{{ match.started_text }}</div>
+        <div class="stat-sub">Room {{ match.join_code }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Treasury</div>
+        <div class="stat-value">{{ "{:,}".format(match.treasury_total or 0) }}</div>
+        <div class="stat-sub">BDT target</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Players / Actions</div>
+        <div class="stat-value">{{ scoreboard|length }} / {{ total_acts_in_match }}</div>
+        <div class="stat-sub">Recorded in match</div>
+    </div>
+</div>
+
+<!-- Full 5-Player Scoreboard -->
+<div class="card">
+    <div class="card-title">
+        <span>Scoreboard</span>
+        <span class="card-hint">{{ scoreboard|length }} players</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Role</th>
+                    <th>Team</th>
+                    <th>Pocket</th>
+                    <th>Hidden</th>
+                    <th>Heat</th>
+                    <th>Final Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in scoreboard %}
+                <tr>
+                    <td><strong>{% if s.final_rank > 0 %}Rank {{ s.final_rank }}{% else %}-{% endif %}</strong></td>
+                    <td>
+                        <div class="avatar-cell">
+                            <img class="avatar-sm" src="{{ url_for('static', filename='admin/portraits/' + s.avatar) }}" alt="Avatar">
+                            <div>
+                                <a href="{{ url_for('admin_console.admin_player_detail_page', target_user_id=s.user_id) }}">
+                                    <strong>{{ s.display_name }}</strong>
+                                </a>
+                                <div class="muted">@{{ s.username }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ s.role_name }}</td>
+                    <td>{{ s.team_name or '-' }}</td>
+                    <td>{{ "{:,}".format(s.pocket_cash) }} BDT</td>
+                    <td>{{ "{:,}".format(s.hidden_cash) }} BDT</td>
+                    <td>{{ "%.0f"|format(s.heat) }}</td>
+                    <td><strong>{{ "{:,}".format(s.final_score or 0) }} BDT</strong></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="muted">No players recorded in this match.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Public Works Rounds -->
+<div class="card">
+    <div class="card-title">
+        <span>Rounds &amp; Projects</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Round</th>
+                    <th>Project</th>
+                    <th>Budget</th>
+                    <th>Event</th>
+                    <th>Outcome</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in cycles %}
+                <tr>
+                    <td><strong>Round {{ c.round_no }}</strong></td>
+                    <td>{{ c.project_type }}</td>
+                    <td>{{ "{:,}".format(c.budget or 0) }} BDT</td>
+                    <td>{{ c.daily_event or '-' }}</td>
+                    <td>{{ c.outcome or '-' }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="muted">No rounds recorded.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Action Log -->
+<div class="card">
+    <div class="card-title">
+        <span>Action Log</span>
+        <span class="card-hint">Showing latest {{ acts|length }} of {{ total_acts_in_match }} actions</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Player</th>
+                    <th>Action</th>
+                    <th>Target</th>
+                    <th>BDT</th>
+                    <th>Heat</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for act in acts %}
+                <tr>
+                    <td class="muted">{{ act.act_id }}</td>
+                    <td><strong>{{ act.actor_name }}</strong></td>
+                    <td><code>{{ act.action_type }}</code></td>
+                    <td>{{ act.target_name }}</td>
+                    <td>{{ "{:,}".format(act.amount or 0) }}</td>
+                    <td>{{ act.heat_delta }}</td>
+                    <td class="muted">{{ act.created_text }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="muted">No actions recorded yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

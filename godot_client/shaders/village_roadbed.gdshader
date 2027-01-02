@@ -46,9 +46,10 @@ void fragment()
 	// the same grey into the underlying surface before the batch leaves.
 	float distant = smoothstep(32.0, 65.0, camera_distance);
 	vec3 paving = vec3(0.147, 0.156, 0.169) * mix(0.85, 1.12, field.b);
-	ALBEDO = mix(surface, paving, distant * mortar);
+	float baked_sun_sh = sample_village_sun_shadow(road_position.xz, camera_distance);
+	ALBEDO = mix(surface, paving, distant * mortar) * mix(vec3(1.0), village_baked_shadow_tint, baked_sun_sh);
 	NORMAL_MAP = detail;
 	NORMAL_MAP_DEPTH = mix(0.74, 0.25, smoothstep(8.0, 43.0, camera_distance));
 	ROUGHNESS = clamp(roughness, 0.71, 0.95);
-	SPECULAR = 0.17;
+	SPECULAR = 0.17 * (1.0 - baked_sun_sh * 0.85);
 }

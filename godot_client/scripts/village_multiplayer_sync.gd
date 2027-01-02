@@ -70,6 +70,13 @@ func _bootstrap_village_session_from_menu():
 	if parent_scene == null:
 		return
 
+	var bldg : Node = parent_scene.get_node_or_null("VillageBuildings")
+	if bldg != null and bldg.get("is_buildings_ready") == false and bldg.has_signal("buildings_ready"):
+		await bldg.buildings_ready
+	var vmv : Node = parent_scene.find_child("VillageMarketVillagers", true, false)
+	if vmv != null and vmv.get("is_npcs_ready") == false and vmv.has_signal("npcs_ready"):
+		await vmv.npcs_ready
+
 	var gs : Node = _session()
 	if gs != null and gs.is_active_match_session:
 		# Keep the 3D village 100% clean & immersive — hide old debug coordinate bar during real matches!

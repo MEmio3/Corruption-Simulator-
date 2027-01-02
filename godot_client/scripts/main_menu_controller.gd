@@ -81,6 +81,15 @@ func _ready():
 	else:
 		show_login_page()
 
+	# Silently preload the village scene on a background thread while the user is on MainMenu!
+	call_deferred("_begin_background_village_preload")
+
+
+func _begin_background_village_preload():
+	var game_session : Node = _get_game_session()
+	if game_session != null and game_session.has_method("begin_background_village_preload"):
+		game_session.begin_background_village_preload()
+
 
 func _clear_and_transition_page(next_page_name : String, status_y : float = 846.0):
 	current_page_name = next_page_name
@@ -832,6 +841,9 @@ func _on_join_by_code_pressed():
 
 
 func _on_free_explore_pressed():
+	if is_busy_request:
+		return
+	is_busy_request = true
 	var game_session : Node = _get_game_session()
 	if game_session != null:
 		game_session.enter_village_scene(false, false, "127.0.0.1")

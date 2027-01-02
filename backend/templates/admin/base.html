@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin{% endblock %} — Corruption Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/admin.css') }}">
+</head>
+<body>
+    <div class="admin-layout">
+
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div>
+                <div class="brand-block">
+                    <div class="brand-title">Corruption Simulator</div>
+                    <div class="brand-subtitle">Admin Panel</div>
+                </div>
+
+                <!-- Logged-in Staff Identity (Clean text & badge, no avatar image) -->
+                <div class="staff-card">
+                    <div class="staff-card-top">
+                        <div class="staff-name">{{ admin.username }}</div>
+                        <span class="badge {% if admin.admin_level == 'SUPER_ADMIN' %}badge-active{% elif admin.admin_level == 'GAME_ADMIN' %}badge-amber{% else %}badge-neutral{% endif %}">
+                            {{ admin.level_label }}
+                        </span>
+                    </div>
+                    <div class="staff-email">{{ admin.email }}</div>
+                </div>
+
+                <!-- Sidebar Navigation -->
+                <ul class="nav-menu">
+                    <li>
+                        <a href="{{ url_for('admin_console.admin_dashboard_page') }}"
+                           class="{% if active_page == 'dashboard' %}active{% endif %}">
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('admin_console.admin_players_page') }}"
+                           class="{% if active_page == 'players' %}active{% endif %}">
+                            Players
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('admin_console.admin_matches_page') }}"
+                           class="{% if active_page == 'matches' %}active{% endif %}">
+                            Matches
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('admin_console.admin_moderation_page') }}"
+                           class="{% if active_page == 'moderation' %}active{% endif %}">
+                            Ban Log
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('admin_console.admin_roles_page') }}"
+                           class="{% if active_page == 'roles' %}active{% endif %}">
+                            Staff Accounts
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="authority-note">
+                    {% if admin.can_manage_staff %}
+                        Owner · Full Control
+                    {% elif admin.can_delete_players %}
+                        Admin · Ban &amp; Delete
+                    {% else %}
+                        Moderator · Ban Only
+                    {% endif %}
+                </div>
+                <a href="{{ url_for('admin_console.admin_logout') }}" class="btn btn-outline" style="width: 100%; text-align: center;">
+                    Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, text in messages %}
+                        <div class="flash-box flash-{{ category }}">{{ text }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+
+    </div>
+</body>
+</html>

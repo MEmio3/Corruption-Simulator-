@@ -59,6 +59,8 @@ const PANTS_PALETTE : Array[Color] = [
 var _cached_character_scenes : Dictionary = {}
 var spawned_stalls : Array[Dictionary] = []
 var spawned_road_villagers : Array[RoadVillagerController] = []
+var is_npcs_ready : bool = false
+signal npcs_ready
 
 var _barricade_rail_mat : StandardMaterial3D = null
 var _interact_hud_layer : CanvasLayer = null
@@ -76,7 +78,13 @@ func _ready():
 
 
 func _preload_character_scenes():
+	# Always load base villager GLBs; only preload the 5 role GLBs during live matches
+	# (Explore mode lazy-loads role GLBs on demand, saving ~400ms & ~30 MB on village boot!).
+	var gs : Node = get_node_or_null("/root/GameSession")
+	var need_roles : bool = (gs == null) or bool(gs.get("is_active_match_session"))
 	for key in CHARACTER_MODEL_PATHS.keys():
+		if not need_roles and not str(key).begins_with("Villager"):
+			continue
 		var path : String = CHARACTER_MODEL_PATHS[key]
 		if ResourceLoader.exists(path):
 			_cached_character_scenes[key] = load(path) as PackedScene
@@ -92,16 +100,22 @@ func create_clay_character(
 	pants_idx : int = -1
 ) -> ClayCharacterAnimator:
 	var scene : PackedScene = _cached_character_scenes.get(role_key, null) as PackedScene
+	if scene == null and CHARACTER_MODEL_PATHS.has(role_key):
+		var lazy_path : String = CHARACTER_MODEL_PATHS[role_key]
+		if ResourceLoader.exists(lazy_path):
+			scene = load(lazy_path) as PackedScene
+			_cached_character_scenes[role_key] = scene
 	if scene == null:
 		push_warning("VillageMarketVillagers: Missing character GLB for role " + role_key)
 		return null
 	var anim_root : ClayCharacterAnimator = ClayCharacterAnimator.new()
 	anim_root.name = instance_name if instance_name != "" else ("ClayChar_" + role_key)
 	var model : Node3D = scene.instantiate() as Node3D
-	anim_root.setup_character_model(model, seed_offset)
+	var use_color_variant : bool = role_key.begins_with("Villager") and (skin_idx >= 0 or shirt_idx >= 0 or pants_idx >= 0)
+	anim_root.setup_character_model(model, seed_offset, use_color_variant)
 
 	# Optional skin & dress recoloring for Villager variants!
-	if role_key.begins_with("Villager") and (skin_idx >= 0 or shirt_idx >= 0 or pants_idx >= 0):
+	if use_color_variant:
 		var s_col : Color = SKIN_PALETTE[posmod(skin_idx if skin_idx >= 0 else 1, SKIN_PALETTE.size())]
 		var sh_col : Color = SHIRT_PALETTE[posmod(shirt_idx if shirt_idx >= 0 else 0, SHIRT_PALETTE.size())]
 		var p_col : Color = PANTS_PALETTE[posmod(pants_idx if pants_idx >= 0 else 0, PANTS_PALETTE.size())]
@@ -111,8 +125,15 @@ func create_clay_character(
 
 
 func populate_all_village_npcs():
+	var parent_scene : Node = get_parent()
+	if parent_scene != null:
+		var bldg : Node = parent_scene.get_node_or_null("VillageBuildings")
+		if bldg != null and bldg.get("is_buildings_ready") == false and bldg.has_signal("buildings_ready"):
+			await bldg.buildings_ready
 	populate_market_stall_villagers()
 	populate_roaming_road_villagers()
+	is_npcs_ready = true
+	npcs_ready.emit()
 	print("VillageMarketVillagers: Total live village NPCs = ",
 		spawned_stalls.size(), " barricaded stall vendors + ",
 		spawned_road_villagers.size(), " roaming road villagers!")
@@ -422,27 +443,31 @@ func _build_interact_prompt_hud():
 	_interact_prompt_panel = PanelContainer.new()
 	_interact_prompt_panel.visible = false
 	_interact_prompt_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_interact_prompt_panel.offset_left = -220
-	_interact_prompt_panel.offset_right = 220
-	_interact_prompt_panel.offset_top = -92
+	_interact_prompt_panel.offset_left = -250
+	_interact_prompt_panel.offset_right = 250
+	_interact_prompt_panel.offset_top = -98
 	_interact_prompt_panel.offset_bottom = -46
 
 	var style : StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = Color(0.10, 0.09, 0.08, 0.86)
-	style.border_color = Color(0.95, 0.78, 0.34, 0.95)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(10)
-	style.content_margin_left = 18
-	style.content_margin_right = 18
-	style.content_margin_top = 8
-	style.content_margin_bottom = 8
+	style.bg_color = Color("#fffaf0")
+	style.border_color = Color("#241712")
+	style.set_border_width_all(3)
+	style.border_width_bottom = 6
+	style.set_corner_radius_all(16)
+	style.shadow_color = Color(0.08, 0.04, 0.02, 0.36)
+	style.shadow_size = 5
+	style.shadow_offset = Vector2(0, 4)
+	style.content_margin_left = 22
+	style.content_margin_right = 22
+	style.content_margin_top = 10
+	style.content_margin_bottom = 10
 	_interact_prompt_panel.add_theme_stylebox_override("panel", style)
 
 	_interact_prompt_label = Label.new()
 	_interact_prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_interact_prompt_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_interact_prompt_label.add_theme_font_size_override("font_size", 18)
-	_interact_prompt_label.add_theme_color_override("font_color", Color(1.0, 0.96, 0.84, 1.0))
+	_interact_prompt_label.add_theme_font_size_override("font_size", 17)
+	_interact_prompt_label.add_theme_color_override("font_color", Color("#241712"))
 	_interact_prompt_panel.add_child(_interact_prompt_label)
 	_interact_hud_layer.add_child(_interact_prompt_panel)
 

@@ -71,14 +71,19 @@ func _ready():
 
 func _initialize_ferry_system_deferred():
 	await get_tree().process_frame
-	await get_tree().process_frame
-
 	var root_scene : Node = get_parent()
 	if root_scene == null:
 		return
 
+	var bldg : Node = root_scene.get_node_or_null("VillageBuildings")
+	if bldg != null and bldg.get("is_buildings_ready") == false and bldg.has_signal("buildings_ready"):
+		await bldg.buildings_ready
+	var vmv : Node = root_scene.find_child("VillageMarketVillagers", true, false)
+	if vmv != null and vmv.get("is_npcs_ready") == false and vmv.has_signal("npcs_ready"):
+		await vmv.npcs_ready
+
 	player_controller = root_scene.find_child("FirstPersonTestPlayer", true, false) as CharacterBody3D
-	villagers_manager = root_scene.find_child("VillageMarketVillagers", true, false)
+	villagers_manager = vmv
 	south_ghat_root = root_scene.find_child("VillageFerryGhat_B24", true, false) as Node3D
 	north_hut_root = root_scene.find_child("NorthBankBoatmanHut_B27", true, false) as Node3D
 	b03_pavilion_root = root_scene.find_child("VIPFishPondPavilion_B03", true, false) as Node3D
@@ -105,9 +110,12 @@ func _build_shared_ghat_materials():
 	if ResourceLoader.exists("res://textures/buildings/wholesaler_main_stall/haat_weathered_sal_timber_albedo.png"):
 		hull_dark_wood_mat.albedo_texture = load("res://textures/buildings/wholesaler_main_stall/haat_weathered_sal_timber_albedo.png") as Texture2D
 		hull_dark_wood_mat.albedo_color = Color(0.76, 0.62, 0.48)
-	if ResourceLoader.exists("res://textures/buildings/wholesaler_main_stall/haat_weathered_sal_timber_normal_gl.png"):
+	if ResourceLoader.exists("res://textures/buildings/wholesaler_main_stall/haat_weathered_sal_timber_normal.png"):
 		hull_dark_wood_mat.normal_enabled = true
-		hull_dark_wood_mat.normal_texture = load("res://textures/buildings/wholesaler_main_stall/haat_weathered_sal_timber_normal_gl.png") as Texture2D
+		hull_dark_wood_mat.normal_texture = load("res://textures/buildings/wholesaler_main_stall/haat_weathered_sal_timber_normal.png") as Texture2D
+	if ResourceLoader.exists("res://textures/buildings/wholesaler_main_stall/haat_weathered_sal_timber_roughness.png"):
+		hull_dark_wood_mat.roughness = 1.0
+		hull_dark_wood_mat.roughness_texture = load("res://textures/buildings/wholesaler_main_stall/haat_weathered_sal_timber_roughness.png") as Texture2D
 
 	deck_plank_mat = StandardMaterial3D.new()
 	deck_plank_mat.albedo_color = Color(0.68, 0.54, 0.38)
@@ -602,12 +610,16 @@ func _build_ferry_prompt_hud():
 	prompt_panel.visible = false
 
 	var style : StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = Color(0.10, 0.08, 0.14, 0.86)
-	style.border_color = Color("#ffd56b")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(14)
-	style.content_margin_left = 18
-	style.content_margin_right = 18
+	style.bg_color = Color("#fffaf0")
+	style.border_color = Color("#241712")
+	style.set_border_width_all(3)
+	style.border_width_bottom = 6
+	style.set_corner_radius_all(16)
+	style.shadow_color = Color(0.08, 0.04, 0.02, 0.36)
+	style.shadow_size = 5
+	style.shadow_offset = Vector2(0, 4)
+	style.content_margin_left = 22
+	style.content_margin_right = 22
 	style.content_margin_top = 10
 	style.content_margin_bottom = 10
 	prompt_panel.add_theme_stylebox_override("panel", style)
@@ -616,8 +628,8 @@ func _build_ferry_prompt_hud():
 	prompt_label = Label.new()
 	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	prompt_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	prompt_label.add_theme_font_size_override("font_size", 20)
-	prompt_label.add_theme_color_override("font_color", Color("#fff6dc"))
+	prompt_label.add_theme_font_size_override("font_size", 18)
+	prompt_label.add_theme_color_override("font_color", Color("#241712"))
 	prompt_panel.add_child(prompt_label)
 
 	status_toast_label = Label.new()

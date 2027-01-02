@@ -109,8 +109,17 @@ func _unhandled_input(input_event : InputEvent):
 		if key_event.keycode == KEY_V and first_person_player_node != null and first_person_player_node.has_method("set_controller_active"):
 			set_inspector_active(false)
 			first_person_player_node.set_controller_active(true, true)
+			var eh = first_person_player_node.get("explore_hud")
+			if eh != null:
+				eh.call("show_toast", "First-Person Walk Mode")
 		elif key_event.keycode == KEY_F3 and lighting_controller_node != null and lighting_controller_node.has_method("cycle_quality_tier"):
 			lighting_controller_node.cycle_quality_tier()
+			if first_person_player_node != null:
+				var eh2 = first_person_player_node.get("explore_hud")
+				if eh2 != null:
+					var qn : Array = ["LOW", "MED", "HIGH"]
+					var qt : int = clampi(int(lighting_controller_node.get("current_quality_tier")), 0, 2)
+					eh2.call("show_toast", "Graphics Quality: " + qn[qt])
 		elif key_event.keycode == KEY_F11 or (key_event.keycode == KEY_ENTER and key_event.alt_pressed):
 			var cur_mode : DisplayServer.WindowMode = DisplayServer.window_get_mode()
 			if cur_mode == DisplayServer.WINDOW_MODE_FULLSCREEN or cur_mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
@@ -118,22 +127,30 @@ func _unhandled_input(input_event : InputEvent):
 			else:
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		elif key_event.keycode == KEY_H:
-			if status_banner_label != null and status_banner_label.get_parent() is Control:
-				var panel : Control = status_banner_label.get_parent() as Control
-				panel.visible = not panel.visible
+			if first_person_player_node != null and first_person_player_node.has_method("toggle_hud_visibility"):
+				first_person_player_node.toggle_hud_visibility()
 		elif key_event.keycode == KEY_M:
 			toggle_ground_layout_markers()
 		elif key_event.keycode == KEY_G:
 			toggle_film_color_grading()
 		elif key_event.keycode == KEY_1:
 			change_lighting_phase(1)
+			if first_person_player_node != null and first_person_player_node.get("explore_hud") != null:
+				first_person_player_node.get("explore_hud").call("show_toast", "Sky: Morning Mist")
 		elif key_event.keycode == KEY_2:
 			change_lighting_phase(2)
+			if first_person_player_node != null and first_person_player_node.get("explore_hud") != null:
+				first_person_player_node.get("explore_hud").call("show_toast", "Sky: Sunlit Village Afternoon")
 		elif key_event.keycode == KEY_3:
 			change_lighting_phase(3)
+			if first_person_player_node != null and first_person_player_node.get("explore_hud") != null:
+				first_person_player_node.get("explore_hud").call("show_toast", "Sky: Golden Village Sunset")
 		elif key_event.keycode == KEY_TAB:
 			var next_preset_index : int = (current_zone_preset_index + 1) % zone_viewpoint_presets.size()
 			jump_to_zone_preset(next_preset_index)
+			if first_person_player_node != null and first_person_player_node.get("explore_hud") != null:
+				var zn : String = str(zone_viewpoint_presets[next_preset_index]["zone_name"]).split("(")[0].strip_edges()
+				first_person_player_node.get("explore_hud").call("show_toast", "Sky View: " + zn)
 		elif key_event.keycode == KEY_ESCAPE:
 			is_right_mouse_looking = false
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)

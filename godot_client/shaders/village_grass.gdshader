@@ -18,6 +18,10 @@ uniform vec3 olive_leaf : source_color = vec3(0.34, 0.46, 0.16);
 uniform vec3 dry_leaf : source_color = vec3(0.58, 0.53, 0.26);
 uniform vec3 tip_light : source_color = vec3(0.60, 0.67, 0.32);
 
+global uniform sampler2D village_sun_shadow_map : filter_linear, repeat_disable;
+global uniform vec4 village_baked_shadow_params;
+global uniform vec3 village_baked_shadow_tint;
+
 varying vec3 leaf_color;
 
 // A moving front curves as it meets a second breeze. A slower undulation
@@ -116,6 +120,19 @@ void vertex()
 		leaf_color = mix(shaded_root, body, smoothstep(0.0, 0.54, progress));
 		leaf_color = mix(leaf_color, top, smoothstep(0.50, 1.0, progress));
 		leaf_color *= (1.0 + (COLOR.a - 0.5) * 0.18 * detail) * (0.89 + gust * 0.20);
+		if (village_baked_shadow_params.x > 0.001)
+		{
+			if (field_position.x >= 0.0 && field_position.x <= 1.0 && field_position.y >= 0.0 && field_position.y <= 1.0)
+			{
+				vec2 sh_sz = vec2(textureSize(village_sun_shadow_map, 0));
+				vec2 sh_uv = (field_position * (sh_sz - 1.0) + 0.5) / sh_sz;
+				float dist_blend = (village_baked_shadow_params.z <= 0.5)
+					? 1.0
+					: smoothstep(village_baked_shadow_params.y, village_baked_shadow_params.z, distance_to_eye);
+				float baked_sh = textureLod(village_sun_shadow_map, sh_uv, 0.0).r * dist_blend * village_baked_shadow_params.x;
+				leaf_color *= mix(vec3(1.0), village_baked_shadow_tint, baked_sh);
+			}
+		}
 		vec2 leaf_normal = mix(tilt * 0.26, sweep * 0.48, detail) + rotation * (COLOR.g - 0.5) * 0.15 * detail;
 		NORMAL = normalize(vec3(leaf_normal.x, 1.0, leaf_normal.y));
 	}

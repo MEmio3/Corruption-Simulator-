@@ -1,0 +1,173 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Overview of players, matches, and village activity.</p>
+    </div>
+    <a href="{{ url_for('admin_console.admin_players_page') }}" class="btn btn-green">
+        Manage Players
+    </a>
+</div>
+
+<!-- Top Summary Numbers -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Players</div>
+        <div class="stat-value">{{ summary.total_players or 0 }}</div>
+        <div class="stat-sub">Registered accounts</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Matches</div>
+        <div class="stat-value">{{ summary.total_matches or 0 }}</div>
+        <div class="stat-sub">{{ summary.finished_matches or 0 }} finished</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Total Actions</div>
+        <div class="stat-value">{{ summary.total_acts or 0 }}</div>
+        <div class="stat-sub">Recorded gameplay events</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Taka Moved</div>
+        <div class="stat-value">{{ "{:,}".format(summary.total_taka_moved or 0) }}</div>
+        <div class="stat-sub">BDT across matches</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Banned</div>
+        <div class="stat-value">{{ summary.banned_count or 0 }}</div>
+        <div class="stat-sub">Restricted accounts</div>
+    </div>
+</div>
+
+<!-- Top Players -->
+<div class="card">
+    <div class="card-title">
+        <span>Top Players</span>
+        <a href="{{ url_for('admin_console.admin_players_page') }}" class="card-hint">All Players &rarr;</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Role</th>
+                    <th>Matches</th>
+                    <th>Wins</th>
+                    <th>Best Score</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for player in top_players %}
+                <tr>
+                    <td><strong>{{ loop.index }}</strong></td>
+                    <td>
+                        <div class="avatar-cell">
+                            <img class="avatar-sm" src="{{ url_for('static', filename='admin/portraits/' + player.avatar) }}" alt="Avatar">
+                            <div>
+                                <strong>{{ player.display_name }}</strong>
+                                <div class="muted">@{{ player.username }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ player.favorite_role }}</td>
+                    <td>{{ player.matches_played }}</td>
+                    <td>{{ player.total_wins }}</td>
+                    <td><strong>{{ "{:,}".format(player.best_score or 0) }}</strong> BDT</td>
+                    <td>
+                        <a href="{{ url_for('admin_console.admin_player_detail_page', target_user_id=player.user_id) }}" class="btn btn-outline btn-sm">
+                            View
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="muted">No players registered yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="two-col-grid">
+    <!-- Top Actions -->
+    <div class="card">
+        <div class="card-title">
+            <span>Top Actions</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Count</th>
+                        <th>Total BDT</th>
+                        <th>Avg Heat</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for act in action_report %}
+                    <tr>
+                        <td><code>{{ act.action_type }}</code></td>
+                        <td>{{ act.total_times }}</td>
+                        <td>{{ "{:,}".format(act.total_taka or 0) }}</td>
+                        <td>{{ act.avg_heat }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="muted">No actions recorded yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Recent Matches -->
+    <div class="card">
+        <div class="card-title">
+            <span>Recent Matches</span>
+            <a href="{{ url_for('admin_console.admin_matches_page') }}" class="card-hint">View All &rarr;</a>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Match</th>
+                        <th>Status</th>
+                        <th>Players</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in recent_matches %}
+                    <tr>
+                        <td>
+                            <strong>Match {{ m.match_id }}</strong> · <code>{{ m.join_code }}</code>
+                            <div class="muted">{{ m.started_text }}</div>
+                        </td>
+                        <td>
+                            <span class="badge badge-{{ m.status|lower }}">{{ m.status }}</span>
+                        </td>
+                        <td>{{ m.player_count }} / 5</td>
+                        <td>
+                            <a href="{{ url_for('admin_console.admin_match_detail_page', match_id=m.match_id) }}" class="btn btn-outline btn-sm">
+                                Open
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="muted">No matches played yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

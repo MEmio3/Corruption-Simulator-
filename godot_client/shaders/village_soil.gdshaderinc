@@ -9,6 +9,33 @@ uniform sampler2D under_dirt_albedo_texture : source_color, filter_linear_mipmap
 uniform vec2 world_size = vec2(380.0, 230.0);
 uniform vec3 soil_tint : source_color = vec3(0.81, 0.86, 0.92);
 
+global uniform sampler2D village_sun_shadow_map : filter_linear, repeat_disable;
+global uniform vec4 village_baked_shadow_params;
+global uniform vec3 village_baked_shadow_tint;
+
+// Sample the pre-baked static sun shadow map for the active sky preset (1/2/3),
+// seamlessly blending in beyond the close-range dynamic shadow cutoff (or from 0m on LOW).
+float sample_village_sun_shadow(vec2 position, float cam_dist)
+{
+	float strength = village_baked_shadow_params.x;
+	if (strength <= 0.001)
+	{
+		return 0.0;
+	}
+	vec2 norm = position / world_size + 0.5;
+	if (norm.x < 0.0 || norm.x > 1.0 || norm.y < 0.0 || norm.y > 1.0)
+	{
+		return 0.0;
+	}
+	vec2 sz = vec2(textureSize(village_sun_shadow_map, 0));
+	vec2 uv = (norm * (sz - 1.0) + 0.5) / sz;
+	float baked = texture(village_sun_shadow_map, uv).r;
+	float dist_blend = (village_baked_shadow_params.z <= 0.5)
+		? 1.0
+		: smoothstep(village_baked_shadow_params.y, village_baked_shadow_params.z, cam_dist);
+	return baked * dist_blend * strength;
+}
+
 // The first and last samples sit on the village boundary, at texel centres.
 vec2 planting_coordinates(vec2 position)
 {

@@ -101,9 +101,10 @@ void fragment()
 		roughness = mix(roughness, 0.25, wetness);
 	}
 
-	ALBEDO = color;
+	float baked_sun_sh = sample_village_sun_shadow(position, camera_distance);
+	ALBEDO = color * mix(vec3(1.0), village_baked_shadow_tint, baked_sun_sh);
 	NORMAL_MAP = surface_normal;
 	NORMAL_MAP_DEPTH = mix(0.74, 0.25, smoothstep(8.0, 43.0, camera_distance));
 	ROUGHNESS = clamp(roughness, 0.18, 0.98);
-	SPECULAR = mix(0.17, 0.54, wetness);
+	SPECULAR = mix(0.17, 0.54, wetness) * (1.0 - baked_sun_sh * 0.85);
 }

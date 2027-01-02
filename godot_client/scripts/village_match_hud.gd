@@ -540,6 +540,8 @@ func _draw():
 	_draw_top_left_character_card()
 	_draw_bottom_left_rank_pill()
 	_draw_top_right_alarm_clock()
+	if not phone_open:
+		_draw_top_right_fps_pill()
 	if not phone_open and not any_modal:
 		_draw_bottom_right_dock()
 
@@ -726,6 +728,36 @@ func _draw_bottom_left_rank_pill():
 # ==============================================================================
 # 3. TOP-RIGHT: ROUND CIRCULAR ALARM-CLOCK TIMER (SWEEPS AROUND IN A CIRCLE!)
 # ==============================================================================
+	# Clean phase title + 1·2·3 hint (or time-left caption)
+func _draw_top_right_fps_pill():
+	var fps_val : int = int(Engine.get_frames_per_second())
+	var dot_col : Color = ACCENT_GREEN if fps_val >= 55 else (ACCENT_GOLD if fps_val >= 30 else ACCENT_CRIMSON)
+	var qual : String = "MED"
+	var cur_sc : Node = get_tree().current_scene if get_tree() != null else null
+	if cur_sc != null:
+		var lc : Node = cur_sc.get_node_or_null("VillageLightingController")
+		if lc != null:
+			var t_val = lc.get("current_quality_tier")
+			var names : Array = ["LOW", "MED", "HIGH"]
+			if t_val != null:
+				qual = names[clampi(int(t_val), 0, 2)]
+
+	var pill_w : float = 132.0
+	var pill_h : float = 34.0
+	var rect : Rect2 = Rect2(size.x - 82.0 - pill_w * 0.5, 146.0, pill_w, pill_h)
+	draw_style_box(_box(CREAM, INK, 3, 5, 13, 4), rect)
+
+	var dot_c : Vector2 = Vector2(rect.position.x + 15.0, rect.position.y + pill_h * 0.5 - 1.0)
+	draw_circle(dot_c, 6.2, INK)
+	draw_circle(dot_c, 4.5, dot_col)
+
+	_draw_text_pop(DISPLAY_FONT, "%d FPS" % fps_val, Vector2(rect.position.x + 26.0, rect.position.y + 22.0), 16, INK, 68.0)
+
+	var q_rect : Rect2 = Rect2(rect.position.x + pill_w - 42.0, rect.position.y + 6.0, 34.0, 20.0)
+	draw_style_box(_box(CREAM_CARD, INK, 1, 2, 6), q_rect)
+	_draw_text_pop(bold, qual, Vector2(q_rect.position.x, q_rect.position.y + 14.0), 9, MUTED_INK, q_rect.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+
+
 func _draw_top_right_alarm_clock():
 	var duration : float = maxf(1.0, float(live.get("duration", 720)))
 	var seconds_left : float = duration

@@ -1,0 +1,78 @@
+{% extends "admin/base.html" %}
+{% block title %}Ban Log{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Ban Log</h1>
+        <p>History of player bans and unbans.</p>
+    </div>
+    <a href="{{ url_for('admin_console.admin_players_page') }}" class="btn btn-green">
+        Manage Players
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-title">
+        <span>Moderation History</span>
+        <span class="card-hint">{{ moderation_rows|length }} entries</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Player</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Reason</th>
+                    <th>Staff</th>
+                    <th>Date</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in moderation_rows %}
+                <tr>
+                    <td class="muted">{{ row.moderation_id }}</td>
+                    <td>
+                        <div class="avatar-cell">
+                            <img class="avatar-sm" src="{{ url_for('static', filename='admin/portraits/' + row.avatar) }}" alt="Avatar">
+                            <div>
+                                <a href="{{ url_for('admin_console.admin_player_detail_page', target_user_id=row.target_user_id) }}">
+                                    <strong>{{ row.target_name }}</strong>
+                                </a>
+                                <div class="muted">@{{ row.target_username }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ row.target_email }}</td>
+                    <td><span class="badge badge-{{ row.account_status|lower }}">{{ row.account_status }}</span></td>
+                    <td>{{ row.action_reason }}</td>
+                    <td>@{{ row.admin_username }}</td>
+                    <td class="muted">{{ row.updated_text }}</td>
+                    <td>
+                        {% if row.account_status == 'Banned' %}
+                        <form method="POST"
+                              action="{{ url_for('admin_console.admin_moderate_player', target_user_id=row.target_user_id) }}"
+                              class="inline-form">
+                            <input type="hidden" name="account_status" value="Active">
+                            <input type="hidden" name="action_reason" value="Unbanned by staff">
+                            <input type="hidden" name="return_to" value="moderation">
+                            <button type="submit" class="btn btn-green btn-sm">Unban</button>
+                        </form>
+                        {% else %}
+                        <span class="muted">Active</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="muted">No bans recorded yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

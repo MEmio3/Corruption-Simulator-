@@ -160,6 +160,23 @@ def login_player_direct():
         if row["password_hash"] not in (expected_hash, dev_hash):
             return jsonify({"ok": False, "message": "Incorrect password. Please try again."}), 401
 
+        # Enforce Admin Ban from PLAYER_MODERATION so banned players cannot log into the game!
+        cur.execute(
+            "SELECT account_status, action_reason "
+            "FROM PLAYER_MODERATION "
+            "WHERE target_user_id = %s "
+            "ORDER BY moderation_id DESC "
+            "LIMIT 1",
+            (int(row["user_id"]),),
+        )
+        mod_row = cur.fetchone()
+        if mod_row is not None and mod_row["account_status"] == "Banned":
+            ban_reason = str(mod_row["action_reason"] or "Account banned by admin.")
+            return jsonify({
+                "ok": False,
+                "message": "Your account is banned: " + ban_reason,
+            }), 403
+
         return jsonify({
             "ok": True,
             "user_id": int(row["user_id"]),

@@ -137,6 +137,8 @@ func _ready():
 	_align_grass_bands_to_camera()
 
 	var game_session : Node = _get_game_session()
+	if game_session != null and game_session.has_method("begin_background_village_preload"):
+		game_session.begin_background_village_preload()
 	if game_session != null and bool(game_session.get("is_demo_showcase_session")):
 		is_demo_mode = true
 		demo_countdown_seconds = 10.0
@@ -252,13 +254,15 @@ func _build_exact_village_lighting_and_sky():
 	env.tonemap_exposure = 1.05
 	env.tonemap_white = 6.0
 
-	env.ssao_enabled = true
-	env.ssao_radius = 0.78
-	env.ssao_intensity = 1.18
-	env.ssao_power = 1.23
-	env.ssao_sharpness = 0.76
-	env.ssao_detail = 0.36
-	env.ssao_light_affect = 0.09
+	var is_forward_plus : bool = RenderingServer.get_current_rendering_method() == "forward_plus"
+	if is_forward_plus:
+		env.ssao_enabled = true
+		env.ssao_radius = 0.78
+		env.ssao_intensity = 1.18
+		env.ssao_power = 1.23
+		env.ssao_sharpness = 0.76
+		env.ssao_detail = 0.36
+		env.ssao_light_affect = 0.09
 
 	env.glow_enabled = true
 	env.glow_intensity = 0.38
@@ -278,17 +282,18 @@ func _build_exact_village_lighting_and_sky():
 	env.fog_sun_scatter = 0.42
 	env.fog_sky_affect = 0.06
 
-	env.volumetric_fog_enabled = true
-	env.volumetric_fog_density = 0.0025
-	env.volumetric_fog_albedo = Color("#E6BEAA")
-	env.volumetric_fog_emission = Color("#342420")
-	env.volumetric_fog_emission_energy = 0.04
-	env.volumetric_fog_length = 210.0
-	env.volumetric_fog_sky_affect = 0.0
-	env.volumetric_fog_gi_inject = 0.75
-	env.volumetric_fog_anisotropy = 0.65
-	env.volumetric_fog_detail_spread = 2.4
-	env.volumetric_fog_ambient_inject = 0.38
+	if is_forward_plus:
+		env.volumetric_fog_enabled = true
+		env.volumetric_fog_density = 0.0025
+		env.volumetric_fog_albedo = Color("#E6BEAA")
+		env.volumetric_fog_emission = Color("#342420")
+		env.volumetric_fog_emission_energy = 0.04
+		env.volumetric_fog_length = 210.0
+		env.volumetric_fog_sky_affect = 0.0
+		env.volumetric_fog_gi_inject = 0.75
+		env.volumetric_fog_anisotropy = 0.65
+		env.volumetric_fog_detail_spread = 2.4
+		env.volumetric_fog_ambient_inject = 0.38
 
 	env.adjustment_enabled = true
 	env.adjustment_brightness = 1.02
@@ -1133,6 +1138,8 @@ func _refresh_start_button_readiness():
 # ==============================================================================
 func _on_copy_room_code_pressed():
 	var game_session : Node = _get_game_session()
+	if game_session != null and game_session.has_method("begin_background_village_preload"):
+		game_session.begin_background_village_preload()
 	if game_session != null and bool(game_session.get("is_demo_showcase_session")):
 		is_demo_mode = true
 		demo_countdown_seconds = 10.0
@@ -1152,6 +1159,8 @@ func _on_leave_circle_pressed():
 	if is_loading_village_scene:
 		return
 	var game_session : Node = _get_game_session()
+	if game_session != null and game_session.has_method("begin_background_village_preload"):
+		game_session.begin_background_village_preload()
 	if game_session != null and bool(game_session.get("is_demo_showcase_session")):
 		is_demo_mode = true
 		demo_countdown_seconds = 10.0
@@ -1200,25 +1209,13 @@ func _show_loading_screen(headline_text : String, detail_text : String):
 
 func _reveal_secret_role_and_load_village():
 	var game_session : Node = _get_game_session()
-	var role_name : String = game_session.api_client.current_role_name
-	var faction_name : String = "Corruption Syndicate"
-	var role_accent : Color = Color("#ffae33")
-	if game_session.api_client.current_team_number == 2:
-		faction_name = "Village Authorities"
-		role_accent = Color("#58dcff")
-
-	loading_role_label.text = role_name.to_upper()
-	loading_role_label.add_theme_color_override("font_color", role_accent)
-	loading_faction_label.text = faction_name
-	loading_status_label.text = "Entering village..."
-
-	game_session.is_active_match_session = true
-	game_session.is_free_explore_session = false
-	game_session.use_enet_multiplayer = true
-
-	ResourceLoader.load_threaded_request(VILLAGE_SCENE_PATH)
+	if game_session == null:
+		return
+	# Hand off cleanly to GameSession's unified cartoon loading screen + chunked zero-freeze boot!
 	is_loading_village_scene = true
-	loading_reveal_timer = 1.65
+	if loading_overlay != null:
+		loading_overlay.visible = false
+	game_session.enter_village_scene(true, true, game_session.multiplayer_host_ip)
 
 
 # ==============================================================================
@@ -1251,24 +1248,6 @@ func _process(delta_seconds : float):
 		if roster_poll_timer >= 1.5:
 			roster_poll_timer = 0.0
 			_poll_live_room_roster()
-
-	if is_loading_village_scene:
-		loading_reveal_timer = maxf(0.0, loading_reveal_timer - delta_seconds)
-		var progress_arr : Array = []
-		var load_status : ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(VILLAGE_SCENE_PATH, progress_arr)
-		var raw_pct : float = 0.15
-		if progress_arr.size() > 0:
-			raw_pct = float(progress_arr[0])
-		if load_status == ResourceLoader.THREAD_LOAD_LOADED:
-			raw_pct = 1.0
-		loading_bar_progress = lerpf(loading_bar_progress, maxf(raw_pct, 0.18), clampf(delta_seconds * 6.0, 0.0, 1.0))
-		loading_bar_fill.size.x = 552.0 * clampf(loading_bar_progress, 0.05, 1.0)
-
-		if load_status == ResourceLoader.THREAD_LOAD_LOADED and loading_reveal_timer <= 0.0:
-			is_loading_village_scene = false
-			var packed_village : PackedScene = ResourceLoader.load_threaded_get(VILLAGE_SCENE_PATH) as PackedScene
-			if packed_village != null:
-				get_tree().change_scene_to_packed(packed_village)
 
 
 func _update_local_circle_stroll(delta_seconds : float):

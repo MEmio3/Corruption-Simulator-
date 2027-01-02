@@ -45,7 +45,7 @@ ambient_light_energy = 0.65
 tonemap_mode = 3
 tonemap_exposure = 1.05
 tonemap_white = 6.0
-ssao_enabled = true
+ssao_enabled = false
 ssao_radius = 1.15
 ssao_intensity = 1.35
 ssao_power = 1.45
@@ -63,7 +63,7 @@ fog_density = 0.0024
 fog_sky_affect = 0.06
 fog_depth_begin = 95.0
 fog_depth_end = 820.0
-volumetric_fog_enabled = true
+volumetric_fog_enabled = false
 volumetric_fog_density = 0.0032
 volumetric_fog_albedo = Color(0.9019608, 0.74509805, 0.6666667, 1)
 volumetric_fog_anisotropy = 0.65
@@ -694,6 +694,7 @@ mouse_filter = 2
 layer = 10
 
 [node name="TopStatusPanel" type="PanelContainer" parent="InspectorHudLayer" unique_id=1837180300]
+visible = false
 offset_left = 14.0
 offset_top = 12.0
 offset_right = 14.0

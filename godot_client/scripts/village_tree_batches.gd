@@ -78,6 +78,8 @@ func populate(parent : Node3D, horizon : bool) -> Array:
 			elif model == "hedgerow":
 				# A 20 m tile can extend 14 m beyond its centre. Keep it
 				# visible until its last shrub has faded into the ground.
+				# Shrubs already receive pre-baked directional shadows + plant_shade AO.
+				trees.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				trees.visibility_range_end = 98.0
 				trees.visibility_range_end_margin = 3.0
 			parent.add_child(trees)
